@@ -6,24 +6,29 @@
   <title>ডিজিটাল সনদ — স্থানীয় সরকার প্রতিষ্ঠানের ডিজিটাল সেবা</title>
   <style>
     :root {
-      --bg-top: #eaf7f3;
-      --bg-bot: #f8fafc;
+      --bg-top: #e6f4ef;
+      --bg-bot: #f4f7f9;
       --surface: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
       --green: #007a5a;
-      --green-dark: #005a42;
-      --border: #dbe5e0;
-      --footer-bg: #0f172a;
+      --green-mid: #059669;
+      --green-dark: #005640;
+      --border: #d5e2dc;
+      --footer-bg: #0b1120;
+      --ring: rgba(0, 122, 90, 0.18);
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'SolaimanLipi', system-ui, sans-serif; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'SolaimanLipi', 'Noto Sans Bengali', system-ui, sans-serif; }
     a { text-decoration: none; color: inherit; }
 
     html, body {
-      background: radial-gradient(circle at 50% 18%, var(--bg-top) 0%, var(--bg-bot) 72%);
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 10%, var(--bg-top) 0%, transparent 70%),
+        linear-gradient(180deg, #f8fafc 0%, var(--bg-bot) 100%);
       color: var(--ink);
       min-height: 100dvh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
     body { display: flex; flex-direction: column; }
 
@@ -34,23 +39,43 @@
 
     /* Navbar */
     .navbar {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 8px 22px;
+      padding: 9px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       position: relative;
       z-index: 60;
       flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { height: 34px; width: auto; object-fit: contain; }
-    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; border-left: 1px solid var(--border); padding-left: 10px; }
+    .brand img { height: 34px; width: auto; object-fit: contain; display: block; }
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      border-left: 1px solid var(--border);
+      padding-left: 11px;
+    }
 
-    .nav-menu { display: flex; align-items: center; gap: 16px; font-size: 12.5px; font-weight: 600; color: #334155; }
+    .nav-menu { display: flex; align-items: center; gap: 18px; font-size: 12.5px; font-weight: 600; color: #334155; }
+    .nav-menu a, .drop-btn { transition: color 0.16s ease; }
     .nav-menu a:hover, .drop-btn:hover { color: var(--green); }
 
     .dropdown { position: relative; }
@@ -60,27 +85,35 @@
       display: inline-flex; align-items: center; gap: 4px; padding: 4px 2px;
     }
     .drop-panel {
-      display: none; position: absolute; top: 100%; left: 0; margin-top: 6px;
-      width: 265px; background: #fff; border: 1px solid var(--border);
-      border-radius: 12px; box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
+      display: none; position: absolute; top: 100%; left: 0; margin-top: 8px;
+      width: 272px; background: #fff; border: 1px solid var(--border);
+      border-radius: 13px; box-shadow: 0 20px 42px rgba(15, 23, 42, 0.16);
       padding: 6px; z-index: 100;
     }
     .dropdown:hover .drop-panel, .dropdown.open .drop-panel { display: block; }
     .drop-panel a {
-      display: block; padding: 8px 11px; border-radius: 8px;
+      display: block; padding: 8px 12px; border-radius: 8px;
       font-size: 12px; color: #1e293b; font-weight: 600;
     }
     .drop-panel a:hover { background: #f0fdf4; color: var(--green); }
     .drop-foot {
-      margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--border);
+      margin-top: 4px; padding-top: 7px; border-top: 1px solid var(--border);
       font-size: 11.5px !important; color: var(--green) !important; font-weight: 700 !important;
     }
 
     .admin-login-btn {
-      background: var(--green); color: #fff;
-      padding: 7px 15px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
-      box-shadow: 0 3px 0 var(--green-dark); white-space: nowrap;
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      color: #fff;
+      padding: 7.5px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 var(--green-dark), 0 8px 16px var(--ring);
+      white-space: nowrap;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
+    .admin-login-btn:hover { transform: translateY(-1px); }
+    .admin-login-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--green-dark); }
 
     /* Mobile SVG Hamburger */
     .mobile-menu-btn {
@@ -89,13 +122,15 @@
       align-items: center; justify-content: center;
       background: #fff; border: 1px solid #cbd5e1; border-radius: 9px;
       color: var(--ink); cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
     .mobile-drawer {
       display: none;
       position: fixed;
-      inset: 55px 0 0 0;
-      background: rgba(15, 23, 42, 0.45);
+      inset: 57px 0 0 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(3px);
       z-index: 120;
     }
     .mobile-drawer.open { display: block; }
@@ -105,22 +140,24 @@
       padding: 14px 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.16);
+      gap: 7px;
+      box-shadow: 0 20px 38px rgba(15, 23, 42, 0.18);
+    }
+    .mobile-drawer-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 4px 4px;
+    }
+    .drawer-close {
+      background: #f1f5f9; border: none; border-radius: 7px;
+      padding: 4px 9px; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer;
     }
     .mobile-drawer-card a {
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-      background: #f8fafc;
+      padding: 10px 12px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 700; color: var(--ink); background: #f8fafc;
+      border: 1px solid #e2e8f0;
     }
     .mobile-drawer-card a.drawer-admin {
-      margin-top: 6px;
-      background: var(--green);
-      color: #fff;
-      text-align: center;
+      margin-top: 4px; background: var(--green); color: #fff; border-color: var(--green-dark); text-align: center;
     }
 
     /* Single-screen stage */
@@ -129,80 +166,122 @@
       max-width: 960px;
       width: 100%;
       margin: 0 auto;
-      padding: 22px 16px 18px;
+      padding: 22px 18px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 17px;
     }
 
-    .hero-head { text-align: center; max-width: 760px; }
+    .hero-head { text-align: center; max-width: 780px; }
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
-      background: #dcfce7; color: var(--green-dark); border: 1px solid #86efac;
-      padding: 3px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      margin-bottom: 6px;
+      background: rgba(220, 252, 231, 0.9);
+      color: var(--green-dark);
+      border: 1px solid #86efac;
+      padding: 3.5px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      box-shadow: 0 2px 8px rgba(0, 122, 90, 0.08);
     }
-    .hero-head h1 { font-size: clamp(22px, 3vw, 34px); font-weight: 800; line-height: 1.25; }
+    .hero-head h1 {
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.2px;
+    }
     .hero-head h1 span { color: var(--green); }
     .hero-sub-2line {
-      font-size: 13.5px; color: var(--muted); margin-top: 6px; max-width: 560px;
-      margin-left: auto; margin-right: auto; line-height: 1.5; display: -webkit-box;
+      font-size: 13.5px; color: var(--muted); margin-top: 7px; max-width: 570px;
+      margin-inline: auto; line-height: 1.52; display: -webkit-box;
       -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
     /* 3D Search Dock */
     .search-3d {
-      width: 100%; max-width: 680px;
-      background: linear-gradient(180deg, #ffffff 0%, #f4fbf8 100%);
-      border: 1px solid #cce3da; border-radius: 18px; padding: 12px 14px 14px;
-      transform: perspective(1100px) rotateX(4deg) translateY(0);
-      box-shadow: 0 1px 0 #ffffff inset, 0 9px 0 #b7d7cb, 0 20px 32px rgba(15, 23, 42, 0.14);
-      transition: transform 0.2s ease;
+      width: 100%; max-width: 690px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1faf6 100%);
+      border: 1px solid #c6dfd5;
+      border-radius: 19px;
+      padding: 13px 15px 15px;
+      transform: perspective(1150px) rotateX(4.5deg) translateY(0);
+      box-shadow:
+        0 1px 0 #ffffff inset,
+        0 10px 0 #b3d4c7,
+        0 24px 40px rgba(15, 23, 42, 0.14);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .search-3d:hover { transform: perspective(1100px) rotateX(1.5deg) translateY(-2px); }
-    .search-tabs { display: flex; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
+    .search-3d:hover {
+      transform: perspective(1150px) rotateX(1.5deg) translateY(-2px);
+      box-shadow:
+        0 1px 0 #ffffff inset,
+        0 12px 0 #9cc6b6,
+        0 30px 46px rgba(15, 23, 42, 0.17);
+    }
+    .search-tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .tab-btn {
-      border: 1px solid var(--border); background: #f8fafc; color: #334155;
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border); background: #fff; color: #334155;
+      padding: 5.5px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .tab-btn.active { background: var(--green); color: #fff; border-color: var(--green); box-shadow: 0 3px 0 var(--green-dark); }
+    .tab-btn.active {
+      background: var(--green); color: #fff; border-color: var(--green);
+      box-shadow: 0 3px 0 var(--green-dark);
+    }
 
     .search-bar {
       display: flex; gap: 8px; align-items: center;
       background: #fff; border: 1px solid #cbd5e1; border-radius: 12px;
-      padding: 5px 6px 5px 12px; box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
+      padding: 5px 6px 5px 13px;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-bar:focus-within {
+      border-color: var(--green);
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04), 0 0 0 3px var(--ring);
     }
     .search-bar input { flex: 1; border: none; outline: none; font-size: 13.5px; color: var(--ink); min-width: 140px; }
     .search-go {
-      background: linear-gradient(180deg, #00916b 0%, var(--green) 100%);
-      color: #fff; border: none; border-radius: 9px; padding: 9px 18px;
-      font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--green-dark);
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      color: #fff; border: none; border-radius: 9px; padding: 9px 19px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 0 var(--green-dark);
+      transition: transform 0.12s ease;
     }
+    .search-go:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--green-dark); }
     .search-status { margin-top: 7px; font-size: 12px; color: var(--green-dark); font-weight: 600; min-height: 16px; }
 
     /* CTA */
-    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .cta-row { display: flex; gap: 11px; flex-wrap: wrap; justify-content: center; width: 100%; }
     .cta-primary {
-      background: var(--green); color: #fff; padding: 10px 22px;
-      border-radius: 9px; font-size: 13.5px; font-weight: 700; box-shadow: 0 4px 0 var(--green-dark);
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      color: #fff; padding: 10.5px 23px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 4px 0 var(--green-dark), 0 10px 20px var(--ring);
+      transition: transform 0.14s ease;
     }
+    .cta-primary:hover { transform: translateY(-1px); }
     .cta-secondary {
       background: #fff; color: var(--ink); border: 1px solid #cbd5e1;
-      padding: 10px 18px; border-radius: 9px; font-size: 13.5px; font-weight: 700;
+      padding: 10.5px 19px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.14s ease, transform 0.14s ease;
     }
+    .cta-secondary:hover { border-color: var(--green); transform: translateY(-1px); }
 
     /* Full-width Black Footer */
     .footer-black {
       width: 100%; background: var(--footer-bg); color: #e2e8f0;
-      padding: 14px 22px; border-top: 3px solid var(--green); flex-shrink: 0; margin-top: auto;
+      padding: 13px 24px; border-top: 3px solid var(--green); flex-shrink: 0; margin-top: auto;
     }
     .footer-inner {
-      max-width: 1120px; margin: 0 auto; display: flex; align-items: center;
+      max-width: 1140px; margin: 0 auto; display: flex; align-items: center;
       justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px;
     }
-    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; color: #94a3b8; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; color: #94a3b8; }
     .footer-links a:hover { color: #fff; }
 
     @media (min-width: 768px) and (max-width: 1023px) {
@@ -215,8 +294,9 @@
       .navbar { padding: 8px 12px; }
       .brand-sub, .nav-menu, .admin-login-btn { display: none; }
       .mobile-menu-btn { display: inline-flex; }
-      .stage { padding: 16px 12px 20px; justify-content: flex-start; gap: 14px; }
-      .search-3d { transform: none; border-radius: 16px; }
+      .stage { padding: 16px 12px 22px; justify-content: flex-start; gap: 14px; }
+      .search-3d { transform: none; border-radius: 16px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1); }
+      .search-3d:hover { transform: none; }
       .search-bar { flex-direction: column; align-items: stretch; padding: 8px; }
       .search-go { width: 100%; }
       .cta-row a { flex: 1; text-align: center; min-width: 140px; }
@@ -228,14 +308,21 @@
   <header class="navbar">
     <a href="index.html" class="brand">
       <img
-        src="assets/digital-sonod-logo.png"
+        id="brandLogo"
+        src="assets/logo.png"
         alt="Digital Sonod"
-        onerror="this.onerror=null;this.src='digital-sonod-logo.png';"
+        onerror="handleLogoError(this)"
       />
+      <span id="brandFallback" class="brand-fallback">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"></path>
+        </svg>
+        ডিজিটাল সনদ
+      </span>
       <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
     </a>
 
-    <nav class="nav-menu">
+    <nav class="nav-menu" aria-label="প্রধান মেনু">
       <div class="dropdown" id="svcDrop">
         <button type="button" class="drop-btn" onclick="toggleDrop(event)">সেবাসমূহ ▾</button>
         <div class="drop-panel">
@@ -254,7 +341,7 @@
 
     <a href="login.html" class="admin-login-btn">🔐 প্রশাসনিক লগইন</a>
 
-    <button type="button" class="mobile-menu-btn" aria-label="মেনু খুলুন" onclick="toggleMobileDrawer()">
+    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" onclick="toggleMobileDrawer()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
         <line x1="3" y1="6" x2="21" y2="6"></line>
         <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -265,6 +352,10 @@
 
   <div class="mobile-drawer" id="mobileDrawer" onclick="closeDrawerOnBackdrop(event)">
     <div class="mobile-drawer-card">
+      <div class="mobile-drawer-top">
+        <span>নেভিগেশন মেনু</span>
+        <button type="button" class="drawer-close" onclick="closeMobileDrawer()">✕ বন্ধ</button>
+      </div>
       <a href="services.html">সেবাসমূহ</a>
       <a href="apply.html">নাগরিক আবেদন</a>
       <a href="track.html">আবেদন ট্র্যাকিং</a>
@@ -318,6 +409,16 @@
     const API_URL = "";
     let mode = "track";
 
+    function handleLogoError(img) {
+      if (!img.dataset.retried) {
+        img.dataset.retried = "1";
+        img.src = "logo.png";
+        return;
+      }
+      img.style.display = "none";
+      document.getElementById("brandFallback").style.display = "inline-flex";
+    }
+
     function toggleDrop(e) {
       e.stopPropagation();
       document.getElementById("svcDrop").classList.toggle("open");
@@ -325,13 +426,21 @@
     document.addEventListener("click", () => document.getElementById("svcDrop").classList.remove("open"));
 
     function toggleMobileDrawer() {
-      document.getElementById("mobileDrawer").classList.toggle("open");
+      const drawer = document.getElementById("mobileDrawer");
+      const btn = document.getElementById("mobileMenuBtn");
+      const isOpen = drawer.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
+    function closeMobileDrawer() {
+      document.getElementById("mobileDrawer").classList.remove("open");
+      document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", "false");
     }
     function closeDrawerOnBackdrop(e) {
-      if (e.target.id === "mobileDrawer") {
-        e.currentTarget.classList.remove("open");
-      }
+      if (e.target.id === "mobileDrawer") closeMobileDrawer();
     }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMobileDrawer();
+    });
 
     function setMode(next) {
       mode = next;
