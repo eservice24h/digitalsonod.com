@@ -8,14 +8,14 @@
   <style>
     .login-wrap {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       margin: 0 auto;
     }
     .login-card {
       background: #fff;
       border: 1px solid var(--border);
       border-top: 4px solid var(--green);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 24px 22px;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
@@ -23,8 +23,21 @@
       text-align: center;
       margin-bottom: 18px;
     }
+    .login-ico {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .login-head h1 {
       font-size: 22px;
+      font-weight: 800;
       color: var(--ink);
       margin-bottom: 4px;
     }
@@ -44,27 +57,33 @@
     }
     .field input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 10.5px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 13.5px;
       outline: none;
+      color: var(--ink);
     }
     .field input:focus {
       border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(0, 122, 90, 0.14);
     }
     .login-btn {
       width: 100%;
-      padding: 11px 16px;
+      padding: 11.5px 16px;
       border: none;
-      border-radius: 9px;
-      background: linear-gradient(180deg, #00916b 0%, var(--green) 100%);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #059669 0%, var(--green) 100%);
       color: #fff;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 0 var(--green-dark);
       margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
     .login-btn:active {
       transform: translateY(2px);
@@ -75,14 +94,15 @@
       font-size: 11.5px;
       color: var(--muted);
       text-align: center;
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .login-msg {
       margin-top: 12px;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 12.5px;
       display: none;
+      line-height: 1.5;
     }
     .login-msg.ok {
       display: block;
@@ -96,14 +116,62 @@
       color: #991b1b;
       border: 1px solid #fca5a5;
     }
+
+    .brand-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .brand-fallback {
+      display: none; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0;
+      color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap;
+    }
+    .mobile-menu-btn {
+      display: none; width: 40px; height: 38px;
+      align-items: center; justify-content: center;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 9px;
+      color: var(--ink); cursor: pointer; flex-shrink: 0;
+    }
+    .mobile-drawer {
+      display: none; position: fixed; inset: 57px 0 0 0;
+      background: rgba(15, 23, 42, 0.48); z-index: 120;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer-card {
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .mobile-drawer-card a {
+      padding: 10px 12px; border-radius: 9px; font-size: 13.5px;
+      font-weight: 700; color: var(--ink); background: #f8fafc; border: 1px solid #e2e8f0;
+    }
+    .mobile-drawer-card a.drawer-admin {
+      background: var(--green); color: #fff; border-color: var(--green-dark); text-align: center;
+    }
+
+    @media (max-width: 767px) {
+      .brand-sub, .nav-menu, .admin-login-btn { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .login-card { padding: 20px 16px; border-radius: 13px; }
+    }
   </style>
 </head>
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img src="assets/digital-sonod-logo.png" alt="Digital Sonod" />
+      <img
+        id="brandLogo"
+        src="assets/logo.png"
+        alt="ডিজিটাল সনদ"
+        onerror="handleLogoError(this)"
+      />
+      <span id="brandFallback" class="brand-fallback">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"></path>
+        </svg>
+        ডিজিটাল সনদ
+      </span>
+      <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
       <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
     </a>
+
     <nav class="nav-menu">
       <a href="index.html">হোম</a>
       <a href="services.html">সেবাসমূহ</a>
@@ -111,13 +179,46 @@
       <a href="verify.html">সনদ যাচাই</a>
       <a href="contact.html">যোগাযোগ</a>
     </nav>
-    <a href="login.html" class="admin-login-btn">🔐 প্রশাসনিক লগইন</a>
+
+    <a href="login.html" class="admin-login-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px;margin-right:4px;">
+        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      প্রশাসনিক লগইন
+    </a>
+
+    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" onclick="toggleMobileDrawer()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
   </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" onclick="if(event.target.id==='mobileDrawer')toggleMobileDrawer()">
+    <div class="mobile-drawer-card">
+      <a href="index.html">হোম</a>
+      <a href="services.html">সেবাসমূহ</a>
+      <a href="apply.html">নাগরিক আবেদন</a>
+      <a href="track.html">আবেদন ট্র্যাকিং</a>
+      <a href="verify.html">সনদ যাচাই</a>
+      <a href="contact.html">যোগাযোগ</a>
+      <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
+    </div>
+  </div>
 
   <main class="page-main">
     <div class="login-wrap">
       <section class="login-card">
         <div class="login-head">
+          <div class="login-ico">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
           <h1>প্রশাসনিক লগইন</h1>
           <p>সুপার অ্যাডমিন ও অনুমোদিত অফিস অ্যাডমিনদের জন্য</p>
         </div>
@@ -133,7 +234,13 @@
             <input type="password" id="password" required placeholder="পাসওয়ার্ড লিখুন" />
           </div>
 
-          <button type="submit" class="login-btn">লগইন করুন →</button>
+          <button type="submit" class="login-btn">
+            লগইন করুন
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
         </form>
 
         <div id="loginMsg" class="login-msg"></div>
@@ -157,12 +264,30 @@
   </footer>
 
   <script>
-    const API_URL = ""; // আপনার Google Apps Script Web App URL এখানে বসান
+    const API_URL = "";
 
     const OFFICE_ROUTES = {
       CU: "charsindur-dashboard.html",
       GP: "ghorashal-dashboard.html"
     };
+
+    function handleLogoError(img) {
+      if (!img.dataset.retried) {
+        img.dataset.retried = "1";
+        img.src = "logo.png";
+        return;
+      }
+      img.style.display = "none";
+      document.getElementById("brandTitle").style.display = "none";
+      document.getElementById("brandFallback").style.display = "inline-flex";
+    }
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById("mobileDrawer");
+      const btn = document.getElementById("mobileMenuBtn");
+      const isOpen = drawer.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
