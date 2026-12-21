@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সনদ যাচাই — ডিজিটাল সনদ</title>
+  <link rel="stylesheet" href="common-layout.css" />
+  <style>
+    .verify-wrap {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .verify-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    .verify-card h1 {
+      font-size: 22px;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .verify-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .verify-form {
+      display: flex;
+      gap: 8px;
+    }
+    .verify-form input {
+      flex: 1;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .verify-form input:focus {
+      border-color: var(--green);
+    }
+    .verify-btn {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--green-dark);
+      white-space: nowrap;
+    }
+    .verify-result {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #86efac;
+      background: #f0fdf4;
+      color: #166534;
+      font-size: 13px;
+      display: none;
+      line-height: 1.7;
+    }
+    .verify-result.err {
+      border-color: #fca5a5;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    @media (max-width: 767px) {
+      .verify-form { flex-direction: column; }
+      .verify-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body class="page-shell">
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/digital-sonod-logo.png" alt="Digital Sonod" />
+      <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
+    </a>
+    <nav class="nav-menu">
+      <a href="index.html">হোম</a>
+      <a href="services.html">সেবাসমূহ</a>
+      <a href="track.html">আবেদন ট্র্যাকিং</a>
+      <a href="verify.html" style="color:var(--green);font-weight:700;">সনদ যাচাই</a>
+      <a href="contact.html">যোগাযোগ</a>
+    </nav>
+    <a href="login.html" class="admin-login-btn">🔐 প্রশাসনিক লগইন</a>
+  </header>
+
+  <main class="page-main">
+    <div class="verify-wrap">
+      <section class="verify-card">
+        <h1>সনদ সত্যতা যাচাই</h1>
+        <p>সনদ নম্বর দিয়ে Google Sheet রেকর্ড থেকে ডিজিটাল সনদের বৈধতা যাচাই করুন।</p>
+        <form class="verify-form" onsubmit="verifySonod(event)">
+          <input id="sonodCode" type="text" required placeholder="যেমন: 1001-2026-000001 বা CU-2026-CIT-000001" />
+          <button type="submit" class="verify-btn">যাচাই করুন →</button>
+        </form>
+        <div id="verifyResult" class="verify-result"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-black">
+    <div class="footer-inner">
+      <span>© ২০২৬ ডিজিটাল সনদ — স্থানীয় সরকার প্রতিষ্ঠানের ডিজিটাল সেবা</span>
+      <div class="footer-links">
+        <a href="index.html">হোম</a>
+        <a href="services.html">সেবাসমূহ</a>
+        <a href="apply.html">আবেদন</a>
+        <a href="track.html">আবেদন ট্র্যাকিং</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = ""; // Google Apps Script Web App URL
+
+    const params = new URLSearchParams(window.location.search);
+    const qCode = (params.get("code") || "").trim().toUpperCase();
+    if (qCode) {
+      document.getElementById("sonodCode").value = qCode;
+      window.addEventListener("DOMContentLoaded", () => runVerify(qCode));
+    }
+
+    function verifySonod(e) {
+      e.preventDefault();
+      const code = document.getElementById("sonodCode").value.trim().toUpperCase();
+      runVerify(code);
+    }
+
+    async function runVerify(code) {
+      const box = document.getElementById("verifyResult");
+      box.style.display = "block";
+      box.className = "verify-result";
+
+      if (!API_URL) {
+        box.innerHTML = `ডেমো মোড: <b>${code}</b> — লাইভ ভেরিফিকেশনের জন্য <code>API_URL</code> যুক্ত করুন।`;
+        return;
+      }
+
+      box.textContent = "যাচাই করা হচ্ছে...";
+      try {
+        const res = await fetch(`${API_URL}?action=verifySonod&code=${encodeURIComponent(code)}`);
+        const d = await res.json();
+        if (!d.success) {
+          box.className = "verify-result err";
+          box.textContent = d.message || "সনদ নম্বর পাওয়া যায়নি।";
+          return;
+        }
+        box.innerHTML =
+          `✓ বৈধ রেকর্ড | নম্বর: <b>${d.sonod_no || d.app_id || code}</b><br>` +
+          `কার্যালয়: <b>${d.office_code || "-"}</b> | প্রাপক: <b>${d.holder_name || d.applicant_name || "-"}</b><br>` +
+          `অবস্থা: <b>${d.verify_status || d.status || "-"}</b>`;
+      } catch {
+        box.className = "verify-result err";
+        box.textContent = "সার্ভারে সংযোগ করা যায়নি।";
+      }
+    }
+  </script>
+</body>
+</html>
