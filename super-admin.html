@@ -8,7 +8,7 @@
   <style>
     .sa-wrap {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -18,21 +18,22 @@
       background: #fff;
       border: 1px solid var(--border);
       border-top: 4px solid var(--ink);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
     }
-    .sa-top h1 { font-size: 20px; color: var(--ink); }
+    .sa-top h1 { font-size: 20px; font-weight: 800; color: var(--ink); }
     .sa-top p { font-size: 12.5px; color: var(--muted); }
     .sa-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .btn {
-      padding: 8px 13px;
-      border-radius: 8px;
+      padding: 8.5px 13px;
+      border-radius: 9px;
       border: none;
       cursor: pointer;
       font-size: 12.5px;
@@ -40,8 +41,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
-    .btn-green { background: var(--green); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; box-shadow: 0 3px 0 var(--green-dark); }
     .btn-dark { background: var(--ink); color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-light { background: #e2e8f0; color: var(--ink); }
@@ -88,28 +90,34 @@
     .card {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
     }
     .card.full { grid-column: 1 / -1; }
-    .card h2 { font-size: 16px; color: var(--ink); margin-bottom: 4px; }
+    .card h2 { font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
     .card .sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 12px; font-weight: 700; color: #1e293b; }
     .field input, .field select {
-      padding: 9px 11px;
+      padding: 9.5px 11px;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 13px;
       outline: none;
+      color: var(--ink);
+      background: #fff;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(0, 122, 90, 0.14);
     }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th, td { padding: 9.5px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: var(--ink); color: #fff; }
 
     .msg {
@@ -122,27 +130,98 @@
     .msg.ok { display: block; background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
     .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
 
+    .brand-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .brand-fallback {
+      display: none; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0;
+      color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap;
+    }
+    .mobile-menu-btn {
+      display: none; width: 40px; height: 38px;
+      align-items: center; justify-content: center;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 9px;
+      color: var(--ink); cursor: pointer; flex-shrink: 0;
+    }
+    .mobile-drawer {
+      display: none; position: fixed; inset: 57px 0 0 0;
+      background: rgba(15, 23, 42, 0.48); z-index: 120;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer-card {
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .mobile-drawer-card a {
+      padding: 10px 12px; border-radius: 9px; font-size: 13.5px;
+      font-weight: 700; color: var(--ink); background: #f8fafc; border: 1px solid #e2e8f0;
+    }
+    .mobile-drawer-card a.drawer-admin {
+      background: var(--green); color: #fff; border-color: var(--green-dark); text-align: center;
+    }
+
     @media (min-width: 1024px) {
       html, body { height: auto; overflow-y: auto; }
     }
     @media (max-width: 820px) {
       .sa-grid, .grid-2 { grid-template-columns: 1fr; }
     }
+    @media (max-width: 767px) {
+      .brand-sub, .nav-menu, .admin-login-btn { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
   </style>
 </head>
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img src="assets/digital-sonod-logo.png" alt="Digital Sonod" />
+      <img
+        id="brandLogo"
+        src="assets/logo.png"
+        alt="ডিজিটাল সনদ"
+        onerror="handleLogoError(this)"
+      />
+      <span id="brandFallback" class="brand-fallback">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"></path>
+        </svg>
+        ডিজিটাল সনদ
+      </span>
+      <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
       <span class="brand-sub">সুপার অ্যাডমিন নিয়ন্ত্রণ</span>
     </a>
+
     <nav class="nav-menu">
       <a href="index.html">হোম</a>
       <a href="services.html">সেবাসমূহ</a>
       <a href="verify.html">সনদ যাচাই</a>
     </nav>
-    <a href="login.html" class="admin-login-btn" onclick="sessionStorage.clear()">লগআউট</a>
+
+    <a href="login.html" class="admin-login-btn" onclick="sessionStorage.clear()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px;margin-right:4px;">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+      লগআউট
+    </a>
+
+    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" onclick="toggleMobileDrawer()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
   </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" onclick="if(event.target.id==='mobileDrawer')toggleMobileDrawer()">
+    <div class="mobile-drawer-card">
+      <a href="index.html">হোম</a>
+      <a href="services.html">সেবাসমূহ</a>
+      <a href="verify.html">সনদ যাচাই</a>
+      <a href="login.html" class="drawer-admin" onclick="sessionStorage.clear()">লগআউট</a>
+    </div>
+  </div>
 
   <main class="page-main" style="justify-content:flex-start;">
     <div class="sa-wrap">
@@ -152,14 +231,18 @@
           <p id="saMeta">সক্রিয় সেশন: SA1 / SA2 • অফিসপ্রতি সর্বোচ্চ ৫টি অ্যাকাউন্ট সীমা</p>
         </div>
         <div class="sa-actions">
-          <select id="saSlot" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;font-weight:700;">
+          <select id="saSlot" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;font-size:12px;font-weight:700;background:#fff;">
             <option value="SA1">সুপার অ্যাডমিন ১ (SA1)</option>
             <option value="SA2">সুপার অ্যাডমিন ২ (SA2)</option>
           </select>
 
           <div class="notif-wrap">
             <button type="button" class="btn btn-dark" onclick="toggleNotif()">
-              🔔 নোটিফিকেশন <span class="notif-badge" id="unreadCount">0</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              নোটিফিকেশন <span class="notif-badge" id="unreadCount">0</span>
             </button>
             <div class="notif-panel" id="notifPanel">
               <div id="notifList"></div>
@@ -167,12 +250,17 @@
             </div>
           </div>
 
-          <button type="button" class="btn btn-green" onclick="loadAllData()">↻ রিফ্রেশ</button>
+          <button type="button" class="btn btn-green" onclick="loadAllData()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            রিফ্রেশ
+          </button>
         </div>
       </section>
 
       <div class="sa-grid">
-        <!-- নতুন পরিষদ রেজিস্টার -->
         <section class="card">
           <h2>নতুন পরিষদ / প্রতিষ্ঠান নিবন্ধন</h2>
           <p class="sub">শুরুর সনদ নম্বর সেট করলে এরপর থেকে অটো-সনদ নম্বর জেনারেট হবে।</p>
@@ -208,7 +296,6 @@
           <div id="offMsg" class="msg"></div>
         </section>
 
-        <!-- পাসওয়ার্ড রিসেট রিকোয়েস্ট -->
         <section class="card">
           <h2>লগইন-পরবর্তী পাসওয়ার্ড রিসেট অনুরোধ</h2>
           <p class="sub">অফিস অ্যাডমিনের অনুরোধ অনুমোদন করে নতুন পাসওয়ার্ড সেট করুন।</p>
@@ -230,7 +317,6 @@
           <div id="resetActionMsg" class="msg"></div>
         </section>
 
-        <!-- অফিস অ্যাডমিন অনুমোদন (৫-অ্যাকাউন্ট সীমা) -->
         <section class="card full">
           <h2>অফিস অ্যাডমিন অ্যাকাউন্ট অনুমোদন (সর্বোচ্চ ৫ জন / অফিস)</h2>
           <p class="sub">প্রতিটি পরিষদের অধীনে সর্বোচ্চ ৫টি সক্রিয় অ্যাকাউন্ট অনুমোদন দেওয়া যাবে।</p>
@@ -267,12 +353,30 @@
   </footer>
 
   <script>
-    const API_URL = ""; // Google Apps Script Web App URL
+    const API_URL = "";
 
     let notifications = [
       { id: "N1", title: "নতুন পরিষদ রেজিস্টার", body: "চরসিন্দুর ইউনিয়ন পরিষদ (CU) সক্রিয় হয়েছে।", read: false },
       { id: "N2", title: "পাসওয়ার্ড রিসেট অনুরোধ", body: "CU প্যানেল থেকে ১টি রিসেট অনুরোধ এসেছে।", read: false }
     ];
+
+    function handleLogoError(img) {
+      if (!img.dataset.retried) {
+        img.dataset.retried = "1";
+        img.src = "logo.png";
+        return;
+      }
+      img.style.display = "none";
+      document.getElementById("brandTitle").style.display = "none";
+      document.getElementById("brandFallback").style.display = "inline-flex";
+    }
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById("mobileDrawer");
+      const btn = document.getElementById("mobileMenuBtn");
+      const isOpen = drawer.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
 
     function toggleNotif() {
       document.getElementById("notifPanel").classList.toggle("open");
