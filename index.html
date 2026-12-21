@@ -25,21 +25,11 @@
       min-height: 100dvh;
       overflow-x: hidden;
     }
-    body {
-      display: flex;
-      flex-direction: column;
-    }
+    body { display: flex; flex-direction: column; }
 
-    /* ডেস্কটপ (1024px+): এক স্ক্রিন, স্ক্রল ছাড়া */
     @media (min-width: 1024px) {
-      html, body {
-        height: 100vh;
-        overflow: hidden;
-      }
-      .stage {
-        flex: 1;
-        min-height: 0;
-      }
+      html, body { height: 100vh; overflow: hidden; }
+      .stage { flex: 1; min-height: 0; }
     }
 
     /* Navbar */
@@ -53,7 +43,7 @@
       justify-content: space-between;
       gap: 12px;
       position: relative;
-      z-index: 50;
+      z-index: 60;
       flex-shrink: 0;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
@@ -91,7 +81,47 @@
       padding: 7px 15px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
       box-shadow: 0 3px 0 var(--green-dark); white-space: nowrap;
     }
-    .admin-login-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--green-dark); }
+
+    /* Mobile SVG Hamburger */
+    .mobile-menu-btn {
+      display: none;
+      width: 40px; height: 38px;
+      align-items: center; justify-content: center;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 9px;
+      color: var(--ink); cursor: pointer; flex-shrink: 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 55px 0 0 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 120;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer-card {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.16);
+    }
+    .mobile-drawer-card a {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f8fafc;
+    }
+    .mobile-drawer-card a.drawer-admin {
+      margin-top: 6px;
+      background: var(--green);
+      color: #fff;
+      text-align: center;
+    }
 
     /* Single-screen stage */
     .stage {
@@ -117,32 +147,18 @@
     .hero-head h1 { font-size: clamp(22px, 3vw, 34px); font-weight: 800; line-height: 1.25; }
     .hero-head h1 span { color: var(--green); }
     .hero-sub-2line {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-top: 6px;
-      max-width: 560px;
-      margin-left: auto;
-      margin-right: auto;
-      line-height: 1.5;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      font-size: 13.5px; color: var(--muted); margin-top: 6px; max-width: 560px;
+      margin-left: auto; margin-right: auto; line-height: 1.5; display: -webkit-box;
+      -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
     /* 3D Search Dock */
     .search-3d {
-      width: 100%;
-      max-width: 680px;
+      width: 100%; max-width: 680px;
       background: linear-gradient(180deg, #ffffff 0%, #f4fbf8 100%);
-      border: 1px solid #cce3da;
-      border-radius: 18px;
-      padding: 12px 14px 14px;
+      border: 1px solid #cce3da; border-radius: 18px; padding: 12px 14px 14px;
       transform: perspective(1100px) rotateX(4deg) translateY(0);
-      box-shadow:
-        0 1px 0 #ffffff inset,
-        0 9px 0 #b7d7cb,
-        0 20px 32px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 1px 0 #ffffff inset, 0 9px 0 #b7d7cb, 0 20px 32px rgba(15, 23, 42, 0.14);
       transition: transform 0.2s ease;
     }
     .search-3d:hover { transform: perspective(1100px) rotateX(1.5deg) translateY(-2px); }
@@ -156,27 +172,21 @@
     .search-bar {
       display: flex; gap: 8px; align-items: center;
       background: #fff; border: 1px solid #cbd5e1; border-radius: 12px;
-      padding: 5px 6px 5px 12px;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
+      padding: 5px 6px 5px 12px; box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
     }
-    .search-bar input {
-      flex: 1; border: none; outline: none; font-size: 13.5px; color: var(--ink); min-width: 140px;
-    }
+    .search-bar input { flex: 1; border: none; outline: none; font-size: 13.5px; color: var(--ink); min-width: 140px; }
     .search-go {
       background: linear-gradient(180deg, #00916b 0%, var(--green) 100%);
-      color: #fff; border: none; border-radius: 9px;
-      padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 4px 0 var(--green-dark);
+      color: #fff; border: none; border-radius: 9px; padding: 9px 18px;
+      font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--green-dark);
     }
-    .search-go:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--green-dark); }
     .search-status { margin-top: 7px; font-size: 12px; color: var(--green-dark); font-weight: 600; min-height: 16px; }
 
     /* CTA */
     .cta-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: 100%; }
     .cta-primary {
       background: var(--green); color: #fff; padding: 10px 22px;
-      border-radius: 9px; font-size: 13.5px; font-weight: 700;
-      box-shadow: 0 4px 0 var(--green-dark);
+      border-radius: 9px; font-size: 13.5px; font-weight: 700; box-shadow: 0 4px 0 var(--green-dark);
     }
     .cta-secondary {
       background: #fff; color: var(--ink); border: 1px solid #cbd5e1;
@@ -185,39 +195,26 @@
 
     /* Full-width Black Footer */
     .footer-black {
-      width: 100%;
-      background: var(--footer-bg);
-      color: #e2e8f0;
-      padding: 14px 22px;
-      border-top: 3px solid var(--green);
-      flex-shrink: 0;
-      margin-top: auto;
+      width: 100%; background: var(--footer-bg); color: #e2e8f0;
+      padding: 14px 22px; border-top: 3px solid var(--green); flex-shrink: 0; margin-top: auto;
     }
     .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 12px;
+      max-width: 1120px; margin: 0 auto; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px;
     }
     .footer-links { display: flex; gap: 16px; flex-wrap: wrap; color: #94a3b8; }
     .footer-links a:hover { color: #fff; }
 
-    /* ট্যাবলেট (768px - 1023px) */
     @media (min-width: 768px) and (max-width: 1023px) {
       html, body { height: auto; min-height: 100dvh; overflow-y: auto; }
       .stage { padding: 18px 16px; }
     }
 
-    /* মোবাইল (767px এর নিচে): ফোনের মাপ */
     @media (max-width: 767px) {
       html, body { height: auto; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; }
       .navbar { padding: 8px 12px; }
-      .brand-sub { display: none; }
-      .nav-menu { display: none; }
+      .brand-sub, .nav-menu, .admin-login-btn { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
       .stage { padding: 16px 12px 20px; justify-content: flex-start; gap: 14px; }
       .search-3d { transform: none; border-radius: 16px; }
       .search-bar { flex-direction: column; align-items: stretch; padding: 8px; }
@@ -230,7 +227,11 @@
 <body>
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img src="assets/digital-sonod-logo.png" alt="Digital Sonod" />
+      <img
+        src="assets/digital-sonod-logo.png"
+        alt="Digital Sonod"
+        onerror="this.onerror=null;this.src='digital-sonod-logo.png';"
+      />
       <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
     </a>
 
@@ -252,7 +253,26 @@
     </nav>
 
     <a href="login.html" class="admin-login-btn">🔐 প্রশাসনিক লগইন</a>
+
+    <button type="button" class="mobile-menu-btn" aria-label="মেনু খুলুন" onclick="toggleMobileDrawer()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
   </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" onclick="closeDrawerOnBackdrop(event)">
+    <div class="mobile-drawer-card">
+      <a href="services.html">সেবাসমূহ</a>
+      <a href="apply.html">নাগরিক আবেদন</a>
+      <a href="track.html">আবেদন ট্র্যাকিং</a>
+      <a href="verify.html">সনদ যাচাই</a>
+      <a href="contact.html">যোগাযোগ</a>
+      <a href="login.html" class="drawer-admin">🔐 প্রশাসনিক লগইন</a>
+    </div>
+  </div>
 
   <main class="stage">
     <div class="hero-head">
@@ -303,6 +323,15 @@
       document.getElementById("svcDrop").classList.toggle("open");
     }
     document.addEventListener("click", () => document.getElementById("svcDrop").classList.remove("open"));
+
+    function toggleMobileDrawer() {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    }
+    function closeDrawerOnBackdrop(e) {
+      if (e.target.id === "mobileDrawer") {
+        e.currentTarget.classList.remove("open");
+      }
+    }
 
     function setMode(next) {
       mode = next;
