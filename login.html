@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>প্রশাসনিক লগইন — ডিজিটাল সনদ</title>
+  <link rel="stylesheet" href="common-layout.css" />
+  <style>
+    .login-wrap {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .login-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 14px;
+      padding: 24px 22px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .login-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .login-head h1 {
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .login-head p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .field {
+      margin-bottom: 13px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: var(--green);
+    }
+    .login-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #00916b 0%, var(--green) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--green-dark);
+      margin-top: 4px;
+    }
+    .login-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--green-dark);
+    }
+    .login-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .login-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      display: none;
+    }
+    .login-msg.ok {
+      display: block;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .login-msg.err {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body class="page-shell">
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/digital-sonod-logo.png" alt="Digital Sonod" />
+      <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
+    </a>
+    <nav class="nav-menu">
+      <a href="index.html">হোম</a>
+      <a href="services.html">সেবাসমূহ</a>
+      <a href="track.html">আবেদন ট্র্যাকিং</a>
+      <a href="verify.html">সনদ যাচাই</a>
+      <a href="contact.html">যোগাযোগ</a>
+    </nav>
+    <a href="login.html" class="admin-login-btn">🔐 প্রশাসনিক লগইন</a>
+  </header>
+
+  <main class="page-main">
+    <div class="login-wrap">
+      <section class="login-card">
+        <div class="login-head">
+          <h1>প্রশাসনিক লগইন</h1>
+          <p>সুপার অ্যাডমিন ও অনুমোদিত অফিস অ্যাডমিনদের জন্য</p>
+        </div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="identifier">মোবাইল নম্বর বা ইমেইল *</label>
+            <input type="text" id="identifier" required placeholder="01XXXXXXXXX বা official@email.com" />
+          </div>
+
+          <div class="field">
+            <label for="password">পাসওয়ার্ড *</label>
+            <input type="password" id="password" required placeholder="পাসওয়ার্ড লিখুন" />
+          </div>
+
+          <button type="submit" class="login-btn">লগইন করুন →</button>
+        </form>
+
+        <div id="loginMsg" class="login-msg"></div>
+        <p class="login-note">
+          পাসওয়ার্ড ভুলে গেলে লগইন করার পর নিজস্ব ড্যাশবোর্ড থেকে রিসেট রিকোয়েস্ট পাঠাতে হবে।
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-black">
+    <div class="footer-inner">
+      <span>© ২০২৬ ডিজিটাল সনদ — স্থানীয় সরকার প্রতিষ্ঠানের ডিজিটাল সেবা</span>
+      <div class="footer-links">
+        <a href="index.html">হোম</a>
+        <a href="services.html">সেবাসমূহ</a>
+        <a href="track.html">আবেদন ট্র্যাকিং</a>
+        <a href="verify.html">সনদ যাচাই</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = ""; // আপনার Google Apps Script Web App URL এখানে বসান
+
+    const OFFICE_ROUTES = {
+      CU: "charsindur-dashboard.html",
+      GP: "ghorashal-dashboard.html"
+    };
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const identifier = document.getElementById("identifier").value.trim();
+      const password = document.getElementById("password").value;
+      const msg = document.getElementById("loginMsg");
+
+      if (!API_URL) {
+        msg.className = "login-msg err";
+        msg.textContent = "লাইভ লগইনের জন্য API_URL যুক্ত করুন (হার্ডকোডেড ক্রেডেনশিয়াল নিষ্ক্রিয়)।";
+        return;
+      }
+
+      msg.className = "login-msg ok";
+      msg.textContent = "যাচাই করা হচ্ছে...";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "adminLogin", identifier, password })
+        });
+        const data = await res.json();
+        if (!data.success) {
+          msg.className = "login-msg err";
+          msg.textContent = data.message || "লগইন ব্যর্থ হয়েছে।";
+          return;
+        }
+
+        sessionStorage.setItem("ds_token", data.token || "");
+        sessionStorage.setItem("ds_role", data.role || "");
+        sessionStorage.setItem("ds_admin_id", data.admin_id || "");
+        sessionStorage.setItem("ds_admin_name", data.name || "প্রশাসক");
+        sessionStorage.setItem("ds_office", data.office_code || "");
+
+        const target = data.role === "SUPER_ADMIN"
+          ? "super-admin.html"
+          : (OFFICE_ROUTES[String(data.office_code || "").toUpperCase()] || "dashboard.html");
+
+        msg.className = "login-msg ok";
+        msg.textContent = "লগইন সফল হয়েছে। ড্যাশবোর্ডে নেওয়া হচ্ছে...";
+        window.location.href = target;
+      } catch {
+        msg.className = "login-msg err";
+        msg.textContent = "সার্ভারে সংযোগ করা যায়নি।";
+      }
+    });
+  </script>
+</body>
+</html>
