@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমাদের সেবাসমূহ — ডিজিটাল সনদ</title>
+  <link rel="stylesheet" href="common-layout.css" />
+  <style>
+    .svc-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .svc-hero {
+      text-align: center;
+      background: linear-gradient(180deg, #eaf7f3 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .svc-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--green-dark);
+      border: 1px solid #86efac;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .svc-hero h1 { font-size: 24px; color: var(--ink); margin-bottom: 4px; }
+    .svc-hero p { font-size: 13px; color: var(--muted); }
+
+    .filter-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #1e293b;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-pill .cnt {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+    }
+    .cat-pill.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .cat-pill.active .cnt {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .svc-search {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .svc-count {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 2px 8px;
+      font-weight: 600;
+    }
+
+    .svc-list {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .svc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+    .svc-row:last-child { border-bottom: none; }
+    .svc-row:hover { background: #f8fafc; }
+    .svc-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .svc-ico {
+      width: 36px; height: 36px; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .svc-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .svc-sub { font-size: 11.5px; color: var(--muted); }
+    .svc-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .svc-fee {
+      background: #f0fdf4; color: var(--green-dark); border: 1px solid #86efac;
+      padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .svc-btn {
+      background: var(--green); color: #fff; padding: 6px 12px;
+      border-radius: 7px; font-size: 12px; font-weight: 700;
+    }
+
+    @media (min-width: 1024px) {
+      html, body { height: auto; overflow-y: auto; }
+      .svc-list { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .svc-row { border-right: 1px solid var(--border); }
+    }
+    @media (max-width: 767px) {
+      .svc-list { display: flex; flex-direction: column; }
+      .svc-right { flex-direction: column; align-items: flex-end; gap: 4px; }
+    }
+  </style>
+</head>
+<body class="page-shell">
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/digital-sonod-logo.png" alt="Digital Sonod" />
+      <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
+    </a>
+    <nav class="nav-menu">
+      <a href="index.html">হোম</a>
+      <a href="services.html" style="color:var(--green);font-weight:700;">সেবাসমূহ</a>
+      <a href="track.html">আবেদন ট্র্যাকিং</a>
+      <a href="verify.html">সনদ যাচাই</a>
+      <a href="contact.html">যোগাযোগ</a>
+    </nav>
+    <a href="login.html" class="admin-login-btn">🔐 প্রশাসনিক লগইন</a>
+  </header>
+
+  <main class="page-main" style="justify-content:flex-start;">
+    <div class="svc-wrap">
+      <section class="svc-hero">
+        <div class="svc-badge">ডিজিটাল সনদ ক্যাটালগ</div>
+        <h1>আমাদের সেবাসমূহ</h1>
+        <p>বিষয়শ্রেণী বা সার্চ দিয়ে সনদ খুঁজুন — অনলাইনে আবেদন, ট্র্যাকিং ও যাচাই।</p>
+      </section>
+
+      <section class="filter-card">
+        <div class="cat-pills" id="catPills"></div>
+        <input id="svcSearch" class="svc-search" type="search" placeholder="🔍 সনদ খুঁজুন (বাংলা বা ইংরেজি)..." oninput="renderList()" />
+        <div class="svc-count" id="svcCount"></div>
+      </section>
+
+      <section class="svc-list" id="svcList"></section>
+    </div>
+  </main>
+
+  <footer class="footer-black">
+    <div class="footer-inner">
+      <span>© ২০২৬ ডিজিটাল সনদ — স্থানীয় সরকার প্রতিষ্ঠানের ডিজিটাল সেবা</span>
+      <div class="footer-links">
+        <a href="index.html">হোম</a>
+        <a href="track.html">আবেদন ট্র্যাকিং</a>
+        <a href="verify.html">সনদ যাচাই</a>
+        <a href="contact.html">যোগাযোগ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SERVICES = [
+      { code: "CIT", bn: "নাগরিকত্ব সনদ", en: "Citizenship Certificate", cat: "নাগরিক", fee: 100 },
+      { code: "CHR", bn: "চারিত্রিক সনদ", en: "Character Certificate", cat: "নাগরিক", fee: 100 },
+      { code: "PRM", bn: "স্থায়ী বাসিন্দা সনদ", en: "Permanent Residency", cat: "নাগরিক", fee: 100 },
+      { code: "TMP", bn: "অস্থায়ী বাসিন্দা সনদ", en: "Temporary Residency Certificate", cat: "নাগরিক", fee: 100 },
+      { code: "STU", bn: "শিক্ষার্থী প্রত্যয়ন", en: "Student Certificate", cat: "নাগরিক", fee: 50 },
+      { code: "DOB", bn: "জন্ম তারিখ প্রত্যয়ন", en: "Date of Birth Certificate", cat: "নাগরিক", fee: 100 },
+      { code: "UNM", bn: "অবিবাহিত সনদ", en: "Unmarried Certificate", cat: "নাগরিক", fee: 100 },
+      { code: "MRD", bn: "বিবাহিত প্রত্যয়ন", en: "Married Certificate", cat: "নাগরিক", fee: 100 },
+      { code: "FAM", bn: "পারিবারিক সনদ", en: "Family Certificate", cat: "পারিবারিক", fee: 150 },
+      { code: "WAR", bn: "ওয়ারিশ সনদ", en: "Inheritance Certificate", cat: "পারিবারিক", fee: 200 },
+      { code: "SUC", bn: "উত্তরাধিকার সনদ", en: "Successor Certificate", cat: "পারিবারিক", fee: 200 },
+      { code: "WDW", bn: "বিধবা প্রত্যয়ন", en: "Widow Certificate", cat: "পারিবারিক", fee: 100 },
+      { code: "DTH", bn: "মৃত্যু সনদ", en: "Death Certificate", cat: "পারিবারিক", fee: 100 },
+      { code: "TRD", bn: "ট্রেড লাইসেন্স", en: "Trade License", cat: "ব্যবসা", fee: 500 },
+      { code: "PRM_L", bn: "প্রিমিসেস লাইসেন্স", en: "Premises License", cat: "ব্যবসা", fee: 500 },
+      { code: "HLD", bn: "হোল্ডিং ট্যাক্স প্রত্যয়ন", en: "Holding Tax Certificate", cat: "ব্যবসা", fee: 200 },
+      { code: "BEX", bn: "ব্যবসায়িক অভিজ্ঞতা", en: "Business Experience Certificate", cat: "ব্যবসা", fee: 150 },
+      { code: "VTR", bn: "ভোটার তথ্য যাচাই-বাছাই প্রত্যয়ন", en: "Voter Info Verification", cat: "ভোটার", fee: 100 },
+      { code: "VTL", bn: "ভোটার তালিকা অন্তর্ভুক্তির প্রত্যয়ন", en: "Voter List Inclusion", cat: "ভোটার", fee: 100 },
+      { code: "INC", bn: "বার্ষিক আয়ের সনদ", en: "Annual Income Certificate", cat: "আয়", fee: 100 },
+      { code: "MIN", bn: "মাসিক আয়ের সনদ", en: "Monthly Income Certificate", cat: "আয়", fee: 100 },
+      { code: "INS", bn: "আর্থিক অসচ্ছলতার সনদ", en: "Financial Insolvency", cat: "আয়", fee: 100 },
+      { code: "OTH", bn: "বিবিধ সনদ", en: "Miscellaneous Certificate", cat: "অন্যান্য", fee: 150 }
+    ];
+
+    const CATS = ["সব সেবা", "নাগরিক", "পারিবারিক", "ব্যবসা", "ভোটার", "আয়", "অন্যান্য"];
+    let activeCat = "সব সেবা";
+
+    function renderPills() {
+      const el = document.getElementById("catPills");
+      el.innerHTML = CATS.map(c => {
+        const count = c === "সব সেবা" ? SERVICES.length : SERVICES.filter(s => s.cat === c).length;
+        return `<button type="button" class="cat-pill ${activeCat === c ? "active" : ""}" onclick="setCat('${c}')">${c} <span class="cnt">${count}</span></button>`;
+      }).join("");
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderPills();
+      renderList();
+    }
+
+    function renderList() {
+      const q = (document.getElementById("svcSearch").value || "").trim().toLowerCase();
+      const filtered = SERVICES.filter(s => {
+        const matchCat = activeCat === "সব সেবা" || s.cat === activeCat;
+        const matchQ = !q || s.bn.toLowerCase().includes(q) || s.en.toLowerCase().includes(q) || s.code.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById("svcCount").textContent = `দেখানো হচ্ছে ${filtered.length} টি সেবা`;
+      document.getElementById("svcList").innerHTML = filtered.map(s => `
+        <div class="svc-row">
+          <div class="svc-left">
+            <div class="svc-ico">📄</div>
+            <div>
+              <div class="svc-title">${s.bn}</div>
+              <div class="svc-sub">${s.en}</div>
+            </div>
+          </div>
+          <div class="svc-right">
+            <span class="svc-fee">৳ ${s.fee}</span>
+            <a class="svc-btn" href="apply.html?service=${encodeURIComponent(s.code)}">আবেদন</a>
+          </div>
+        </div>
+      `).join("") || `<div class="svc-row"><div class="svc-title">কোনো সেবা পাওয়া যায়নি।</div></div>`;
+    }
+
+    renderPills();
+    renderList();
+  </script>
+</body>
+</html>
