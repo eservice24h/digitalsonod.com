@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সুপার অ্যাডমিন প্যানেল — ডিজিটাল সনদ</title>
+  <link rel="stylesheet" href="common-layout.css" />
+  <style>
+    .sa-wrap {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sa-top {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--ink);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sa-top h1 { font-size: 20px; color: var(--ink); }
+    .sa-top p { font-size: 12.5px; color: var(--muted); }
+    .sa-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-light { background: #e2e8f0; color: var(--ink); }
+
+    .notif-wrap { position: relative; }
+    .notif-badge {
+      background: #dc2626;
+      color: #fff;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 11px;
+    }
+    .notif-panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      margin-top: 8px;
+      width: 340px;
+      max-width: 92vw;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+      padding: 12px;
+      z-index: 200;
+    }
+    .notif-panel.open { display: block; }
+    .notif-item {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 12px;
+      background: #f8fafc;
+    }
+    .notif-item.unread { background: #f0fdf4; border-color: #86efac; }
+
+    .sa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+    .card.full { grid-column: 1 / -1; }
+    .card h2 { font-size: 16px; color: var(--ink); margin-bottom: 4px; }
+    .card .sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; font-weight: 700; color: #1e293b; }
+    .field input, .field select {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--ink); color: #fff; }
+
+    .msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      display: none;
+    }
+    .msg.ok { display: block; background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    @media (min-width: 1024px) {
+      html, body { height: auto; overflow-y: auto; }
+    }
+    @media (max-width: 820px) {
+      .sa-grid, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="page-shell">
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/digital-sonod-logo.png" alt="Digital Sonod" />
+      <span class="brand-sub">সুপার অ্যাডমিন নিয়ন্ত্রণ</span>
+    </a>
+    <nav class="nav-menu">
+      <a href="index.html">হোম</a>
+      <a href="services.html">সেবাসমূহ</a>
+      <a href="verify.html">সনদ যাচাই</a>
+    </nav>
+    <a href="login.html" class="admin-login-btn" onclick="sessionStorage.clear()">লগআউট</a>
+  </header>
+
+  <main class="page-main" style="justify-content:flex-start;">
+    <div class="sa-wrap">
+      <section class="sa-top">
+        <div>
+          <h1>সুপার অ্যাডমিন প্যানেল</h1>
+          <p id="saMeta">সক্রিয় সেশন: SA1 / SA2 • অফিসপ্রতি সর্বোচ্চ ৫টি অ্যাকাউন্ট সীমা</p>
+        </div>
+        <div class="sa-actions">
+          <select id="saSlot" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;font-weight:700;">
+            <option value="SA1">সুপার অ্যাডমিন ১ (SA1)</option>
+            <option value="SA2">সুপার অ্যাডমিন ২ (SA2)</option>
+          </select>
+
+          <div class="notif-wrap">
+            <button type="button" class="btn btn-dark" onclick="toggleNotif()">
+              🔔 নোটিফিকেশন <span class="notif-badge" id="unreadCount">0</span>
+            </button>
+            <div class="notif-panel" id="notifPanel">
+              <div id="notifList"></div>
+              <button type="button" class="btn btn-light" style="width:100%;justify-content:center;" onclick="markAllRead()">সব পঠিত মার্ক করুন</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-green" onclick="loadAllData()">↻ রিফ্রেশ</button>
+        </div>
+      </section>
+
+      <div class="sa-grid">
+        <!-- নতুন পরিষদ রেজিস্টার -->
+        <section class="card">
+          <h2>নতুন পরিষদ / প্রতিষ্ঠান নিবন্ধন</h2>
+          <p class="sub">শুরুর সনদ নম্বর সেট করলে এরপর থেকে অটো-সনদ নম্বর জেনারেট হবে।</p>
+          <form id="regOfficeForm" class="grid-2">
+            <div class="field">
+              <label>অফিস কোড *</label>
+              <input type="text" id="offCode" required placeholder="যেমন: CU বা GP" />
+            </div>
+            <div class="field">
+              <label>প্রতিষ্ঠানের ধরন *</label>
+              <select id="offType">
+                <option value="Union">ইউনিয়ন পরিষদ</option>
+                <option value="Pourashava">পৌরসভা</option>
+                <option value="City">সিটি কর্পোরেশন</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:1/-1;">
+              <label>প্রতিষ্ঠানের নাম *</label>
+              <input type="text" id="offName" required placeholder="যেমন: চরসিন্দুর ইউনিয়ন পরিষদ" />
+            </div>
+            <div class="field">
+              <label>শুরুর সনদ নম্বর *</label>
+              <input type="number" id="startSonodNo" value="1" min="1" required />
+            </div>
+            <div class="field">
+              <label>জেলা / উপজেলা</label>
+              <input type="text" id="offDist" placeholder="নরসিংদী / পলাশ" />
+            </div>
+            <div style="grid-column:1/-1;">
+              <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;">পরিষদ নিবন্ধন করুন</button>
+            </div>
+          </form>
+          <div id="offMsg" class="msg"></div>
+        </section>
+
+        <!-- পাসওয়ার্ড রিসেট রিকোয়েস্ট -->
+        <section class="card">
+          <h2>লগইন-পরবর্তী পাসওয়ার্ড রিসেট অনুরোধ</h2>
+          <p class="sub">অফিস অ্যাডমিনের অনুরোধ অনুমোদন করে নতুন পাসওয়ার্ড সেট করুন।</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>অফিস</th>
+                  <th>অ্যাডমিন</th>
+                  <th>কারণ</th>
+                  <th>অ্যাকশন</th>
+                </tr>
+              </thead>
+              <tbody id="resetTableBody">
+                <tr><td colspan="4" style="text-align:center;color:#64748b;">লোড হচ্ছে...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="resetActionMsg" class="msg"></div>
+        </section>
+
+        <!-- অফিস অ্যাডমিন অনুমোদন (৫-অ্যাকাউন্ট সীমা) -->
+        <section class="card full">
+          <h2>অফিস অ্যাডমিন অ্যাকাউন্ট অনুমোদন (সর্বোচ্চ ৫ জন / অফিস)</h2>
+          <p class="sub">প্রতিটি পরিষদের অধীনে সর্বোচ্চ ৫টি সক্রিয় অ্যাকাউন্ট অনুমোদন দেওয়া যাবে।</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>অফিস কোড</th>
+                  <th>নাম</th>
+                  <th>মোবাইল / ইমেইল</th>
+                  <th>অবস্থা</th>
+                  <th>অনুমোদন / নিয়ন্ত্রণ</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody">
+                <tr><td colspan="5" style="text-align:center;color:#64748b;">লোড হচ্ছে...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-black">
+    <div class="footer-inner">
+      <span>© ২০২৬ ডিজিটাল সনদ — সুপার অ্যাডমিন নিয়ন্ত্রণ কক্ষ</span>
+      <div class="footer-links">
+        <a href="index.html">হোম</a>
+        <a href="services.html">সেবাসমূহ</a>
+        <a href="verify.html">সনদ যাচাই</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = ""; // Google Apps Script Web App URL
+
+    let notifications = [
+      { id: "N1", title: "নতুন পরিষদ রেজিস্টার", body: "চরসিন্দুর ইউনিয়ন পরিষদ (CU) সক্রিয় হয়েছে।", read: false },
+      { id: "N2", title: "পাসওয়ার্ড রিসেট অনুরোধ", body: "CU প্যানেল থেকে ১টি রিসেট অনুরোধ এসেছে।", read: false }
+    ];
+
+    function toggleNotif() {
+      document.getElementById("notifPanel").classList.toggle("open");
+    }
+
+    function renderNotifs() {
+      const slot = document.getElementById("saSlot").value;
+      const unread = notifications.filter(n => !n.read).length;
+      document.getElementById("unreadCount").textContent = unread;
+      document.getElementById("notifList").innerHTML = notifications.map(n => `
+        <div class="notif-item ${n.read ? "" : "unread"}">
+          <b>${n.title}</b> <span style="float:right;font-size:10.5px;color:#0f766e;">${slot}</span>
+          <div style="margin-top:3px;color:#334155;">${n.body}</div>
+        </div>
+      `).join("") || `<div class="notif-item">কোনো নোটিফিকেশন নেই।</div>`;
+    }
+
+    function markAllRead() {
+      notifications = notifications.map(n => ({ ...n, read: true }));
+      renderNotifs();
+    }
+
+    function showMsg(id, ok, text) {
+      const el = document.getElementById(id);
+      el.className = "msg " + (ok ? "ok" : "err");
+      el.textContent = text;
+    }
+
+    document.getElementById("regOfficeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        action: "registerOffice",
+        token: sessionStorage.getItem("ds_token") || "",
+        office_code: document.getElementById("offCode").value.trim().toUpperCase(),
+        type: document.getElementById("offType").value,
+        office_name: document.getElementById("offName").value.trim(),
+        start_sonod_no: Number(document.getElementById("startSonodNo").value || 1),
+        district: document.getElementById("offDist").value.trim()
+      };
+
+      if (!API_URL) {
+        notifications.unshift({
+          id: "N_" + Date.now(),
+          title: "নতুন পরিষদ যুক্ত",
+          body: `${payload.office_name} (${payload.office_code}) — শুরু: ${payload.start_sonod_no}`,
+          read: false
+        });
+        renderNotifs();
+        showMsg("offMsg", true, `ডেমো: ${payload.office_name} (${payload.office_code}) নিবন্ধিত হয়েছে।`);
+        e.target.reset();
+        return;
+      }
+
+      try {
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        const data = await res.json();
+        showMsg("offMsg", data.success, data.message);
+        if (data.success) {
+          e.target.reset();
+          loadAllData();
+        }
+      } catch {
+        showMsg("offMsg", false, "সার্ভারে সংযোগ করা যায়নি।");
+      }
+    });
+
+    function renderDemoTables() {
+      document.getElementById("resetTableBody").innerHTML = `
+        <tr>
+          <td><b>CU</b></td>
+          <td>অফিস অ্যাডমিন-১</td>
+          <td>নতুন পাসওয়ার্ড প্রয়োজন</td>
+          <td><button class="btn btn-green" onclick="showMsg('resetActionMsg',true,'ডেমো: রিসেট অনুমোদিত হয়েছে।')">অনুমোদন</button></td>
+        </tr>
+      `;
+      document.getElementById("adminTableBody").innerHTML = `
+        <tr>
+          <td><b>CU</b></td>
+          <td>চরসিন্দুর অ্যাডমিন</td>
+          <td>017XXXXXXXX</td>
+          <td>Pending</td>
+          <td>
+            <button class="btn btn-green" onclick="alert('ডেমো: অনুমোদিত (1/5)')">Approve</button>
+            <button class="btn btn-danger" onclick="alert('ডেমো: বাতিল')">Reject</button>
+          </td>
+        </tr>
+      `;
+    }
+
+    async function loadAllData() {
+      renderNotifs();
+      const token = sessionStorage.getItem("ds_token") || "";
+      if (!API_URL || !token) {
+        renderDemoTables();
+        return;
+      }
+      try {
+        const slot = document.getElementById("saSlot").value;
+        const res = await fetch(`${API_URL}?action=getSuperDashboard&token=${encodeURIComponent(token)}&slot=${slot}`);
+        const data = await res.json();
+        if (!data.success) return renderDemoTables();
+        if (Array.isArray(data.notifications)) {
+          notifications = data.notifications;
+          renderNotifs();
+        }
+      } catch {
+        renderDemoTables();
+      }
+    }
+
+    document.getElementById("saSlot").addEventListener("change", loadAllData);
+    loadAllData();
+  </script>
+</body>
+</html>
