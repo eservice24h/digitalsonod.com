@@ -8,20 +8,38 @@
   <style>
     .track-wrap {
       width: 100%;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
     }
     .track-card {
       background: #fff;
       border: 1px solid var(--border);
       border-top: 4px solid var(--ink);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      border-radius: 16px;
+      padding: 24px 22px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+    .track-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .track-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
     .track-card h1 {
       font-size: 22px;
-      margin-bottom: 4px;
+      font-weight: 800;
       color: var(--ink);
     }
     .track-card p {
@@ -37,53 +55,108 @@
       flex: 1;
       padding: 11px 13px;
       border: 1px solid #cbd5e1;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 13.5px;
       outline: none;
+      color: var(--ink);
     }
     .track-form input:focus {
       border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(0, 122, 90, 0.14);
     }
     .track-btn {
       padding: 11px 18px;
       border: none;
-      border-radius: 9px;
-      background: var(--green);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #059669 0%, var(--green) 100%);
       color: #fff;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 0 var(--green-dark);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .track-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--green-dark);
     }
     .track-result {
       margin-top: 16px;
-      padding: 14px;
+      padding: 14px 15px;
       border-radius: 10px;
       border: 1px solid #86efac;
       background: #f0fdf4;
       color: #166534;
       font-size: 13px;
       display: none;
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .track-result.err {
       border-color: #fca5a5;
       background: #fef2f2;
       color: #991b1b;
     }
+
+    .brand-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .brand-fallback {
+      display: none; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0;
+      color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap;
+    }
+    .mobile-menu-btn {
+      display: none; width: 40px; height: 38px;
+      align-items: center; justify-content: center;
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 9px;
+      color: var(--ink); cursor: pointer; flex-shrink: 0;
+    }
+    .mobile-drawer {
+      display: none; position: fixed; inset: 57px 0 0 0;
+      background: rgba(15, 23, 42, 0.48); z-index: 120;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer-card {
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .mobile-drawer-card a {
+      padding: 10px 12px; border-radius: 9px; font-size: 13.5px;
+      font-weight: 700; color: var(--ink); background: #f8fafc; border: 1px solid #e2e8f0;
+    }
+    .mobile-drawer-card a.drawer-admin {
+      background: var(--green); color: #fff; border-color: var(--green-dark); text-align: center;
+    }
+
     @media (max-width: 767px) {
+      .brand-sub, .nav-menu, .admin-login-btn { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .track-card { padding: 18px 15px; border-radius: 13px; }
       .track-form { flex-direction: column; }
-      .track-btn { width: 100%; }
+      .track-btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img src="assets/digital-sonod-logo.png" alt="Digital Sonod" />
+      <img
+        id="brandLogo"
+        src="assets/logo.png"
+        alt="ডিজিটাল সনদ"
+        onerror="handleLogoError(this)"
+      />
+      <span id="brandFallback" class="brand-fallback">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"></path>
+        </svg>
+        ডিজিটাল সনদ
+      </span>
+      <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
       <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
     </a>
+
     <nav class="nav-menu">
       <a href="index.html">হোম</a>
       <a href="services.html">সেবাসমূহ</a>
@@ -91,17 +164,59 @@
       <a href="verify.html">সনদ যাচাই</a>
       <a href="contact.html">যোগাযোগ</a>
     </nav>
-    <a href="login.html" class="admin-login-btn">🔐 প্রশাসনিক লগইন</a>
+
+    <a href="login.html" class="admin-login-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px;margin-right:4px;">
+        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      প্রশাসনিক লগইন
+    </a>
+
+    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" onclick="toggleMobileDrawer()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
   </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" onclick="if(event.target.id==='mobileDrawer')toggleMobileDrawer()">
+    <div class="mobile-drawer-card">
+      <a href="index.html">হোম</a>
+      <a href="services.html">সেবাসমূহ</a>
+      <a href="apply.html">নাগরিক আবেদন</a>
+      <a href="track.html">আবেদন ট্র্যাকিং</a>
+      <a href="verify.html">সনদ যাচাই</a>
+      <a href="contact.html">যোগাযোগ</a>
+      <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
+    </div>
+  </div>
 
   <main class="page-main">
     <div class="track-wrap">
       <section class="track-card">
-        <h1>আবেদন ট্র্যাকিং</h1>
+        <div class="track-head">
+          <div class="track-ico">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h1>আবেদন ট্র্যাকিং</h1>
+        </div>
         <p>অ্যাপ্লিকেশন বা ট্র্যাকিং নম্বর দিয়ে বর্তমান অবস্থা দেখুন (অফিস ড্রপডাউন ছাড়াই)।</p>
+
         <form class="track-form" onsubmit="trackApplication(event)">
           <input id="trackCode" type="text" required placeholder="যেমন: 1001-2026-XXXXXX বা DS-2026-CU-10421" />
-          <button type="submit" class="track-btn">খুঁজুন →</button>
+          <button type="submit" class="track-btn">
+            খুঁজুন
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
         </form>
         <div id="trackResult" class="track-result"></div>
       </section>
@@ -121,13 +236,31 @@
   </footer>
 
   <script>
-    const API_URL = ""; // Google Apps Script Web App URL
+    const API_URL = "";
 
     const params = new URLSearchParams(window.location.search);
     const qCode = (params.get("code") || "").trim().toUpperCase();
     if (qCode) {
       document.getElementById("trackCode").value = qCode;
       window.addEventListener("DOMContentLoaded", () => checkCode(qCode));
+    }
+
+    function handleLogoError(img) {
+      if (!img.dataset.retried) {
+        img.dataset.retried = "1";
+        img.src = "logo.png";
+        return;
+      }
+      img.style.display = "none";
+      document.getElementById("brandTitle").style.display = "none";
+      document.getElementById("brandFallback").style.display = "inline-flex";
+    }
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById("mobileDrawer");
+      const btn = document.getElementById("mobileMenuBtn");
+      const isOpen = drawer.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
     }
 
     function trackApplication(e) {
