@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নাগরিক সনদ আবেদন — ডিজিটাল সনদ</title>
+  <link rel="stylesheet" href="common-layout.css" />
+  <style>
+    .apply-wrap {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .apply-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    .apply-head {
+      margin-bottom: 16px;
+    }
+    .apply-head h1 {
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .apply-head p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field.full {
+      grid-column: 1 / -1;
+    }
+    .field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--green);
+    }
+
+    .fee-box {
+      margin-top: 14px;
+      padding: 12px 15px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .submit-btn {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #00916b 0%, var(--green) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+    .submit-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--green-dark);
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+    }
+    .result-box.ok {
+      display: block;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .result-box.err {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    @media (min-width: 1024px) {
+      html, body { height: auto; overflow-y: auto; }
+    }
+    @media (max-width: 767px) {
+      .apply-card { padding: 15px; border-radius: 12px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="page-shell">
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/digital-sonod-logo.png" alt="Digital Sonod" />
+      <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
+    </a>
+    <nav class="nav-menu">
+      <a href="index.html">হোম</a>
+      <a href="services.html">সেবাসমূহ</a>
+      <a href="track.html">আবেদন ট্র্যাকিং</a>
+      <a href="verify.html">সনদ যাচাই</a>
+      <a href="contact.html">যোগাযোগ</a>
+    </nav>
+    <a href="login.html" class="admin-login-btn">🔐 প্রশাসনিক লগইন</a>
+  </header>
+
+  <main class="page-main" style="justify-content:flex-start;">
+    <div class="apply-wrap">
+      <section class="apply-card">
+        <div class="apply-head">
+          <h1>নতুন সনদ আবেদন ফর্ম</h1>
+          <p>সংশ্লিষ্ট প্রতিষ্ঠান ও সনদ নির্বাচন করুন। নির্ধারিত সার্ভিস ফি স্বয়ংক্রিয়ভাবে হিসাব হবে।</p>
+        </div>
+
+        <form id="applyForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="officeType">প্রতিষ্ঠানের ধরন *</label>
+              <select id="officeType" required>
+                <option value="">নির্বাচন করুন</option>
+                <option value="UNION">ইউনিয়ন পরিষদ</option>
+                <option value="POURASHAVA">পৌরসভা</option>
+                <option value="CITY">সিটি কর্পোরেশন</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="officeCode">কার্যালয় / পরিষদ *</label>
+              <select id="officeCode" required onchange="syncOfficeServices()">
+                <option value="">নির্বাচন করুন</option>
+                <option value="CU">চরসিন্দুর ইউনিয়ন পরিষদ (CU)</option>
+                <option value="GP">ঘোড়াশাল পৌরসভা (GP)</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="serviceCode">সনদের ধরন *</label>
+              <select id="serviceCode" required onchange="syncFee()">
+                <option value="">সনদ নির্বাচন করুন</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="applicantName">আবেদনকারীর নাম *</label>
+              <input type="text" id="applicantName" required placeholder="পূর্ণ নাম লিখুন" />
+            </div>
+
+            <div class="field">
+              <label for="fatherHusband">পিতা / স্বামীর নাম *</label>
+              <input type="text" id="fatherHusband" required placeholder="পিতা বা স্বামীর নাম" />
+            </div>
+
+            <div class="field">
+              <label for="nidBrn">NID / জন্মনিবন্ধন নম্বর *</label>
+              <input type="text" id="nidBrn" required placeholder="১০/১৩/১৭ সংখ্যার নম্বর" />
+            </div>
+
+            <div class="field">
+              <label for="mobile">মোবাইল নম্বর *</label>
+              <input type="tel" id="mobile" required placeholder="01XXXXXXXXX" />
+            </div>
+
+            <div class="field">
+              <label for="trxId">পেমেন্ট ট্রানজেকশন নম্বর (TrxID) *</label>
+              <input type="text" id="trxId" required placeholder="যেমন: TXN884210" />
+            </div>
+
+            <div class="field">
+              <label for="wardNo">ওয়ার্ড / এলাকা</label>
+              <input type="text" id="wardNo" placeholder="যেমন: ওয়ার্ড নং-০৩" />
+            </div>
+
+            <div class="field full">
+              <label for="addressFull">সম্পূর্ণ ঠিকানা *</label>
+              <textarea id="addressFull" rows="2" required placeholder="গ্রাম/মহল্লা, ডাকঘর, উপজেলা, জেলা"></textarea>
+            </div>
+          </div>
+
+          <div class="fee-box">
+            <span>নির্ধারিত সার্ভিস ফি:</span>
+            <span id="autoFeeText">৳ ০</span>
+          </div>
+
+          <button type="submit" class="submit-btn">আবেদন জমা দিন</button>
+        </form>
+
+        <div id="resultBox" class="result-box"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-black">
+    <div class="footer-inner">
+      <span>© ২০২৬ ডিজিটাল সনদ — স্থানীয় সরকার প্রতিষ্ঠানের ডিজিটাল সেবা</span>
+      <div class="footer-links">
+        <a href="index.html">হোম</a>
+        <a href="services.html">সেবাসমূহ</a>
+        <a href="track.html">আবেদন ট্র্যাকিং</a>
+        <a href="verify.html">সনদ যাচাই</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = ""; // আপনার Google Apps Script Web App URL এখানে বসান
+
+    const SERVICES = [
+      { code: "CIT", title: "নাগরিকত্ব সনদ", fee: 100 },
+      { code: "CHR", title: "চারিত্রিক সনদ", fee: 100 },
+      { code: "PRM", title: "স্থায়ী বাসিন্দা সনদ", fee: 100 },
+      { code: "TMP", title: "অস্থায়ী বাসিন্দা সনদ", fee: 100 },
+      { code: "STU", title: "শিক্ষার্থী প্রত্যয়ন", fee: 50 },
+      { code: "DOB", title: "জন্ম তারিখ প্রত্যয়ন", fee: 100 },
+      { code: "UNM", title: "অবিবাহিত সনদ", fee: 100 },
+      { code: "MRD", title: "বিবাহিত প্রত্যয়ন", fee: 100 },
+      { code: "FAM", title: "পারিবারিক সনদ", fee: 150 },
+      { code: "WAR", title: "ওয়ারিশ সনদ", fee: 200 },
+      { code: "SUC", title: "উত্তরাধিকার সনদ", fee: 200 },
+      { code: "WDW", title: "বিধবা প্রত্যয়ন", fee: 100 },
+      { code: "DTH", title: "মৃত্যু সনদ", fee: 100 },
+      { code: "TRD", title: "ট্রেড লাইসেন্স", fee: 500 },
+      { code: "PRM_L", title: "প্রিমিসেস লাইসেন্স", fee: 500 },
+      { code: "HLD", title: "হোল্ডিং ট্যাক্স প্রত্যয়ন", fee: 200 },
+      { code: "BEX", title: "ব্যবসায়িক অভিজ্ঞতা", fee: 150 },
+      { code: "VTR", title: "ভোটার তথ্য যাচাই-বাছাই প্রত্যয়ন", fee: 100 },
+      { code: "VTL", title: "ভোটার তালিকা অন্তর্ভুক্তির প্রত্যয়ন", fee: 100 },
+      { code: "INC", title: "বার্ষিক আয়ের সনদ", fee: 100 },
+      { code: "MIN", title: "মাসিক আয়ের সনদ", fee: 100 },
+      { code: "INS", title: "আর্থিক অসচ্ছলতার সনদ", fee: 100 },
+      { code: "OTH", title: "বিবিধ সনদ", fee: 150 }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const preService = (params.get("service") || "").toUpperCase();
+    const preOffice = (params.get("office") || "").toUpperCase();
+
+    function populateServices(rows = SERVICES) {
+      const sel = document.getElementById("serviceCode");
+      sel.innerHTML = '<option value="">সনদ নির্বাচন করুন</option>' + rows.map(s => {
+        const code = s.service_code || s.code;
+        const title = s.title_bn || s.title;
+        const fee = Number(s.auto_fee ?? s.fee ?? 0);
+        const selected = preService === code ? "selected" : "";
+        return `<option value="${code}" data-fee="${fee}" ${selected}>${title} (৳ ${fee})</option>`;
+      }).join("");
+      syncFee();
+    }
+
+    function syncFee() {
+      const opt = document.getElementById("serviceCode").selectedOptions[0];
+      const fee = opt ? Number(opt.dataset.fee || 0) : 0;
+      document.getElementById("autoFeeText").textContent = `৳ ${fee}`;
+    }
+
+    async function syncOfficeServices() {
+      const office = document.getElementById("officeCode").value;
+      if (!API_URL || !office) {
+        populateServices(SERVICES);
+        return;
+      }
+      try {
+        const res = await fetch(`${API_URL}?action=getOfficeServices&office=${encodeURIComponent(office)}`);
+        const data = await res.json();
+        if (data.success && Array.isArray(data.services) && data.services.length) {
+          populateServices(data.services);
+        }
+      } catch {
+        populateServices(SERVICES);
+      }
+    }
+
+    if (preOffice) {
+      document.getElementById("officeCode").value = preOffice;
+    }
+    populateServices(SERVICES);
+    if (preOffice && API_URL) syncOfficeServices();
+
+    document.getElementById("applyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const selOpt = document.getElementById("serviceCode").selectedOptions[0];
+      const payload = {
+        action: "submitApplication",
+        office_type: document.getElementById("officeType").value,
+        office_code: document.getElementById("officeCode").value,
+        service_code: document.getElementById("serviceCode").value,
+        auto_fee: Number(selOpt?.dataset.fee || 0),
+        applicant_name: document.getElementById("applicantName").value.trim(),
+        father_husband: document.getElementById("fatherHusband").value.trim(),
+        nid_brn: document.getElementById("nidBrn").value.trim(),
+        mobile: document.getElementById("mobile").value.trim(),
+        trx_id: document.getElementById("trxId").value.trim(),
+        ward_no: document.getElementById("wardNo").value.trim(),
+        address_full: document.getElementById("addressFull").value.trim()
+      };
+
+      const box = document.getElementById("resultBox");
+      if (!API_URL) {
+        const demoAppId = `DS-2026-${payload.office_code}-${Math.floor(100000 + Math.random() * 900000)}`;
+        box.className = "result-box ok";
+        box.innerHTML = `ডেমো মোড: আবেদন জমা হয়েছে। ট্র্যাকিং আইডি: <b>${demoAppId}</b> | ফি: <b>৳ ${payload.auto_fee}</b>`;
+        e.target.reset();
+        populateServices(SERVICES);
+        return;
+      }
+
+      try {
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        const data = await res.json();
+        box.className = "result-box " + (data.success ? "ok" : "err");
+        box.innerHTML = data.success
+          ? `${data.message} ট্র্যাকিং আইডি: <b>${data.app_id}</b> | ফি: <b>৳ ${data.auto_fee}</b>`
+          : data.message;
+        if (data.success) {
+          e.target.reset();
+          populateServices(SERVICES);
+        }
+      } catch {
+        box.className = "result-box err";
+        box.textContent = "সার্ভারে আবেদন পাঠানো যায়নি।";
+      }
+    });
+  </script>
+</body>
+</html>
