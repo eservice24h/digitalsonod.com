@@ -21,7 +21,7 @@
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #0a355c;
+      background: var(--green-dark);
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
     }
     .thin-slide {
@@ -112,7 +112,7 @@
       width: 100%;
       max-width: 700px;
       margin: 14px auto 0;
-      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      background: linear-gradient(180deg, var(--surface) 0%, #eff6ff 100%);
       border: 1px solid #bfdbfe;
       border-radius: 18px;
       padding: 13px 16px 15px;
@@ -127,7 +127,7 @@
     }
     .tab-btn {
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: var(--surface);
       color: #1e293b;
       padding: 6px 13px;
       border-radius: 999px;
@@ -147,8 +147,8 @@
       display: flex;
       gap: 8px;
       align-items: center;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 5px 6px 5px 12px;
     }
@@ -159,6 +159,7 @@
       font-size: 13.5px;
       color: var(--ink);
       min-width: 140px;
+      background: transparent;
     }
     .search-go {
       background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
@@ -273,8 +274,8 @@
       .search-bar input {
         padding: 8px 10px;
         font-size: 12.5px;
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
+        background: var(--surface);
+        border: 1px solid var(--border);
         border-radius: 9px;
       }
       .search-go {
@@ -329,12 +330,18 @@
 
   <div class="mobile-drawer" id="mobileDrawer" onclick="if(event.target.id==='mobileDrawer')toggleMobileDrawer()">
     <div class="mobile-drawer-card">
+      <div class="mobile-drawer-top">
+        <span>সকল অপশন</span>
+        <button type="button" class="drawer-close" onclick="toggleMobileDrawer()">✕ বন্ধ</button>
+      </div>
       <a href="index.html">হোম</a>
       <a href="services.html">সেবাসমূহ</a>
       <a href="apply.html">আবেদন করুন</a>
       <a href="track.html">আবেদন ট্র্যাকিং</a>
       <a href="verify.html">সনদ যাচাই</a>
+      <a href="about.html">আমাদের সম্পর্কে</a>
       <a href="contact.html">যোগাযোগ</a>
+      <a href="terms.html">শর্তাবলী</a>
       <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
     </div>
   </div>
@@ -424,13 +431,6 @@
               <rect x="38" y="66" width="70" height="5" rx="2.5" fill="#cbd5e1"/>
               <path d="M0 104 H160 L146 118 H14 Z" fill="#cbd5e1"/>
             </g>
-            <g transform="translate(860,152)">
-              <rect width="74" height="96" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
-              <rect x="14" y="18" width="46" height="6" rx="3" fill="#0f4c81"/>
-              <rect x="14" y="34" width="46" height="4" rx="2" fill="#cbd5e1"/>
-              <rect x="14" y="46" width="38" height="4" rx="2" fill="#cbd5e1"/>
-              <circle cx="50" cy="72" r="11" fill="#eab308"/>
-            </g>
           </svg>
         `),
         title: "ডিজিটাল সনদ সেবা",
@@ -452,22 +452,12 @@
               <rect x="26" y="28" width="133" height="10" rx="5" fill="#0f4c81"/>
               <rect x="26" y="54" width="110" height="6" rx="3" fill="#cbd5e1"/>
               <rect x="26" y="70" width="133" height="6" rx="3" fill="#cbd5e1"/>
-              <rect x="26" y="86" width="96" height="6" rx="3" fill="#e2e8f0"/>
               <rect x="26" y="118" width="76" height="76" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="2"/>
               <rect x="34" y="126" width="22" height="22" rx="2" fill="#0f172a"/>
               <rect x="72" y="126" width="22" height="22" rx="2" fill="#0f172a"/>
               <rect x="34" y="164" width="22" height="22" rx="2" fill="#0f172a"/>
-              <rect x="64" y="156" width="12" height="12" fill="#0284c7"/>
-              <rect x="80" y="172" width="12" height="12" fill="#0f172a"/>
               <circle cx="142" cy="168" r="22" fill="#16a34a"/>
               <polyline points="132,168 139,175 154,160" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-            <g transform="translate(960,64)">
-              <rect width="124" height="200" rx="18" fill="#0f172a" stroke="#7dd3fc" stroke-width="3"/>
-              <rect x="12" y="22" width="100" height="152" rx="8" fill="#e0f2fe"/>
-              <rect x="28" y="60" width="68" height="68" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
-              <line x1="20" y1="94" x2="104" y2="94" stroke="#16a34a" stroke-width="4"/>
-              <circle cx="62" cy="186" r="5" fill="#94a3b8"/>
             </g>
           </svg>
         `),
@@ -488,16 +478,12 @@
             <g transform="translate(730,68)">
               <rect x="20" y="0" width="320" height="184" rx="12" fill="#0f172a" stroke="#93c5fd" stroke-width="3"/>
               <rect x="34" y="14" width="292" height="156" rx="6" fill="#f8fafc"/>
-              <rect x="52" y="34" width="175" height="22" rx="11" fill="#e2e8f0"/>
-              <rect x="234" y="34" width="70" height="22" rx="11" fill="#0f4c81"/>
               <line x1="72" y1="106" x2="288" y2="106" stroke="#cbd5e1" stroke-width="5"/>
               <line x1="72" y1="106" x2="216" y2="106" stroke="#16a34a" stroke-width="5"/>
               <circle cx="72" cy="106" r="14" fill="#16a34a"/>
               <circle cx="144" cy="106" r="14" fill="#16a34a"/>
               <circle cx="216" cy="106" r="14" fill="#0284c7"/>
               <circle cx="288" cy="106" r="14" fill="#cbd5e1"/>
-              <rect x="52" y="138" width="256" height="14" rx="7" fill="#e2e8f0"/>
-              <path d="M0 186 H360 L338 206 H22 Z" fill="#cbd5e1"/>
             </g>
           </svg>
         `),
@@ -542,8 +528,10 @@
         return;
       }
       img.style.display = "none";
-      document.getElementById("brandTitle").style.display = "none";
-      document.getElementById("brandFallback").style.display = "inline-flex";
+      const titleEl = document.getElementById("brandTitle");
+      const fallbackEl = document.getElementById("brandFallback");
+      if (titleEl) titleEl.style.display = "none";
+      if (fallbackEl) fallbackEl.style.display = "inline-flex";
     }
 
     function toggleMobileDrawer() {
@@ -570,7 +558,9 @@
       const statusEl = document.getElementById("searchStatus");
       if (!code) return;
 
-      const apiUrl = typeof API_URL !== "undefined" ? API_URL : "";
+      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL)
+        ? DS_CONFIG.API_URL
+        : (typeof API_URL !== "undefined" ? API_URL : "");
       const target = searchMode === "track" ? "track.html" : "verify.html";
       const nextUrl = `${target}?code=${encodeURIComponent(code)}`;
 
