@@ -320,7 +320,7 @@
           </button>
         </div>
 
-        <form id="loginForm">
+        <form id="loginForm" autocomplete="off">
           <div class="field" id="orgCodeField">
             <div class="field-top">
               <label for="orgCode">Organization Code *</label>
@@ -332,7 +332,7 @@
                   <rect x="4" y="2" width="16" height="20" rx="2"></rect>
                 </svg>
               </span>
-              <input type="text" id="orgCode" inputmode="numeric" maxlength="5" placeholder="e.g. 12345" />
+              <input type="text" id="orgCode" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="৫ ডিজিটের কোড লিখুন" />
             </div>
           </div>
 
@@ -348,7 +348,7 @@
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>
               </span>
-              <input type="text" id="identifier" required placeholder="Enter your username" />
+              <input type="text" id="identifier" required autocomplete="username" placeholder="Username লিখুন" />
             </div>
           </div>
 
@@ -364,7 +364,7 @@
                   <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
                 </svg>
               </span>
-              <input type="password" id="password" required placeholder="Enter your password" />
+              <input type="password" id="password" required autocomplete="current-password" placeholder="Password লিখুন" />
               <button type="button" class="toggle-pass" id="togglePassBtn" onclick="togglePassword()">দেখুন</button>
             </div>
           </div>
@@ -404,7 +404,6 @@
 
   <script src="config.js"></script>
   <script>
-    // GitHub রিপোজিটরির root ফোল্ডারে থাকা ৫টি ছবির নাম (এক্সটেনশন মিলিয়ে নিন)
     const SLIDES = [
       { src: "slide-1.jpg", tag: "০১ / ০৫", title: "ইউনিয়ন ও পৌরসভা ই-সেবা", desc: "নাগরিক আবেদন ও অনুমোদন এখন এক প্ল্যাটফর্মে।" },
       { src: "slide-2.jpg", tag: "০২ / ০৫", title: "ডিজিটাল সনদ ইস্যু", desc: "A4 প্রিন্ট ও PDF সনদ দ্রুত প্রস্তুত ও বিতরণ।" },
@@ -502,15 +501,15 @@
       orgInput.required = !isSuper;
 
       document.getElementById("idLabel").textContent = isSuper ? "Username or Email *" : "Username *";
-      document.getElementById("idHint").textContent = isSuper ? "istu8004 / Email" : "Office ID";
+      document.getElementById("idHint").textContent = isSuper ? "Admin ID / Email" : "Office ID";
       document.getElementById("identifier").placeholder = isSuper
-        ? "istu8004 বা techprinthub2022@gmail.com"
-        : "Enter your username";
+        ? "Username বা Email লিখুন"
+        : "Username লিখুন";
       document.getElementById("loginSubtitle").textContent = isSuper
         ? "প্ল্যাটফর্ম মালিক ও সুপার অ্যাডমিন প্যানেলে প্রবেশ করুন"
         : "প্রতিষ্ঠানের ড্যাশবোর্ডে প্রবেশ করতে সাইন ইন করুন";
       document.getElementById("loginNote").textContent = isSuper
-        ? "Super Admin: Istiake Jahan Mahin Bhuyan (ব্যাকএন্ডে istu8004 / admin8004 সেট রাখুন)।"
+        ? "ব্যাকএন্ডে অনুমোদিত Super Admin ক্রেডেনশিয়াল দিয়ে সাইন ইন করুন।"
         : "প্রতিষ্ঠানের অ্যাডমিন/উদ্যোক্তাদের জন্য ৫ ডিজিটের Organization Code আবশ্যক।";
       document.getElementById("loginMsg").className = "login-msg";
     }
@@ -537,7 +536,7 @@
 
       if (loginRole === "ORG" && !/^\d{5}$/.test(orgCode)) {
         msg.className = "login-msg err";
-        msg.textContent = "প্রতিষ্ঠানের জন্য ৫ ডিজিটের Organization Code দিন (যেমন: 12345)।";
+        msg.textContent = "প্রতিষ্ঠানের জন্য ৫ ডিজিটের Organization Code দিন।";
         return;
       }
 
@@ -577,7 +576,7 @@
         sessionStorage.setItem("ds_token", data.token || "");
         sessionStorage.setItem("ds_role", role);
         sessionStorage.setItem("ds_admin_id", data.admin_id || "");
-        sessionStorage.setItem("ds_admin_name", data.name || (role === "SUPER_ADMIN" ? "Istiake Jahan Mahin Bhuyan" : "প্রশাসক"));
+        sessionStorage.setItem("ds_admin_name", data.name || (role === "SUPER_ADMIN" ? "Super Admin" : "প্রশাসক"));
         sessionStorage.setItem("ds_office", office);
 
         const target = role === "SUPER_ADMIN"
