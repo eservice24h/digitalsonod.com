@@ -393,6 +393,16 @@
       btn.setAttribute("aria-expanded", String(isOpen));
     }
 
+    function buildApplyHref(code) {
+      const params = new URLSearchParams(window.location.search);
+      const qs = new URLSearchParams({ service: String(code || "").trim().toUpperCase() });
+      ["division", "district", "upazila", "office", "postcode"].forEach((key) => {
+        const val = params.get(key);
+        if (val) qs.set(key, val);
+      });
+      return `apply.html?${qs.toString()}`;
+    }
+
     function renderPills() {
       const pillsEl = document.getElementById("catPills");
       pillsEl.innerHTML = CATS.map((cat) => `
@@ -428,7 +438,7 @@
             <div class="svc-title">${escapeHtml(s.bn)}</div>
             <div class="svc-sub">${escapeHtml(s.en || "")}</div>
           </div>
-          <a class="svc-apply-btn" href="apply.html?service=${encodeURIComponent(s.code)}">আবেদন করুন →</a>
+          <a class="svc-apply-btn" href="${buildApplyHref(s.code)}">আবেদন করুন →</a>
         </article>
       `).join("");
     }
@@ -452,7 +462,7 @@
         const data = await res.json();
         if (data && data.success && Array.isArray(data.services) && data.services.length) {
           SERVICES = data.services.map((item) => ({
-            code: String(item.service_code || item.code || "").trim(),
+            code: String(item.service_code || item.code || "").trim().toUpperCase(),
             cat: String(item.category || item.cat || "অন্যান্য").trim(),
             bn: String(item.title_bn || item.bn || "").trim(),
             en: String(item.title_en || item.en || "").trim(),
