@@ -7,6 +7,100 @@
   <link rel="stylesheet" href="common-layout.css" />
   <link rel="stylesheet" href="portal-sections.css" />
   <style>
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-menu-3 {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .nav-menu-3 a:hover,
+    .nav-menu-3 a.active {
+      color: var(--green);
+    }
+
+    .menu-trigger-btn {
+      width: 40px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .menu-trigger-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .site-drawer {
+      display: none;
+      position: fixed;
+      inset: 58px 0 0 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 120;
+    }
+    .site-drawer.open {
+      display: block;
+    }
+    .site-drawer-card {
+      max-width: 420px;
+      margin-left: auto;
+      background: var(--surface);
+      border-bottom-left-radius: 14px;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 0 2px 4px;
+    }
+    .drawer-close {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .site-drawer-card a {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .site-drawer-card a.drawer-admin {
+      margin-top: 4px;
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green-dark);
+      text-align: center;
+    }
+
     .svc-wrap {
       width: 100%;
       max-width: 980px;
@@ -137,37 +231,9 @@
       }
     }
 
-    .brand-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
-    .brand-fallback {
-      display: none; align-items: center; gap: 6px; padding: 5px 10px;
-      border-radius: 8px; background: #e6f0f8; border: 1px solid #bfdbfe;
-      color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap;
-    }
-    .mobile-menu-btn {
-      display: none; width: 40px; height: 38px;
-      align-items: center; justify-content: center;
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 9px;
-      color: var(--ink); cursor: pointer; flex-shrink: 0;
-    }
-    .mobile-drawer {
-      display: none; position: fixed; inset: 57px 0 0 0;
-      background: rgba(15, 23, 42, 0.48); z-index: 120;
-    }
-    .mobile-drawer.open { display: block; }
-    .mobile-drawer-card {
-      background: #fff; border-bottom: 1px solid var(--border);
-      padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 7px;
-    }
-    .mobile-drawer-card a {
-      padding: 10px 12px; border-radius: 9px; font-size: 13.5px;
-      font-weight: 700; color: var(--ink); background: #f8fafc; border: 1px solid #e2e8f0;
-    }
-    .mobile-drawer-card a.drawer-admin {
-      background: var(--green); color: #fff; border-color: var(--green-dark); text-align: center;
-    }
     @media (max-width: 767px) {
-      .brand-sub, .nav-menu, .admin-login-btn { display: none; }
-      .mobile-menu-btn { display: inline-flex; }
+      .nav-menu-3 { display: none; }
+      .site-drawer-card { max-width: 100%; border-radius: 0; }
       .svc-row { flex-direction: column; align-items: stretch; }
       .svc-apply-btn { width: 100%; }
     }
@@ -176,39 +242,54 @@
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img id="brandLogo" src="assets/logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
+      <img
+        id="brandLogo"
+        src="assets/logo.png"
+        alt="ডিজিটাল সনদ"
+        onerror="handleLogoError(this)"
+      />
       <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
       <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
-      <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
     </a>
 
-    <nav class="nav-menu">
-      <a href="index.html">হোম</a>
-      <a href="services.html" style="color:var(--green);font-weight:700;">সেবাসমূহ</a>
-      <a href="track.html">আবেদন ট্র্যাকিং</a>
-      <a href="verify.html">সনদ যাচাই</a>
-      <a href="contact.html">যোগাযোগ</a>
-    </nav>
+    <div class="nav-actions">
+      <nav class="nav-menu-3" aria-label="প্রধান মেনু">
+        <a href="index.html">হোম</a>
+        <a href="track.html">আবেদন ট্র্যাকিং</a>
+        <a href="verify.html">সনদ যাচাই</a>
+      </nav>
 
-    <a href="login.html" class="admin-login-btn">প্রশাসনিক লগইন</a>
-
-    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" onclick="toggleMobileDrawer()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </button>
+      <button
+        type="button"
+        id="menuTriggerBtn"
+        class="menu-trigger-btn"
+        aria-label="সব অপশন খুলুন"
+        aria-expanded="false"
+        onclick="toggleSiteDrawer()"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
   </header>
 
-  <div class="mobile-drawer" id="mobileDrawer" onclick="if(event.target.id==='mobileDrawer')toggleMobileDrawer()">
-    <div class="mobile-drawer-card">
+  <div class="site-drawer" id="siteDrawer" onclick="if(event.target.id==='siteDrawer')toggleSiteDrawer()">
+    <div class="site-drawer-card">
+      <div class="drawer-head">
+        <span>সকল অপশন</span>
+        <button type="button" class="drawer-close" onclick="toggleSiteDrawer()">✕ বন্ধ</button>
+      </div>
       <a href="index.html">হোম</a>
       <a href="services.html">সেবাসমূহ</a>
-      <a href="apply.html">নাগরিক আবেদন</a>
+      <a href="apply.html">আবেদন করুন</a>
       <a href="track.html">আবেদন ট্র্যাকিং</a>
       <a href="verify.html">সনদ যাচাই</a>
+      <a href="about.html">আমাদের সম্পর্কে</a>
       <a href="contact.html">যোগাযোগ</a>
+      <a href="terms.html">শর্তাবলী</a>
       <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
     </div>
   </div>
@@ -227,16 +308,8 @@
     </div>
   </main>
 
-  <footer class="footer-black">
-    <div class="footer-inner">
-      <span>© ২০২৫ ডিজিটাল সনদ স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
-      <div class="footer-links">
-        <a href="index.html">হোম</a>
-        <a href="apply.html">আবেদন</a>
-        <a href="track.html">আবেদন ট্র্যাকিং</a>
-        <a href="verify.html">সনদ যাচাই</a>
-      </div>
-    </div>
+  <footer class="footer-minimal">
+    <span>© ২০২৫ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
   </footer>
 
   <script src="config.js"></script>
@@ -307,13 +380,15 @@
         return;
       }
       img.style.display = "none";
-      document.getElementById("brandTitle").style.display = "none";
-      document.getElementById("brandFallback").style.display = "inline-flex";
+      const titleEl = document.getElementById("brandTitle");
+      const fallbackEl = document.getElementById("brandFallback");
+      if (titleEl) titleEl.style.display = "none";
+      if (fallbackEl) fallbackEl.style.display = "inline-flex";
     }
 
-    function toggleMobileDrawer() {
-      const drawer = document.getElementById("mobileDrawer");
-      const btn = document.getElementById("mobileMenuBtn");
+    function toggleSiteDrawer() {
+      const drawer = document.getElementById("siteDrawer");
+      const btn = document.getElementById("menuTriggerBtn");
       const isOpen = drawer.classList.toggle("open");
       btn.setAttribute("aria-expanded", String(isOpen));
     }
@@ -376,13 +451,26 @@
         const res = await fetch(`${apiUrl}?action=getServices`);
         const data = await res.json();
         if (data && data.success && Array.isArray(data.services) && data.services.length) {
-          SERVICES = data.services;
+          SERVICES = data.services.map((item) => ({
+            code: String(item.service_code || item.code || "").trim(),
+            cat: String(item.category || item.cat || "অন্যান্য").trim(),
+            bn: String(item.title_bn || item.bn || "").trim(),
+            en: String(item.title_en || item.en || "").trim(),
+            enabled: item.enabled !== false && String(item.status || "ACTIVE").toUpperCase() !== "INACTIVE"
+          })).filter((s) => s.code && s.bn);
           renderList();
         }
       } catch {
         // অফলাইন বা ডেমো অবস্থায় DEFAULT_SERVICES বহাল থাকবে
       }
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("siteDrawer").classList.remove("open");
+        document.getElementById("menuTriggerBtn").setAttribute("aria-expanded", "false");
+      }
+    });
 
     renderPills();
     renderList();
