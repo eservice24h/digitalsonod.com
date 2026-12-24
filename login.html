@@ -13,14 +13,15 @@
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
       gap: 18px;
-      align-items: start;
+      align-items: stretch;
     }
 
-    /* Left Column: Big Lock Card + Slim Slideshow (Same height on Desktop & Phone) */
+    /* Left Column: Equal height with Login Card on Desktop */
     .left-stack {
       display: flex;
       flex-direction: column;
       gap: 14px;
+      height: 100%;
     }
 
     .lock-hero-card {
@@ -29,19 +30,20 @@
         linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 26px 20px;
+      padding: 22px 18px;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 10px;
+      gap: 8px;
+      flex: 1;
     }
     .lock-hero-icon {
-      width: 112px;
-      height: 112px;
-      border-radius: 28px;
+      width: 104px;
+      height: 104px;
+      border-radius: 26px;
       background: linear-gradient(180deg, var(--green-mid) 0%, var(--green-dark) 100%);
       color: #fff;
       display: flex;
@@ -50,24 +52,16 @@
       box-shadow: 0 16px 32px rgba(15, 76, 129, 0.24);
       border: 4px solid #e6f0f8;
     }
-    .lock-hero-card h2 {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .lock-hero-card p {
-      font-size: 12.5px;
-      color: var(--muted);
-      max-width: 300px;
-      line-height: 1.55;
-    }
+    .lock-hero-card h2 { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .lock-hero-card p { font-size: 12px; color: var(--muted); max-width: 290px; line-height: 1.5; }
 
-    /* Slim 5-Slide Auto Slideshow — Identical slim height on Desktop & Phone */
+    /* Slim 5-Slide Auto Slideshow */
     .slideshow-panel {
       position: relative;
       width: 100%;
-      height: 120px;
-      min-height: 120px;
+      height: 124px;
+      min-height: 124px;
+      flex-shrink: 0;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -75,79 +69,34 @@
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
     }
     .slide {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-      pointer-events: none;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; transition: opacity 0.6s ease; pointer-events: none;
     }
-    .slide.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .slide.active { opacity: 1; pointer-events: auto; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .slide-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(11, 17, 32, 0.88) 0%, rgba(11, 17, 32, 0.45) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 12px 16px;
-      color: #fff;
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(11, 17, 32, 0.9) 0%, rgba(11, 17, 32, 0.45) 100%);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 10px 14px; color: #fff;
     }
     .slide-tag {
-      display: inline-block;
-      width: fit-content;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      margin-bottom: 4px;
+      display: inline-block; width: fit-content; padding: 2px 8px;
+      border-radius: 999px; font-size: 10px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.28);
+      margin-bottom: 3px;
     }
-    .slide-overlay h3 {
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.25;
-    }
+    .slide-overlay h3 { font-size: 14px; font-weight: 800; line-height: 1.2; }
     .slide-overlay p {
-      font-size: 11.5px;
-      color: #dbeafe;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 11px; color: #dbeafe; margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .slide-dots {
-      position: absolute;
-      right: 12px;
-      bottom: 10px;
-      display: flex;
-      gap: 5px;
-      z-index: 4;
-    }
+    .slide-dots { position: absolute; right: 10px; bottom: 8px; display: flex; gap: 5px; z-index: 4; }
     .slide-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-      padding: 0;
+      width: 6px; height: 6px; border-radius: 999px; border: none;
+      background: rgba(255, 255, 255, 0.45); cursor: pointer; padding: 0;
     }
-    .slide-dot.active {
-      width: 18px;
-      background: #fff;
-    }
+    .slide-dot.active { width: 16px; background: #fff; }
 
     /* Login Card */
     .login-card {
@@ -155,127 +104,70 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--green);
       border-radius: 18px;
-      padding: 24px 22px;
+      padding: 22px 20px;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: center;
+      height: 100%;
     }
-    .login-head { text-align: center; margin-bottom: 16px; }
+    .login-head { text-align: center; margin-bottom: 12px; }
     .lock-badge {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 10px;
-      border-radius: 15px;
-      background: #e6f0f8;
-      border: 1px solid #bfdbfe;
-      color: var(--green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 44px; height: 44px; margin: 0 auto 6px; border-radius: 12px;
+      background: #e6f0f8; border: 1px solid #bfdbfe; color: var(--green);
+      display: flex; align-items: center; justify-content: center;
     }
-    .login-head h1 { font-size: 22px; font-weight: 800; color: var(--ink); }
-    .login-head p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .login-head h1 { font-size: 20px; font-weight: 800; color: var(--ink); }
+    .login-head p { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .role-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #f1f5f9; border: 1px solid var(--border); border-radius: 11px;
+      padding: 3px; margin-bottom: 12px;
     }
     .role-tab {
-      border: none;
-      background: transparent;
-      color: #334155;
-      padding: 9px 10px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border: none; background: transparent; color: #334155; padding: 8px;
+      border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .role-tab.active {
-      background: var(--footer-bg);
-      color: #fff;
-    }
+    .role-tab.active { background: var(--footer-bg); color: #fff; }
 
-    .field { margin-bottom: 13px; }
-    .field-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 5px;
-    }
-    .field label { font-size: 12.5px; font-weight: 700; color: #1e293b; }
-    .field-hint { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .field { margin-bottom: 10px; }
+    .field-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .field label { font-size: 12px; font-weight: 700; color: #1e293b; }
+    .field-hint { font-size: 10.5px; font-weight: 700; color: var(--muted); }
     .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-ico { position: absolute; left: 11px; color: #64748b; display: flex; pointer-events: none; }
+    .input-ico { position: absolute; left: 10px; color: #64748b; display: flex; pointer-events: none; }
     .field input {
-      width: 100%;
-      padding: 10.5px 12px 10.5px 36px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 13.5px;
-      color: var(--ink);
-      outline: none;
-      background: #fff;
+      width: 100%; padding: 9px 11px 9px 34px; border: 1px solid #cbd5e1;
+      border-radius: 9px; font-size: 13px; color: var(--ink); outline: none; background: #fff;
     }
-    .password-wrap input { padding-right: 64px; }
+    .password-wrap input { padding-right: 60px; }
     .field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--ring); }
     .toggle-pass {
-      position: absolute;
-      right: 8px;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
+      position: absolute; right: 7px; background: #f1f5f9; border: 1px solid #cbd5e1;
+      border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700;
+      color: var(--ink); cursor: pointer;
     }
 
-    .form-meta { display: flex; justify-content: flex-end; margin: -4px 0 12px; }
-    .forgot-link { font-size: 12px; font-weight: 700; color: var(--green); }
-    .forgot-link:hover { text-decoration: underline; }
+    .form-meta { display: flex; justify-content: flex-end; margin: -2px 0 10px; }
+    .forgot-link { font-size: 11.5px; font-weight: 700; color: var(--green); }
 
     .login-btn {
-      width: 100%;
-      padding: 11.5px 16px;
-      border: none;
-      border-radius: 10px;
+      width: 100%; padding: 10.5px 14px; border: none; border-radius: 10px;
       background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
       box-shadow: 0 4px 0 var(--green-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     }
     .login-btn:disabled { opacity: 0.7; cursor: not-allowed; }
-    .login-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--green-dark); }
 
     .login-msg {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      display: none;
-      line-height: 1.5;
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      font-size: 12px; display: none; line-height: 1.4;
     }
     .login-msg.ok { display: block; background: #eff6ff; color: var(--green-dark); border: 1px solid #93c5fd; }
     .login-msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
-    .login-note { margin-top: 12px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.55; }
+    .login-note { margin-top: 8px; font-size: 11px; color: var(--muted); text-align: center; line-height: 1.4; }
 
     .brand-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
     .brand-fallback {
@@ -293,20 +185,79 @@
     .mobile-drawer-card a { padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: var(--ink); background: #f8fafc; border: 1px solid #e2e8f0; }
     .mobile-drawer-card a.drawer-admin { background: var(--green); color: #fff; border-color: var(--green-dark); text-align: center; }
 
+    /* One-screen fit on Mobile */
     @media (max-width: 900px) {
-      .login-shell { grid-template-columns: 1fr; }
-      .login-card { order: 1; }
-      .left-stack { order: 2; }
-      .slideshow-panel {
-        width: 100%;
-        height: 120px;
-        min-height: 120px;
+      .page-shell { min-height: 100dvh; }
+      .page-main { padding: 6px 10px; gap: 6px; justify-content: center; }
+      .login-shell {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        align-items: stretch;
+        height: auto;
       }
+      .login-card {
+        order: 1;
+        height: auto;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border-top-width: 3px;
+      }
+      .login-head { margin-bottom: 6px; }
+      .lock-badge { display: none; }
+      .login-head h1 { font-size: 16px; }
+      .login-head p { font-size: 10.5px; }
+      .role-switch { margin-bottom: 7px; padding: 2px; }
+      .role-tab { padding: 5px; font-size: 11px; }
+      .field { margin-bottom: 6px; }
+      .field-top { margin-bottom: 2px; }
+      .field label { font-size: 11px; }
+      .field input { padding: 6px 9px 6px 28px; font-size: 12px; border-radius: 7px; }
+      .form-meta { margin: 0 0 6px; }
+      .login-btn { padding: 7.5px 12px; font-size: 12.5px; border-radius: 8px; }
+      .login-note { display: none; }
+
+      .left-stack {
+        order: 2;
+        height: auto;
+        gap: 6px;
+        flex-direction: row;
+        align-items: stretch;
+      }
+      .lock-hero-card {
+        flex: 0 0 88px;
+        padding: 8px 6px;
+        border-radius: 12px;
+        gap: 4px;
+      }
+      .lock-hero-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border-width: 2px;
+      }
+      .lock-hero-icon svg { width: 22px; height: 22px; }
+      .lock-hero-card h2 { font-size: 11px; }
+      .lock-hero-card p { display: none; }
+
+      .slideshow-panel {
+        flex: 1;
+        height: 78px;
+        min-height: 78px;
+        border-radius: 12px;
+      }
+      .slide-overlay { padding: 6px 10px; }
+      .slide-tag { font-size: 9px; padding: 1px 6px; margin-bottom: 2px; }
+      .slide-overlay h3 { font-size: 12px; }
+      .slide-overlay p { font-size: 10px; }
+
+      .footer-black { padding: 7px 10px; font-size: 10.5px; }
+      .footer-links { display: none; }
     }
+
     @media (max-width: 767px) {
+      .navbar { padding: 8px 12px; }
       .brand-sub, .nav-menu, .admin-login-btn { display: none; }
-      .mobile-menu-btn { display: inline-flex; }
-      .login-card { padding: 20px 16px; border-radius: 14px; }
+      .mobile-menu-btn { display: inline-flex; width: 34px; height: 34px; }
     }
   </style>
 </head>
@@ -355,13 +306,13 @@
       <div class="left-stack">
         <section class="lock-hero-card" aria-label="নিরাপদ লগইন">
           <div class="lock-hero-icon" aria-hidden="true">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
               <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
               <circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"></circle>
             </svg>
           </div>
-          <h2>নিরাপদ প্রশাসনিক প্রবেশ</h2>
+          <h2>নিরাপদ প্রবেশ</h2>
           <p>অনুমোদিত অ্যাকাউন্ট ও সার্ভার যাচাইয়ের মাধ্যমে ড্যাশবোর্ডে প্রবেশ করুন।</p>
         </section>
 
@@ -374,7 +325,7 @@
       <section class="login-card">
         <div class="login-head">
           <div class="lock-badge" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
               <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
               <circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"></circle>
@@ -401,7 +352,7 @@
             </div>
             <div class="input-wrap">
               <span class="input-ico">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <rect x="4" y="2" width="16" height="20" rx="2"></rect>
                 </svg>
               </span>
@@ -416,7 +367,7 @@
             </div>
             <div class="input-wrap">
               <span class="input-ico">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>
@@ -432,7 +383,7 @@
             </div>
             <div class="input-wrap password-wrap">
               <span class="input-ico">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
                   <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
                 </svg>
@@ -446,13 +397,7 @@
             <a class="forgot-link" href="contact.html#delete-request">Forgot password?</a>
           </div>
 
-          <button type="submit" class="login-btn" id="loginBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
-              <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
-            </svg>
-            Sign in →
-          </button>
+          <button type="submit" class="login-btn" id="loginBtn">Sign in →</button>
         </form>
 
         <div id="loginMsg" class="login-msg" role="status" aria-live="polite"></div>
@@ -465,7 +410,7 @@
 
   <footer class="footer-black">
     <div class="footer-inner">
-      <span>© ২০২৬ ডিজিটাল সনদ — স্থানীয় সরকার প্রতিষ্ঠানের ডিজিটাল সেবা</span>
+      <span>© ২০২৬ ডিজিটাল সনদ — স্থানীয় সরকার ডিজিটাল সেবা</span>
       <div class="footer-links">
         <a href="index.html">হোম</a>
         <a href="services.html">সেবাসমূহ</a>
@@ -478,11 +423,11 @@
   <script src="config.js"></script>
   <script>
     const SLIDES = [
-      { src: "slide-1.jpg", tag: "০১ / ০৫", title: "ইউনিয়ন ও পৌরসভা ই-সেবা", desc: "নাগরিক আবেদন ও অনুমোদন এখন এক প্ল্যাটফর্মে।" },
-      { src: "slide-2.jpg", tag: "০২ / ০৫", title: "ডিজিটাল সনদ ইস্যু", desc: "A4 প্রিন্ট ও PDF সনদ দ্রুত প্রস্তুত ও বিতরণ।" },
-      { src: "slide-3.jpg", tag: "০৩ / ০৫", title: "তাৎক্ষণিক সত্যতা যাচাই", desc: "সনদ নম্বর দিয়ে অনলাইনে বৈধতা নিশ্চিত করুন।" },
+      { src: "slide-1.jpg", tag: "০১ / ০৫", title: "ইউনিয়ন ও পৌরসভা ই-সেবা", desc: "নাগরিক আবেদন ও অনুমোদন এক প্ল্যাটফর্মে।" },
+      { src: "slide-2.jpg", tag: "০২ / ০৫", title: "ডিজিটাল সনদ ইস্যু", desc: "A4 প্রিন্ট ও PDF সনদ দ্রুত প্রস্তুত।" },
+      { src: "slide-3.jpg", tag: "০৩ / ০৫", title: "তাৎক্ষণিক সত্যতা যাচাই", desc: "সনদ নম্বর দিয়ে অনলাইনে বৈধতা।" },
       { src: "slide-4.jpg", tag: "০৪ / ০৫", title: "রোল-ভিত্তিক নিরাপত্তা", desc: "Super Admin ও Organization আলাদা অ্যাক্সেস।" },
-      { src: "slide-5.jpg", tag: "০৫ / ০৫", title: "স্বচ্ছ আর্থিক ও রেকর্ড ট্র্যাক", desc: "TrxID ও আবেদনের পূর্ণ হিসাব সংরক্ষণ।" }
+      { src: "slide-5.jpg", tag: "০৫ / ০৫", title: "স্বচ্ছ আর্থিক ও রেকর্ড ট্র্যাক", desc: "TrxID ও আবেদনের পূর্ণ হিসাব।" }
     ];
 
     let loginRole = "ORG";
@@ -575,9 +520,7 @@
 
       document.getElementById("idLabel").textContent = isSuper ? "Username or Email *" : "Username *";
       document.getElementById("idHint").textContent = isSuper ? "Admin ID / Email" : "Office ID";
-      document.getElementById("identifier").placeholder = isSuper
-        ? "Username বা Email লিখুন"
-        : "Username লিখুন";
+      document.getElementById("identifier").placeholder = isSuper ? "Username বা Email লিখুন" : "Username লিখুন";
       document.getElementById("loginSubtitle").textContent = isSuper
         ? "প্ল্যাটফর্ম মালিক ও সুপার অ্যাডমিন প্যানেলে প্রবেশ করুন"
         : "প্রতিষ্ঠানের ড্যাশবোর্ডে প্রবেশ করতে সাইন ইন করুন";
