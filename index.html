@@ -3,254 +3,559 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ডিজিটাল সনদ — স্থানীয় সরকার প্রতিষ্ঠানের ডিজিটাল সেবা</title>
+  <title>ডিজিটাল সনদ — স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</title>
   <link rel="stylesheet" href="common-layout.css" />
   <link rel="stylesheet" href="portal-sections.css" />
   <style>
-    /* Dropdown (Navbar) */
-    .dropdown { position: relative; }
-    .drop-btn {
-      background: none; border: none; cursor: pointer;
-      font-size: 12.5px; font-weight: 700; color: var(--green);
-      display: inline-flex; align-items: center; gap: 4px; padding: 4px 2px;
-      transition: color 0.16s ease;
+    .navbar {
+      height: 58px;
+      padding: 8px 18px;
     }
-    .drop-btn:hover { color: var(--green-dark); }
-    .drop-panel {
-      display: none; position: absolute; top: 100%; left: 0; margin-top: 8px;
-      width: 272px; background: #fff; border: 1px solid var(--border);
-      border-radius: 13px; box-shadow: 0 20px 42px rgba(15, 23, 42, 0.16);
-      padding: 6px; z-index: 100;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
     }
-    .dropdown:hover .drop-panel, .dropdown.open .drop-panel { display: block; }
-    .drop-panel a {
-      display: block; padding: 8px 12px; border-radius: 8px;
-      font-size: 12px; color: #1e293b; font-weight: 600;
+    .brand img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
-    .drop-panel a:hover { background: #eff6ff; color: var(--green); }
-    .drop-foot {
-      margin-top: 4px; padding-top: 7px; border-top: 1px solid var(--border);
-      font-size: 11.5px !important; color: var(--green) !important; font-weight: 700 !important;
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #e6f0f8;
+      border: 1px solid #bfdbfe;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
-    .mobile-drawer-top {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 4px 4px;
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-menu-3 {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .nav-menu-3 a:hover,
+    .nav-menu-3 a.active {
+      color: var(--green);
+    }
+
+    .menu-trigger-btn {
+      width: 40px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .menu-trigger-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .site-drawer {
+      display: none;
+      position: fixed;
+      inset: 58px 0 0 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 120;
+    }
+    .site-drawer.open {
+      display: block;
+    }
+    .site-drawer-card {
+      max-width: 420px;
+      margin-left: auto;
+      background: #ffffff;
+      border-bottom-left-radius: 14px;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 0 2px 4px;
     }
     .drawer-close {
-      background: #f1f5f9; border: none; border-radius: 7px;
-      padding: 4px 9px; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .site-drawer-card a {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .site-drawer-card a.drawer-admin {
+      margin-top: 4px;
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green-dark);
+      text-align: center;
     }
 
-    /* Stage */
-    .stage {
-      flex: 1; max-width: 960px; width: 100%; margin: 0 auto;
-      padding: 26px 18px 24px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 18px;
+    .thin-slideshow {
+      position: relative;
+      width: 100%;
+      height: 118px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--footer-bg);
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .thin-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+    .thin-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .thin-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thin-slide-caption {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11, 17, 32, 0.84) 0%, rgba(11, 17, 32, 0.35) 70%, rgba(11, 17, 32, 0.55) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      color: #ffffff;
+      gap: 12px;
+    }
+    .thin-slide-caption strong {
+      font-size: 15px;
+      font-weight: 800;
+      display: block;
+    }
+    .thin-slide-caption span {
+      font-size: 12px;
+      color: #dbeafe;
+    }
+    .thin-dots {
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      display: flex;
+      gap: 5px;
+      z-index: 3;
+    }
+    .thin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0;
+    }
+    .thin-dot.active {
+      width: 18px;
+      background: #ffffff;
     }
 
-    .hero-head { text-align: center; max-width: 780px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #e6f0f8; color: var(--green-dark);
-      border: 1px solid #bfdbfe; padding: 4px 13px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 700; margin-bottom: 8px;
-    }
-    .hero-head h1 {
-      font-size: clamp(22px, 3vw, 34px); font-weight: 800; line-height: 1.24; letter-spacing: -0.2px;
-    }
-    .hero-head h1 span { color: var(--green); }
-    .hero-sub-2line {
-      font-size: 13.5px; color: var(--muted); margin-top: 7px; max-width: 570px;
-      margin-inline: auto; line-height: 1.55;
-    }
-
-    /* 3D Search Dock (Navy/Blue Theme) */
     .search-3d {
-      width: 100%; max-width: 690px;
+      width: 100%;
+      max-width: 720px;
+      margin: 16px auto 0;
       background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
-      border: 1px solid #bfdbfe; border-radius: 19px; padding: 13px 15px 15px;
-      transform: perspective(1150px) rotateX(4deg) translateY(0);
-      box-shadow: 0 1px 0 #ffffff inset, 0 10px 0 #93c5fd, 0 24px 40px rgba(15, 23, 42, 0.14);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 14px 16px 16px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
-    .search-3d:hover {
-      transform: perspective(1150px) rotateX(1.2deg) translateY(-2px);
+    .search-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
-    .search-tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .tab-btn {
-      border: 1px solid var(--border); background: #fff; color: #334155;
-      padding: 5.5px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #1e293b;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
     .tab-btn.active {
-      background: var(--green); color: #fff; border-color: var(--green);
-      box-shadow: 0 3px 0 var(--green-dark);
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green-dark);
     }
-
     .search-bar {
-      display: flex; gap: 8px; align-items: center;
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 12px;
-      padding: 5px 6px 5px 13px;
-      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 5px 6px 5px 12px;
     }
-    .search-bar input { flex: 1; border: none; outline: none; font-size: 13.5px; color: var(--ink); min-width: 140px; }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13.5px;
+      color: var(--ink);
+      min-width: 140px;
+    }
     .search-go {
       background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #fff; border: none; border-radius: 9px; padding: 9px 19px;
-      font-size: 13px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 4px 0 var(--green-dark); white-space: nowrap;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .search-status { margin-top: 8px; font-size: 12.5px; color: var(--green-dark); font-weight: 600; min-height: 16px; }
+    .search-status {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--green-dark);
+      font-weight: 600;
+      min-height: 18px;
+    }
+    .below-search-cta {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
 
-    /* CTA */
-    .cta-row { display: flex; gap: 11px; flex-wrap: wrap; justify-content: center; width: 100%; }
-    .cta-primary {
-      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #fff; padding: 10.5px 23px; border-radius: 10px;
-      font-size: 13.5px; font-weight: 700;
-      box-shadow: 0 4px 0 var(--green-dark), 0 10px 20px var(--ring);
-      transition: transform 0.14s ease;
+    .popular-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
     }
-    .cta-primary:hover { transform: translateY(-1px); }
-    .cta-secondary {
-      background: #fff; color: var(--ink); border: 1px solid #cbd5e1;
-      padding: 10.5px 19px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-      transition: border-color 0.14s ease, transform 0.14s ease;
+    .popular-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
     }
-    .cta-secondary:hover { border-color: var(--green); transform: translateY(-1px); }
+    .popular-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .popular-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .popular-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .footer-minimal {
+      width: 100%;
+      background: var(--footer-bg);
+      color: #e2e8f0;
+      border-top: 3px solid var(--green);
+      padding: 16px 18px;
+      margin-top: auto;
+      text-align: center;
+      font-size: 13px;
+    }
 
     @media (max-width: 767px) {
-      .stage { padding: 16px 12px 22px; justify-content: flex-start; gap: 14px; }
-      .search-3d { transform: none; border-radius: 16px; padding: 12px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1); }
-      .search-3d:hover { transform: none; }
-      .search-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 0; background: transparent; border: none; box-shadow: none; }
-      .search-bar input { width: 100%; padding: 10px 11px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 12.5px; }
-      .search-go { width: 100%; padding: 10px 14px; border-radius: 10px; font-size: 13px; }
-      .cta-row a { flex: 1; text-align: center; min-width: 140px; }
+      .nav-menu-3 { display: none; }
+      .site-drawer-card { max-width: 100%; border-radius: 0; }
+      .thin-slideshow { height: 96px; }
+      .popular-grid { grid-template-columns: 1fr; }
+      .search-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0;
+        background: transparent;
+        border: none;
+      }
+      .search-bar input {
+        padding: 10px 12px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+      }
+      .search-go { width: 100%; }
     }
   </style>
 </head>
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img id="brandLogo" src="assets/logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
-      <span id="brandFallback" class="brand-fallback">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"></path>
-        </svg>
-        ডিজিটাল সনদ
-      </span>
+      <img
+        id="brandLogo"
+        src="assets/logo.png"
+        alt="ডিজিটাল সনদ"
+        onerror="handleLogoError(this)"
+      />
+      <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
       <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
-      <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
     </a>
 
-    <nav class="nav-menu" aria-label="প্রধান মেনু">
-      <div class="dropdown" id="svcDrop">
-        <button type="button" class="drop-btn" onclick="toggleDrop(event)">সেবাসমূহ ▾</button>
-        <div class="drop-panel">
-          <a href="services.html">ডিজিটাল সনদপত্র ও প্রত্যয়ন সেবা</a>
-          <a href="services.html#trade">ট্রেড লাইসেন্স ও হোল্ডিং ট্যাক্স</a>
-          <a href="apply.html">অনলাইন আবেদন ও TrxID সংযুক্তি</a>
-          <a href="login.html">Google Sheets ও প্রশাসনিক প্যানেল</a>
-          <a href="services.html" class="drop-foot">সকল সেবাসমূহ বিস্তারিত দেখুন →</a>
-        </div>
-      </div>
-      <a href="#how">আমাদের সম্পর্কে</a>
-      <a href="track.html">আবেদন ট্র্যাকিং</a>
-      <a href="verify.html">সনদ যাচাই</a>
-      <a href="contact.html">যোগাযোগ</a>
-    </nav>
+    <div class="nav-actions">
+      <nav class="nav-menu-3" aria-label="প্রধান মেনু">
+        <a href="index.html" class="active">হোম</a>
+        <a href="track.html">আবেদন ট্র্যাকিং</a>
+        <a href="verify.html">সনদ যাচাই</a>
+      </nav>
 
-    <a href="login.html" class="admin-login-btn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px;margin-right:4px;">
-        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-      </svg>
-      প্রশাসনিক লগইন
-    </a>
-
-    <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" onclick="toggleMobileDrawer()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </button>
+      <button
+        type="button"
+        id="menuTriggerBtn"
+        class="menu-trigger-btn"
+        aria-label="সব অপশন খুলুন"
+        aria-expanded="false"
+        onclick="toggleSiteDrawer()"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
   </header>
 
-  <div class="mobile-drawer" id="mobileDrawer" onclick="closeDrawerOnBackdrop(event)">
-    <div class="mobile-drawer-card">
-      <div class="mobile-drawer-top">
-        <span>নেভিগেশন মেনু</span>
-        <button type="button" class="drawer-close" onclick="closeMobileDrawer()">✕ বন্ধ</button>
+  <div class="site-drawer" id="siteDrawer" onclick="if(event.target.id==='siteDrawer')toggleSiteDrawer()">
+    <div class="site-drawer-card">
+      <div class="drawer-head">
+        <span>সকল অপশন</span>
+        <button type="button" class="drawer-close" onclick="toggleSiteDrawer()">✕ বন্ধ</button>
       </div>
       <a href="index.html">হোম</a>
       <a href="services.html">সেবাসমূহ</a>
-      <a href="apply.html">নাগরিক আবেদন</a>
+      <a href="apply.html">আবেদন করুন</a>
       <a href="track.html">আবেদন ট্র্যাকিং</a>
       <a href="verify.html">সনদ যাচাই</a>
+      <a href="about.html">আমাদের সম্পর্কে</a>
       <a href="contact.html">যোগাযোগ</a>
+      <a href="terms.html">শর্তাবলী</a>
       <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
     </div>
   </div>
 
-  <main class="stage">
-    <div class="hero-head">
-      <div class="pill">● ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশনের ডিজিটাল সেবা</div>
-      <h1>ডিজিটাল সনদ — <span>স্থানীয় সরকার প্রতিষ্ঠানের ডিজিটাল সেবা</span></h1>
-      <p class="hero-sub-2line">
-        ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশনের নাগরিক সেবা নিন সহজে—<br>
-        অনলাইনে আবেদন, ট্র্যাকিং, পেমেন্ট এবং ডিজিটাল সনদ সংগ্রহের সুবিধাসহ।
-      </p>
+  <main class="page-main">
+    <div class="thin-slideshow" aria-label="হোম স্লাইডশো">
+      <div id="thinSlides"></div>
+      <div class="thin-dots" id="thinDots"></div>
     </div>
 
-    <div class="search-3d">
-      <div class="search-tabs">
-        <button type="button" class="tab-btn active" id="tabTrack" onclick="setMode('track')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          আবেদন ট্র্যাকিং
-        </button>
-        <button type="button" class="tab-btn" id="tabVerify" onclick="setMode('verify')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"></path>
-            <polyline points="9 12 11 14 15 10"></polyline>
-          </svg>
-          সনদ সত্যতা যাচাই
-        </button>
+    <section class="ds-hero">
+      <div class="ds-hero-pill">
+        <span class="dot"></span>
+        <span>ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশনের সকল ডিজিটাল সেবা — নাগরিকদের জন্য সহজ ও দ্রুত</span>
       </div>
-      <form class="search-bar" onsubmit="run3DSearch(event)">
-        <input id="searchInput" type="text" placeholder="আবেদন ট্র্যাকিং আইডি লিখুন (যেমন: 1001-2026-XXXXXX)" required />
-        <button type="submit" class="search-go">খুঁজুন →</button>
-      </form>
-      <div class="search-status" id="searchStatus"></div>
-    </div>
+      <h1>ডিজিটাল সনদ</h1>
+      <p>স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</p>
 
-    <div class="cta-row">
-      <a href="apply.html" class="cta-primary">নাগরিক আবেদন শুরু করুন →</a>
-      <a href="verify.html" class="cta-secondary">সনদ যাচাই</a>
-    </div>
+      <div class="search-3d">
+        <div class="search-tabs">
+          <button type="button" class="tab-btn active" id="tabTrack" onclick="setSearchMode('track')">আবেদন ট্র্যাকিং</button>
+          <button type="button" class="tab-btn" id="tabVerify" onclick="setSearchMode('verify')">সনদ সত্যতা যাচাই</button>
+        </div>
+        <form class="search-bar" onsubmit="runSearch(event)">
+          <input id="searchInput" type="text" required placeholder="আবেদন ট্র্যাকিং আইডি লিখুন (যেমন: DS-2026-000001)" />
+          <button type="submit" class="search-go">খুঁজুন →</button>
+        </form>
+        <div class="search-status" id="searchStatus"></div>
+      </div>
+
+      <div class="below-search-cta">
+        <a href="apply.html" class="ds-btn-primary">নাগরিক আবেদন শুরু করুন</a>
+      </div>
+    </section>
+
+    <section aria-label="জনপ্রিয় মূল সেবা">
+      <div class="ds-section-head">
+        <span class="ds-eyebrow">জনপ্রিয় সেবা</span>
+        <h2>মূল সনদসমূহ</h2>
+        <p>সবচেয়ে প্রয়োজনীয় সনদগুলোতে সরাসরি আবেদন করুন।</p>
+      </div>
+      <div class="popular-grid">
+        <article class="popular-card">
+          <div>
+            <h3>নাগরিকত্ব সনদপত্র</h3>
+            <p>স্থায়ী নাগরিকত্বের ডিজিটাল প্রত্যয়ন</p>
+          </div>
+          <a class="popular-link" href="apply.html?service=CIT">আবেদন →</a>
+        </article>
+        <article class="popular-card">
+          <div>
+            <h3>ওয়ারিশ সনদপত্র</h3>
+            <p>আইনগত উত্তরাধিকার ও ওয়ারিশ তালিকা</p>
+          </div>
+          <a class="popular-link" href="apply.html?service=WAR">আবেদন →</a>
+        </article>
+        <article class="popular-card">
+          <div>
+            <h3>চারিত্রিক সনদপত্র</h3>
+            <p>ব্যক্তিগত ও দাপ্তরিক প্রয়োজনে সনদ</p>
+          </div>
+          <a class="popular-link" href="apply.html?service=CHR">আবেদন →</a>
+        </article>
+        <article class="popular-card">
+          <div>
+            <h3>ট্রেড লাইসেন্স</h3>
+            <p>ব্যবসা প্রতিষ্ঠান নিবন্ধন ও নবায়ন</p>
+          </div>
+          <a class="popular-link" href="apply.html?service=TRD">আবেদন →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="ds-section-head">
+        <span class="ds-eyebrow">WHY US</span>
+        <h2>ডিজিটাল সনদ পোর্টালের সুবিধা</h2>
+        <p>আধুনিক প্রযুক্তি ও সরকারি নির্দেশনা অনুযায়ী নিরাপদ সেবা।</p>
+      </div>
+      <div class="ds-card-grid">
+        <article class="ds-feature-card">
+          <div class="ds-ico-box">⏱</div>
+          <h3>সময় সাশ্রয়</h3>
+          <p class="bn">ঘরে বসেই আবেদন — অফিসে যাওয়ার প্রয়োজন নেই।</p>
+        </article>
+        <article class="ds-feature-card">
+          <div class="ds-ico-box">🛡</div>
+          <h3>QR কোডসহ যাচাইকৃত</h3>
+          <p class="bn">স্ক্যান করলেই নাম, সনদ নম্বর ও যাচাইকৃত অবস্থা দেখা যাবে।</p>
+        </article>
+      </div>
+
+      <div class="ds-section-head">
+        <h2>মাত্র ৪টি ধাপে সনদ গ্রহণ</h2>
+      </div>
+      <div class="ds-card-grid">
+        <article class="ds-feature-card">
+          <div class="ds-ico-box">১</div>
+          <h3>সেবা নির্বাচন</h3>
+          <p class="bn">প্রয়োজনীয় সনদটি বেছে নিন।</p>
+        </article>
+        <article class="ds-feature-card">
+          <div class="ds-ico-box">২</div>
+          <h3>তথ্য পূরণ</h3>
+          <p class="bn">সঠিক তথ্য দিয়ে আবেদন ফর্ম জমা দিন।</p>
+        </article>
+        <article class="ds-feature-card">
+          <div class="ds-ico-box">৩</div>
+          <h3>যাচাই ও অনুমোদন</h3>
+          <p class="bn">সংশ্লিষ্ট কার্যালয় আবেদন যাচাই করে অনুমোদন দেবে।</p>
+        </article>
+        <article class="ds-feature-card">
+          <div class="ds-ico-box">৪</div>
+          <h3>সনদ ডাউনলোড</h3>
+          <p class="bn">QR কোডসহ A4 প্রিন্ট ও PDF সনদ সংগ্রহ করুন।</p>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer-black" id="how">
-    <div class="footer-inner">
-      <span>© ২০২৬ ডিজিটাল সনদ — স্থানীয় সরকার প্রতিষ্ঠানের ডিজিটাল সেবা</span>
-      <div class="footer-links">
-        <a href="services.html">সেবাসমূহ</a>
-        <a href="track.html">আবেদন ট্র্যাকিং</a>
-        <a href="verify.html">সনদ যাচাই</a>
-        <a href="contact.html">যোগাযোগ</a>
-      </div>
-    </div>
+  <footer class="footer-minimal">
+    <span>© ২০২৫ ডিজিটাল সনদ স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
   </footer>
 
   <script src="config.js"></script>
   <script>
-    let mode = "track";
+    const THIN_SLIDES = [
+      { src: "slide-1.jpg", title: "ডিজিটাল সনদ সেবা", sub: "ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশন" },
+      { src: "slide-2.jpg", title: "QR কোড যাচাইযোগ্য সনদ", sub: "স্ক্যান করলেই নাম, সনদ নম্বর ও বৈধতা" },
+      { src: "slide-3.jpg", title: "সহজ আবেদন ও ট্র্যাকিং", sub: "অনলাইনে আবেদন ও রিয়েল-টাইম অবস্থা" }
+    ];
+
+    let searchMode = "track";
+    let slideIdx = 0;
+
+    function buildThinSlideshow() {
+      const wrap = document.getElementById("thinSlides");
+      const dots = document.getElementById("thinDots");
+      wrap.innerHTML = THIN_SLIDES.map((s, i) => `
+        <div class="thin-slide ${i === 0 ? "active" : ""}">
+          <img src="${s.src}" alt="${s.title}" onerror="this.style.display='none'" />
+          <div class="thin-slide-caption">
+            <div>
+              <strong>${s.title}</strong>
+              <span>${s.sub}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      dots.innerHTML = THIN_SLIDES.map((_, i) => `
+        <button type="button" class="thin-dot ${i === 0 ? "active" : ""}" aria-label="স্লাইড ${i + 1}" onclick="goThinSlide(${i})"></button>
+      `).join("");
+      setInterval(() => goThinSlide((slideIdx + 1) % THIN_SLIDES.length), 4200);
+    }
+
+    function goThinSlide(i) {
+      slideIdx = i;
+      document.querySelectorAll(".thin-slide").forEach((el, idx) => el.classList.toggle("active", idx === i));
+      document.querySelectorAll(".thin-dot").forEach((el, idx) => el.classList.toggle("active", idx === i));
+    }
 
     function handleLogoError(img) {
       if (!img.dataset.retried) {
@@ -263,66 +568,40 @@
       document.getElementById("brandFallback").style.display = "inline-flex";
     }
 
-    function toggleDrop(e) {
-      e.stopPropagation();
-      document.getElementById("svcDrop").classList.toggle("open");
-    }
-    document.addEventListener("click", () => document.getElementById("svcDrop").classList.remove("open"));
-
-    function toggleMobileDrawer() {
-      const drawer = document.getElementById("mobileDrawer");
-      const btn = document.getElementById("mobileMenuBtn");
+    function toggleSiteDrawer() {
+      const drawer = document.getElementById("siteDrawer");
+      const btn = document.getElementById("menuTriggerBtn");
       const isOpen = drawer.classList.toggle("open");
       btn.setAttribute("aria-expanded", String(isOpen));
     }
-    function closeMobileDrawer() {
-      document.getElementById("mobileDrawer").classList.remove("open");
-      document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", "false");
-    }
-    function closeDrawerOnBackdrop(e) {
-      if (e.target.id === "mobileDrawer") closeMobileDrawer();
-    }
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMobileDrawer();
-    });
 
-    function setMode(next) {
-      mode = next;
-      const input = document.getElementById("searchInput");
+    function setSearchMode(mode) {
+      searchMode = mode;
       document.getElementById("tabTrack").classList.toggle("active", mode === "track");
       document.getElementById("tabVerify").classList.toggle("active", mode === "verify");
-      input.placeholder = mode === "track"
-        ? "আবেদন ট্র্যাকিং আইডি লিখুন (যেমন: 1001-2026-XXXXXX)"
-        : "সনদ নম্বর লিখুন (যেমন: 1001-2026-000001)";
-      document.getElementById("searchStatus").textContent = "";
+      document.getElementById("searchInput").placeholder = mode === "track"
+        ? "আবেদন ট্র্যাকিং আইডি লিখুন (যেমন: DS-2026-000001)"
+        : "সনদ নম্বর লিখুন (যেমন: CIT-2026-000001)";
     }
 
-    async function run3DSearch(e) {
+    function runSearch(e) {
       e.preventDefault();
-      const raw = document.getElementById("searchInput").value.trim().toUpperCase();
-      const code = raw.replace(/\s+/g, "");
+      const code = document.getElementById("searchInput").value.trim().toUpperCase().replace(/\s+/g, "");
       const statusEl = document.getElementById("searchStatus");
       if (!code) return;
-
-      const apiUrl = typeof API_URL !== "undefined" ? API_URL : "";
-      if (!apiUrl) {
-        const target = mode === "track" ? "track.html" : "verify.html";
-        statusEl.innerHTML = `${mode === "track" ? "ট্র্যাকিং" : "ভেরিফাই"} ডেমো: <b>${code}</b> — বিস্তারিত দেখতে <a href="${target}?code=${encodeURIComponent(code)}" style="text-decoration:underline;">${target}</a> খুলুন।`;
-        return;
-      }
-
-      statusEl.textContent = "যাচাই করা হচ্ছে...";
-      try {
-        const action = mode === "track" ? "trackApplication" : "verifySonod";
-        const res = await fetch(`${apiUrl}?action=${action}&code=${encodeURIComponent(code)}`);
-        const data = await res.json();
-        statusEl.textContent = data.success
-          ? `✓ ${data.type === "CERTIFICATE" ? "বৈধ সনদ" : "আবেদন"}: ${data.sonod_no || data.app_id} (${data.office_code}) | অবস্থা: ${data.verify_status || data.status}`
-          : (data.message || "কোনো তথ্য পাওয়া যায়নি।");
-      } catch {
-        statusEl.textContent = "সার্ভারে সংযোগ করা যায়নি।";
-      }
+      const target = searchMode === "track" ? "track.html" : "verify.html";
+      statusEl.innerHTML = `<a href="${target}?code=${encodeURIComponent(code)}" style="text-decoration:underline;">${target}</a>-এ নিয়ে যাওয়া হচ্ছে...`;
+      window.location.href = `${target}?code=${encodeURIComponent(code)}`;
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("siteDrawer").classList.remove("open");
+        document.getElementById("menuTriggerBtn").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    buildThinSlideshow();
   </script>
 </body>
 </html>
