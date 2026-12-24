@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ডিজিটাল সনদ — স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</title>
+  <title>ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</title>
   <link rel="stylesheet" href="common-layout.css" />
   <link rel="stylesheet" href="portal-sections.css" />
   <style>
@@ -138,17 +138,20 @@
       text-align: center;
     }
 
-    /* Slim Slideshow */
+    /* Full-width Thick Slideshow */
+    .home-slideshow-wrap {
+      width: 100%;
+      padding: 12px 18px 0;
+    }
     .thin-slideshow {
       position: relative;
       width: 100%;
-      height: 116px;
-      border-radius: 14px;
+      height: 205px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--footer-bg);
-      margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
     }
     .thin-slide {
       position: absolute;
@@ -170,34 +173,34 @@
     .thin-slide-caption {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(11, 17, 32, 0.84) 0%, rgba(11, 17, 32, 0.35) 70%, rgba(11, 17, 32, 0.55) 100%);
+      background: linear-gradient(90deg, rgba(11, 17, 32, 0.86) 0%, rgba(11, 17, 32, 0.35) 68%, rgba(11, 17, 32, 0.55) 100%);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
+      padding: 0 24px;
       color: #ffffff;
       gap: 12px;
     }
     .thin-slide-caption strong {
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 800;
       display: block;
     }
     .thin-slide-caption span {
-      font-size: 12px;
+      font-size: 13px;
       color: #dbeafe;
     }
     .thin-dots {
       position: absolute;
-      right: 14px;
-      bottom: 8px;
+      right: 18px;
+      bottom: 12px;
       display: flex;
-      gap: 5px;
+      gap: 6px;
       z-index: 3;
     }
     .thin-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
       border: none;
       background: rgba(255, 255, 255, 0.45);
@@ -205,27 +208,42 @@
       padding: 0;
     }
     .thin-dot.active {
-      width: 18px;
+      width: 22px;
       background: #ffffff;
     }
 
-    /* Hero Pill Light Border Override */
-    .ds-hero-pill {
-      background: #ffffff;
-      color: var(--green-dark);
-      border: 1px solid rgba(15, 76, 129, 0.22);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    /* One-screen fit on Desktop while keeping normal scroll */
+    .home-main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .ds-hero {
+      padding: 20px 18px;
+    }
+
+    /* Colored Brand Title */
+    .brand-highlight {
+      background: linear-gradient(90deg, var(--green-dark) 0%, var(--green) 55%, var(--green-mid) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     /* Search Dock */
     .search-3d {
       width: 100%;
       max-width: 700px;
-      margin: 16px auto 0;
+      margin: 14px auto 0;
       background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
       border: 1px solid #bfdbfe;
       border-radius: 18px;
-      padding: 14px 16px 16px;
+      padding: 13px 16px 15px;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
     .search-tabs {
@@ -281,18 +299,20 @@
       white-space: nowrap;
     }
     .search-status {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 12.5px;
       color: var(--green-dark);
       font-weight: 600;
-      min-height: 18px;
+      min-height: 16px;
     }
 
     /* Round Citizen Application CTA below Search */
     .below-search-cta {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
     }
     .cta-round-btn {
       display: inline-flex;
@@ -300,7 +320,7 @@
       justify-content: center;
       gap: 8px;
       min-width: 240px;
-      padding: 12px 26px;
+      padding: 11px 26px;
       border-radius: 999px;
       background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
       color: #ffffff;
@@ -312,23 +332,30 @@
     .cta-round-btn:hover {
       transform: translateY(-1px);
     }
-
-    /* Minimal Footer for Home */
-    .footer-minimal {
-      width: 100%;
-      background: var(--footer-bg);
-      color: #e2e8f0;
-      border-top: 3px solid var(--green);
-      padding: 15px 18px;
-      margin-top: auto;
+    .cta-helper-note {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
       text-align: center;
-      font-size: 13px;
+      max-width: 480px;
+      line-height: 1.45;
+    }
+
+    @media (min-width: 1024px) {
+      .thin-slideshow {
+        height: 220px;
+      }
     }
 
     @media (max-width: 767px) {
       .nav-menu-3 { display: none; }
       .site-drawer-card { max-width: 100%; border-radius: 0; }
-      .thin-slideshow { height: 96px; }
+      .home-slideshow-wrap { padding: 10px 12px 0; }
+      .thin-slideshow { height: 160px; border-radius: 13px; }
+      .thin-slide-caption { padding: 0 14px; }
+      .thin-slide-caption strong { font-size: 15px; }
+      .home-main { padding: 12px 12px 18px; }
+      .ds-hero { padding: 16px 12px; }
       .search-bar {
         flex-direction: column;
         align-items: stretch;
@@ -402,18 +429,16 @@
     </div>
   </div>
 
-  <main class="page-main">
+  <div class="home-slideshow-wrap">
     <div class="thin-slideshow" aria-label="হোম স্লাইডশো">
       <div id="thinSlides"></div>
       <div class="thin-dots" id="thinDots"></div>
     </div>
+  </div>
 
+  <main class="home-main">
     <section class="ds-hero">
-      <div class="ds-hero-pill">
-        <span class="dot"></span>
-        <span>ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশনের ডিজিটাল সেবা</span>
-      </div>
-      <h1>ডিজিটাল সনদ</h1>
+      <h1 class="brand-highlight">ডিজিটাল সনদ</h1>
       <p>স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</p>
 
       <div class="search-3d">
@@ -442,12 +467,13 @@
 
       <div class="below-search-cta">
         <a href="apply.html" class="cta-round-btn">নাগরিক আবেদন শুরু করুন →</a>
+        <p class="cta-helper-note">নাগরিকদের সকল সনদের জন্য আবেদন করতে উপরে থাকা আবেদন বাটনে ক্লিক করুন।</p>
       </div>
     </section>
   </main>
 
   <footer class="footer-minimal">
-    <span>© ২০২৫ ডিজিটাল সনদ -  স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
+    <span>© ২০২৫ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
   </footer>
 
   <script src="config.js"></script>
