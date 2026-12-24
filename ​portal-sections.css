@@ -1,0 +1,273 @@
+/* portal-sections.css — ডিজিটাল সনদ (নেভি/নীল থিম — একদম ফাইনাল) */
+
+.ds-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, #dbeafe 0%, transparent 72%),
+    linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 26px 18px;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+}
+
+.ds-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #ffffff;
+  color: var(--green-dark);
+  border: 1px solid #bfdbfe;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.ds-hero-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #dc2626;
+}
+
+.ds-hero h1 {
+  font-size: clamp(24px, 3.6vw, 36px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.ds-hero h1 span {
+  color: var(--green);
+}
+
+.ds-hero p {
+  max-width: 620px;
+  margin: 10px auto 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.ds-hero-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ds-btn-primary {
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 0 var(--green-dark), 0 10px 20px var(--ring);
+  transition: transform 0.14s ease;
+}
+
+.ds-btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+.ds-btn-secondary {
+  width: 100%;
+  max-width: 320px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #cbd5e1;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.ds-btn-secondary:hover {
+  border-color: var(--green);
+  transform: translateY(-1px);
+}
+
+.ds-badges {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.ds-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  background: linear-gradient(90deg, var(--green-dark), var(--green));
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+.ds-section-head {
+  text-align: center;
+  margin: 26px 0 14px;
+}
+
+.ds-eyebrow {
+  display: inline-block;
+  background: #e6f0f8;
+  color: var(--green-dark);
+  border: 1px solid #bfdbfe;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.ds-section-head h2 {
+  font-size: clamp(20px, 2.8vw, 28px);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.ds-section-head p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.ds-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.ds-feature-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 18px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+}
+
+.ds-ico-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #e6f0f8;
+  border: 1px solid #bfdbfe;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.ds-feature-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.ds-feature-card .bn {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.ds-feature-card .en {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.ds-cta-banner {
+  margin-top: 22px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(29, 111, 165, 0.35), transparent 55%),
+    linear-gradient(160deg, var(--footer-bg) 0%, var(--green-dark) 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 26px 20px;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.18);
+}
+
+.ds-cta-banner h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.ds-cta-banner p {
+  font-size: 13.5px;
+  color: #dbeafe;
+  margin-top: 8px;
+  max-width: 520px;
+}
+
+.ds-cta-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;
+}
+
+.ds-btn-white {
+  background: #ffffff;
+  color: var(--green-dark);
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ds-btn-outline-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (max-width: 767px) {
+  .ds-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
