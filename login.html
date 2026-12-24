@@ -28,8 +28,8 @@
       height: 44px;
       margin: 0 auto 10px;
       border-radius: 12px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+      background: #e6f0f8;
+      border: 1px solid #bfdbfe;
       color: var(--green);
       display: flex;
       align-items: center;
@@ -55,6 +55,11 @@
       color: #1e293b;
       margin-bottom: 5px;
     }
+    .password-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
     .field input {
       width: 100%;
       padding: 10.5px 12px;
@@ -63,17 +68,33 @@
       font-size: 13.5px;
       outline: none;
       color: var(--ink);
+      background: #fff;
+    }
+    .password-box input {
+      padding-right: 64px;
     }
     .field input:focus {
       border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(0, 122, 90, 0.14);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+    .toggle-pass {
+      position: absolute;
+      right: 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
     }
     .login-btn {
       width: 100%;
       padding: 11.5px 16px;
       border: none;
       border-radius: 10px;
-      background: linear-gradient(180deg, #059669 0%, var(--green) 100%);
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
       color: #fff;
       font-size: 14px;
       font-weight: 700;
@@ -84,6 +105,10 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
+    }
+    .login-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
     }
     .login-btn:active {
       transform: translateY(2px);
@@ -106,9 +131,9 @@
     }
     .login-msg.ok {
       display: block;
-      background: #f0fdf4;
-      color: #166534;
-      border: 1px solid #86efac;
+      background: #eff6ff;
+      color: var(--green-dark);
+      border: 1px solid #93c5fd;
     }
     .login-msg.err {
       display: block;
@@ -120,7 +145,7 @@
     .brand-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
     .brand-fallback {
       display: none; align-items: center; gap: 6px; padding: 5px 10px;
-      border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0;
+      border-radius: 8px; background: #e6f0f8; border: 1px solid #bfdbfe;
       color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap;
     }
     .mobile-menu-btn {
@@ -231,10 +256,13 @@
 
           <div class="field">
             <label for="password">পাসওয়ার্ড *</label>
-            <input type="password" id="password" required placeholder="পাসওয়ার্ড লিখুন" />
+            <div class="password-box">
+              <input type="password" id="password" required placeholder="পাসওয়ার্ড লিখুন" />
+              <button type="button" class="toggle-pass" id="togglePassBtn" onclick="togglePassword()">দেখুন</button>
+            </div>
           </div>
 
-          <button type="submit" class="login-btn">
+          <button type="submit" class="login-btn" id="loginBtn">
             লগইন করুন
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -243,7 +271,7 @@
           </button>
         </form>
 
-        <div id="loginMsg" class="login-msg"></div>
+        <div id="loginMsg" class="login-msg" role="status" aria-live="polite"></div>
         <p class="login-note">
           পাসওয়ার্ড ভুলে গেলে লগইন করার পর নিজস্ব ড্যাশবোর্ড থেকে রিসেট রিকোয়েস্ট পাঠাতে হবে।
         </p>
@@ -263,13 +291,20 @@
     </div>
   </footer>
 
+  <script src="config.js"></script>
   <script>
-    const API_URL = "";
-
-    const OFFICE_ROUTES = {
+    const FALLBACK_ROUTES = {
       CU: "charsindur-dashboard.html",
       GP: "ghorashal-dashboard.html"
     };
+
+    function getApiUrl() {
+      return typeof API_URL !== "undefined" ? API_URL : "";
+    }
+
+    function getRoutes() {
+      return (typeof OFFICE_ROUTES !== "undefined" && OFFICE_ROUTES) || FALLBACK_ROUTES;
+    }
 
     function handleLogoError(img) {
       if (!img.dataset.retried) {
@@ -289,24 +324,57 @@
       btn.setAttribute("aria-expanded", String(isOpen));
     }
 
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    function togglePassword() {
+      const input = document.getElementById("password");
+      const btn = document.getElementById("togglePassBtn");
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      btn.textContent = isHidden ? "লুকান" : "দেখুন";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("mobileDrawer").classList.remove("open");
+        document.getElementById("mobileMenuBtn").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    (function redirectIfLoggedIn() {
+      const apiUrl = getApiUrl();
+      const token = sessionStorage.getItem("ds_token");
+      const role = (sessionStorage.getItem("ds_role") || "").toUpperCase();
+      const office = (sessionStorage.getItem("ds_office") || "").toUpperCase();
+      if (apiUrl && token) {
+        window.location.href = role === "SUPER_ADMIN"
+          ? "super-admin.html"
+          : (getRoutes()[office] || "dashboard.html");
+      }
+    })();
+
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const identifier = document.getElementById("identifier").value.trim();
       const password = document.getElementById("password").value;
       const msg = document.getElementById("loginMsg");
+      const apiUrl = getApiUrl();
 
-      if (!API_URL) {
+      if (!apiUrl) {
         msg.className = "login-msg err";
         msg.textContent = "লাইভ লগইনের জন্য API_URL যুক্ত করুন (হার্ডকোডেড ক্রেডেনশিয়াল নিষ্ক্রিয়)।";
         return;
       }
 
+      loginBtn.disabled = true;
       msg.className = "login-msg ok";
       msg.textContent = "যাচাই করা হচ্ছে...";
 
       try {
-        const res = await fetch(API_URL, {
+        const res = await fetch(apiUrl, {
           method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action: "adminLogin", identifier, password })
         });
         const data = await res.json();
@@ -316,15 +384,18 @@
           return;
         }
 
+        const role = String(data.role || "").toUpperCase();
+        const office = String(data.office_code || "").toUpperCase();
+
         sessionStorage.setItem("ds_token", data.token || "");
-        sessionStorage.setItem("ds_role", data.role || "");
+        sessionStorage.setItem("ds_role", role);
         sessionStorage.setItem("ds_admin_id", data.admin_id || "");
         sessionStorage.setItem("ds_admin_name", data.name || "প্রশাসক");
-        sessionStorage.setItem("ds_office", data.office_code || "");
+        sessionStorage.setItem("ds_office", office);
 
-        const target = data.role === "SUPER_ADMIN"
+        const target = role === "SUPER_ADMIN"
           ? "super-admin.html"
-          : (OFFICE_ROUTES[String(data.office_code || "").toUpperCase()] || "dashboard.html");
+          : (getRoutes()[office] || "dashboard.html");
 
         msg.className = "login-msg ok";
         msg.textContent = "লগইন সফল হয়েছে। ড্যাশবোর্ডে নেওয়া হচ্ছে...";
@@ -332,6 +403,8 @@
       } catch {
         msg.className = "login-msg err";
         msg.textContent = "সার্ভারে সংযোগ করা যায়নি।";
+      } finally {
+        loginBtn.disabled = false;
       }
     });
   </script>
