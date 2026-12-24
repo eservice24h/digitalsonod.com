@@ -26,11 +26,11 @@
       margin-bottom: 6px;
     }
     .verify-ico {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+      background: #e6f0f8;
+      border: 1px solid #bfdbfe;
       color: var(--green);
       display: flex;
       align-items: center;
@@ -50,9 +50,11 @@
     .verify-form {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .verify-form input {
       flex: 1;
+      min-width: 210px;
       padding: 11px 13px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
@@ -62,13 +64,13 @@
     }
     .verify-form input:focus {
       border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(0, 122, 90, 0.14);
+      box-shadow: 0 0 0 3px var(--ring);
     }
     .verify-btn {
       padding: 11px 18px;
       border: none;
       border-radius: 10px;
-      background: linear-gradient(180deg, #059669 0%, var(--green) 100%);
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
       color: #fff;
       font-size: 13.5px;
       font-weight: 700;
@@ -83,27 +85,140 @@
       transform: translateY(2px);
       box-shadow: 0 2px 0 var(--green-dark);
     }
+    .qr-scan-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--green-dark);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .qr-scan-btn:hover {
+      background: #dbeafe;
+    }
+
+    /* Verification Result Card (Middle Bold Highlight) */
     .verify-result {
       margin-top: 16px;
-      padding: 14px 15px;
-      border-radius: 10px;
-      border: 1px solid #86efac;
-      background: #f0fdf4;
-      color: #166534;
-      font-size: 13px;
+      padding: 18px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--green);
+      background: #f8fbff;
+      color: var(--ink);
+      font-size: 13.5px;
       display: none;
-      line-height: 1.7;
+      line-height: 1.65;
     }
     .verify-result.err {
       border-color: #fca5a5;
       background: #fef2f2;
       color: #991b1b;
     }
+    .vr-title-pill {
+      display: block;
+      width: fit-content;
+      margin: 8px auto 12px;
+      padding: 7px 22px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green-dark) 100%);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      text-align: center;
+      border: 2px solid #93c5fd;
+    }
+    .vr-code-box {
+      border: 1.5px solid var(--green);
+      background: #eff6ff;
+      color: var(--green-dark);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .vr-verified {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--green-dark);
+      background: #e6f0f8;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+    .vr-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vr-link-btn {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: #fff;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+
+    /* QR Scanner Modal */
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+    .qr-modal[hidden] { display: none; }
+    .qr-modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
+    }
+    .qr-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .qr-modal-head button {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    #qrVideo {
+      width: 100%;
+      max-height: 300px;
+      border-radius: 12px;
+      background: #0b1120;
+      object-fit: cover;
+    }
 
     .brand-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
     .brand-fallback {
       display: none; align-items: center; gap: 6px; padding: 5px 10px;
-      border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0;
+      border-radius: 8px; background: #e6f0f8; border: 1px solid #bfdbfe;
       color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap;
     }
     .mobile-menu-btn {
@@ -147,12 +262,7 @@
         alt="ডিজিটাল সনদ"
         onerror="handleLogoError(this)"
       />
-      <span id="brandFallback" class="brand-fallback">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"></path>
-        </svg>
-        ডিজিটাল সনদ
-      </span>
+      <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
       <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
       <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
     </a>
@@ -165,13 +275,7 @@
       <a href="contact.html">যোগাযোগ</a>
     </nav>
 
-    <a href="login.html" class="admin-login-btn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px;margin-right:4px;">
-        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-      </svg>
-      প্রশাসনিক লগইন
-    </a>
+    <a href="login.html" class="admin-login-btn">প্রশাসনিক লগইন</a>
 
     <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" onclick="toggleMobileDrawer()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -206,10 +310,10 @@
           </div>
           <h1>সনদ সত্যতা যাচাই</h1>
         </div>
-        <p>সনদ নম্বর দিয়ে Google Sheet রেকর্ড থেকে ডিজিটাল সনদের বৈধতা যাচাই করুন।</p>
+        <p>সনদ নম্বর দিয়ে অথবা QR কোড স্ক্যান করে ডিজিটাল সনদের বৈধতা যাচাই করুন।</p>
 
         <form class="verify-form" onsubmit="verifySonod(event)">
-          <input id="sonodCode" type="text" required placeholder="যেমন: 1001-2026-000001 বা CU-2026-CIT-000001" />
+          <input id="sonodCode" type="text" required placeholder="যেমন: CIT-2026-000001 বা CU-2026-CIT-000001" />
           <button type="submit" class="verify-btn">
             যাচাই করুন
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -218,10 +322,35 @@
             </svg>
           </button>
         </form>
-        <div id="verifyResult" class="verify-result"></div>
+
+        <button type="button" class="qr-scan-btn" onclick="openQrScanner()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M14 14h3v3h-3zM20 14v3M14 20h6"></path>
+          </svg>
+          QR কোড স্ক্যান করুন
+        </button>
+
+        <div id="verifyResult" class="verify-result" role="status" aria-live="polite"></div>
       </section>
     </div>
   </main>
+
+  <div id="qrModal" class="qr-modal" hidden>
+    <div class="qr-modal-card">
+      <div class="qr-modal-head">
+        <strong>সনদের QR কোড স্ক্যান</strong>
+        <button type="button" onclick="closeQrScanner()">✕ বন্ধ</button>
+      </div>
+      <video id="qrVideo" playsinline muted autoplay></video>
+      <canvas id="qrCanvas" hidden></canvas>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px;text-align:center;">
+        ক্যামেরার সামনে QR কোড ধরুন — স্ক্যান হলে অটোমেটিক যাচাই হবে।
+      </p>
+    </div>
+  </div>
 
   <footer class="footer-black">
     <div class="footer-inner">
@@ -235,14 +364,27 @@
     </div>
   </footer>
 
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <script>
-    const API_URL = "";
-
     const params = new URLSearchParams(window.location.search);
-    const qCode = (params.get("code") || "").trim().toUpperCase();
+    const qCode = (params.get("code") || "").replace(/\s+/g, "").toUpperCase();
+    const qTitle = (params.get("title") || "").trim();
+    const qName = (params.get("name") || "").trim();
+
     if (qCode) {
       document.getElementById("sonodCode").value = qCode;
       window.addEventListener("DOMContentLoaded", () => runVerify(qCode));
+    }
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function getApiUrl() {
+      return typeof API_URL !== "undefined" ? API_URL : "";
     }
 
     function handleLogoError(img) {
@@ -265,37 +407,155 @@
 
     function verifySonod(e) {
       e.preventDefault();
-      const code = document.getElementById("sonodCode").value.trim().toUpperCase();
+      const code = document.getElementById("sonodCode").value.replace(/\s+/g, "").toUpperCase();
       runVerify(code);
+    }
+
+    function renderVerifyCard({ code, title, name, father, address, serial, appId, statusText }) {
+      const cardUrl = new URL("verify-card.html", window.location.href);
+      cardUrl.searchParams.set("code", code);
+      if (title) cardUrl.searchParams.set("title", title);
+      if (name) cardUrl.searchParams.set("name", name);
+      if (father) cardUrl.searchParams.set("father", father);
+      if (address) cardUrl.searchParams.set("address", address);
+      if (serial) cardUrl.searchParams.set("serial", serial);
+      if (appId) cardUrl.searchParams.set("app", appId);
+
+      const box = document.getElementById("verifyResult");
+      box.style.display = "block";
+      box.className = "verify-result";
+      box.innerHTML =
+        `<div class="vr-title-pill">${escapeHtml(title || "ডিজিটাল সনদপত্র")}</div>` +
+        `<div class="vr-code-box">সনদ নং- ${escapeHtml(code)}</div>` +
+        `<div><strong>নাম :</strong> ${escapeHtml(name || "—")}</div>` +
+        `<div><strong>পিতা :</strong> ${escapeHtml(father || "—")}</div>` +
+        `<div><strong>ঠিকানা :</strong> ${escapeHtml(address || "—")}</div>` +
+        `<div><strong>সিরিয়াল নং :</strong> ${escapeHtml(serial || "—")} | <strong>আবেদন আইডি :</strong> ${escapeHtml(appId || "—")}</div>` +
+        `<div class="vr-verified">${escapeHtml(statusText || "১০০% যাচাইকৃত")}</div>` +
+        `<div class="vr-actions"><a class="vr-link-btn" href="${cardUrl.toString()}">কার্ড ভিউ দেখুন</a></div>`;
     }
 
     async function runVerify(code) {
       const box = document.getElementById("verifyResult");
+      const apiUrl = getApiUrl();
       box.style.display = "block";
       box.className = "verify-result";
 
-      if (!API_URL) {
-        box.innerHTML = `ডেমো মোড: <b>${code}</b> — লাইভ ভেরিফিকেশনের জন্য <code>API_URL</code> যুক্ত করুন।`;
+      if (!apiUrl) {
+        renderVerifyCard({
+          code,
+          title: qTitle || "ডিজিটাল সনদপত্র",
+          name: qName || "ডেমো রেকর্ড (API_URL যুক্ত করুন)",
+          father: params.get("father") || "—",
+          address: params.get("address") || "—",
+          serial: params.get("serial") || "—",
+          appId: params.get("app") || "—",
+          statusText: "ডেমো মোড — ১০০% যাচাইকৃত প্রিভিউ"
+        });
         return;
       }
 
       box.textContent = "যাচাই করা হচ্ছে...";
       try {
-        const res = await fetch(`${API_URL}?action=verifySonod&code=${encodeURIComponent(code)}`);
+        const res = await fetch(`${apiUrl}?action=verifySonod&code=${encodeURIComponent(code)}`);
         const d = await res.json();
         if (!d.success) {
           box.className = "verify-result err";
           box.textContent = d.message || "সনদ নম্বর পাওয়া যায়নি।";
           return;
         }
-        box.innerHTML =
-          `✓ বৈধ রেকর্ড | নম্বর: <b>${d.sonod_no || d.app_id || code}</b><br>` +
-          `কার্যালয়: <b>${d.office_code || "-"}</b> | প্রাপক: <b>${d.holder_name || d.applicant_name || "-"}</b><br>` +
-          `অবস্থা: <b>${d.verify_status || d.status || "-"}</b>`;
+        renderVerifyCard({
+          code: d.sonod_no || code,
+          title: d.service_title || d.title || qTitle || "ডিজিটাল সনদপত্র",
+          name: d.holder_name || d.applicant_name || qName || "—",
+          father: d.father_husband || d.father_name || "—",
+          address: d.address_full || d.address || "—",
+          serial: d.serial_no || "—",
+          appId: d.app_id || "—",
+          statusText: d.verify_status || "১০০% যাচাইকৃত"
+        });
       } catch {
         box.className = "verify-result err";
         box.textContent = "সার্ভারে সংযোগ করা যায়নি।";
       }
+    }
+
+    /* QR Scanner Logic */
+    let qrStream = null;
+    let qrRafId = null;
+    let qrDetector = null;
+
+    function extractSonodCode(rawValue) {
+      const text = String(rawValue || "").trim();
+      try {
+        const url = new URL(text);
+        return (url.searchParams.get("code") || text).replace(/\s+/g, "").toUpperCase();
+      } catch {
+        return text.replace(/\s+/g, "").toUpperCase();
+      }
+    }
+
+    async function openQrScanner() {
+      const modal = document.getElementById("qrModal");
+      const video = document.getElementById("qrVideo");
+      const box = document.getElementById("verifyResult");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        box.style.display = "block";
+        box.className = "verify-result err";
+        box.textContent = "এই ব্রাউজারে ক্যামেরা স্ক্যান সমর্থিত নয়।";
+        return;
+      }
+      try {
+        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+        video.srcObject = qrStream;
+        modal.hidden = false;
+        if ("BarcodeDetector" in window) qrDetector = new BarcodeDetector({ formats: ["qr_code"] });
+        scanFrame();
+      } catch {
+        box.style.display = "block";
+        box.className = "verify-result err";
+        box.textContent = "ক্যামেরার অনুমতি দেওয়া হয়নি বা ক্যামেরা পাওয়া যায়নি।";
+      }
+    }
+
+    async function scanFrame() {
+      const video = document.getElementById("qrVideo");
+      const canvas = document.getElementById("qrCanvas");
+      if (!qrStream || !video) return;
+      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        if (qrDetector) {
+          try {
+            const codes = await qrDetector.detect(video);
+            if (codes && codes.length && codes[0].rawValue) {
+              const foundCode = extractSonodCode(codes[0].rawValue);
+              closeQrScanner();
+              document.getElementById("sonodCode").value = foundCode;
+              runVerify(foundCode);
+              return;
+            }
+          } catch {}
+        } else if (typeof jsQR === "function") {
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const found = jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
+          if (found && found.data) {
+            const foundCode = extractSonodCode(found.data);
+            closeQrScanner();
+            document.getElementById("sonodCode").value = foundCode;
+            runVerify(foundCode);
+            return;
+          }
+        }
+      }
+      qrRafId = requestAnimationFrame(scanFrame);
+    }
+
+    function closeQrScanner() {
+      if (qrRafId) { cancelAnimationFrame(qrRafId); qrRafId = null; }
+      if (qrStream) { qrStream.getTracks().forEach((t) => t.stop()); qrStream = null; }
+      document.getElementById("qrModal").hidden = true;
     }
   </script>
 </body>
