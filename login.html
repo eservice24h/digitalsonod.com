@@ -13,102 +13,66 @@
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
       gap: 18px;
-      align-items: stretch;
+      align-items: start;
     }
 
-    /* Desktop Left Stack: Top Login Bar + Slim Slideshow matching Login Card height */
+    /* Left Column: Big Lock Card + Slim Slideshow (Same height on Desktop & Phone) */
     .left-stack {
       display: flex;
       flex-direction: column;
       gap: 14px;
-      height: 100%;
     }
 
-    .quick-login-bar {
-      background: #fff;
+    .lock-hero-card {
+      background:
+        radial-gradient(circle at 50% 0%, #dbeafe 0%, transparent 72%),
+        linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--green);
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      border-radius: 18px;
+      padding: 26px 20px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       gap: 10px;
     }
-    .quick-bar-head {
+    .lock-hero-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green-dark) 100%);
+      color: #fff;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
+      box-shadow: 0 16px 32px rgba(15, 76, 129, 0.24);
+      border: 4px solid #e6f0f8;
     }
-    .quick-bar-head strong {
-      font-size: 14px;
+    .lock-hero-card h2 {
+      font-size: 19px;
       font-weight: 800;
       color: var(--ink);
     }
-    .quick-bar-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--green-dark);
-      background: #e6f0f8;
-      border: 1px solid #bfdbfe;
-      padding: 2px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .quick-bar-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      align-items: center;
-    }
-    .quick-bar-row input {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
+    .lock-hero-card p {
       font-size: 12.5px;
-      color: var(--ink);
-      outline: none;
-    }
-    .quick-bar-row input:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px var(--ring);
-    }
-    .quick-bar-btn {
-      padding: 9px 13px;
-      border: none;
-      border-radius: 9px;
-      background: var(--footer-bg);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .quick-bar-links {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 11.5px;
       color: var(--muted);
-    }
-    .quick-bar-links a {
-      color: var(--green);
-      font-weight: 700;
+      max-width: 300px;
+      line-height: 1.55;
     }
 
-    /* Slim 5-Slide Auto Slideshow */
+    /* Slim 5-Slide Auto Slideshow — Identical slim height on Desktop & Phone */
     .slideshow-panel {
       position: relative;
       width: 100%;
-      flex: 1;
-      min-height: 150px;
-      border-radius: 16px;
+      height: 120px;
+      min-height: 120px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--footer-bg);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
     }
     .slide {
       position: absolute;
@@ -132,11 +96,11 @@
     .slide-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(11, 17, 32, 0.18) 25%, rgba(11, 17, 32, 0.88) 100%);
+      background: linear-gradient(90deg, rgba(11, 17, 32, 0.88) 0%, rgba(11, 17, 32, 0.45) 100%);
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 14px 16px;
+      justify-content: center;
+      padding: 12px 16px;
       color: #fff;
     }
     .slide-tag {
@@ -150,8 +114,8 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
       margin-bottom: 4px;
     }
-    .slide-overlay h2 {
-      font-size: 16px;
+    .slide-overlay h3 {
+      font-size: 15px;
       font-weight: 800;
       line-height: 1.25;
     }
@@ -159,18 +123,21 @@
       font-size: 11.5px;
       color: #dbeafe;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .slide-dots {
       position: absolute;
-      right: 14px;
-      bottom: 14px;
+      right: 12px;
+      bottom: 10px;
       display: flex;
-      gap: 6px;
+      gap: 5px;
       z-index: 4;
     }
     .slide-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       border: none;
       background: rgba(255, 255, 255, 0.45);
@@ -178,7 +145,7 @@
       padding: 0;
     }
     .slide-dot.active {
-      width: 20px;
+      width: 18px;
       background: #fff;
     }
 
@@ -329,11 +296,9 @@
     @media (max-width: 900px) {
       .login-shell { grid-template-columns: 1fr; }
       .login-card { order: 1; }
-      .left-stack { order: 2; height: auto; }
-      .quick-login-bar { display: none; }
+      .left-stack { order: 2; }
       .slideshow-panel {
         width: 100%;
-        flex: none;
         height: 120px;
         min-height: 120px;
       }
@@ -388,20 +353,17 @@
   <main class="page-main">
     <div class="login-shell">
       <div class="left-stack">
-        <div class="quick-login-bar" aria-label="দ্রুত লগইন বার">
-          <div class="quick-bar-head">
-            <strong>দ্রুত রোল নির্বাচন</strong>
-            <span class="quick-bar-badge">API Protected</span>
+        <section class="lock-hero-card" aria-label="নিরাপদ লগইন">
+          <div class="lock-hero-icon" aria-hidden="true">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+              <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
+              <circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none"></circle>
+            </svg>
           </div>
-          <div class="quick-bar-row">
-            <input type="text" id="quickOrgInput" inputmode="numeric" maxlength="5" placeholder="৫ ডিজিট Org Code (যেমন: 12345)" />
-            <button type="button" class="quick-bar-btn" onclick="applyQuickOrg()">বসাবেন</button>
-          </div>
-          <div class="quick-bar-links">
-            <a href="#" onclick="event.preventDefault();setLoginRole('ORG');">Organization মোড</a>
-            <a href="#" onclick="event.preventDefault();setLoginRole('SUPER_ADMIN');">Super Admin মোড</a>
-          </div>
-        </div>
+          <h2>নিরাপদ প্রশাসনিক প্রবেশ</h2>
+          <p>অনুমোদিত অ্যাকাউন্ট ও সার্ভার যাচাইয়ের মাধ্যমে ড্যাশবোর্ডে প্রবেশ করুন।</p>
+        </section>
 
         <aside class="slideshow-panel" aria-label="ডিজিটাল সনদ স্লাইডশো">
           <div id="slidesContainer"></div>
@@ -535,7 +497,7 @@
           <img src="${s.src}" alt="${s.title}" onerror="this.style.background='linear-gradient(135deg,#0a355c,#1d6fa5)'" />
           <div class="slide-overlay">
             <span class="slide-tag">${s.tag}</span>
-            <h2>${s.title}</h2>
+            <h3>${s.title}</h3>
             <p>${s.desc}</p>
           </div>
         </div>
@@ -552,13 +514,6 @@
       currentSlide = idx;
       document.querySelectorAll(".slide").forEach((el, i) => el.classList.toggle("active", i === idx));
       document.querySelectorAll(".slide-dot").forEach((el, i) => el.classList.toggle("active", i === idx));
-    }
-
-    function applyQuickOrg() {
-      setLoginRole("ORG");
-      const val = document.getElementById("quickOrgInput").value.trim().slice(0, 5);
-      document.getElementById("orgCode").value = val;
-      document.getElementById("identifier").focus();
     }
 
     function getApiUrl() {
