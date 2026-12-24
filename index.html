@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="common-layout.css" />
   <link rel="stylesheet" href="portal-sections.css" />
   <style>
+    /* Uniform Header & Desktop 3-Link + Drawer Rule */
     .navbar {
       height: 58px;
       padding: 8px 18px;
@@ -137,15 +138,16 @@
       text-align: center;
     }
 
+    /* Slim Slideshow */
     .thin-slideshow {
       position: relative;
       width: 100%;
-      height: 118px;
+      height: 116px;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--footer-bg);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
     .thin-slide {
@@ -207,9 +209,18 @@
       background: #ffffff;
     }
 
+    /* Hero Pill Light Border Override */
+    .ds-hero-pill {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 1px solid rgba(15, 76, 129, 0.22);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Search Dock */
     .search-3d {
       width: 100%;
-      max-width: 720px;
+      max-width: 700px;
       margin: 16px auto 0;
       background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
       border: 1px solid #bfdbfe;
@@ -232,6 +243,9 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .tab-btn.active {
       background: var(--green);
@@ -273,51 +287,39 @@
       font-weight: 600;
       min-height: 18px;
     }
+
+    /* Round Citizen Application CTA below Search */
     .below-search-cta {
-      margin-top: 12px;
+      margin-top: 14px;
       display: flex;
       justify-content: center;
     }
-
-    .popular-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .popular-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 16px;
-      display: flex;
+    .cta-round-btn {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-    }
-    .popular-card h3 {
-      font-size: 15px;
+      justify-content: center;
+      gap: 8px;
+      min-width: 240px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      color: #ffffff;
+      font-size: 14px;
       font-weight: 800;
-      color: var(--ink);
+      box-shadow: 0 4px 0 var(--green-dark), 0 10px 20px var(--ring);
+      transition: transform 0.14s ease;
     }
-    .popular-card p {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .popular-link {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--green);
-      white-space: nowrap;
+    .cta-round-btn:hover {
+      transform: translateY(-1px);
     }
 
+    /* Minimal Footer for Home */
     .footer-minimal {
       width: 100%;
       background: var(--footer-bg);
       color: #e2e8f0;
       border-top: 3px solid var(--green);
-      padding: 16px 18px;
+      padding: 15px 18px;
       margin-top: auto;
       text-align: center;
       font-size: 13px;
@@ -327,7 +329,6 @@
       .nav-menu-3 { display: none; }
       .site-drawer-card { max-width: 100%; border-radius: 0; }
       .thin-slideshow { height: 96px; }
-      .popular-grid { grid-template-columns: 1fr; }
       .search-bar {
         flex-direction: column;
         align-items: stretch;
@@ -342,6 +343,7 @@
         border-radius: 10px;
       }
       .search-go { width: 100%; }
+      .cta-round-btn { width: 100%; max-width: 320px; }
     }
   </style>
 </head>
@@ -409,15 +411,27 @@
     <section class="ds-hero">
       <div class="ds-hero-pill">
         <span class="dot"></span>
-        <span>ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশনের সকল ডিজিটাল সেবা — নাগরিকদের জন্য সহজ ও দ্রুত</span>
+        <span>ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশনের ডিজিটাল সেবা</span>
       </div>
       <h1>ডিজিটাল সনদ</h1>
       <p>স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</p>
 
       <div class="search-3d">
         <div class="search-tabs">
-          <button type="button" class="tab-btn active" id="tabTrack" onclick="setSearchMode('track')">আবেদন ট্র্যাকিং</button>
-          <button type="button" class="tab-btn" id="tabVerify" onclick="setSearchMode('verify')">সনদ সত্যতা যাচাই</button>
+          <button type="button" class="tab-btn active" id="tabTrack" onclick="setSearchMode('track')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            আবেদন ট্র্যাকিং
+          </button>
+          <button type="button" class="tab-btn" id="tabVerify" onclick="setSearchMode('verify')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            সনদ সত্যতা যাচাই
+          </button>
         </div>
         <form class="search-bar" onsubmit="runSearch(event)">
           <input id="searchInput" type="text" required placeholder="আবেদন ট্র্যাকিং আইডি লিখুন (যেমন: DS-2026-000001)" />
@@ -427,91 +441,7 @@
       </div>
 
       <div class="below-search-cta">
-        <a href="apply.html" class="ds-btn-primary">নাগরিক আবেদন শুরু করুন</a>
-      </div>
-    </section>
-
-    <section aria-label="জনপ্রিয় মূল সেবা">
-      <div class="ds-section-head">
-        <span class="ds-eyebrow">জনপ্রিয় সেবা</span>
-        <h2>মূল সনদসমূহ</h2>
-        <p>সবচেয়ে প্রয়োজনীয় সনদগুলোতে সরাসরি আবেদন করুন।</p>
-      </div>
-      <div class="popular-grid">
-        <article class="popular-card">
-          <div>
-            <h3>নাগরিকত্ব সনদপত্র</h3>
-            <p>স্থায়ী নাগরিকত্বের ডিজিটাল প্রত্যয়ন</p>
-          </div>
-          <a class="popular-link" href="apply.html?service=CIT">আবেদন →</a>
-        </article>
-        <article class="popular-card">
-          <div>
-            <h3>ওয়ারিশ সনদপত্র</h3>
-            <p>আইনগত উত্তরাধিকার ও ওয়ারিশ তালিকা</p>
-          </div>
-          <a class="popular-link" href="apply.html?service=WAR">আবেদন →</a>
-        </article>
-        <article class="popular-card">
-          <div>
-            <h3>চারিত্রিক সনদপত্র</h3>
-            <p>ব্যক্তিগত ও দাপ্তরিক প্রয়োজনে সনদ</p>
-          </div>
-          <a class="popular-link" href="apply.html?service=CHR">আবেদন →</a>
-        </article>
-        <article class="popular-card">
-          <div>
-            <h3>ট্রেড লাইসেন্স</h3>
-            <p>ব্যবসা প্রতিষ্ঠান নিবন্ধন ও নবায়ন</p>
-          </div>
-          <a class="popular-link" href="apply.html?service=TRD">আবেদন →</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="how">
-      <div class="ds-section-head">
-        <span class="ds-eyebrow">WHY US</span>
-        <h2>ডিজিটাল সনদ পোর্টালের সুবিধা</h2>
-        <p>আধুনিক প্রযুক্তি ও সরকারি নির্দেশনা অনুযায়ী নিরাপদ সেবা।</p>
-      </div>
-      <div class="ds-card-grid">
-        <article class="ds-feature-card">
-          <div class="ds-ico-box">⏱</div>
-          <h3>সময় সাশ্রয়</h3>
-          <p class="bn">ঘরে বসেই আবেদন — অফিসে যাওয়ার প্রয়োজন নেই।</p>
-        </article>
-        <article class="ds-feature-card">
-          <div class="ds-ico-box">🛡</div>
-          <h3>QR কোডসহ যাচাইকৃত</h3>
-          <p class="bn">স্ক্যান করলেই নাম, সনদ নম্বর ও যাচাইকৃত অবস্থা দেখা যাবে।</p>
-        </article>
-      </div>
-
-      <div class="ds-section-head">
-        <h2>মাত্র ৪টি ধাপে সনদ গ্রহণ</h2>
-      </div>
-      <div class="ds-card-grid">
-        <article class="ds-feature-card">
-          <div class="ds-ico-box">১</div>
-          <h3>সেবা নির্বাচন</h3>
-          <p class="bn">প্রয়োজনীয় সনদটি বেছে নিন।</p>
-        </article>
-        <article class="ds-feature-card">
-          <div class="ds-ico-box">২</div>
-          <h3>তথ্য পূরণ</h3>
-          <p class="bn">সঠিক তথ্য দিয়ে আবেদন ফর্ম জমা দিন।</p>
-        </article>
-        <article class="ds-feature-card">
-          <div class="ds-ico-box">৩</div>
-          <h3>যাচাই ও অনুমোদন</h3>
-          <p class="bn">সংশ্লিষ্ট কার্যালয় আবেদন যাচাই করে অনুমোদন দেবে।</p>
-        </article>
-        <article class="ds-feature-card">
-          <div class="ds-ico-box">৪</div>
-          <h3>সনদ ডাউনলোড</h3>
-          <p class="bn">QR কোডসহ A4 প্রিন্ট ও PDF সনদ সংগ্রহ করুন।</p>
-        </article>
+        <a href="apply.html" class="cta-round-btn">নাগরিক আবেদন শুরু করুন →</a>
       </div>
     </section>
   </main>
@@ -582,6 +512,7 @@
       document.getElementById("searchInput").placeholder = mode === "track"
         ? "আবেদন ট্র্যাকিং আইডি লিখুন (যেমন: DS-2026-000001)"
         : "সনদ নম্বর লিখুন (যেমন: CIT-2026-000001)";
+      document.getElementById("searchStatus").textContent = "";
     }
 
     function runSearch(e) {
