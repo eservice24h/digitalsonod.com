@@ -3,162 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আমাদের সেবাসমূহ — ডিজিটাল সনদ</title>
+  <title>সকল ডিজিটাল সনদ ও সেবা — ডিজিটাল সনদ</title>
   <link rel="stylesheet" href="common-layout.css" />
+  <link rel="stylesheet" href="portal-sections.css" />
   <style>
     .svc-wrap {
       width: 100%;
       max-width: 980px;
       margin: 0 auto;
     }
+
     .svc-hero {
       text-align: center;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, #dcfce7 0%, transparent 72%),
-        linear-gradient(180deg, #f0fdf9 0%, #ffffff 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
     }
-    .svc-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #dcfce7;
-      color: var(--green-dark);
-      border: 1px solid #86efac;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 7px;
+    .svc-hero h1 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--ink);
     }
-    .svc-hero h1 { font-size: clamp(21px, 3vw, 28px); font-weight: 800; color: var(--ink); margin-bottom: 5px; }
-    .svc-hero p { font-size: 13px; color: var(--muted); }
 
     .filter-card {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px;
-      margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
     }
+
     .cat-pills {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 11px;
+      flex-wrap: wrap;
     }
     .cat-pill {
       border: 1px solid var(--border);
       background: #f8fafc;
-      color: #1e293b;
-      padding: 6px 12px;
+      color: var(--ink);
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-    .cat-pill .cnt {
-      background: #e2e8f0;
-      color: #0f172a;
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-size: 10.5px;
     }
     .cat-pill.active {
       background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-      box-shadow: 0 3px 0 var(--green-dark);
-    }
-    .cat-pill.active .cnt {
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
-    }
-
-    .search-box-svg {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .search-box-svg .svg-search-ico {
-      position: absolute;
-      left: 12px;
-      color: #64748b;
-      pointer-events: none;
-      display: flex;
-    }
-    .svc-search {
-      width: 100%;
-      padding: 10px 12px 10px 38px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 13.5px;
-      outline: none;
-      color: var(--ink);
-    }
-    .svc-search:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(0, 122, 90, 0.14);
-    }
-    .svc-count {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 10px 2px 2px;
-      font-weight: 600;
+      color: #ffffff;
+      border-color: var(--green-dark);
     }
 
     .svc-list {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
     }
+
     .svc-row {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.15s ease;
+      gap: 14px;
     }
-    .svc-row:last-child { border-bottom: none; }
-    .svc-row:hover { background: #f4fbf8; }
-    .svc-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .svc-ico {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: #ecfdf5; border: 1px solid #a7f3d0; color: var(--green);
-      display: flex; align-items: center; justify-content: center;
+    .svc-row:last-child {
+      border-bottom: none;
+    }
+
+    .svc-code {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: #e6f0f8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-bottom: 5px;
+    }
+    .svc-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .svc-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .svc-apply-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
       flex-shrink: 0;
     }
-    .svc-title { font-size: 14px; font-weight: 700; color: var(--ink); }
-    .svc-sub { font-size: 11.5px; color: var(--muted); }
-    .svc-right { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
-    .svc-btn {
-      background: var(--green); color: #fff; padding: 6.5px 12px;
-      border-radius: 8px; font-size: 12px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 4px;
-      box-shadow: 0 2px 0 var(--green-dark);
-      white-space: nowrap;
+
+    .svc-empty {
+      justify-content: center;
+      text-align: center;
+      padding: 28px 18px;
+    }
+
+    @media (min-width: 1024px) {
+      .svc-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .svc-row {
+        border-bottom: 1px solid var(--border);
+      }
+      .svc-row:nth-child(odd) {
+        border-right: 1px solid var(--border);
+      }
+      .svc-row:nth-last-child(1):nth-child(odd),
+      .svc-row:nth-last-child(2):nth-child(odd):has(+ .svc-row:last-child) {
+        border-bottom: none;
+      }
+      .svc-empty {
+        grid-column: 1 / -1;
+        border-right: none !important;
+        border-bottom: none !important;
+      }
     }
 
     .brand-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
     .brand-fallback {
       display: none; align-items: center; gap: 6px; padding: 5px 10px;
-      border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0;
+      border-radius: 8px; background: #e6f0f8; border: 1px solid #bfdbfe;
       color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap;
     }
-
     .mobile-menu-btn {
       display: none; width: 40px; height: 38px;
       align-items: center; justify-content: center;
@@ -181,34 +165,19 @@
     .mobile-drawer-card a.drawer-admin {
       background: var(--green); color: #fff; border-color: var(--green-dark); text-align: center;
     }
-
-    @media (min-width: 1024px) {
-      html, body { height: auto; overflow-y: auto; }
-      .svc-list { display: grid; grid-template-columns: repeat(2, 1fr); }
-      .svc-row { border-right: 1px solid var(--border); }
-    }
     @media (max-width: 767px) {
       .brand-sub, .nav-menu, .admin-login-btn { display: none; }
       .mobile-menu-btn { display: inline-flex; }
-      .svc-list { display: flex; flex-direction: column; }
+      .svc-row { flex-direction: column; align-items: stretch; }
+      .svc-apply-btn { width: 100%; }
     }
   </style>
 </head>
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img
-        id="brandLogo"
-        src="assets/logo.png"
-        alt="ডিজিটাল সনদ"
-        onerror="handleLogoError(this)"
-      />
-      <span id="brandFallback" class="brand-fallback">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-          <path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"></path>
-        </svg>
-        ডিজিটাল সনদ
-      </span>
+      <img id="brandLogo" src="assets/logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
+      <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
       <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
       <span class="brand-sub">স্থানীয় সরকার ডিজিটাল সেবা</span>
     </a>
@@ -221,13 +190,7 @@
       <a href="contact.html">যোগাযোগ</a>
     </nav>
 
-    <a href="login.html" class="admin-login-btn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-2px;margin-right:4px;">
-        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-      </svg>
-      প্রশাসনিক লগইন
-    </a>
+    <a href="login.html" class="admin-login-btn">প্রশাসনিক লগইন</a>
 
     <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="মেনু খুলুন" aria-expanded="false" onclick="toggleMobileDrawer()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -250,32 +213,14 @@
     </div>
   </div>
 
-  <main class="page-main" style="justify-content:flex-start;">
+  <main class="page-main">
     <div class="svc-wrap">
-      <section class="svc-hero">
-        <div class="svc-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-          </svg>
-          ডিজিটাল সনদ ক্যাটালগ
-        </div>
-        <h1>আমাদের সেবাসমূহ</h1>
-        <p>বিষয়শ্রেণী বা সার্চ দিয়ে সনদ খুঁজুন — অনলাইনে আবেদন, ট্র্যাকিং ও যাচাই।</p>
-      </section>
+      <div class="svc-hero">
+        <h1>সকল ডিজিটাল সনদ ও সেবা</h1>
+      </div>
 
-      <section class="filter-card">
+      <section class="filter-card" id="trade">
         <div class="cat-pills" id="catPills"></div>
-        <div class="search-box-svg">
-          <span class="svg-search-ico">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </span>
-          <input id="svcSearch" class="svc-search" type="search" placeholder="সনদ খুঁজুন (বাংলা বা ইংরেজি)..." oninput="renderList()" />
-        </div>
-        <div class="svc-count" id="svcCount"></div>
       </section>
 
       <section class="svc-list" id="svcList"></section>
@@ -284,45 +229,76 @@
 
   <footer class="footer-black">
     <div class="footer-inner">
-      <span>© ২০২৬ ডিজিটাল সনদ — স্থানীয় সরকার প্রতিষ্ঠানের ডিজিটাল সেবা</span>
+      <span>© ২০২৫ ডিজিটাল সনদ স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
       <div class="footer-links">
         <a href="index.html">হোম</a>
+        <a href="apply.html">আবেদন</a>
         <a href="track.html">আবেদন ট্র্যাকিং</a>
         <a href="verify.html">সনদ যাচাই</a>
-        <a href="contact.html">যোগাযোগ</a>
       </div>
     </div>
   </footer>
 
+  <script src="config.js"></script>
   <script>
-    const SERVICES = [
-      { code: "CIT", bn: "নাগরিকত্ব সনদ", en: "Citizenship Certificate", cat: "নাগরিক" },
-      { code: "CHR", bn: "চারিত্রিক সনদ", en: "Character Certificate", cat: "নাগরিক" },
-      { code: "PRM", bn: "স্থায়ী বাসিন্দা সনদ", en: "Permanent Residency", cat: "নাগরিক" },
-      { code: "TMP", bn: "অস্থায়ী বাসিন্দা সনদ", en: "Temporary Residency Certificate", cat: "নাগরিক" },
-      { code: "STU", bn: "শিক্ষার্থী প্রত্যয়ন", en: "Student Certificate", cat: "নাগরিক" },
-      { code: "DOB", bn: "জন্ম তারিখ প্রত্যয়ন", en: "Date of Birth Certificate", cat: "নাগরিক" },
-      { code: "UNM", bn: "অবিবাহিত সনদ", en: "Unmarried Certificate", cat: "নাগরিক" },
-      { code: "MRD", bn: "বিবাহিত প্রত্যয়ন", en: "Married Certificate", cat: "নাগরিক" },
-      { code: "FAM", bn: "পারিবারিক সনদ", en: "Family Certificate", cat: "পারিবারিক" },
-      { code: "WAR", bn: "ওয়ারিশ সনদ", en: "Inheritance Certificate", cat: "পারিবারিক" },
-      { code: "SUC", bn: "উত্তরাধিকার সনদ", en: "Successor Certificate", cat: "পারিবারিক" },
-      { code: "WDW", bn: "বিধবা প্রত্যয়ন", en: "Widow Certificate", cat: "পারিবারিক" },
-      { code: "DTH", bn: "মৃত্যু সনদ", en: "Death Certificate", cat: "পারিবারিক" },
-      { code: "TRD", bn: "ট্রেড লাইসেন্স", en: "Trade License", cat: "ব্যবসা" },
-      { code: "PRM_L", bn: "প্রিমিসেস লাইসেন্স", en: "Premises License", cat: "ব্যবসা" },
-      { code: "HLD", bn: "হোল্ডিং ট্যাক্স প্রত্যয়ন", en: "Holding Tax Certificate", cat: "ব্যবসা" },
-      { code: "BEX", bn: "ব্যবসায়িক অভিজ্ঞতা", en: "Business Experience Certificate", cat: "ব্যবসা" },
-      { code: "VTR", bn: "ভোটার তথ্য যাচাই-বাছাই প্রত্যয়ন", en: "Voter Info Verification", cat: "ভোটার" },
-      { code: "VTL", bn: "ভোটার তালিকা অন্তর্ভুক্তির প্রত্যয়ন", en: "Voter List Inclusion", cat: "ভোটার" },
-      { code: "INC", bn: "বার্ষিক আয়ের সনদ", en: "Annual Income Certificate", cat: "আয়" },
-      { code: "MIN", bn: "মাসিক আয়ের সনদ", en: "Monthly Income Certificate", cat: "আয়" },
-      { code: "INS", bn: "আর্থিক অসচ্ছলতার সনদ", en: "Financial Insolvency", cat: "আয়" },
-      { code: "OTH", bn: "বিবিধ সনদ", en: "Miscellaneous Certificate", cat: "অন্যান্য" }
+    const CATS = ["সব", "নাগরিক", "পারিবারিক", "ব্যবসা", "ভোটার", "আয়", "অন্যান্য"];
+
+    const DEFAULT_SERVICES = [
+      { code: "CIT", cat: "নাগরিক", bn: "নাগরিকত্ব সনদপত্র", en: "Citizenship Certificate", enabled: true },
+      { code: "NAT", cat: "নাগরিক", bn: "জাতীয়তা সনদপত্র", en: "Nationality Certificate", enabled: true },
+      { code: "PRM", cat: "নাগরিক", bn: "স্থায়ী বাসিন্দা সনদপত্র", en: "Permanent Resident Certificate", enabled: true },
+      { code: "TMP", cat: "নাগরিক", bn: "অস্থায়ী বাসিন্দা সনদপত্র", en: "Temporary Resident Certificate", enabled: true },
+      { code: "NON_CIT", cat: "নাগরিক", bn: "ভিন্ন দেশের নাগরিক নয় মর্মে প্রত্যয়ন পত্র", en: "Non-Foreign Citizen Certificate", enabled: true },
+      { code: "NON_R", cat: "নাগরিক", bn: "রোহিঙ্গা নয় মর্মে প্রত্যয়ন পত্র", en: "Non-Rohingya Certificate", enabled: true },
+      { code: "CHR", cat: "নাগরিক", bn: "চারিত্রিক সনদপত্র", en: "Character Certificate", enabled: true },
+      { code: "NOC", cat: "নাগরিক", bn: "অনাপত্তি পত্র", en: "No Objection Certificate", enabled: true },
+      { code: "PAS", cat: "নাগরিক", bn: "পাসপোর্ট সংক্রান্ত প্রত্যয়ন পত্র", en: "Passport Certificate", enabled: true },
+      { code: "PAS_PRM", cat: "নাগরিক", bn: "পাসপোর্ট উত্তোলনের অনুমতি (ফরম)", en: "Passport Collection Permission", enabled: true },
+      { code: "PAS_CRD", cat: "নাগরিক", bn: "পাসপোর্ট সংশোধন অঙ্গীকারনামা (ফরম)", en: "Passport Correction Undertaking", enabled: true },
+      { code: "DOB", cat: "নাগরিক", bn: "জন্ম তারিখ প্রত্যয়নপত্র", en: "Date of Birth Certificate", enabled: true },
+      { code: "BRS", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংক্রান্ত প্রত্যয়নপত্র", en: "Birth Registration Certificate", enabled: true },
+      { code: "BRC", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংশোধন প্রত্যয়নপত্র", en: "Birth Registration Correction", enabled: true },
+      { code: "NID", cat: "ভোটার", bn: "জাতীয় পরিচয়পত্র সংশোধন প্রত্যয়নপত্র", en: "NID Correction Certificate", enabled: true },
+      { code: "SIG", cat: "অন্যান্য", bn: "স্বাক্ষর পরিবর্তন করার প্রত্যয়ন", en: "Signature Change Certificate", enabled: true },
+      { code: "VRC", cat: "ভোটার", bn: "ভোটার হালনাগাদ যাচাই-বাছাই রিপোর্ট", en: "Voter Update Verification Report", enabled: true },
+      { code: "VTR", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর প্রত্যয়ন", en: "Voter Area Transfer Certificate", enabled: true },
+      { code: "V13", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর ১৩ ফরম", en: "Voter Transfer Form-13", enabled: true },
+      { code: "VND", cat: "ভোটার", bn: "ভোটার নিবন্ধন সংক্রান্ত অঙ্গীকারনামা", en: "Voter Registration Undertaking", enabled: true },
+      { code: "VLT", cat: "ভোটার", bn: "বিলম্বে ভোটার সংক্রান্ত প্রত্যয়ন", en: "Delayed Voter Certificate", enabled: true },
+      { code: "LOC", cat: "অন্যান্য", bn: "অবস্থান সনদ", en: "Location Certificate", enabled: true },
+      { code: "SAM", cat: "অন্যান্য", bn: "একই নামের প্রত্যয়ন", en: "Same Person Name Certificate", enabled: true },
+      { code: "SAT", cat: "অন্যান্য", bn: "সন্তুষ্টি সনদ", en: "Satisfaction Certificate", enabled: true },
+      { code: "CST", cat: "অন্যান্য", bn: "কাস্টম প্রত্যয়ন/সনদ", en: "Custom Certificate", enabled: true },
+      { code: "WAR", cat: "পারিবারিক", bn: "ওয়ারিশ সনদ", en: "Heirship Certificate", enabled: true },
+      { code: "SWR", cat: "পারিবারিক", bn: "ওয়ারিশ ও সাব-ওয়ারিশ সনদ", en: "Heir & Sub-Heir Certificate", enabled: true },
+      { code: "SUC", cat: "পারিবারিক", bn: "উত্তরাধিকারী সনদ", en: "Succession Certificate", enabled: true },
+      { code: "FAM", cat: "পারিবারিক", bn: "পারিবারিক সনদ", en: "Family Certificate", enabled: true },
+      { code: "FCE", cat: "পারিবারিক", bn: "ফ্যামিলি সার্টিফিকেট (ইংরেজি)", en: "Family Certificate (English)", enabled: true },
+      { code: "UNM", cat: "পারিবারিক", bn: "অবিবাহিত সনদ", en: "Unmarried Certificate", enabled: true },
+      { code: "MRD", cat: "পারিবারিক", bn: "বিবাহিত সনদ পত্র", en: "Married Certificate", enabled: true },
+      { code: "RMD", cat: "পারিবারিক", bn: "পুনঃ বিবাহ না হওয়া সনদ", en: "Not Remarried Certificate", enabled: true },
+      { code: "WID", cat: "পারিবারিক", bn: "বিধবা প্রত্যয়ন", en: "Widow Certificate", enabled: true },
+      { code: "ABD", cat: "পারিবারিক", bn: "স্বামী পরিত্যক্তা প্রত্যয়ন পত্র", en: "Abandoned Spouse Certificate", enabled: true },
+      { code: "NDR", cat: "পারিবারিক", bn: "যৌতুক বিহীন প্রত্যয়ন", en: "Dowry-Free Certificate", enabled: true },
+      { code: "DTH", cat: "পারিবারিক", bn: "মৃত্যু সনদ", en: "Death Certificate", enabled: true },
+      { code: "UDT", cat: "পারিবারিক", bn: "অবিবাহিত অবস্থায় মৃত্যু সনদ", en: "Unmarried Death Certificate", enabled: true },
+      { code: "ALV", cat: "পারিবারিক", bn: "জীবিত থাকার প্রত্যয়ন", en: "Alive Certificate", enabled: true },
+      { code: "MSN", cat: "পারিবারিক", bn: "নিরুদ্দেশ সংক্রান্ত প্রত্যয়নপত্র", en: "Missing Person Certificate", enabled: true },
+      { code: "CHL", cat: "পারিবারিক", bn: "নিঃসন্তান প্রত্যয়ন", en: "Childless Certificate", enabled: true },
+      { code: "ORP", cat: "পারিবারিক", bn: "এতিম প্রত্যয়ন", en: "Orphan Certificate", enabled: true },
+      { code: "TRD", cat: "ব্যবসা", bn: "ট্রেড লাইসেন্স", en: "Trade License", enabled: true },
+      { code: "PRL", cat: "ব্যবসা", bn: "প্রিমিসেস লাইসেন্স", en: "Premises License", enabled: true },
+      { code: "INC", cat: "আয়", bn: "আয়ের সনদ / আর্থিক সচ্ছলতা সনদ", en: "Income / Solvency Certificate", enabled: true }
     ];
 
-    const CATS = ["সব সেবা", "নাগরিক", "পারিবারিক", "ব্যবসা", "ভোটার", "আয়", "অন্যান্য"];
-    let activeCat = "সব সেবা";
+    let SERVICES = DEFAULT_SERVICES.slice();
+    let activeCat = window.location.hash === "#trade" ? "ব্যবসা" : "সব";
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
 
     function handleLogoError(img) {
       if (!img.dataset.retried) {
@@ -342,66 +318,75 @@
       btn.setAttribute("aria-expanded", String(isOpen));
     }
 
-    function catSvg(cat) {
-      if (cat === "ব্যবসা") {
-        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>`;
-      }
-      if (cat === "পারিবারিক") {
-        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`;
-      }
-      if (cat === "ভোটার") {
-        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>`;
-      }
-      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>`;
-    }
-
     function renderPills() {
-      const el = document.getElementById("catPills");
-      el.innerHTML = CATS.map(c => {
-        const count = c === "সব সেবা" ? SERVICES.length : SERVICES.filter(s => s.cat === c).length;
-        return `<button type="button" class="cat-pill ${activeCat === c ? "active" : ""}" onclick="setCat('${c}')">${c} <span class="cnt">${count}</span></button>`;
-      }).join("");
-    }
-
-    function setCat(c) {
-      activeCat = c;
-      renderPills();
-      renderList();
+      const pillsEl = document.getElementById("catPills");
+      pillsEl.innerHTML = CATS.map((cat) => `
+        <button type="button" class="cat-pill ${cat === activeCat ? "active" : ""}" data-cat="${escapeHtml(cat)}">
+          ${escapeHtml(cat)}
+        </button>
+      `).join("");
     }
 
     function renderList() {
-      const q = (document.getElementById("svcSearch").value || "").trim().toLowerCase();
-      const filtered = SERVICES.filter(s => {
-        const matchCat = activeCat === "সব সেবা" || s.cat === activeCat;
-        const matchQ = !q || s.bn.toLowerCase().includes(q) || s.en.toLowerCase().includes(q) || s.code.toLowerCase().includes(q);
-        return matchCat && matchQ;
+      const listEl = document.getElementById("svcList");
+      const filtered = SERVICES.filter((s) => {
+        const isEnabled = s.enabled !== false && String(s.status || "ACTIVE").toUpperCase() !== "OFF";
+        const catMatch = activeCat === "সব" || s.cat === activeCat;
+        return isEnabled && catMatch;
       });
 
-      document.getElementById("svcCount").textContent = `দেখানো হচ্ছে ${filtered.length} টি সেবা`;
-      document.getElementById("svcList").innerHTML = filtered.map(s => `
-        <div class="svc-row">
-          <div class="svc-left">
-            <div class="svc-ico">${catSvg(s.cat)}</div>
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="svc-row svc-empty">
             <div>
-              <div class="svc-title">${s.bn}</div>
-              <div class="svc-sub">${s.en}</div>
+              <div class="svc-title">কোনো সেবা পাওয়া যায়নি।</div>
             </div>
           </div>
-          <div class="svc-right">
-            <a class="svc-btn" href="apply.html?service=${encodeURIComponent(s.code)}">
-              আবেদন
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((s) => `
+        <article class="svc-row">
+          <div>
+            <span class="svc-code">${escapeHtml(s.code)} • ${escapeHtml(s.cat)}</span>
+            <div class="svc-title">${escapeHtml(s.bn)}</div>
+            <div class="svc-sub">${escapeHtml(s.en || "")}</div>
           </div>
-        </div>
-      `).join("") || `<div class="svc-row"><div class="svc-title">কোনো সেবা পাওয়া যায়নি।</div></div>`;
+          <a class="svc-apply-btn" href="apply.html?service=${encodeURIComponent(s.code)}">আবেদন করুন →</a>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("catPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      activeCat = btn.dataset.cat || "সব";
+      renderPills();
+      renderList();
+    });
+
+    async function loadServicesFromSheetApi() {
+      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL)
+        ? DS_CONFIG.API_URL
+        : (typeof API_URL !== "undefined" ? API_URL : "");
+      if (!apiUrl) return;
+
+      try {
+        const res = await fetch(`${apiUrl}?action=getServices`);
+        const data = await res.json();
+        if (data && data.success && Array.isArray(data.services) && data.services.length) {
+          SERVICES = data.services;
+          renderList();
+        }
+      } catch {
+        // অফলাইন বা ডেমো অবস্থায় DEFAULT_SERVICES বহাল থাকবে
+      }
     }
 
     renderPills();
     renderList();
+    loadServicesFromSheetApi();
   </script>
 </body>
 </html>
