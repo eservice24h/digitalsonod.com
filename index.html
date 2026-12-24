@@ -8,373 +8,105 @@
   <link rel="stylesheet" href="portal-sections.css" />
   <style>
     /* Uniform Header & Desktop 3-Link + Drawer Rule */
-    .navbar {
-      height: 58px;
-      padding: 8px 18px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-    .brand img {
-      height: 34px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink);
-      white-space: nowrap;
-    }
+    .navbar { height: 58px; padding: 8px 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand img { height: 34px; width: auto; object-fit: contain; display: block; }
+    .brand-title { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
     .brand-fallback {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      border: 1px solid #bfdbfe;
-      color: var(--green-dark);
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
+      display: none; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 8px; background: var(--accent-soft); border: 1px solid #bfdbfe;
+      color: var(--green-dark); font-size: 13px; font-weight: 800; white-space: nowrap;
     }
 
-    .nav-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .nav-menu-3 {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #1e293b;
-    }
-    .nav-menu-3 a:hover,
-    .nav-menu-3 a.active {
-      color: var(--green);
-    }
+    .nav-actions { display: inline-flex; align-items: center; gap: 14px; }
+    .nav-menu-3 { display: inline-flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 700; color: #1e293b; }
+    .nav-menu-3 a:hover, .nav-menu-3 a.active { color: var(--green); }
 
     .menu-trigger-btn {
-      width: 40px;
-      height: 38px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      color: var(--ink);
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 40px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 9px; color: var(--ink); cursor: pointer; flex-shrink: 0;
     }
-    .menu-trigger-btn:hover {
-      border-color: var(--green);
-      color: var(--green);
-    }
+    .menu-trigger-btn:hover { border-color: var(--green); color: var(--green); }
 
-    .site-drawer {
-      display: none;
-      position: fixed;
-      inset: 58px 0 0 0;
-      background: rgba(15, 23, 42, 0.48);
-      z-index: 120;
-    }
-    .site-drawer.open {
-      display: block;
-    }
+    .site-drawer { display: none; position: fixed; inset: 58px 0 0 0; background: rgba(15, 23, 42, 0.48); z-index: 120; }
+    .site-drawer.open { display: block; }
     .site-drawer-card {
-      max-width: 420px;
-      margin-left: auto;
-      background: #ffffff;
-      border-bottom-left-radius: 14px;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      max-width: 420px; margin-left: auto; background: #ffffff; border-bottom-left-radius: 14px;
+      border-bottom: 1px solid var(--border); padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 7px;
       box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
     }
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      padding: 0 2px 4px;
-    }
-    .drawer-close {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--ink);
-      border-radius: 7px;
-      padding: 3px 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .site-drawer-card a {
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-    }
-    .site-drawer-card a.drawer-admin {
-      margin-top: 4px;
-      background: var(--green);
-      color: #ffffff;
-      border-color: var(--green-dark);
-      text-align: center;
-    }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--muted); padding: 0 2px 4px; }
+    .drawer-close { border: 1px solid #cbd5e1; background: #f8fafc; color: var(--ink); border-radius: 7px; padding: 3px 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .site-drawer-card a { padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: var(--ink); background: #f8fafc; border: 1px solid #e2e8f0; }
+    .site-drawer-card a.drawer-admin { margin-top: 4px; background: var(--green); color: #ffffff; border-color: var(--green-dark); text-align: center; }
 
-    /* Full-width Thick Slideshow */
-    .home-slideshow-wrap {
-      width: 100%;
-      padding: 12px 18px 0;
-    }
+    /* Full-width SVG Slideshow */
+    .home-slideshow-wrap { width: 100%; padding: 12px 18px 0; }
     .thin-slideshow {
-      position: relative;
-      width: 100%;
-      height: 205px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--footer-bg);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+      position: relative; width: 100%; height: 205px; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: #0a355c; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
     }
-    .thin-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-      pointer-events: none;
-    }
-    .thin-slide.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .thin-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .thin-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+    .thin-slide.active { opacity: 1; pointer-events: auto; }
+    .thin-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thin-slide-caption {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(11, 17, 32, 0.86) 0%, rgba(11, 17, 32, 0.35) 68%, rgba(11, 17, 32, 0.55) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      color: #ffffff;
-      gap: 12px;
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(11, 17, 32, 0.88) 0%, rgba(11, 17, 32, 0.35) 58%, rgba(11, 17, 32, 0.18) 100%);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 24px; color: #ffffff; gap: 12px;
     }
-    .thin-slide-caption strong {
-      font-size: 18px;
-      font-weight: 800;
-      display: block;
-    }
-    .thin-slide-caption span {
-      font-size: 13px;
-      color: #dbeafe;
-    }
-    .thin-dots {
-      position: absolute;
-      right: 18px;
-      bottom: 12px;
-      display: flex;
-      gap: 6px;
-      z-index: 3;
-    }
-    .thin-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-      padding: 0;
-    }
-    .thin-dot.active {
-      width: 22px;
-      background: #ffffff;
-    }
+    .thin-slide-caption strong { font-size: 19px; font-weight: 800; display: block; }
+    .thin-slide-caption span { font-size: 13px; color: #dbeafe; }
+    .thin-dots { position: absolute; right: 18px; bottom: 12px; display: flex; gap: 6px; z-index: 3; }
+    .thin-dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: rgba(255, 255, 255, 0.45); cursor: pointer; padding: 0; }
+    .thin-dot.active { width: 22px; background: #ffffff; }
 
     /* One-screen fit on Desktop while keeping normal scroll */
-    .home-main {
-      flex: 1 0 auto;
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 16px 18px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .ds-hero {
-      padding: 20px 18px;
-      text-align: center;
-    }
+    .home-main { flex: 1 0 auto; width: 100%; max-width: 980px; margin: 0 auto; padding: 16px 18px 24px; display: flex; flex-direction: column; justify-content: center; }
+    .ds-hero { padding: 20px 18px; text-align: center; }
 
-    /* Colored Brand Title */
     .brand-highlight {
       background: linear-gradient(90deg, var(--green-dark) 0%, var(--green) 55%, var(--green-mid) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 800;
-      line-height: 1.25;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-size: clamp(26px, 4vw, 38px); font-weight: 800; line-height: 1.25;
     }
 
-    /* Search Dock */
     .search-3d {
-      width: 100%;
-      max-width: 700px;
-      margin: 14px auto 0;
+      width: 100%; max-width: 700px; margin: 14px auto 0;
       background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: 18px;
-      padding: 13px 16px 15px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-      text-align: left;
+      border: 1px solid #bfdbfe; border-radius: 18px; padding: 13px 16px 15px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); text-align: left;
     }
-    .search-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
+    .search-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .tab-btn {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: #1e293b;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: 1px solid var(--border); background: #ffffff; color: #1e293b; padding: 6px 13px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
-    .tab-btn.active {
-      background: var(--green);
-      color: #ffffff;
-      border-color: var(--green-dark);
-    }
-    .search-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 5px 6px 5px 12px;
-    }
-    .search-bar input {
-      flex: 1;
-      border: none;
-      outline: none;
-      font-size: 13.5px;
-      color: var(--ink);
-      min-width: 140px;
-    }
+    .tab-btn.active { background: var(--green); color: #ffffff; border-color: var(--green-dark); }
+    .search-bar { display: flex; gap: 8px; align-items: center; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 5px 6px 5px 12px; }
+    .search-bar input { flex: 1; border: none; outline: none; font-size: 13.5px; color: var(--ink); min-width: 140px; }
     .search-go {
       background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 9px;
-      padding: 9px 18px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      color: #ffffff; border: none; border-radius: 9px; padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .search-status {
-      margin-top: 6px;
-      font-size: 12.5px;
-      color: var(--green-dark);
-      font-weight: 600;
-      min-height: 16px;
-    }
+    .search-status { margin-top: 6px; font-size: 12.5px; color: var(--green-dark); font-weight: 600; min-height: 16px; }
 
-    /* Round Citizen Application CTA below Search */
-    .below-search-cta {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-    }
+    .below-search-cta { margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
     .cta-round-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-width: 240px;
-      padding: 11px 26px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 4px 0 var(--green-dark), 0 10px 20px var(--ring);
-      transition: transform 0.14s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 240px; padding: 11px 26px;
+      border-radius: 999px; background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      color: #ffffff; font-size: 14px; font-weight: 800; box-shadow: 0 4px 0 var(--green-dark), 0 10px 20px var(--ring); transition: transform 0.14s ease;
     }
-    .cta-round-btn:hover {
-      transform: translateY(-1px);
-    }
-    .cta-helper-note {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--muted);
-      text-align: center;
-      max-width: 480px;
-      line-height: 1.45;
-    }
+    .cta-round-btn:hover { transform: translateY(-1px); }
+    .cta-helper-note { font-size: 12px; font-weight: 400; color: var(--muted); text-align: center; max-width: 480px; line-height: 1.45; }
 
     /* One-line Small Black Footer Bar */
-    .footer-black {
-      width: 100%;
-      background: #05070d;
-      color: #e2e8f0;
-      border-top: 3px solid var(--green);
-      padding: 11px 18px;
-      margin-top: auto;
-      flex-shrink: 0;
-    }
+    .footer-black { width: 100%; background: #05070d; color: #e2e8f0; border-top: 3px solid var(--green); padding: 11px 18px; margin-top: auto; flex-shrink: 0; }
     .footer-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11.5px;
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: center;
+      font-size: 11.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    @media (min-width: 1024px) {
-      .thin-slideshow {
-        height: 220px;
-      }
-    }
-
+    @media (min-width: 1024px) { .thin-slideshow { height: 220px; } }
     @media (max-width: 767px) {
       .nav-menu-3 { display: none; }
       .site-drawer-card { max-width: 100%; border-radius: 0; }
@@ -384,39 +116,19 @@
       .thin-slide-caption strong { font-size: 15px; }
       .home-main { padding: 12px 12px 18px; }
       .ds-hero { padding: 16px 12px; }
-      .search-bar {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 0;
-        background: transparent;
-        border: none;
-      }
-      .search-bar input {
-        padding: 10px 12px;
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 10px;
-      }
+      .search-bar { flex-direction: column; align-items: stretch; padding: 0; background: transparent; border: none; }
+      .search-bar input { padding: 10px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; }
       .search-go { width: 100%; }
       .cta-round-btn { width: 100%; max-width: 320px; }
       .footer-black { padding: 10px 12px; }
-      .footer-inner {
-        font-size: 10.5px;
-        white-space: normal;
-        text-align: center;
-      }
+      .footer-inner { font-size: 10.5px; white-space: normal; text-align: center; }
     }
   </style>
 </head>
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img
-        id="brandLogo"
-        src="assets/logo.png"
-        alt="ডিজিটাল সনদ"
-        onerror="handleLogoError(this)"
-      />
+      <img id="brandLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
       <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
       <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
     </a>
@@ -428,14 +140,7 @@
         <a href="verify.html">সনদ যাচাই</a>
       </nav>
 
-      <button
-        type="button"
-        id="menuTriggerBtn"
-        class="menu-trigger-btn"
-        aria-label="সব অপশন খুলুন"
-        aria-expanded="false"
-        onclick="toggleSiteDrawer()"
-      >
+      <button type="button" id="menuTriggerBtn" class="menu-trigger-btn" aria-label="সব অপশন খুলুন" aria-expanded="false" onclick="toggleSiteDrawer()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -508,16 +213,133 @@
 
   <footer class="footer-black">
     <div class="footer-inner">
-      <span>© ২০২৫ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
+      <span>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
     </div>
   </footer>
 
   <script src="config.js"></script>
   <script>
+    const SVG_URI = (svg) => "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+
     const THIN_SLIDES = [
-      { src: "slide-1.jpg", title: "ডিজিটাল সনদ সেবা", sub: "ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশন" },
-      { src: "slide-2.jpg", title: "QR কোড যাচাইযোগ্য সনদ", sub: "স্ক্যান করলেই নাম, সনদ নম্বর ও বৈধতা" },
-      { src: "slide-3.jpg", title: "সহজ আবেদন ও ট্র্যাকিং", sub: "অনলাইনে আবেদন ও রিয়েল-টাইম অবস্থা" }
+      {
+        src: SVG_URI(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#071e36"/>
+                <stop offset="55%" stop-color="#0f4c81"/>
+                <stop offset="100%" stop-color="#1d6fa5"/>
+              </linearGradient>
+            </defs>
+            <rect width="1200" height="320" fill="url(#bg1)"/>
+            <circle cx="930" cy="145" r="130" fill="#38bdf8" opacity="0.12"/>
+            <!-- জাতীয় সংসদ ভবন (Stylized) -->
+            <g transform="translate(650,48)" fill="#e2e8f0" opacity="0.92">
+              <rect x="40" y="96" width="320" height="114" rx="3" fill="#cbd5e1"/>
+              <rect x="125" y="42" width="150" height="168" rx="4" fill="#f8fafc"/>
+              <rect x="82" y="72" width="60" height="138" fill="#e2e8f0"/>
+              <rect x="258" y="72" width="60" height="138" fill="#e2e8f0"/>
+              <circle cx="200" cy="96" r="24" fill="#0f4c81"/>
+              <polygon points="105,155 120,125 135,155" fill="#0f4c81"/>
+              <polygon points="265,155 280,125 295,155" fill="#0f4c81"/>
+              <rect x="172" y="148" width="56" height="62" rx="2" fill="#0a355c"/>
+              <rect x="20" y="206" width="360" height="12" rx="2" fill="#94a3b8"/>
+            </g>
+            <!-- ল্যাপটপ ও সনদ -->
+            <g transform="translate(970,130)">
+              <rect x="16" y="16" width="128" height="84" rx="8" fill="#0f172a" stroke="#93c5fd" stroke-width="3"/>
+              <rect x="26" y="26" width="108" height="64" rx="4" fill="#eff6ff"/>
+              <rect x="38" y="40" width="54" height="6" rx="3" fill="#0f4c81"/>
+              <rect x="38" y="54" width="84" height="5" rx="2.5" fill="#94a3b8"/>
+              <rect x="38" y="66" width="70" height="5" rx="2.5" fill="#cbd5e1"/>
+              <path d="M0 104 H160 L146 118 H14 Z" fill="#cbd5e1"/>
+            </g>
+            <g transform="translate(860,152)">
+              <rect width="74" height="96" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+              <rect x="14" y="18" width="46" height="6" rx="3" fill="#0f4c81"/>
+              <rect x="14" y="34" width="46" height="4" rx="2" fill="#cbd5e1"/>
+              <rect x="14" y="46" width="38" height="4" rx="2" fill="#cbd5e1"/>
+              <circle cx="50" cy="72" r="11" fill="#eab308"/>
+            </g>
+          </svg>
+        `),
+        title: "ডিজিটাল সনদ সেবা",
+        sub: "ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশন"
+      },
+      {
+        src: SVG_URI(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#082038"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+            </defs>
+            <rect width="1200" height="320" fill="url(#bg2)"/>
+            <circle cx="940" cy="160" r="145" fill="#bae6fd" opacity="0.12"/>
+            <!-- সনদ ডকুমেন্ট -->
+            <g transform="translate(740,46)">
+              <rect width="185" height="228" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
+              <rect x="26" y="28" width="133" height="10" rx="5" fill="#0f4c81"/>
+              <rect x="26" y="54" width="110" height="6" rx="3" fill="#cbd5e1"/>
+              <rect x="26" y="70" width="133" height="6" rx="3" fill="#cbd5e1"/>
+              <rect x="26" y="86" width="96" height="6" rx="3" fill="#e2e8f0"/>
+              <!-- QR -->
+              <rect x="26" y="118" width="76" height="76" rx="6" fill="#f8fafc" stroke="#0f4c81" stroke-width="2"/>
+              <rect x="34" y="126" width="22" height="22" rx="2" fill="#0f172a"/>
+              <rect x="72" y="126" width="22" height="22" rx="2" fill="#0f172a"/>
+              <rect x="34" y="164" width="22" height="22" rx="2" fill="#0f172a"/>
+              <rect x="64" y="156" width="12" height="12" fill="#0284c7"/>
+              <rect x="80" y="172" width="12" height="12" fill="#0f172a"/>
+              <circle cx="142" cy="168" r="22" fill="#16a34a"/>
+              <polyline points="132,168 139,175 154,160" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- স্ক্যানার ফোন -->
+            <g transform="translate(960,64)">
+              <rect width="124" height="200" rx="18" fill="#0f172a" stroke="#7dd3fc" stroke-width="3"/>
+              <rect x="12" y="22" width="100" height="152" rx="8" fill="#e0f2fe"/>
+              <rect x="28" y="60" width="68" height="68" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+              <line x1="20" y1="94" x2="104" y2="94" stroke="#16a34a" stroke-width="4"/>
+              <circle cx="62" cy="186" r="5" fill="#94a3b8"/>
+            </g>
+          </svg>
+        `),
+        title: "QR কোড যাচাইযোগ্য সনদ",
+        sub: "স্ক্যান করলেই নাম, সনদ নম্বর ও বৈধতা"
+      },
+      {
+        src: SVG_URI(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b1f3a"/>
+                <stop offset="100%" stop-color="#1d6fa5"/>
+              </linearGradient>
+            </defs>
+            <rect width="1200" height="320" fill="url(#bg3)"/>
+            <circle cx="920" cy="150" r="140" fill="#60a5fa" opacity="0.14"/>
+            <!-- ল্যাপটপ ড্যাশবোর্ড -->
+            <g transform="translate(730,68)">
+              <rect x="20" y="0" width="320" height="184" rx="12" fill="#0f172a" stroke="#93c5fd" stroke-width="3"/>
+              <rect x="34" y="14" width="292" height="156" rx="6" fill="#f8fafc"/>
+              <rect x="52" y="34" width="175" height="22" rx="11" fill="#e2e8f0"/>
+              <rect x="234" y="34" width="70" height="22" rx="11" fill="#0f4c81"/>
+              <!-- প্রগ্রেস স্টেপ -->
+              <line x1="72" y1="106" x2="288" y2="106" stroke="#cbd5e1" stroke-width="5"/>
+              <line x1="72" y1="106" x2="216" y2="106" stroke="#16a34a" stroke-width="5"/>
+              <circle cx="72" cy="106" r="14" fill="#16a34a"/>
+              <circle cx="144" cy="106" r="14" fill="#16a34a"/>
+              <circle cx="216" cy="106" r="14" fill="#0284c7"/>
+              <circle cx="288" cy="106" r="14" fill="#cbd5e1"/>
+              <rect x="52" y="138" width="256" height="14" rx="7" fill="#e2e8f0"/>
+              <path d="M0 186 H360 L338 206 H22 Z" fill="#cbd5e1"/>
+            </g>
+          </svg>
+        `),
+        title: "সহজ আবেদন ও ট্র্যাকিং",
+        sub: "অনলাইনে আবেদন ও রিয়েল-টাইম অবস্থা"
+      }
     ];
 
     let searchMode = "track";
@@ -528,7 +350,7 @@
       const dots = document.getElementById("thinDots");
       wrap.innerHTML = THIN_SLIDES.map((s, i) => `
         <div class="thin-slide ${i === 0 ? "active" : ""}">
-          <img src="${s.src}" alt="${s.title}" onerror="this.style.display='none'" />
+          <img src="${s.src}" alt="${s.title}" />
           <div class="thin-slide-caption">
             <div>
               <strong>${s.title}</strong>
@@ -552,7 +374,7 @@
     function handleLogoError(img) {
       if (!img.dataset.retried) {
         img.dataset.retried = "1";
-        img.src = "logo.png";
+        img.src = "digital-sonod-logo.png";
         return;
       }
       img.style.display = "none";
@@ -585,9 +407,10 @@
 
       const apiUrl = typeof API_URL !== "undefined" ? API_URL : "";
       const target = searchMode === "track" ? "track.html" : "verify.html";
+      const nextUrl = `${target}?code=${encodeURIComponent(code)}`;
+
       if (!apiUrl) {
-        statusEl.innerHTML = `<a href="${target}?code=${encodeURIComponent(code)}" style="text-decoration:underline;">${target}</a>-এ নিয়ে যাওয়া হচ্ছে...`;
-        window.location.href = `${target}?code=${encodeURIComponent(code)}`;
+        statusEl.innerHTML = `ডেমো লিংক: <a href="${nextUrl}" style="text-decoration:underline;">${target}</a> খুলুন।`;
         return;
       }
 
@@ -597,12 +420,12 @@
         const res = await fetch(`${apiUrl}?action=${action}&code=${encodeURIComponent(code)}`);
         const data = await res.json();
         if (data && data.success) {
-          window.location.href = `${target}?code=${encodeURIComponent(code)}`;
+          window.location.href = nextUrl;
           return;
         }
         statusEl.textContent = (data && data.message) || "কোনো তথ্য পাওয়া যায়নি।";
       } catch {
-        window.location.href = `${target}?code=${encodeURIComponent(code)}`;
+        statusEl.textContent = "সার্ভারে সংযোগ করা যায়নি।";
       }
     }
 
