@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ডিজিটাল সনদ — A4 প্রিন্ট ও PDF ভিউ</title>
+  <style>
+    :root {
+      --bg-top: #e0ecff;
+      --bg-bot: #f4f7fb;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --green: #0f4c81;
+      --green-mid: #1d6fa5;
+      --green-dark: #0a355c;
+      --border: #cbd5e1;
+      --ring: rgba(15, 76, 129, 0.18);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'SolaimanLipi', 'Noto Sans Bengali', system-ui, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 10%, var(--bg-top) 0%, transparent 70%),
+        linear-gradient(180deg, #f8fafc 0%, var(--bg-bot) 100%);
+      color: var(--ink);
+      min-height: 100dvh;
+      padding: 18px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .toolbar {
+      width: 100%;
+      max-width: 210mm;
+      background: #0b1120;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .t-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .t-btn.green {
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 0 var(--green-dark);
+    }
+
+    .t-btn.light {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      background: var(--paper);
+      border: 2px solid var(--green-dark);
+      border-radius: 6px;
+      padding: 14mm 15mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 4mm;
+      border: 1px solid #94a3b8;
+      pointer-events: none;
+    }
+
+    .cert-header {
+      text-align: center;
+      border-bottom: 2px solid var(--green);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cert-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .cert-brand img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .cert-brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #e6f0f8;
+      border: 1px solid #bfdbfe;
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .cert-office {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .cert-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cert-title-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 18px;
+      border-radius: 999px;
+      background: #e6f0f8;
+      border: 1px solid #93c5fd;
+      color: var(--green-dark);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .meta-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 7px 10px;
+    }
+
+    .meta-box span {
+      color: var(--muted);
+      font-size: 11px;
+      display: block;
+    }
+
+    .meta-box strong {
+      color: var(--ink);
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .info-table th,
+    .info-table td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      text-align: left;
+    }
+
+    .info-table th {
+      width: 32%;
+      background: #f1f5f9;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .cert-body {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--ink);
+      text-align: justify;
+      margin: 10px 0 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cert-footer {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #94a3b8;
+      position: relative;
+      z-index: 1;
+    }
+
+    .verify-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      background: #f8fafc;
+    }
+
+    .sign-box {
+      text-align: center;
+      font-size: 12.5px;
+    }
+
+    .sign-line {
+      border-top: 1px solid var(--ink);
+      padding-top: 4px;
+      margin-top: 38px;
+      font-weight: 700;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .sheet {
+        box-shadow: none;
+        border-radius: 0;
+        border-width: 2px;
+        margin: 0;
+        width: 210mm;
+        min-height: 297mm;
+        page-break-after: avoid;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .sheet {
+        padding: 10mm;
+        min-height: auto;
+      }
+
+      .meta-row,
+      .cert-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span>ডিজিটাল সনদ — A4 প্রিন্ট প্রিভিউ</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="t-btn green" onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button>
+      <a class="t-btn light" id="verifyLink" href="verify.html">অনলাইন যাচাই</a>
+      <a class="t-btn light" href="dashboard.html">ড্যাশবোর্ড</a>
+    </div>
+  </div>
+
+  <article class="sheet">
+    <div>
+      <header class="cert-header">
+        <div class="cert-brand">
+          <img id="certLogo" src="assets/logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
+          <span id="brandFallback" class="cert-brand-fallback">ডিজিটাল সনদ</span>
+          <span id="brandText" style="font-size:16px;font-weight:800;color:var(--green-dark);">ডিজিটাল সনদ</span>
+        </div>
+        <div class="cert-office" id="officeName">স্থানীয় সরকার ডিজিটাল ডেস্ক</div>
+        <div class="cert-sub" id="officeRegion">পলাশ, নরসিংদী — আইনত বৈধ ও অনলাইনে যাচাইযোগ্য ই-সনদ</div>
+        <div class="cert-title-pill" id="certTitle">নাগরিকত্ব সনদপত্র</div>
+      </header>
+
+      <section class="meta-row">
+        <div class="meta-box">
+          <span>সনদ নম্বর</span>
+          <strong id="sonodNo">CIT-2026-000001</strong>
+        </div>
+        <div class="meta-box">
+          <span>ট্র্যাকিং আইডি</span>
+          <strong id="appId">DS-2026-000001</strong>
+        </div>
+        <div class="meta-box">
+          <span>ইস্যুর তারিখ</span>
+          <strong id="issueDate">২৪ ডিসেম্বর ২০২৬</strong>
+        </div>
+      </section>
+
+      <table class="info-table">
+        <tr>
+          <th>আবেদনকারীর নাম</th>
+          <td id="holderName">—</td>
+        </tr>
+        <tr>
+          <th>পিতা / স্বামীর নাম</th>
+          <td id="fatherHusband">—</td>
+        </tr>
+        <tr>
+          <th>NID / জন্মনিবন্ধন নম্বর</th>
+          <td id="nidBrn">—</td>
+        </tr>
+        <tr>
+          <th>ওয়ার্ড / এলাকা</th>
+          <td id="wardNo">—</td>
+        </tr>
+        <tr>
+          <th>স্থায়ী ঠিকানা</th>
+          <td id="addressFull">—</td>
+        </tr>
+      </table>
+
+      <p class="cert-body" id="certBody">
+        এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, উল্লিখিত ব্যক্তি অত্র প্রতিষ্ঠানের আওতাধীন এলাকার একজন স্থায়ী বাসিন্দা। আমাদের জানামতে তাঁর চরিত্র ও আচরণ সন্তোষজনক এবং তিনি রাষ্ট্র বা সমাজবিরোধী কোনো কার্যকলাপে লিপ্ত নন। আমি তাঁর সর্বাঙ্গীণ মঙ্গল ও সাফল্য কামনা করি।
+      </p>
+    </div>
+
+    <footer class="cert-footer">
+      <div class="sign-box">
+        <div class="sign-line">সংশ্লিষ্ট ওয়ার্ড / অফিস যাচাইকারী</div>
+      </div>
+
+      <div class="verify-box">
+        <div>অনলাইন যাচাই কোড</div>
+        <strong id="verifyCode" style="color:var(--ink);font-size:12.5px;">CIT-2026-000001</strong>
+      </div>
+
+      <div class="sign-box">
+        <div class="sign-line">চেয়ারম্যান / মেয়র / অনুমোদিত কর্মকর্তা</div>
+      </div>
+    </footer>
+  </article>
+
+  <script src="config.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    function setIf(elId, paramKey) {
+      const val = params.get(paramKey);
+      if (val && val.trim()) {
+        document.getElementById(elId).textContent = val.trim();
+      }
+    }
+
+    function handleLogoError(img) {
+      if (!img.dataset.retried) {
+        img.dataset.retried = "1";
+        img.src = "logo.png";
+        return;
+      }
+      img.style.display = "none";
+      document.getElementById("brandText").style.display = "none";
+      document.getElementById("brandFallback").style.display = "inline-flex";
+    }
+
+    const code = (params.get("code") || "CIT-2026-000001").trim();
+    document.getElementById("sonodNo").textContent = code;
+    document.getElementById("verifyCode").textContent = code;
+    document.getElementById("verifyLink").href = `verify.html?code=${encodeURIComponent(code)}`;
+
+    if (typeof DS_CONFIG !== "undefined" && DS_CONFIG.officeRegion) {
+      document.getElementById("officeRegion").textContent = DS_CONFIG.officeRegion;
+    }
+
+    setIf("appId", "app");
+    setIf("issueDate", "date");
+    setIf("officeName", "office");
+    setIf("certTitle", "title");
+    setIf("holderName", "name");
+    setIf("fatherHusband", "father");
+    setIf("nidBrn", "nid");
+    setIf("wardNo", "ward");
+    setIf("addressFull", "address");
+    setIf("certBody", "body");
+  </script>
+</body>
+</html>
