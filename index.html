@@ -18,409 +18,111 @@
       --ring: rgba(15, 76, 129, 0.25);
     }
 
-    /* হেডার বার ও লোগোর সাদা বক্স */
-    .navbar {
-      height: 58px;
-      padding: 8px 18px;
-      background: linear-gradient(90deg, var(--footer-bg) 0%, var(--green-dark) 100%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .logo-box {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 4px 10px;
-      height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(11, 17, 32, 0.25);
-      flex-shrink: 0;
-    }
-
-    .logo-box img {
-      height: 32px;
-      width: auto;
-      max-width: 150px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .brand-fallback {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      color: #0f172a;
-      font-size: 13.5px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .nav-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .nav-menu-3 {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-
-    .nav-menu-3 a:hover,
-    .nav-menu-3 a.active {
-      color: #93c5fd;
-    }
+    .nav-actions { display: inline-flex; align-items: center; gap: 14px; }
+    .nav-menu-3 { display: inline-flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 700; color: #e2e8f0; }
+    .nav-menu-3 a:hover, .nav-menu-3 a.active { color: #93c5fd; }
 
     .menu-trigger-btn {
-      width: 40px;
-      height: 38px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 9px;
-      color: #ffffff;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 40px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px; color: #ffffff; cursor: pointer; flex-shrink: 0;
     }
 
-    .site-drawer {
-      display: none;
-      position: fixed;
-      inset: 58px 0 0 0;
-      background: rgba(15, 23, 42, 0.48);
-      z-index: 120;
-    }
+    .site-drawer { display: none; position: fixed; inset: 58px 0 0 0; background: rgba(15, 23, 42, 0.48); z-index: 120; }
     .site-drawer.open { display: block; }
     .site-drawer-card {
-      max-width: 420px;
-      margin-left: auto;
-      background: #ffffff;
-      border-bottom-left-radius: 14px;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      max-width: 420px; margin-left: auto; background: #ffffff;
+      border-bottom-left-radius: 14px; border-bottom: 1px solid var(--border);
+      padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 7px;
       box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
     }
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      padding: 0 2px 4px;
-    }
-    .drawer-close {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--ink);
-      border-radius: 7px;
-      padding: 3px 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .site-drawer-card a {
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-    }
-    .site-drawer-card a.drawer-admin {
-      margin-top: 4px;
-      background: var(--green);
-      color: #ffffff;
-      border-color: var(--green-dark);
-      text-align: center;
-    }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--muted); padding: 0 2px 4px; }
+    .drawer-close { border: 1px solid #cbd5e1; background: #f8fafc; color: var(--ink); border-radius: 7px; padding: 3px 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .site-drawer-card a { padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 700; color: var(--ink); background: #f8fafc; border: 1px solid #e2e8f0; }
+    .site-drawer-card a.drawer-admin { margin-top: 4px; background: var(--green); color: #ffffff; border-color: var(--green-dark); text-align: center; }
 
-    /* স্লাইডশো — মোবাইল ও পিসিতে একই উচ্চতা ও সম্পূর্ণ SVG দৃশ্যমান */
-    .home-slideshow-wrap {
-      width: 100%;
-      max-width: 980px;
-      margin: 12px auto 0;
-      padding: 0 16px;
-    }
+    .home-slideshow-wrap { width: 100%; max-width: 980px; margin: 12px auto 0; padding: 0 16px; }
     .thin-slideshow {
-      position: relative;
-      width: 100%;
-      height: 184px;
-      min-height: 184px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: linear-gradient(135deg, #0b1120 0%, #0a355c 55%, #1d6fa5 100%);
+      position: relative; width: 100%; height: 184px; min-height: 184px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: linear-gradient(135deg, #0b1120 0%, #0a355c 55%, #1d6fa5 100%);
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
     }
     .thin-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.55s ease;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 22px;
-      color: #ffffff;
-      gap: 14px;
-      pointer-events: none;
+      position: absolute; inset: 0; opacity: 0; transition: opacity 0.55s ease;
+      display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; color: #ffffff; gap: 14px; pointer-events: none;
     }
-    .thin-slide.active {
-      opacity: 1;
-      z-index: 2;
-      pointer-events: auto;
-    }
+    .thin-slide.active { opacity: 1; z-index: 2; pointer-events: auto; }
     .slide-copy { min-width: 0; flex: 1; }
     .slide-tag {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #bae6fd;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      display: inline-block; font-size: 10.5px; font-weight: 800; color: #bae6fd;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
     }
-    .thin-slide strong {
-      font-size: clamp(16px, 2.3vw, 22px);
-      font-weight: 800;
-      display: block;
-      line-height: 1.25;
-      margin-bottom: 4px;
-    }
-    .thin-slide span.slide-sub {
-      font-size: 12.5px;
-      color: #dbeafe;
-      display: block;
-      line-height: 1.4;
-    }
+    .thin-slide strong { font-size: clamp(16px, 2.3vw, 22px); font-weight: 800; display: block; line-height: 1.25; margin-bottom: 4px; }
+    .thin-slide span.slide-sub { font-size: 12.5px; color: #dbeafe; display: block; line-height: 1.4; }
     .slide-svg-frame {
-      width: 116px;
-      height: 116px;
-      flex-shrink: 0;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
+      width: 116px; height: 116px; flex-shrink: 0; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
     }
     .slide-svg-frame svg { width: 100%; height: 100%; display: block; }
-
-    .thin-dots {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 9px;
-      display: flex;
-      gap: 6px;
-      z-index: 3;
-    }
-    .thin-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-      padding: 0;
-    }
+    .thin-dots { position: absolute; left: 50%; transform: translateX(-50%); bottom: 9px; display: flex; gap: 6px; z-index: 3; }
+    .thin-dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: rgba(255, 255, 255, 0.45); cursor: pointer; padding: 0; }
     .thin-dot.active { width: 20px; background: #ffffff; }
 
-    /* মূল কনটেন্ট */
-    .home-main {
-      flex: 1 0 auto;
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 16px 16px 28px;
-    }
+    .home-main { flex: 1 0 auto; width: 100%; max-width: 980px; margin: 0 auto; padding: 16px 16px 28px; }
     .ds-hero { text-align: center; padding: 10px 8px; }
     .brand-highlight {
       background: linear-gradient(90deg, var(--green-dark) 0%, var(--green) 55%, var(--green-mid) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 800;
-      line-height: 1.25;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-size: clamp(26px, 4vw, 38px); font-weight: 800; line-height: 1.25;
     }
 
-    /* মাঝখানের সার্চ ডক */
     .search-3d {
-      width: 100%;
-      max-width: 700px;
-      margin: 14px auto 0;
+      width: 100%; max-width: 700px; margin: 14px auto 0;
       background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: 18px;
-      padding: 13px 16px 15px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-      text-align: left;
+      border: 1px solid #bfdbfe; border-radius: 18px; padding: 13px 16px 15px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); text-align: left;
     }
     .search-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .tab-btn {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: #1e293b;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: 1px solid var(--border); background: #ffffff; color: #1e293b;
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .tab-btn.active { background: var(--green); color: #ffffff; border-color: var(--green-dark); }
-    .search-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 5px 6px 5px 12px;
-    }
+    .search-bar { display: flex; gap: 8px; align-items: center; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 5px 6px 5px 12px; }
     .search-bar input { flex: 1; border: none; outline: none; font-size: 13.5px; color: var(--ink); min-width: 140px; }
     .search-go {
       background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 9px;
-      padding: 9px 18px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      color: #ffffff; border: none; border-radius: 9px; padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .search-status { margin-top: 6px; font-size: 12.5px; color: var(--green-dark); font-weight: 600; min-height: 16px; }
 
-    /* নাগরিক আবেদন বাটন */
-    .below-search-cta {
-      margin-top: 14px;
-      padding-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-    }
+    .below-search-cta { margin-top: 14px; padding-bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
     .cta-round-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-width: 240px;
-      padding: 12px 26px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 240px; padding: 12px 26px; border-radius: 999px;
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%); color: #ffffff; font-size: 14px; font-weight: 800;
       box-shadow: 0 4px 0 var(--green-dark), 0 10px 20px var(--ring);
     }
-    .cta-helper-note {
-      font-size: 13.5px;
-      color: var(--muted);
-      text-align: center;
-      max-width: 390px;
-      line-height: 1.6;
-    }
+    .cta-helper-note { font-size: 13.5px; color: var(--muted); text-align: center; max-width: 390px; line-height: 1.6; }
 
-    /* নোটিশ সমূহ */
     .home-notice-card {
-      width: 100%;
-      max-width: 700px;
-      margin: 12px auto 0;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--green);
-      border-radius: 16px;
-      padding: 15px 18px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
-      text-align: left;
+      width: 100%; max-width: 700px; margin: 12px auto 0; background: #ffffff; border: 1px solid var(--border);
+      border-top: 4px solid var(--green); border-radius: 16px; padding: 15px 18px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05); text-align: left;
     }
-    .home-notice-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #e2e8f0;
-    }
+    .home-notice-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
     .home-notice-head h2 { font-size: 15.5px; font-weight: 800; color: var(--ink); margin: 0; }
-    .home-notice-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--green-dark);
-      background: #e6f0f8;
-      border: 1px solid #bfdbfe;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
+    .home-notice-badge { font-size: 11px; font-weight: 700; color: var(--green-dark); background: #e6f0f8; border: 1px solid #bfdbfe; padding: 3px 10px; border-radius: 999px; }
     .home-notice-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .home-notice-item {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      font-size: 13px;
-      color: var(--ink);
-    }
+    .home-notice-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 13px; color: var(--ink); }
     .home-notice-date { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 
-    /* কালো ফুটার বার */
-    .footer-black {
-      width: 100%;
-      background: #05070d;
-      color: #e2e8f0;
-      border-top: 3px solid var(--green);
-      padding: 12px 18px;
-      margin-top: auto;
-      text-align: center;
-      font-size: 12px;
-    }
+    .footer-black { width: 100%; background: #05070d; color: #e2e8f0; border-top: 3px solid var(--green); padding: 12px 18px; margin-top: auto; text-align: center; font-size: 12px; }
 
     @media (max-width: 767px) {
       .nav-menu-3 { display: none; }
       .site-drawer-card { max-width: 100%; border-radius: 0; }
       .home-slideshow-wrap { padding: 0 12px; }
-      .thin-slideshow { height: 184px; min-height: 184px; }
       .thin-slide { padding: 14px 14px 24px; gap: 10px; }
       .slide-svg-frame { width: 88px; height: 88px; padding: 9px; border-radius: 14px; }
       .thin-slide strong { font-size: 15px; }
@@ -436,12 +138,7 @@
   <header class="navbar">
     <a href="index.html" class="brand" aria-label="ডিজিটাল সনদ হোম">
       <span class="logo-box">
-        <img
-          id="brandLogo"
-          src="logo.png"
-          alt="ডিজিটাল সনদ"
-          onerror="handleLogoError(this)"
-        />
+        <img id="brandLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
         <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
       </span>
     </a>
@@ -452,15 +149,7 @@
         <a href="track.html">আবেদন ট্র্যাকিং</a>
         <a href="verify.html">সনদ যাচাই</a>
       </nav>
-
-      <button
-        type="button"
-        id="menuTriggerBtn"
-        class="menu-trigger-btn"
-        aria-label="সব অপশন খুলুন"
-        aria-expanded="false"
-        onclick="toggleSiteDrawer()"
-      >
+      <button type="button" id="menuTriggerBtn" class="menu-trigger-btn" aria-label="সব অপশন খুলুন" aria-expanded="false" onclick="toggleSiteDrawer()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -481,9 +170,7 @@
       <a href="apply.html">আবেদন করুন</a>
       <a href="track.html">আবেদন ট্র্যাকিং</a>
       <a href="verify.html">সনদ যাচাই</a>
-      <a href="about.html">আমাদের সম্পর্কে</a>
       <a href="contact.html">যোগাযোগ</a>
-      <a href="terms.html">শর্তাবলী</a>
       <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
     </div>
   </div>
@@ -502,20 +189,11 @@
 
       <div class="search-3d" id="middleSearchDock">
         <div class="search-tabs" role="tablist">
-          <button type="button" class="tab-btn active" id="tabTracking" onclick="setSearchMode('track')">
-            ট্র্যাকিং নম্বর দিয়ে অনুসন্ধান করুন
-          </button>
-          <button type="button" class="tab-btn" id="tabSonod" onclick="setSearchMode('verify')">
-            সনদ নম্বর
-          </button>
+          <button type="button" class="tab-btn active" id="tabTracking" onclick="setSearchMode('track')">ট্র্যাকিং নম্বর দিয়ে অনুসন্ধান করুন</button>
+          <button type="button" class="tab-btn" id="tabSonod" onclick="setSearchMode('verify')">সনদ নম্বর</button>
         </div>
         <form class="search-bar" onsubmit="runMiddleSearch(event)">
-          <input
-            id="middleSearchInput"
-            type="text"
-            required
-            placeholder="আবেদন ট্র্যাকিং নম্বর লিখুন (যেমন: DS-2026-000001)"
-          />
+          <input id="middleSearchInput" type="text" required placeholder="আবেদন ট্র্যাকিং নম্বর লিখুন (যেমন: DS-2026-000001)" />
           <button type="submit" class="search-go">অনুসন্ধান →</button>
         </form>
         <div class="search-status" id="middleSearchStatus"></div>
@@ -523,10 +201,7 @@
 
       <div class="below-search-cta">
         <a href="apply.html" class="cta-round-btn">নাগরিক আবেদন শুরু করুন →</a>
-        <p class="cta-helper-note">
-          নাগরিকদের সকল সনদের জন্য আবেদন করতে<br />
-          উপরে থাকা আবেদন বাটনে ক্লিক করুন।
-        </p>
+        <p class="cta-helper-note">নাগরিকদের সকল সনদের জন্য আবেদন করতে<br />উপরে থাকা আবেদন বাটনে ক্লিক করুন।</p>
       </div>
 
       <section class="home-notice-card" aria-label="নোটিশ সমূহ">
@@ -550,162 +225,56 @@
 
   <script src="config.js"></script>
   <script>
-    const PORTAL_ROUTES = {
-      home: "index.html",
-      services: "services.html",
-      apply: "apply.html",
-      track: "track.html",
-      verify: "verify.html",
-      verifyCard: "verify-card.html",
-      about: "about.html",
-      contact: "contact.html",
-      terms: "terms.html",
-      login: "login.html"
-    };
-
+    const PORTAL_ROUTES = { home: "index.html", services: "services.html", apply: "apply.html", track: "track.html", verify: "verify.html", login: "login.html" };
     const SLIDES_6 = [
-      {
-        tag: "০১ / ০৬",
-        title: "ডিজিটাল সনদ সেবা",
-        sub: "ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশনের অনলাইন সনদ",
-        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-          <path d="M14 8h24l12 12v36a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/>
-          <polyline points="38 8 38 20 50 20"/>
-          <line x1="20" y1="30" x2="42" y2="30"/>
-          <line x1="20" y1="39" x2="42" y2="39"/>
-          <circle cx="42" cy="48" r="8" fill="#16a34a" stroke="#ffffff"/>
-          <polyline points="38.5 48 41 50.5 46 45.5"/>
-        </svg>`
-      },
-      {
-        tag: "০২ / ০৬",
-        title: "QR কোড যাচাইযোগ্য সনদ",
-        sub: "স্ক্যান করলেই নাম, সনদ নম্বর ও বৈধতা তাৎক্ষণিক যাচাই",
-        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-          <rect x="8" y="8" width="18" height="18" rx="3"/>
-          <rect x="38" y="8" width="18" height="18" rx="3"/>
-          <rect x="8" y="38" width="18" height="18" rx="3"/>
-          <rect x="14" y="14" width="6" height="6" fill="#93c5fd" stroke="none"/>
-          <rect x="44" y="14" width="6" height="6" fill="#93c5fd" stroke="none"/>
-          <rect x="14" y="44" width="6" height="6" fill="#93c5fd" stroke="none"/>
-          <path d="M38 38h6v6h-6zM48 48h8v8h-8zM38 52h6"/>
-        </svg>`
-      },
-      {
-        tag: "০৩ / ০৬",
-        title: "সহজ আবেদন ও ট্র্যাকিং",
-        sub: "ট্র্যাকিং নম্বর দিয়ে আবেদনের ধাপ ও সর্বশেষ অবস্থা দেখুন",
-        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-          <circle cx="28" cy="28" r="15"/>
-          <line x1="39" y1="39" x2="55" y2="55" stroke-width="3.2"/>
-          <polyline points="22 28 26 32 35 23"/>
-        </svg>`
-      },
-      {
-        tag: "০৪ / ০৬",
-        title: "নিরাপদ তথ্য ও অনুমোদন",
-        sub: "রোল-ভিত্তিক প্রশাসনিক যাচাই ও সুরক্ষিত রেকর্ড সংরক্ষণ",
-        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-          <path d="M32 7l20 8v15c0 13-8.5 22-20 27-11.5-5-20-14-20-27V15l20-8z"/>
-          <polyline points="23 32 29 38 42 25" stroke="#86efac" stroke-width="3"/>
-        </svg>`
-      },
-      {
-        tag: "০৫ / ০৬",
-        title: "স্থানীয় সরকার নেটওয়ার্ক",
-        sub: "ইউনিয়ন, পৌরসভা ও সিটি কর্পোরেশনের একীভূত সেবা",
-        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-          <path d="M8 26L32 10l24 16"/>
-          <rect x="13" y="26" width="38" height="28" rx="2"/>
-          <line x1="22" y1="26" x2="22" y2="54"/>
-          <line x1="32" y1="26" x2="32" y2="54"/>
-          <line x1="42" y1="26" x2="42" y2="54"/>
-          <line x1="6" y1="54" x2="58" y2="54"/>
-        </svg>`
-      },
-      {
-        tag: "০৬ / ০৬",
-        title: "২৪/৭ ডিজিটাল প্রিন্ট সুবিধা",
-        sub: "অনুমোদিত সনদ যেকোনো সময় ডাউনলোড ও প্রিন্ট করুন",
-        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
-          <polyline points="18 22 18 10 46 10 46 22"/>
-          <rect x="10" y="22" width="44" height="22" rx="4"/>
-          <rect x="18" y="36" width="28" height="18" fill="#0f4c81"/>
-          <circle cx="46" cy="31" r="2" fill="#86efac" stroke="none"/>
-        </svg>`
-      }
+      { tag: "০১ / ০৬", title: "ডিজিটাল সনদ সেবা", sub: "ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশনের অনলাইন সনদ", svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M14 8h24l12 12v36a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/><polyline points="38 8 38 20 50 20"/><line x1="20" y1="30" x2="42" y2="30"/><line x1="20" y1="39" x2="42" y2="39"/></svg>` },
+      { tag: "০২ / ০৬", title: "QR কোড যাচাইযোগ্য সনদ", sub: "স্ক্যান করলেই নাম, সনদ নম্বর ও বৈধতা তাৎক্ষণিক যাচাই", svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2"><rect x="8" y="8" width="18" height="18" rx="3"/><rect x="38" y="8" width="18" height="18" rx="3"/><rect x="8" y="38" width="18" height="18" rx="3"/></svg>` },
+      { tag: "০৩ / ০৬", title: "সহজ আবেদন ও ট্র্যাকিং", sub: "ট্র্যাকিং নম্বর দিয়ে আবেদনের ধাপ ও সর্বশেষ অবস্থা দেখুন", svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2"><circle cx="28" cy="28" r="15"/><line x1="39" y1="39" x2="55" y2="55" stroke-width="3.2"/></svg>` },
+      { tag: "০৪ / ০৬", title: "নিরাপদ তথ্য ও অনুমোদন", sub: "রোল-ভিত্তিক প্রশাসনিক যাচাই ও সুরক্ষিত রেকর্ড সংরক্ষণ", svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M32 7l20 8v15c0 13-8.5 22-20 27-11.5-5-20-14-20-27V15l20-8z"/></svg>` },
+      { tag: "০৫ / ০৬", title: "স্থানীয় সরকার নেটওয়ার্ক", sub: "ইউনিয়ন, পৌরসভা ও সিটি কর্পোরেশনের একীভূত সেবা", svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M8 26L32 10l24 16"/><rect x="13" y="26" width="38" height="28" rx="2"/></svg>` },
+      { tag: "০৬ / ০৬", title: "২৪/৭ ডিজিটাল প্রিন্ট সুবিধা", sub: "অনুমোদিত সনদ যেকোনো সময় ডাউনলোড ও প্রিন্ট করুন", svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2"><polyline points="18 22 18 10 46 10 46 22"/><rect x="10" y="22" width="44" height="22" rx="4"/></svg>` }
     ];
-
-    let middleSearchMode = "track";
-    let slideIdx = 0;
+    let middleSearchMode = "track", slideIdx = 0;
 
     function buildSlides6() {
-      const wrap = document.getElementById("thinSlides");
-      const dots = document.getElementById("thinDots");
-      wrap.innerHTML = SLIDES_6.map((s, i) => `
+      document.getElementById("thinSlides").innerHTML = SLIDES_6.map((s, i) => `
         <div class="thin-slide ${i === 0 ? "active" : ""}">
-          <div class="slide-copy">
-            <span class="slide-tag">${s.tag}</span>
-            <strong>${s.title}</strong>
-            <span class="slide-sub">${s.sub}</span>
-          </div>
+          <div class="slide-copy"><span class="slide-tag">${s.tag}</span><strong>${s.title}</strong><span class="slide-sub">${s.sub}</span></div>
           <div class="slide-svg-frame" aria-hidden="true">${s.svg}</div>
         </div>
       `).join("");
-
-      dots.innerHTML = SLIDES_6.map((_, i) => `
+      document.getElementById("thinDots").innerHTML = SLIDES_6.map((_, i) => `
         <button type="button" class="thin-dot ${i === 0 ? "active" : ""}" onclick="goThinSlide(${i})" aria-label="স্লাইড ${i + 1}"></button>
       `).join("");
     }
-
     function goThinSlide(i) {
-      const slides = document.querySelectorAll(".thin-slide");
-      const dots = document.querySelectorAll(".thin-dot");
-      if (!slides.length) return;
       slideIdx = i;
-      slides.forEach((el, idx) => el.classList.toggle("active", idx === i));
-      dots.forEach((el, idx) => el.classList.toggle("active", idx === i));
+      document.querySelectorAll(".thin-slide").forEach((el, idx) => el.classList.toggle("active", idx === i));
+      document.querySelectorAll(".thin-dot").forEach((el, idx) => el.classList.toggle("active", idx === i));
     }
-
     buildSlides6();
     setInterval(() => goThinSlide((slideIdx + 1) % SLIDES_6.length), 4000);
 
     function handleLogoError(img) {
-      if (!img.dataset.retried) {
-        img.dataset.retried = "1";
-        img.src = "assets/logo.png";
-        return;
-      }
-      if (img.dataset.retried === "1") {
-        img.dataset.retried = "2";
-        img.src = "digital-sonod-logo.png";
-        return;
-      }
       img.style.display = "none";
-      const fallback = document.getElementById("brandFallback");
-      if (fallback) fallback.style.display = "inline-flex";
+      const fb = document.getElementById("brandFallback");
+      if (fb) fb.style.display = "inline-flex";
     }
-
     function toggleSiteDrawer() {
       const drawer = document.getElementById("siteDrawer");
       const btn = document.getElementById("menuTriggerBtn");
-      const isOpen = drawer.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(isOpen));
+      btn.setAttribute("aria-expanded", String(drawer.classList.toggle("open")));
     }
-
     function setSearchMode(mode) {
       middleSearchMode = mode;
       const isTrack = mode === "track";
       document.getElementById("tabTracking").classList.toggle("active", isTrack);
       document.getElementById("tabSonod").classList.toggle("active", !isTrack);
-
-      const input = document.getElementById("middleSearchInput");
-      input.placeholder = isTrack
+      document.getElementById("middleSearchInput").placeholder = isTrack
         ? "আবেদন ট্র্যাকিং নম্বর লিখুন (যেমন: DS-2026-000001)"
         : "সনদ নম্বর লিখুন (যেমন: CIT-2026-000001)";
       document.getElementById("middleSearchStatus").textContent = "";
     }
-
     function runMiddleSearch(e) {
       e.preventDefault();
       const code = document.getElementById("middleSearchInput").value.trim().toUpperCase().replace(/\s+/g, "");
@@ -713,37 +282,12 @@
       const target = middleSearchMode === "track" ? PORTAL_ROUTES.track : PORTAL_ROUTES.verify;
       window.location.href = `${target}?code=${encodeURIComponent(code)}`;
     }
-
-    async function loadApprovedNotices() {
-      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL)
-        ? DS_CONFIG.API_URL
-        : (typeof API_URL !== "undefined" ? API_URL : "");
-      if (!apiUrl) return;
-      try {
-        const res = await fetch(`${apiUrl}?action=getApprovedNotices`);
-        const data = await res.json();
-        if (data && data.success && Array.isArray(data.notices) && data.notices.length) {
-          const list = document.getElementById("homeNoticeList");
-          list.innerHTML = data.notices.map((n) => `
-            <li class="home-notice-item">
-              <span>${String(n.title || n.text || "").replace(/</g, "&lt;")}</span>
-              <span class="home-notice-date">${String(n.date || "হালনাগাদ").replace(/</g, "&lt;")}</span>
-            </li>
-          `).join("");
-        }
-      } catch {
-        // ডিফল্ট নোটিশ বহাল থাকবে
-      }
-    }
-
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         document.getElementById("siteDrawer").classList.remove("open");
         document.getElementById("menuTriggerBtn").setAttribute("aria-expanded", "false");
       }
     });
-
-    loadApprovedNotices();
   </script>
 </body>
 </html>
