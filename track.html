@@ -15,11 +15,17 @@
       background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 9px; color: #ffffff; cursor: pointer; flex-shrink: 0;
     }
-    .track-wrap { width: 100%; max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-    .track-form { display: flex; gap: 10px; margin-top: 12px; }
+    .track-wrap { width: 100%; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .mode-tabs { display: flex; gap: 8px; margin-top: 12px; }
+    .mode-tab {
+      flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #f8fafc; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer;
+    }
+    .mode-tab.active { background: var(--green); color: #fff; border-color: var(--green-dark); }
+    .track-form { display: flex; gap: 10px; margin-top: 10px; }
     .track-form input {
       flex: 1; padding: 11px 13px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 14px; background: #fff;
+      border-radius: 10px; font-size: 14px; background: #fff; text-transform: uppercase;
     }
     .track-btn {
       padding: 11px 20px; border: none; border-radius: 10px;
@@ -32,6 +38,7 @@
       background: #f8fafc; text-align: center;
     }
     .step-box.done { background: #eff6ff; border-color: var(--green); }
+    .step-box.rejected { background: #fef2f2; border-color: #fca5a5; }
     .step-num { font-size: 12px; font-weight: 800; color: var(--green-dark); }
     .step-title { font-size: 13.5px; font-weight: 800; margin-top: 4px; color: var(--ink); }
     .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; font-size: 13.5px; }
@@ -42,9 +49,10 @@
       display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 9px;
       background: var(--green); color: #fff; font-size: 13px; font-weight: 700;
     }
+    .link-btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--border); }
     @media (max-width: 767px) {
       .nav-menu-3 { display: none; }
-      .track-form { flex-direction: column; }
+      .mode-tabs, .track-form { flex-direction: column; }
       .steps-grid { grid-template-columns: repeat(2, 1fr); }
       .meta-grid { grid-template-columns: 1fr; }
     }
@@ -77,6 +85,7 @@
       </div>
       <a href="index.html">হোম</a>
       <a href="services.html">সেবাসমূহ</a>
+      <a href="area-select.html">এলাকা নির্বাচন</a>
       <a href="apply.html">আবেদন করুন</a>
       <a href="track.html">আবেদন ট্র্যাকিং</a>
       <a href="verify.html">সনদ যাচাই</a>
@@ -88,12 +97,17 @@
   <main class="page-main">
     <div class="track-wrap">
       <section class="card">
-        <h1>আবেদন ট্র্যাকিং</h1>
-        <p style="font-size:13px;color:var(--muted);margin-top:4px;">আবেদনের সময় পাওয়া ট্র্যাকিং আইডি (App ID) দিয়ে বর্তমান অবস্থা জানুন।</p>
+        <h1>আবেদন ট্র্যাকিং ও অবস্থা অনুসন্ধান</h1>
+        <p style="font-size:13px;color:var(--muted);margin-top:4px;">ট্র্যাকিং নম্বর (App ID) দিয়ে আবেদনের ধাপ দেখুন অথবা সনদ নম্বর দিয়ে যাচাই পেজে যান।</p>
+
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" id="tabApp" onclick="setTrackMode('track')">ট্র্যাকিং নম্বর (App ID)</button>
+          <button type="button" class="mode-tab" id="tabSonod" onclick="setTrackMode('verify')">সনদ নম্বর (Sonod No)</button>
+        </div>
 
         <form class="track-form" onsubmit="handleTrackSubmit(event)">
-          <input id="trackInput" type="text" required placeholder="যেমন: 1001-2026-XXXXXX বা DS-DEMO-CIT" />
-          <button type="submit" class="track-btn">ট্র্যাক করুন</button>
+          <input id="trackInput" type="text" required placeholder="যেমন: DS-2026-000001" />
+          <button type="submit" class="track-btn" id="trackSubmitBtn">ট্র্যাক করুন</button>
         </form>
         <div id="trackMsg" style="margin-top:10px;font-size:13px;font-weight:700;color:var(--green-dark);"></div>
 
@@ -108,7 +122,7 @@
           <div class="meta-grid">
             <div class="meta-item"><span>ট্র্যাকিং আইডি</span><strong id="trCode">—</strong></div>
             <div class="meta-item"><span>বর্তমান অবস্থা</span><strong id="trStatus">—</strong></div>
-            <div class="meta-item"><span>আবেদনকারীর নাম</span><strong id="trName">—</strong></div>
+            <div class="meta-item"><span>প্রতিষ্ঠান ও আবেদনকারী</span><strong id="trName">—</strong></div>
             <div class="meta-item"><span>সনদ নম্বর</span><strong id="trSonod">—</strong></div>
           </div>
 
@@ -124,6 +138,12 @@
 
   <script src="config.js"></script>
   <script>
+    let trackMode = "track";
+
+    function getApiUrl() {
+      if (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) return DS_CONFIG.API_URL;
+      return typeof API_URL !== "undefined" ? API_URL : "";
+    }
     function handleLogoError(img) {
       img.style.display = "none";
       const t = document.getElementById("brandTitle");
@@ -134,19 +154,39 @@
     function toggleSiteDrawer() {
       document.getElementById("siteDrawer").classList.toggle("open");
     }
-    function setStepLevel(level) {
+    function setTrackMode(mode) {
+      trackMode = mode;
+      document.getElementById("tabApp").classList.toggle("active", mode === "track");
+      document.getElementById("tabSonod").classList.toggle("active", mode === "verify");
+      document.getElementById("trackInput").placeholder = mode === "track"
+        ? "যেমন: DS-2026-000001"
+        : "যেমন: CIT-2026-000001";
+      document.getElementById("trackSubmitBtn").textContent = mode === "track" ? "ট্র্যাক করুন" : "যাচাই পেজে যান";
+    }
+    function setStepLevel(level, isRejected = false) {
       document.querySelectorAll("#stepsGrid .step-box").forEach((el) => {
         const n = Number(el.dataset.step || 0);
-        el.classList.toggle("done", n <= level);
+        el.classList.remove("done", "rejected");
+        if (isRejected && n === 2) el.classList.add("rejected");
+        else if (n <= level) el.classList.add("done");
       });
     }
 
     async function lookupTrack(code) {
-      const clean = String(code || "").trim().toUpperCase();
+      const clean = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
       const msg = document.getElementById("trackMsg");
       const resBox = document.getElementById("trackResult");
       const actBox = document.getElementById("trackActions");
       if (!clean) return;
+
+      if (trackMode === "verify") {
+        window.location.href = `verify.html?code=${encodeURIComponent(clean)}`;
+        return;
+      }
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("code", clean);
+      window.history.replaceState({}, "", url);
 
       msg.textContent = "তথ্য খোঁজা হচ্ছে...";
       resBox.hidden = false;
@@ -155,11 +195,12 @@
       document.getElementById("trStatus").textContent = "যাচাইাধীন";
       document.getElementById("trName").textContent = "—";
       document.getElementById("trSonod").textContent = "ইস্যু হলে দেখাবে";
-      setStepLevel(2);
+      setStepLevel(2, false);
 
-      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) ? DS_CONFIG.API_URL : "";
+      const apiUrl = getApiUrl();
       if (!apiUrl) {
         msg.textContent = "ডেমো মোড: API_URL যুক্ত করলে লাইভ স্ট্যাটাস দেখাবে।";
+        actBox.innerHTML = `<a class="link-btn secondary" href="verify.html?code=${encodeURIComponent(clean)}">সনদ যাচাই পেজ →</a>`;
         return;
       }
 
@@ -172,18 +213,26 @@
         }
         const status = String(data.status || "PENDING").toUpperCase();
         const sonodNo = String(data.sonod_no || "").trim();
+        const officeLabel = data.office_name || data.office_code || "";
+        const applicantLabel = data.applicant_name || data.applicant_masked || "—";
+
+        document.getElementById("trCode").textContent = data.app_id || clean;
         document.getElementById("trStatus").textContent = data.status_bn || status;
-        document.getElementById("trName").textContent = data.applicant_name || "—";
+        document.getElementById("trName").textContent = officeLabel ? `${officeLabel} • ${applicantLabel}` : applicantLabel;
         document.getElementById("trSonod").textContent = sonodNo || "অপেক্ষমাণ";
 
-        if (status === "APPROVED" || status === "ISSUED" || sonodNo) {
-          setStepLevel(4);
-          const verifyHref = `verify.html?code=${encodeURIComponent(sonodNo || clean)}`;
-          actBox.innerHTML = `<a class="link-btn" href="${verifyHref}">সনদ যাচাই পেজে যান →</a>`;
+        if (status === "REJECTED") {
+          setStepLevel(1, true);
+        } else if (status === "APPROVED" || status === "ISSUED" || sonodNo) {
+          setStepLevel(4, false);
+          const encoded = encodeURIComponent(sonodNo || clean);
+          actBox.innerHTML =
+            `<a class="link-btn" href="verify.html?code=${encoded}">সনদ যাচাই পেজে যান →</a>` +
+            `<a class="link-btn secondary" href="verify-card.html?code=${encoded}">QR যাচাই কার্ড</a>`;
         } else if (status === "VERIFIED") {
-          setStepLevel(3);
+          setStepLevel(3, false);
         } else {
-          setStepLevel(2);
+          setStepLevel(2, false);
         }
         msg.textContent = "সর্বশেষ অবস্থা পাওয়া গেছে।";
       } catch {
@@ -197,7 +246,10 @@
     }
 
     (function initQuery() {
-      const code = (new URLSearchParams(window.location.search).get("code") || "").trim();
+      const params = new URLSearchParams(window.location.search);
+      const code = (params.get("code") || "").trim();
+      const mode = (params.get("mode") || "").trim().toLowerCase();
+      if (mode === "verify") setTrackMode("verify");
       if (!code) return;
       document.getElementById("trackInput").value = code;
       lookupTrack(code);
