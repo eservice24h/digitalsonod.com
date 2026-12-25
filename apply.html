@@ -221,8 +221,8 @@
             <select id="upazila" required disabled><option value="">-- উপজেলা নির্বাচন করুন --</option></select>
           </div>
           <div>
-            <label for="union">৪. পৌরসভা / ইউনিয়ন *</label>
-            <select id="union" required disabled><option value="">-- পৌরসভা / ইউনিয়ন নির্বাচন করুন --</option></select>
+            <label for="union">৪. পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন *</label>
+            <select id="union" required disabled><option value="">-- পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন নির্বাচন করুন --</option></select>
           </div>
           <div>
             <label for="postOffice">৫. পোস্ট অফিস (ডাকঘর)</label>
@@ -345,6 +345,26 @@
       ["RELG","ধর্ম ও সম্প্রদায়","ধর্মীয় পরিচয় প্রত্যয়ন"], ["EDU","শিক্ষা","শিক্ষাগত / শিক্ষার্থী প্রত্যয়ন"]
     ];
 
+    // প্রকৃত/নিবন্ধিত পৌরসভা ও সিটি কর্পোরেশন (API/Sheets থেকে এলে সেটাও যুক্ত হবে; অনুমানভিত্তিক নাম তৈরি হবে না)
+    const KNOWN_POURASHAVAS = Object.freeze({
+      "পলাশ": ["ঘোড়াশাল"],
+      "নরসিংদী সদর": ["নরসিংদী", "মাধবদী"],
+      "সাভার": ["সাভার"],
+      "রাউজান": ["রাউজান"],
+      "পবা": ["নওহাটা"]
+    });
+
+    const KNOWN_CITY_CORPS = Object.freeze({
+      "ঢাকা": ["ঢাকা উত্তর সিটি কর্পোরেশন", "ঢাকা দক্ষিণ সিটি কর্পোরেশন"],
+      "চট্টগ্রাম": ["চট্টগ্রাম সিটি কর্পোরেশন"],
+      "রাজশাহী": ["রাজশাহী সিটি কর্পোরেশন"],
+      "খুলনা": ["খুলনা সিটি কর্পোরেশন"],
+      "সিলেট": ["সিলেট সিটি কর্পোরেশন"],
+      "রংপুর": ["রংপুর সিটি কর্পোরেশন"],
+      "ময়মনসিংহ": ["ময়মনসিংহ সিটি কর্পোরেশন"],
+      "বরিশাল": ["বরিশাল সিটি কর্পোরেশন"]
+    });
+
     const BASE_RAW = "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master";
     const URLS = {
       divisions: `${BASE_RAW}/divisions/divisions.json`,
@@ -373,6 +393,7 @@
     let activeScanSide = "front";
     let dynamicPaymentAccounts = {};
     let registeredOfficeName = "";
+    let apiOfficeDirectory = { cities: [], pourashavas: [] };
 
     function getApiUrl() {
       if (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) return DS_CONFIG.API_URL;
@@ -403,6 +424,9 @@
     function toBnDigits(s) {
       const m = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
       return String(s || "").replace(/\d/g, d => m[Number(d)]);
+    }
+    function cleanOfficeBaseName(rawName, suffixRegex) {
+      return String(rawName || "").replace(suffixRegex, "").replace(/\s+/g, " ").trim();
     }
 
     function initDob() {
@@ -467,6 +491,73 @@
       document.getElementById("officeLabel").textContent = resolveRegisteredOfficeName(unitOpt?.dataset?.name || "");
     }
 
+    function buildCombinedOfficeOptions(upazilaId, upazilaName, districtName) {
+      const cleanUpz = cleanOfficeBaseName(upazilaName, /\s*(উপজেলা|থানা)$/g);
+      const cleanDist = cleanOfficeBaseName(districtName, /\s*জেলা$/g);
+
+      const cityList = Array.from(new Set([
+        ...(apiOfficeDirectory.cities || []),
+        ...(KNOWN_CITY_CORPS[cleanDist] || []),
+        ...(KNOWN_CITY_CORPS[districtName] || [])
+      ]));
+
+      const pourashavaList = Array.from(new Set([
+        ...(apiOfficeDirectory.pourashavas || []),
+        ...(KNOWN_POURASHAVAS[cleanUpz] || []),
+        ...(KNOWN_POURASHAVAS[upazilaName] || [])
+      ]));
+
+      const unions = allData.unions.filter(
+        (un) => String(un.upazilla_id ?? un.upazila_id) === String(upazilaId)
+      );
+
+      const combined = [];
+
+      cityList.forEach((city) => {
+        const base = cleanOfficeBaseName(city, /\s*সিটি কর্পোরেশন$/g);
+        combined.push({
+          value: `CITY:${base}`,
+          type: "CITY_CORPORATION",
+          name: `${base} সিটি কর্পোরেশন`,
+          label: `${base} — সিটি কর্পোরেশন`
+        });
+      });
+
+      pourashavaList.forEach((p) => {
+        const base = cleanOfficeBaseName(p, /\s*(পৌরসভা|পৌর)$/g);
+        combined.push({
+          value: `MUN:${base}`,
+          type: "MUNICIPALITY",
+          name: `${base} পৌরসভা`,
+          label: `${base} — পৌরসভা`
+        });
+      });
+
+      unions.forEach((u) => {
+        const raw = u.bn_name || u.name || "";
+        const base = cleanOfficeBaseName(raw, /\s*(ইউনিয়ন পরিষদ|ইউনিয়ন)$/g);
+        combined.push({
+          value: `UNI:${u.id}`,
+          type: "UNION",
+          name: `${base} ইউনিয়ন পরিষদ`,
+          label: `${base} — ইউনিয়ন পরিষদ`
+        });
+      });
+
+      return combined;
+    }
+
+    function populateCombinedOfficeSelect(items) {
+      unionSelect.innerHTML = `<option value="">-- পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন নির্বাচন করুন --</option>`;
+      items.forEach((item) => {
+        const opt = new Option(item.label, item.value);
+        opt.dataset.name = item.name;
+        opt.dataset.type = item.type;
+        unionSelect.add(opt);
+      });
+      unionSelect.disabled = items.length === 0;
+    }
+
     async function loadAllGeoData() {
       retryBtn.style.display = "none";
       loadingText.style.display = "block";
@@ -504,7 +595,7 @@
     divisionSelect.addEventListener("change", function() {
       resetDropdown(districtSelect, "-- জেলা নির্বাচন করুন --");
       resetDropdown(upazilaSelect, "-- উপজেলা নির্বাচন করুন --");
-      resetDropdown(unionSelect, "-- পৌরসভা / ইউনিয়ন নির্বাচন করুন --");
+      resetDropdown(unionSelect, "-- পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন নির্বাচন করুন --");
       resetDropdown(postOfficeSelect, "-- পোস্ট অফিস নির্বাচন করুন --");
       postcodeInput.value = "";
       if (this.value) {
@@ -521,7 +612,7 @@
 
     districtSelect.addEventListener("change", function() {
       resetDropdown(upazilaSelect, "-- উপজেলা নির্বাচন করুন --");
-      resetDropdown(unionSelect, "-- পৌরসভা / ইউনিয়ন নির্বাচন করুন --");
+      resetDropdown(unionSelect, "-- পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন নির্বাচন করুন --");
       resetDropdown(postOfficeSelect, "-- পোস্ট অফিস নির্বাচন করুন --");
       postcodeInput.value = "";
       if (this.value) {
@@ -537,36 +628,16 @@
     });
 
     upazilaSelect.addEventListener("change", function() {
-      resetDropdown(unionSelect, "-- পৌরসভা / ইউনিয়ন নির্বাচন করুন --");
+      resetDropdown(unionSelect, "-- পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন নির্বাচন করুন --");
       resetDropdown(postOfficeSelect, "-- পোস্ট অফিস নির্বাচন করুন --");
       postcodeInput.value = "";
       if (this.value) {
-        const upzName = (upazilaSelect.selectedOptions[0]?.dataset?.name || "").replace(/\s*(উপজেলা|থানা)$/g, "").trim();
-        const unions = allData.unions.filter(un => String(un.upazilla_id ?? un.upazila_id) === this.value);
+        const upzName = upazilaSelect.selectedOptions[0]?.dataset?.name || "";
+        const distName = districtSelect.selectedOptions[0]?.dataset?.name || "";
+        populateCombinedOfficeSelect(buildCombinedOfficeOptions(this.value, upzName, distName));
+
         let filteredPostcodes = allData.postcodes.filter(p => String(p.upazila_id ?? p.upazilla_id ?? "") === this.value);
         if (!filteredPostcodes.length) filteredPostcodes = allData.postcodes.filter(p => String(p.district_id) === districtSelect.value);
-
-        const munNames = Array.from(new Set([
-          ...filteredPostcodes.map(p => p.post_office || p.postOffice || "").filter(n => /পৌরসভা|pourashava|municipality/i.test(n)),
-          ...(upzName ? [`${upzName} পৌরসভা`] : [])
-        ]));
-
-        let html = `<option value="">-- পৌরসভা / ইউনিয়ন নির্বাচন করুন --</option>`;
-        if (munNames.length) {
-          html += `<optgroup label="পৌরসভা">` +
-            munNames.map(m => `<option value="MUN:${m}" data-name="${m}" data-type="MUNICIPALITY">${m}</option>`).join("") +
-            `</optgroup>`;
-        }
-        if (unions.length) {
-          html += `<optgroup label="ইউনিয়ন পরিষদ">` +
-            unions.map(u => {
-              const name = u.bn_name || u.name;
-              return `<option value="UNI:${u.id}" data-name="${name}" data-type="UNION">${name}</option>`;
-            }).join("") +
-            `</optgroup>`;
-        }
-        unionSelect.innerHTML = html;
-        unionSelect.disabled = false;
 
         filteredPostcodes.forEach((post, idx) => {
           const officeName = post.post_office || post.postOffice || post.thana || "পোস্ট অফিস";
@@ -601,6 +672,21 @@
         if (data?.success) {
           if (data.org_name || data.office_name) registeredOfficeName = data.org_name || data.office_name;
           if (data.payment_accounts) dynamicPaymentAccounts = { ...dynamicPaymentAccounts, ...data.payment_accounts };
+          if (Array.isArray(data.cities) || Array.isArray(data.pourashavas)) {
+            apiOfficeDirectory = {
+              cities: Array.isArray(data.cities) ? data.cities : [],
+              pourashavas: Array.isArray(data.pourashavas) ? data.pourashavas : []
+            };
+            if (upazilaSelect.value) {
+              populateCombinedOfficeSelect(
+                buildCombinedOfficeOptions(
+                  upazilaSelect.value,
+                  upazilaSelect.selectedOptions[0]?.dataset?.name || "",
+                  districtSelect.selectedOptions[0]?.dataset?.name || ""
+                )
+              );
+            }
+          }
           updateSummary();
           syncPaymentAccount();
         }
