@@ -6,92 +6,209 @@
   <title>প্রশাসনিক লগইন — ডিজিটাল সনদ</title>
   <link rel="stylesheet" href="common-layout.css" />
   <style>
-    .login-wrap { max-width: 440px; margin: 0 auto; }
-    .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 14px; }
-    .role-tab { border: none; background: transparent; padding: 9px; border-radius: 8px; font-weight: 800; font-size: 12.5px; cursor: pointer; color: var(--ink); }
+    .nav-actions { display: inline-flex; align-items: center; gap: 14px; }
+    .menu-trigger-btn {
+      width: 40px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 9px; color: #ffffff; cursor: pointer; flex-shrink: 0;
+    }
+    .login-wrap { max-width: 460px; margin: 16px auto; }
+    .login-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 4px solid var(--green); border-radius: 16px;
+      padding: 22px 20px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .role-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 14px;
+    }
+    .role-tab {
+      border: none; background: transparent; padding: 9px; border-radius: 8px;
+      font-weight: 800; font-size: 12.5px; cursor: pointer; color: var(--ink);
+    }
     .role-tab.active { background: var(--footer-bg); color: #fff; }
-    .submit-btn { width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--green); color: #fff; font-weight: 800; cursor: pointer; }
-    .msg { margin-top: 10px; padding: 10px; border-radius: 9px; font-size: 12.5px; display: none; }
+    .password-wrap { position: relative; display: flex; align-items: center; }
+    .password-wrap input { padding-right: 64px; }
+    .toggle-pass {
+      position: absolute; right: 8px; background: #f1f5f9; border: 1px solid #cbd5e1;
+      border-radius: 7px; padding: 4px 8px; font-size: 11.5px; font-weight: 700;
+      color: var(--ink); cursor: pointer;
+    }
+    .submit-btn {
+      width: 100%; padding: 11.5px; border: none; border-radius: 10px;
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .msg { margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 12.5px; display: none; }
     .msg.ok { display: block; background: #eff6ff; color: var(--green-dark); border: 1px solid #93c5fd; }
     .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+    .login-footer-links {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0;
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px;
+    }
+    .login-footer-links a { color: var(--green); font-weight: 700; }
+    @media (max-width: 767px) { .nav-menu-3 { display: none; } }
   </style>
 </head>
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
       <span class="logo-box">
-        <img src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
+        <img id="brandLogo" src="assets/logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
         <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
       </span>
       <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
     </a>
-    <nav class="nav-menu-3">
-      <a href="index.html">হোম</a>
-      <a href="track.html">ট্র্যাকিং</a>
-      <a href="verify.html">যাচাই</a>
-    </nav>
+    <div class="nav-actions">
+      <nav class="nav-menu-3" aria-label="প্রধান মেনু">
+        <a href="index.html">হোম</a>
+        <a href="track.html">ট্র্যাকিং</a>
+        <a href="verify.html">যাচাই</a>
+      </nav>
+      <button type="button" class="menu-trigger-btn" aria-label="মেনু খুলুন" onclick="toggleSiteDrawer()">☰</button>
+    </div>
   </header>
+
+  <div class="site-drawer" id="siteDrawer" onclick="if(event.target.id==='siteDrawer')toggleSiteDrawer()">
+    <div class="site-drawer-card">
+      <div class="drawer-head">
+        <span>সকল অপশন</span>
+        <button type="button" class="drawer-close" onclick="toggleSiteDrawer()">✕ বন্ধ</button>
+      </div>
+      <a href="index.html">হোম</a>
+      <a href="services.html">সেবাসমূহ</a>
+      <a href="area-select.html">এলাকা নির্বাচন</a>
+      <a href="apply.html">আবেদন করুন</a>
+      <a href="track.html">আবেদন ট্র্যাকিং</a>
+      <a href="verify.html">সনদ যাচাই</a>
+      <a href="contact.html">যোগাযোগ</a>
+      <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
+    </div>
+  </div>
 
   <main class="page-main">
     <div class="login-wrap">
-      <section class="card">
+      <section class="login-card">
         <h1 style="text-align:center;font-size:22px;margin-bottom:4px;">প্রশাসনিক লগইন</h1>
         <p style="text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:14px;">Organization অথবা Super Admin হিসেবে প্রবেশ করুন</p>
 
-        <div class="role-tabs">
-          <button type="button" class="role-tab active" id="tabOrg" onclick="setRole('ORG')">Organization</button>
-          <button type="button" class="role-tab" id="tabSuper" onclick="setRole('SUPER_ADMIN')">Super Admin</button>
+        <div class="role-tabs" role="tablist">
+          <button type="button" class="role-tab active" id="tabOrg" role="tab" aria-selected="true" onclick="setRole('ORG')">Organization</button>
+          <button type="button" class="role-tab" id="tabSuper" role="tab" aria-selected="false" onclick="setRole('SUPER_ADMIN')">Super Admin</button>
         </div>
 
         <form id="loginForm" onsubmit="handleLogin(event)">
           <div class="field" id="orgField">
             <label for="orgCode">Organization Code (৫ ডিজিট)</label>
-            <input id="orgCode" type="text" maxlength="5" inputmode="numeric" placeholder="যেমন: 10001" />
+            <input id="orgCode" type="text" maxlength="5" inputmode="numeric" autocomplete="off" placeholder="যেমন: 10001" />
           </div>
           <div class="field">
             <label for="userId" id="userLabel">Username</label>
-            <input id="userId" type="text" required placeholder="ইউজারনেম লিখুন" />
+            <input id="userId" type="text" required autocomplete="username" placeholder="Username লিখুন" />
           </div>
           <div class="field">
             <label for="userPass">Password</label>
-            <input id="userPass" type="password" required placeholder="পাসওয়ার্ড লিখুন" />
+            <div class="password-wrap">
+              <input id="userPass" type="password" required autocomplete="current-password" placeholder="Password লিখুন" />
+              <button type="button" class="toggle-pass" id="togglePassBtn" onclick="togglePassword()">দেখুন</button>
+            </div>
           </div>
           <button type="submit" class="submit-btn" id="loginBtn">সাইন ইন →</button>
         </form>
-        <div id="loginMsg" class="msg" role="status"></div>
+
+        <div id="loginMsg" class="msg" role="status" aria-live="polite"></div>
+
+        <div class="login-footer-links">
+          <a href="contact.html">প্রাতিষ্ঠানিক অ্যাকাউন্টের আবেদন / সহায়তা</a>
+          <a href="index.html">← হোমে ফিরুন</a>
+        </div>
       </section>
     </div>
   </main>
 
   <footer class="footer-minimal">
-    <span>© ২০২৫ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
+    <span>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
   </footer>
 
   <script src="config.js"></script>
   <script src="auth.js"></script>
   <script>
     let currentRole = "ORG";
+
+    function getApiUrl() {
+      if (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) return DS_CONFIG.API_URL;
+      return typeof API_URL !== "undefined" ? API_URL : "";
+    }
+
+    function resolveTarget(role, officeCode) {
+      const cleanRole = String(role || "").toUpperCase();
+      if (cleanRole === "SUPER_ADMIN") return "super-admin.html";
+      const routes = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.officeRoutes)
+        ? DS_CONFIG.officeRoutes
+        : (typeof OFFICE_ROUTES !== "undefined" ? OFFICE_ROUTES : {});
+      const cleanOffice = String(officeCode || "").trim().toUpperCase();
+      if (cleanOffice && routes[cleanOffice]) return routes[cleanOffice];
+      return cleanOffice ? `dashboard.html?office=${encodeURIComponent(cleanOffice)}` : "dashboard.html";
+    }
+
+    (function redirectIfAuthenticated() {
+      if (typeof getDsSession !== "function") return;
+      const s = getDsSession();
+      if (s && (s.token || s.role)) {
+        window.location.replace(resolveTarget(s.role, s.orgCode || s.office));
+      }
+    })();
+
     function handleLogoError(img) {
+      if (!img.dataset.retried) {
+        img.dataset.retried = "1";
+        img.src = "logo.png";
+        return;
+      }
       img.style.display = "none";
       const t = document.getElementById("brandTitle");
       if (t) t.style.display = "none";
       document.getElementById("brandFallback").style.display = "inline-flex";
     }
+
+    function toggleSiteDrawer() {
+      document.getElementById("siteDrawer").classList.toggle("open");
+    }
+
+    function togglePassword() {
+      const input = document.getElementById("userPass");
+      const btn = document.getElementById("togglePassBtn");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "লুকান" : "দেখুন";
+    }
+
     function setRole(role) {
       currentRole = role;
       const isSuper = role === "SUPER_ADMIN";
       document.getElementById("tabOrg").classList.toggle("active", !isSuper);
       document.getElementById("tabSuper").classList.toggle("active", isSuper);
-      document.getElementById("orgField").style.display = isSuper ? "none" : "block";
+      document.getElementById("tabOrg").setAttribute("aria-selected", String(!isSuper));
+      document.getElementById("tabSuper").setAttribute("aria-selected", String(isSuper));
+
+      const orgField = document.getElementById("orgField");
+      const orgInput = document.getElementById("orgCode");
+      orgField.style.display = isSuper ? "none" : "block";
+      orgInput.required = !isSuper;
       document.getElementById("userLabel").textContent = isSuper ? "Username or Email" : "Username";
+      document.getElementById("loginMsg").className = "msg";
     }
+
     async function handleLogin(e) {
       e.preventDefault();
       const msg = document.getElementById("loginMsg");
+      const btn = document.getElementById("loginBtn");
       const orgCode = document.getElementById("orgCode").value.trim().toUpperCase();
       const identifier = document.getElementById("userId").value.trim();
       const password = document.getElementById("userPass").value;
-      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) ? DS_CONFIG.API_URL : "";
+      const apiUrl = getApiUrl();
 
       if (currentRole === "ORG" && !/^\d{5}$/.test(orgCode)) {
         msg.className = "msg err";
@@ -103,11 +220,22 @@
         msg.textContent = "লাইভ লগইনের জন্য config.js-এ API_URL বসান।";
         return;
       }
+
+      btn.disabled = true;
+      msg.className = "msg ok";
+      msg.textContent = "যাচাই করা হচ্ছে...";
+
       try {
         const res = await fetch(apiUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "adminLogin", login_type: currentRole, org_code: orgCode, identifier, password })
+          body: JSON.stringify({
+            action: "adminLogin",
+            login_type: currentRole,
+            org_code: currentRole === "ORG" ? orgCode : "",
+            identifier,
+            password
+          })
         });
         const data = await res.json();
         if (!data || !data.success) {
@@ -123,12 +251,23 @@
         sessionStorage.setItem("ds_admin_name", data.name || "প্রশাসক");
         sessionStorage.setItem("ds_office", office);
         sessionStorage.setItem("ds_org_code", office);
-        window.location.href = role === "SUPER_ADMIN" ? "super-admin.html" : "dashboard.html";
+
+        msg.className = "msg ok";
+        msg.textContent = "লগইন সফল হয়েছে। ড্যাশবোর্ডে নেওয়া হচ্ছে...";
+        window.location.replace(resolveTarget(role, office));
       } catch {
         msg.className = "msg err";
         msg.textContent = "সার্ভারে সংযোগ করা যায়নি।";
+      } finally {
+        btn.disabled = false;
       }
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") document.getElementById("siteDrawer").classList.remove("open");
+    });
+
+    setRole("ORG");
   </script>
 </body>
 </html>
