@@ -5,318 +5,193 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>নাগরিক আবেদন — ডিজিটাল সনদ</title>
   <link rel="stylesheet" href="common-layout.css" />
-  <link rel="stylesheet" href="portal-sections.css" />
   <style>
-    .apply-wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 52px; }
-    .apply-card {
-      background: var(--surface, #ffffff);
-      border: 1px solid var(--border, #cbd5e1);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
-      margin-bottom: 16px;
+    .apply-wrap { max-width: 780px; margin: 0 auto; }
+    .apply-head { margin-bottom: 14px; }
+    .apply-head h1 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: var(--ink); }
+    .apply-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .submit-btn {
+      width: 100%; padding: 12px 18px; border: none; border-radius: 11px;
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 0 var(--green-dark);
     }
-    .apply-head h1 { font-size: 22px; font-weight: 800; color: var(--ink, #0f172a); margin: 0 0 6px; }
-    .apply-head p { margin: 0; font-size: 13.5px; color: var(--muted, #475569); }
-    .scope-strip {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
+    .msg-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; display: none;
     }
-    .scope-strip.warn { background: #fffbeb; border-color: #fcd34d; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 13px; font-weight: 700; color: #0f172a; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
-      border-radius: 10px; font-size: 13.5px; background: #fff; color: #0f172a;
-    }
-    .dob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .btn-primary {
-      margin-top: 14px;
-      background: linear-gradient(180deg, #1d6fa5 0%, #0f4c81 100%);
-      color: #fff; border: none; border-radius: 10px; padding: 11px 18px;
-      font-size: 13.5px; font-weight: 700; cursor: pointer;
-    }
-    .btn-change {
-      padding: 7px 12px; border-radius: 8px; background: #fff;
-      border: 1px solid #60a5fa; color: #0a355c; font-weight: 700; text-decoration: none;
-    }
-    .status-msg { margin-top: 12px; font-size: 13px; font-weight: 700; color: #0a355c; }
-    .receipt-box {
-      margin-top: 12px; padding: 14px; border-radius: 12px;
-      background: #eff6ff; border: 1px solid #60a5fa; display: none; font-size: 13.5px;
-    }
-    @media (max-width: 767px) { .form-grid { grid-template-columns: 1fr; } }
+    .msg-box.ok { display: block; background: #eff6ff; color: var(--green-dark); border: 1px solid #93c5fd; }
+    .msg-box.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+    @media (max-width: 767px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img id="brandLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
-      <span id="brandFallback" class="brand-fallback" style="display:none;">ডিজিটাল সনদ</span>
+      <span class="logo-box">
+        <img id="brandLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
+        <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
+      </span>
       <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
     </a>
-    <nav class="nav-menu">
+    <nav class="nav-menu-3">
       <a href="index.html">হোম</a>
       <a href="services.html">সেবাসমূহ</a>
       <a href="track.html">আবেদন ট্র্যাকিং</a>
-      <a href="verify.html">সনদ যাচাই</a>
     </nav>
   </header>
 
-  <main class="apply-wrap">
-    <section class="apply-card">
-      <div class="apply-head">
-        <h1>নাগরিক সনদের আবেদন</h1>
-        <p>নির্বাচিত সেবা ও এলাকা অনুযায়ী ফর্মটি প্রস্তুত করা হয়েছে।</p>
-      </div>
-      <div class="scope-strip" id="scopeStrip">
-        <div id="scopeText"><strong>সেবা:</strong> — | <strong>এলাকা:</strong> —</div>
-        <a href="area-select.html" class="btn-change" id="changeAreaBtn">এলাকা নির্বাচন →</a>
-      </div>
-    </section>
-
-    <form id="citizenApplyForm" class="apply-card" onsubmit="submitCitizenApplication(event)">
-      <div class="form-grid">
-        <div class="field" id="categoryField" style="display:none;">
-          <label for="serviceCategory">ক্যাটাগরি *</label>
-          <select id="serviceCategory">
-            <option value="">ক্যাটাগরি নির্বাচন করুন</option>
-            <option value="নাগরিক">নাগরিক</option>
-            <option value="পারিবারিক">পারিবারিক</option>
-            <option value="ব্যবসা">ব্যবসা</option>
-            <option value="ভোটার">ভোটার</option>
-            <option value="আয়">আয়</option>
-            <option value="অন্যান্য">অন্যান্য</option>
-          </select>
+  <main class="page-main">
+    <div class="apply-wrap">
+      <section class="card">
+        <div class="apply-head">
+          <h1>নাগরিক সনদ আবেদন ফর্ম</h1>
+          <p>সঠিক তথ্য ও পেমেন্ট ট্রানজেকশন আইডি (TrxID) দিয়ে আবেদন জমা দিন।</p>
         </div>
 
-        <div class="field">
-          <label for="serviceCode">সেবার ধরন *</label>
-          <select id="serviceCode" required></select>
-        </div>
-
-        <div class="field">
-          <label for="nidNo">এনআইডি নম্বর *</label>
-          <input type="text" id="nidNo" required autocomplete="off" />
-        </div>
-
-        <div class="field">
-          <label for="nameBn">নাম (বাংলায়) *</label>
-          <input type="text" id="nameBn" required autocomplete="off" />
-        </div>
-
-        <div class="field">
-          <label for="nameEn">নাম (ইংরেজিতে) *</label>
-          <input type="text" id="nameEn" required autocomplete="off" />
-        </div>
-
-        <div class="field">
-          <label for="fatherName">বাবার নাম *</label>
-          <input type="text" id="fatherName" required autocomplete="off" />
-        </div>
-
-        <div class="field">
-          <label for="mobileNo">মোবাইল নম্বর *</label>
-          <input type="tel" id="mobileNo" required autocomplete="off" />
-        </div>
-
-        <div class="field full">
-          <label>জন্ম তারিখ *</label>
-          <div class="dob-grid">
-            <select id="dobDay" required><option value="">দিন</option></select>
-            <select id="dobMonth" required><option value="">মাস</option></select>
-            <select id="dobYear" required><option value="">সাল</option></select>
+        <form id="applyForm" onsubmit="handleApplySubmit(event)">
+          <div class="grid-2">
+            <div class="field">
+              <label for="serviceSelect">সনদের ধরন</label>
+              <select id="serviceSelect" required>
+                <option value="CIT">নাগরিকত্ব সনদপত্র</option>
+                <option value="WAR">ওয়ারিশ সনদপত্র</option>
+                <option value="CHR">চারিত্রিক সনদপত্র</option>
+                <option value="TRD">ট্রেড লাইসেন্স</option>
+                <option value="INC">আয়ের সনদপত্র</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="officeSelect">কার্যালয় / প্রতিষ্ঠান</label>
+              <select id="officeSelect" required>
+                <option value="CU">চরসিন্দুর ইউনিয়ন পরিষদ</option>
+                <option value="GP">ঘোড়াশাল ইউনিয়ন / পৌর ডেস্ক</option>
+              </select>
+            </div>
           </div>
-        </div>
 
-        <div class="field">
-          <label for="trxId">পেমেন্ট TrxID / রসিদ নম্বর *</label>
-          <input type="text" id="trxId" required autocomplete="off" />
-        </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="applicantName">আবেদনকারীর নাম</label>
+              <input id="applicantName" type="text" required placeholder="পূর্ণ নাম লিখুন" />
+            </div>
+            <div class="field">
+              <label for="fatherHusband">পিতা / স্বামীর নাম</label>
+              <input id="fatherHusband" type="text" required placeholder="পিতা বা স্বামীর নাম" />
+            </div>
+          </div>
 
-        <div class="field full">
-          <label for="addressFull">ঠিকানা *</label>
-          <textarea id="addressFull" rows="2" required></textarea>
-        </div>
-      </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="nidBrn">NID / জন্মনিবন্ধন নম্বর</label>
+              <input id="nidBrn" type="text" required placeholder="১০ বা ১৭ সংখ্যার নম্বর" />
+            </div>
+            <div class="field">
+              <label for="mobileNo">মোবাইল নম্বর</label>
+              <input id="mobileNo" type="tel" required placeholder="01XXXXXXXXX" />
+            </div>
+          </div>
 
-      <button type="submit" class="btn-primary" id="submitApplyBtn">আবেদন জমা দিন</button>
-      <div class="status-msg" id="submitMsg"></div>
-      <div class="receipt-box" id="receiptBox"></div>
-    </form>
+          <div class="grid-2">
+            <div class="field">
+              <label for="wardNo">ওয়ার্ড / এলাকা</label>
+              <input id="wardNo" type="text" required placeholder="যেমন: ৩ নং ওয়ার্ড" />
+            </div>
+            <div class="field">
+              <label for="trxId">পেমেন্ট TrxID (প্রযোজ্য ক্ষেত্রে)</label>
+              <input id="trxId" type="text" placeholder="যেমন: TRX9A8B7C" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="addressFull">স্থায়ী ঠিকানা</label>
+            <textarea id="addressFull" rows="2" required placeholder="গ্রাম/মহল্লা, ডাকঘর, উপজেলা, জেলা"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="applyBtn">আবেদন জমা দিন →</button>
+          <div id="applyMsg" class="msg-box" role="status"></div>
+        </form>
+      </section>
+    </div>
   </main>
 
   <footer class="footer-minimal">
-    <span>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
+    <span>© ২০২৫ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
   </footer>
 
   <script src="config.js"></script>
   <script>
-    const SERVICES = [
-      { code: "CIT", cat: "নাগরিক", bn: "নাগরিকত্ব সনদপত্র" },
-      { code: "NAT", cat: "নাগরিক", bn: "জাতীয়তা সনদপত্র" },
-      { code: "PRM", cat: "নাগরিক", bn: "স্থায়ী বাসিন্দা সনদপত্র" },
-      { code: "CHR", cat: "নাগরিক", bn: "চারিত্রিক সনদপত্র" },
-      { code: "DOB", cat: "নাগরিক", bn: "জন্ম তারিখ প্রত্যয়নপত্র" },
-      { code: "WAR", cat: "পারিবারিক", bn: "ওয়ারিশ সনদ" },
-      { code: "FAM", cat: "পারিবারিক", bn: "পারিবারিক সনদ" },
-      { code: "TRD", cat: "ব্যবসা", bn: "ট্রেড লাইসেন্স" },
-      { code: "NID", cat: "ভোটার", bn: "জাতীয় পরিচয়পত্র সংশোধন প্রত্যয়নপত্র" },
-      { code: "INC", cat: "আয়", bn: "আয়ের সনদ / আর্থিক সচ্ছলতা সনদ" }
-    ];
-
-    const params = new URLSearchParams(window.location.search);
-    const serviceCodeParam = (params.get("service") || "").trim().toUpperCase();
-    const officeParam = (params.get("office") || "").trim();
-    const areaParts = [params.get("division"), params.get("district"), params.get("upazila")].filter(Boolean);
-
     function handleLogoError(img) {
       img.style.display = "none";
-      document.getElementById("brandTitle").style.display = "none";
+      const t = document.getElementById("brandTitle");
+      if (t) t.style.display = "none";
       document.getElementById("brandFallback").style.display = "inline-flex";
     }
 
-    function initDob() {
-      const d = document.getElementById("dobDay");
-      const m = document.getElementById("dobMonth");
-      const y = document.getElementById("dobYear");
-      for (let i = 1; i <= 31; i++) {
-        const v = String(i).padStart(2, "0");
-        d.insertAdjacentHTML("beforeend", `<option value="${v}">${v}</option>`);
+    (function prefillFromQuery() {
+      const q = new URLSearchParams(window.location.search);
+      const svc = (q.get("service") || "").toUpperCase();
+      const off = (q.get("office") || "").toUpperCase();
+      if (svc && document.querySelector(`#serviceSelect option[value="${svc}"]`)) {
+        document.getElementById("serviceSelect").value = svc;
       }
-      for (let i = 1; i <= 12; i++) {
-        const v = String(i).padStart(2, "0");
-        m.insertAdjacentHTML("beforeend", `<option value="${v}">${v}</option>`);
+      if (off && document.querySelector(`#officeSelect option[value="${off}"]`)) {
+        document.getElementById("officeSelect").value = off;
       }
-      for (let i = new Date().getFullYear(); i >= 1925; i--) {
-        y.insertAdjacentHTML("beforeend", `<option value="${i}">${i}</option>`);
-      }
-    }
+    })();
 
-    function initMode() {
-      const svcSel = document.getElementById("serviceCode");
-      const catField = document.getElementById("categoryField");
-      const catSel = document.getElementById("serviceCategory");
-      const strip = document.getElementById("scopeStrip");
-      const changeBtn = document.getElementById("changeAreaBtn");
-
-      if (serviceCodeParam) {
-        changeBtn.href = `area-select.html?service=${encodeURIComponent(serviceCodeParam)}`;
-      }
-
-      const matched = SERVICES.find((s) => s.code === serviceCodeParam);
-      if (serviceCodeParam) {
-        svcSel.innerHTML = matched
-          ? `<option value="${matched.code}">${matched.bn}</option>`
-          : `<option value="${serviceCodeParam}">${serviceCodeParam}</option>`;
-        svcSel.value = serviceCodeParam;
-        catField.style.display = "none";
-        catSel.required = false;
-      } else {
-        catField.style.display = "";
-        catSel.required = true;
-        const renderByCat = () => {
-          const list = SERVICES.filter((s) => s.cat === catSel.value);
-          svcSel.innerHTML =
-            `<option value="">${catSel.value ? "সেবা নির্বাচন করুন" : "আগে ক্যাটাগরি নির্বাচন করুন"}</option>` +
-            list.map((s) => `<option value="${s.code}">${s.bn}</option>`).join("");
-        };
-        catSel.addEventListener("change", renderByCat);
-        renderByCat();
-      }
-
-      const hasArea = areaParts.length >= 3 && !!officeParam;
-      strip.classList.toggle("warn", !hasArea);
-      document.getElementById("scopeText").innerHTML =
-        `<strong>সেবা:</strong> ${matched ? matched.bn : (serviceCodeParam || "নির্বাচনযোগ্য")} | ` +
-        `<strong>এলাকা:</strong> ${hasArea ? `${areaParts.join(" → ")} (${officeParam})` : "নির্বাচিত নয়"}`;
-    }
-
-    function normalizeBdMobile(raw) {
-      const map = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
-      return String(raw || "").replace(/[০-৯]/g, (d) => map[d]).replace(/\D/g, "");
-    }
-
-    async function submitCitizenApplication(e) {
+    async function handleApplySubmit(e) {
       e.preventDefault();
-      const msgEl = document.getElementById("submitMsg");
-      const receiptEl = document.getElementById("receiptBox");
-      const mobile = normalizeBdMobile(document.getElementById("mobileNo").value);
-
-      if (!/^01\d{9}$/.test(mobile)) {
-        msgEl.textContent = "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 01XXXXXXXXX)।";
-        return;
-      }
-
+      const msg = document.getElementById("applyMsg");
+      const btn = document.getElementById("applyBtn");
       const payload = {
         action: "submitApplication",
-        service_code: document.getElementById("serviceCode").value,
-        service_category: document.getElementById("serviceCategory").value || "",
-        office_code: officeParam,
-        division: params.get("division") || "",
-        district: params.get("district") || "",
-        upazila: params.get("upazila") || "",
-        nid_no: document.getElementById("nidNo").value.trim(),
-        name_bn: document.getElementById("nameBn").value.trim(),
-        name_en: document.getElementById("nameEn").value.trim(),
-        father_name: document.getElementById("fatherName").value.trim(),
-        dob: `${document.getElementById("dobDay").value}/${document.getElementById("dobMonth").value}/${document.getElementById("dobYear").value}`,
-        mobile_no: mobile,
-        trx_id: document.getElementById("trxId").value.trim().toUpperCase(),
-        address_full: document.getElementById("addressFull").value.trim()
+        service_code: document.getElementById("serviceSelect").value,
+        office_code: document.getElementById("officeSelect").value,
+        applicant_name: document.getElementById("applicantName").value.trim(),
+        father_husband: document.getElementById("fatherHusband").value.trim(),
+        nid_brn: document.getElementById("nidBrn").value.trim(),
+        mobile: document.getElementById("mobileNo").value.trim(),
+        ward: document.getElementById("wardNo").value.trim(),
+        trx_id: document.getElementById("trxId").value.trim(),
+        address: document.getElementById("addressFull").value.trim()
       };
 
-      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL)
-        ? DS_CONFIG.API_URL
-        : (typeof API_URL !== "undefined" ? API_URL : "");
-
+      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) ? DS_CONFIG.API_URL : "";
       if (!apiUrl) {
-        msgEl.textContent = "ডেমো মোড: API_URL না থাকায় ফর্ম প্রিভিউ দেখানো হয়েছে।";
-        receiptEl.style.display = "block";
-        receiptEl.innerHTML =
-          `<div><strong>সেবা কোড:</strong> ${payload.service_code}</div>` +
-          `<div><strong>আবেদনকারী:</strong> ${payload.name_bn}</div>` +
-          `<div><strong>TrxID:</strong> ${payload.trx_id}</div>`;
+        const demoId = "DS-2026-DEMO01";
+        msg.className = "msg-box ok";
+        msg.innerHTML = `API_URL সেট করা নেই (ডেমো)। ট্র্যাকিং আইডি: <strong>${demoId}</strong> — <a href="track.html?code=${demoId}" style="text-decoration:underline;">ট্র্যাক করুন</a>`;
         return;
       }
 
-      const btn = document.getElementById("submitApplyBtn");
       btn.disabled = true;
-      msgEl.textContent = "আবেদন জমা হচ্ছে...";
+      msg.className = "msg-box ok";
+      msg.textContent = "আবেদন জমা হচ্ছে...";
       try {
         const res = await fetch(apiUrl, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        if (!data || !data.success) throw new Error((data && data.message) || "আবেদন জমা করা যায়নি।");
-        const trackingId = data.tracking_id || data.app_id || "PENDING";
-        msgEl.textContent = "আবেদন সফলভাবে জমা হয়েছে।";
-        receiptEl.style.display = "block";
-        receiptEl.innerHTML =
-          `<div><strong>ট্র্যাকিং আইডি:</strong> ${trackingId}</div>` +
-          `<div><a href="track.html?code=${encodeURIComponent(trackingId)}">আবেদন ট্র্যাক করুন →</a></div>`;
-      } catch (err) {
-        msgEl.textContent = err.message || "সার্ভারে সংযোগ করা যায়নি।";
+        if (data && data.success) {
+          const trackId = data.app_id || data.tracking_id || "";
+          msg.className = "msg-box ok";
+          msg.innerHTML = `আবেদন সফলভাবে জমা হয়েছে। ট্র্যাকিং আইডি: <strong>${trackId}</strong> — <a href="track.html?code=${encodeURIComponent(trackId)}" style="text-decoration:underline;">অবস্থা দেখুন</a>`;
+          e.target.reset();
+        } else {
+          msg.className = "msg-box err";
+          msg.textContent = (data && data.message) || "আবেদন জমা দেওয়া যায়নি।";
+        }
+      } catch {
+        msg.className = "msg-box err";
+        msg.textContent = "সার্ভারে সংযোগ করা যায়নি।";
       } finally {
         btn.disabled = false;
       }
     }
-
-    initDob();
-    initMode();
   </script>
 </body>
 </html>
