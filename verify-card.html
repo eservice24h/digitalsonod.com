@@ -6,14 +6,82 @@
   <title>সনদ যাচাই কার্ড — ডিজিটাল সনদ</title>
   <link rel="stylesheet" href="common-layout.css" />
   <style>
-    .vc-card { max-width: 440px; margin: 24px auto; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 12px 28px rgba(15,23,42,.08); }
-    .vc-head { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-    .vc-head img { width: 46px; height: 46px; border-radius: 999px; object-fit: contain; border: 1px solid #cbd5e1; background: #fff; padding: 3px; }
-    .vc-pill { display: inline-block; margin: 12px 0; background: var(--accent-soft); color: var(--green-dark); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; }
-    .vc-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 13.5px; }
+    .vc-card {
+      max-width: 460px;
+      margin: 24px auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .vc-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .vc-head img {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      object-fit: contain;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      padding: 3px;
+    }
+    .vc-pill {
+      display: block;
+      width: fit-content;
+      margin: 14px auto;
+      background: var(--accent-soft);
+      color: var(--green-dark);
+      border: 1.5px solid var(--green);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 16px;
+      text-align: center;
+    }
+    .vc-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 13.5px;
+    }
     .vc-row:last-of-type { border-bottom: none; }
-    .vc-badge { margin-top: 14px; text-align: center; background: var(--green); color: #fff; padding: 10px; border-radius: 10px; font-weight: 800; }
-    .vc-link { display: block; margin-top: 10px; text-align: center; font-size: 13px; font-weight: 700; color: var(--green-dark); }
+    .vc-row span { color: var(--muted); flex-shrink: 0; }
+    .vc-row strong { text-align: right; color: var(--ink); word-break: break-word; }
+    .vc-badge {
+      margin-top: 14px;
+      text-align: center;
+      background: var(--green);
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+    .vc-badge.err { background: #991b1b; }
+    .vc-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .vc-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+    }
   </style>
 </head>
 <body class="page-shell">
@@ -26,32 +94,107 @@
           <div style="font-size:12px;color:var(--muted);">অনলাইন সত্যতা যাচাই কার্ড</div>
         </div>
       </div>
+
       <div class="vc-pill" id="vcType">ডিজিটাল সনদপত্র</div>
+
       <div class="vc-row"><span>সনদ নং-</span><strong id="vcCode">—</strong></div>
       <div class="vc-row"><span>নাম</span><strong id="vcName">—</strong></div>
+      <div class="vc-row"><span>পিতা / স্বামী</span><strong id="vcFather">—</strong></div>
+      <div class="vc-row"><span>ঠিকানা</span><strong id="vcAddress">—</strong></div>
       <div class="vc-row"><span>সিরিয়াল নম্বর</span><strong id="vcSerial">—</strong></div>
-      <div class="vc-badge" id="vcStatus">১০০% যাচাইকৃত</div>
-      <a class="vc-link" id="vcFullVerify" href="verify.html">বিস্তারিত যাচাই পেজে দেখুন →</a>
+      <div class="vc-row"><span>আবেদন আইডি</span><strong id="vcApp">—</strong></div>
+
+      <div class="vc-badge" id="vcStatus">যাচাই করা হচ্ছে...</div>
+
+      <div class="vc-actions">
+        <a class="vc-link" id="vcFullVerify" href="verify.html">বিস্তারিত যাচাই পেজ →</a>
+        <a class="vc-link" href="index.html">হোম</a>
+      </div>
     </section>
   </main>
+
+  <footer class="footer-minimal">
+    <span>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
+  </footer>
+
   <script src="config.js"></script>
   <script>
+    const SERVICE_TITLES = {
+      CIT: "নাগরিকত্ব সনদপত্র",
+      NAT: "জাতীয়তা সনদপত্র",
+      PRM: "স্থায়ী বাসিন্দা সনদপত্র",
+      CHR: "চারিত্রিক সনদপত্র",
+      WAR: "ওয়ারিশ সনদপত্র",
+      SUC: "উত্তরাধিকার সনদপত্র",
+      TRD: "ট্রেড লাইসেন্স",
+      INC: "আয়ের সনদপত্র"
+    };
+
     const q = new URLSearchParams(location.search);
     const code = (q.get("code") || "").trim().toUpperCase();
-    const type = (q.get("type") || "").trim().toUpperCase();
+    const rawType = (q.get("type") || q.get("title") || "").trim();
+    const typeKey = rawType.toUpperCase();
+    const typeLabel = SERVICE_TITLES[typeKey] || rawType || "ডিজিটাল সনদপত্র";
     const name = (q.get("name") || "").trim();
+    const father = (q.get("father") || "").trim();
+    const address = (q.get("address") || "").trim();
     const serial = (q.get("serial") || "").trim();
+    const appId = (q.get("app") || "").trim();
     const office = (q.get("office") || "").trim();
+
     if (code) document.getElementById("vcCode").textContent = code;
     if (name) document.getElementById("vcName").textContent = name;
+    if (father) document.getElementById("vcFather").textContent = father;
+    if (address) document.getElementById("vcAddress").textContent = address;
     if (serial) document.getElementById("vcSerial").textContent = serial;
+    if (appId) document.getElementById("vcApp").textContent = appId;
     if (office) document.getElementById("vcOffice").textContent = office;
-    if (type) document.getElementById("vcType").textContent = type;
+    document.getElementById("vcType").textContent = typeLabel;
+
     const nextUrl = new URL("verify.html", window.location.href);
     if (code) nextUrl.searchParams.set("code", code);
-    if (type) nextUrl.searchParams.set("type", type);
+    if (typeKey) nextUrl.searchParams.set("type", typeKey);
     if (name) nextUrl.searchParams.set("name", name);
+    if (father) nextUrl.searchParams.set("father", father);
+    if (address) nextUrl.searchParams.set("address", address);
+    if (serial) nextUrl.searchParams.set("serial", serial);
+    if (appId) nextUrl.searchParams.set("app", appId);
     document.getElementById("vcFullVerify").href = nextUrl.toString();
+
+    (async function hydrateFromApi() {
+      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL)
+        ? DS_CONFIG.API_URL
+        : (typeof API_URL !== "undefined" ? API_URL : "");
+      const badge = document.getElementById("vcStatus");
+
+      if (!apiUrl || !code) {
+        badge.textContent = q.get("verified") === "1" ? "১০০% যাচাইকৃত (প্রিভিউ)" : "ডেমো / প্রিভিউ কার্ড";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${apiUrl}?action=verifySonod&code=${encodeURIComponent(code)}`);
+        const d = await res.json();
+        if (!d || !d.success) {
+          badge.classList.add("err");
+          badge.textContent = (d && d.message) || "যাচাই করা যায়নি";
+          return;
+        }
+        document.getElementById("vcCode").textContent = d.sonod_no || code;
+        document.getElementById("vcType").textContent = d.service_title || d.title || typeLabel;
+        if (d.holder_name || d.applicant_name) document.getElementById("vcName").textContent = d.holder_name || d.applicant_name;
+        if (d.father_husband || d.father_name) document.getElementById("vcFather").textContent = d.father_husband || d.father_name;
+        if (d.address_full || d.address) document.getElementById("vcAddress").textContent = d.address_full || d.address;
+        if (d.serial_no) document.getElementById("vcSerial").textContent = d.serial_no;
+        if (d.app_id) document.getElementById("vcApp").textContent = d.app_id;
+        if (d.office_name || d.office_code) document.getElementById("vcOffice").textContent = d.office_name || d.office_code;
+        badge.classList.remove("err");
+        badge.textContent = d.verify_status || "১০০% যাচাইকৃত";
+      } catch {
+        badge.classList.add("err");
+        badge.textContent = "সার্ভারে সংযোগ করা যায়নি";
+      }
+    })();
   </script>
 </body>
 </html>
