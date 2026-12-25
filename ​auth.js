@@ -1,105 +1,54 @@
-// auth.js — ডিজিটাল সনদ (Digital Sonod) সেশন ও রোল গার্ড
-
-const DS_AUTH_KEYS = Object.freeze([
-  "ds_token",
-  "ds_role",
-  "ds_admin_id",
-  "ds_admin_name",
-  "ds_office"
-]);
-
+// auth.js — সেশন গার্ড, API হেল্পার ও লগআউট
 function getDsSession() {
-  const keys = (typeof DS_CONFIG !== "undefined" && Array.isArray(DS_CONFIG.sessionKeys))
-    ? DS_CONFIG.sessionKeys
-    : DS_AUTH_KEYS;
-
-  const session = {};
-  keys.forEach((k) => {
-    session[k] = sessionStorage.getItem(k) || "";
-  });
-
   return {
-    token: session.ds_token,
-    role: session.ds_role.toUpperCase(),
-    adminId: session.ds_admin_id,
-    adminName: session.ds_admin_name || "প্রশাসক",
-    officeCode: session.ds_office.toUpperCase()
+    token: sessionStorage.getItem("ds_token") || "",
+    role: sessionStorage.getItem("ds_role") || "",
+    adminId: sessionStorage.getItem("ds_admin_id") || "",
+    adminName: sessionStorage.getItem("ds_admin_name") || "",
+    office: sessionStorage.getItem("ds_office") || "",
+    orgCode: sessionStorage.getItem("ds_org_code") || ""
   };
 }
 
 function clearDsSession() {
   const keys = (typeof DS_CONFIG !== "undefined" && Array.isArray(DS_CONFIG.sessionKeys))
     ? DS_CONFIG.sessionKeys
-    : DS_AUTH_KEYS;
-
+    : ["ds_token", "ds_role", "ds_admin_id", "ds_admin_name", "ds_office", "ds_org_code"];
   keys.forEach((k) => sessionStorage.removeItem(k));
 }
 
-function logoutDs(redirectTo = "login.html") {
-  clearDsSession();
-  window.location.href = redirectTo;
+function requireDsAuth(allowedRoles = []) {
+  const s = getDsSession();
+  if (!s.token || !s.role) {
+    window.location.replace("login.html");
+    return null;
+  }
+  if (allowedRoles.length && !allowedRoles.includes(s.role)) {
+    window.location.replace(s.role === "SUPER_ADMIN" ? "super-admin.html" : "dashboard.html");
+    return null;
+  }
+  return s;
 }
 
-function getOfficeDashboardRoute(officeCode) {
-  const code = String(officeCode || "").trim().toUpperCase();
-  const routes = (typeof OFFICE_ROUTES !== "undefined" && OFFICE_ROUTES) || {};
-  return routes[code] || "dashboard.html";
-}
-
-function requireDsAuth(options = {}) {
-  const {
-    allowedRoles = [],
-    redirectTo = "login.html",
-    allowDemoWithoutApi = true
-  } = options;
-
-  const apiUrl = typeof API_URL !== "undefined" ? API_URL : "";
-  const session = getDsSession();
-
-  if (!apiUrl && allowDemoWithoutApi && !session.token) {
-    return { ok: true, demo: true, session };
-  }
-
-  if (!session.token) {
-    window.location.href = redirectTo;
-    return { ok: false, demo: false, session };
-  }
-
-  if (allowedRoles.length > 0) {
-    const normalized = allowedRoles.map((r) => String(r).toUpperCase());
-    if (!normalized.includes(session.role)) {
-      window.location.href = session.role === "SUPER_ADMIN"
-        ? "super-admin.html"
-        : getOfficeDashboardRoute(session.officeCode);
-      return { ok: false, demo: false, session };
-    }
-  }
-
-  return { ok: true, demo: false, session };
-}
-
-async function dsApiFetch(payload = {}, method = "POST") {
-  const apiUrl = typeof API_URL !== "undefined" ? API_URL : "";
+async function dsApiFetch(action, payload = {}, method = "POST") {
+  const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) ? DS_CONFIG.API_URL : "";
   if (!apiUrl) {
-    return { success: false, demo: true, message: "API_URL সেট করা নেই।" };
+    return { success: false, demo: true, message: "API_URL কনফিগার করা হয়নি।" };
   }
+  const s = getDsSession();
+  const body = Object.assign({}, payload, { action, token: s.token, role: s.role });
 
-  const session = getDsSession();
-  const headers = { "Content-Type": "application/json" };
-  if (session.token) {
-    headers.Authorization = `Bearer ${session.token}`;
-  }
-
-  if (method === "GET") {
-    const params = new URLSearchParams(payload);
-    const res = await fetch(`${apiUrl}?${params.toString()}`, { headers });
-    return res.json();
-  }
-
-  const res = await fetch(apiUrl, {
-    method: "POST",
-    headers,
-    body: JSON.stringify({ ...payload, token: session.token || undefined })
-  });
+  const res = method === "GET"
+    ? await fetch(`${apiUrl}?${new URLSearchParams(body).toString()}`)
+    : await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(body)
+      });
   return res.json();
+}
+
+function logoutDs() {
+  clearDsSession();
+  window.location.replace("login.html");
 }
