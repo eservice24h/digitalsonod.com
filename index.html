@@ -3,26 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ডিজিটাল সনদ — স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</title>
+  <title>ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</title>
   <link rel="stylesheet" href="common-layout.css" />
   <link rel="stylesheet" href="portal-sections.css" />
   <style>
+    :root {
+      --green-dark: #0a355c;
+      --green: #0f4c81;
+      --green-mid: #1d6fa5;
+      --footer-bg: #0b1120;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --ring: rgba(15, 76, 129, 0.25);
+    }
+
+    /* হেডার বার ও লোগোর সাদা বক্স */
+    .navbar {
+      height: 58px;
+      padding: 8px 18px;
+      background: linear-gradient(90deg, var(--footer-bg) 0%, var(--green-dark) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .logo-box {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 4px 10px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(11, 17, 32, 0.25);
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      height: 32px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
     .nav-actions {
       display: inline-flex;
       align-items: center;
       gap: 14px;
     }
+
     .nav-menu-3 {
       display: inline-flex;
       align-items: center;
       gap: 16px;
       font-size: 13px;
       font-weight: 700;
-      color: #1e293b;
+      color: #e2e8f0;
     }
+
     .nav-menu-3 a:hover,
     .nav-menu-3 a.active {
-      color: var(--green, #0f4c81);
+      color: #93c5fd;
     }
 
     .menu-trigger-btn {
@@ -31,10 +98,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--surface, #ffffff);
-      border: 1px solid var(--border, #cbd5e1);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 9px;
-      color: var(--ink, #0f172a);
+      color: #ffffff;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -50,9 +117,9 @@
     .site-drawer-card {
       max-width: 420px;
       margin-left: auto;
-      background: var(--surface, #ffffff);
+      background: #ffffff;
       border-bottom-left-radius: 14px;
-      border-bottom: 1px solid var(--border, #cbd5e1);
+      border-bottom: 1px solid var(--border);
       padding: 14px 16px 18px;
       display: flex;
       flex-direction: column;
@@ -65,13 +132,13 @@
       justify-content: space-between;
       font-size: 12px;
       font-weight: 800;
-      color: var(--muted, #475569);
+      color: var(--muted);
       padding: 0 2px 4px;
     }
     .drawer-close {
-      border: 1px solid var(--border, #cbd5e1);
+      border: 1px solid #cbd5e1;
       background: #f8fafc;
-      color: var(--ink, #0f172a);
+      color: var(--ink);
       border-radius: 7px;
       padding: 3px 9px;
       font-size: 12px;
@@ -83,216 +150,293 @@
       border-radius: 9px;
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--ink, #0f172a);
+      color: var(--ink);
       background: #f8fafc;
       border: 1px solid #e2e8f0;
     }
     .site-drawer-card a.drawer-admin {
       margin-top: 4px;
-      background: var(--green, #0f4c81);
+      background: var(--green);
       color: #ffffff;
-      border-color: var(--green-dark, #0a355c);
+      border-color: var(--green-dark);
       text-align: center;
     }
 
-    .home-wrap {
+    /* স্লাইডশো — মোবাইল ও পিসিতে একই উচ্চতা ও সম্পূর্ণ SVG দৃশ্যমান */
+    .home-slideshow-wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+    .thin-slideshow {
+      position: relative;
+      width: 100%;
+      height: 184px;
+      min-height: 184px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #0b1120 0%, #0a355c 55%, #1d6fa5 100%);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+    .thin-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      color: #ffffff;
+      gap: 14px;
+      pointer-events: none;
+    }
+    .thin-slide.active {
+      opacity: 1;
+      z-index: 2;
+      pointer-events: auto;
+    }
+    .slide-copy { min-width: 0; flex: 1; }
+    .slide-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #bae6fd;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .thin-slide strong {
+      font-size: clamp(16px, 2.3vw, 22px);
+      font-weight: 800;
+      display: block;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .thin-slide span.slide-sub {
+      font-size: 12.5px;
+      color: #dbeafe;
+      display: block;
+      line-height: 1.4;
+    }
+    .slide-svg-frame {
+      width: 116px;
+      height: 116px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .slide-svg-frame svg { width: 100%; height: 100%; display: block; }
+
+    .thin-dots {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 9px;
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+    .thin-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0;
+    }
+    .thin-dot.active { width: 20px; background: #ffffff; }
+
+    /* মূল কনটেন্ট */
+    .home-main {
+      flex: 1 0 auto;
       width: 100%;
       max-width: 980px;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      padding: 16px 16px 28px;
+    }
+    .ds-hero { text-align: center; padding: 10px 8px; }
+    .brand-highlight {
+      background: linear-gradient(90deg, var(--green-dark) 0%, var(--green) 55%, var(--green-mid) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      line-height: 1.25;
     }
 
-    .slim-slider {
-      position: relative;
-      height: 112px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border, #cbd5e1);
-      background: linear-gradient(120deg, #0a355c 0%, #0f4c81 55%, #1d6fa5 100%);
-      color: #ffffff;
-    }
-    .slim-slide {
-      position: absolute;
-      inset: 0;
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-      pointer-events: none;
-    }
-    .slim-slide.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .slim-slide h2 { font-size: 18px; font-weight: 800; }
-    .slim-slide p { font-size: 13px; color: #dbeafe; margin-top: 4px; }
-    .slim-dots {
-      position: absolute;
-      right: 14px;
-      bottom: 10px;
-      display: flex;
-      gap: 6px;
-    }
-    .slim-dot {
-      width: 8px;
-      height: 8px;
-      border: none;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-    }
-    .slim-dot.active { width: 20px; background: #ffffff; }
-
-    .hero-box {
-      background: #ffffff;
-      border: 1px solid var(--border, #cbd5e1);
-      border-top: 4px solid var(--green, #0f4c81);
+    /* মাঝখানের সার্চ ডক */
+    .search-3d {
+      width: 100%;
+      max-width: 700px;
+      margin: 14px auto 0;
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
       border-radius: 18px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      padding: 13px 16px 15px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      text-align: left;
     }
-    .hero-pill {
+    .search-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #1e293b;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: var(--green-dark, #0a355c);
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .hero-box h1 {
-      font-size: clamp(24px, 3.6vw, 34px);
-      font-weight: 900;
-      color: var(--ink, #0f172a);
-    }
-    .hero-box p {
-      margin-top: 6px;
-      font-size: 14px;
-      color: var(--muted, #475569);
-    }
-    .hero-cta-row {
-      margin-top: 16px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn-pill-primary {
-      padding: 11px 22px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, var(--green-mid, #1d6fa5) 0%, var(--green, #0f4c81) 100%);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 800;
-      box-shadow: 0 4px 0 var(--green-dark, #0a355c);
-    }
-    .btn-pill-secondary {
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: #f8fafc;
-      border: 1px solid var(--border, #cbd5e1);
-      color: var(--ink, #0f172a);
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-
-    .search-dock {
-      background: #ffffff;
-      border: 1px solid var(--border, #cbd5e1);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
-    }
-    .dock-tabs {
-      display: inline-flex;
       gap: 6px;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 12px;
     }
-    .dock-tab {
-      border: none;
-      background: transparent;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #334155;
-      cursor: pointer;
-    }
-    .dock-tab.active {
-      background: var(--green, #0f4c81);
-      color: #ffffff;
-    }
-    .dock-form {
+    .tab-btn.active { background: var(--green); color: #ffffff; border-color: var(--green-dark); }
+    .search-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 5px 6px 5px 12px;
     }
-    .dock-form input {
-      flex: 1;
-      padding: 11px 14px;
-      border: 1px solid var(--border, #cbd5e1);
-      border-radius: 10px;
-      font-size: 13.5px;
-      text-transform: uppercase;
-    }
-    .dock-form button {
-      padding: 11px 20px;
-      border: none;
-      border-radius: 10px;
-      background: var(--green-dark, #0a355c);
+    .search-bar input { flex: 1; border: none; outline: none; font-size: 13.5px; color: var(--ink); min-width: 140px; }
+    .search-go {
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
       color: #ffffff;
-      font-size: 13.5px;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 18px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
-    .dock-status {
-      margin-top: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--green-dark, #0a355c);
-      min-height: 18px;
-    }
+    .search-status { margin-top: 6px; font-size: 12.5px; color: var(--green-dark); font-weight: 600; min-height: 16px; }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+    /* নাগরিক আবেদন বাটন */
+    .below-search-cta {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
     }
-    .info-card {
+    .cta-round-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 240px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 4px 0 var(--green-dark), 0 10px 20px var(--ring);
+    }
+    .cta-helper-note { font-size: 12px; color: var(--muted); text-align: center; max-width: 480px; line-height: 1.45; }
+
+    /* নোটিশ সমূহ */
+    .home-notice-card {
+      width: 100%;
+      max-width: 700px;
+      margin: 18px auto 0;
       background: #ffffff;
-      border: 1px solid var(--border, #cbd5e1);
-      border-radius: 14px;
-      padding: 16px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 16px;
+      padding: 15px 18px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+      text-align: left;
     }
-    .info-card h3 { font-size: 15px; font-weight: 800; color: var(--ink, #0f172a); }
-    .info-card p { font-size: 12.5px; color: var(--muted, #475569); margin-top: 5px; }
+    .home-notice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .home-notice-head h2 { font-size: 15.5px; font-weight: 800; color: var(--ink); margin: 0; }
+    .home-notice-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: #e6f0f8;
+      border: 1px solid #bfdbfe;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .home-notice-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .home-notice-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .home-notice-date { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    /* কালো ফুটার বার */
+    .footer-black {
+      width: 100%;
+      background: #05070d;
+      color: #e2e8f0;
+      border-top: 3px solid var(--green);
+      padding: 12px 18px;
+      margin-top: auto;
+      text-align: center;
+      font-size: 12px;
+    }
 
     @media (max-width: 767px) {
       .nav-menu-3 { display: none; }
       .site-drawer-card { max-width: 100%; border-radius: 0; }
-      .dock-form { flex-direction: column; }
-      .info-grid { grid-template-columns: 1fr; }
+      .home-slideshow-wrap { padding: 0 12px; }
+      .thin-slideshow { height: 184px; min-height: 184px; }
+      .thin-slide { padding: 14px 14px 24px; gap: 10px; }
+      .slide-svg-frame { width: 88px; height: 88px; padding: 9px; border-radius: 14px; }
+      .thin-slide strong { font-size: 15px; }
+      .thin-slide span.slide-sub { font-size: 11.5px; }
+      .search-bar { flex-direction: column; align-items: stretch; padding: 0; background: transparent; border: none; }
+      .search-bar input { padding: 9px 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; }
+      .search-go { width: 100%; }
+      .home-notice-item { flex-direction: column; gap: 4px; }
     }
   </style>
 </head>
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img id="brandLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
-      <span id="brandFallback" class="brand-fallback" style="display:none;">ডিজিটাল সনদ</span>
-      <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
+      <span class="logo-box">
+        <img
+          id="brandLogo"
+          src="logo.png"
+          alt="ডিজিটাল সনদ"
+          onerror="handleLogoError(this)"
+        />
+        <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
+      </span>
     </a>
 
     <div class="nav-actions">
@@ -301,7 +445,15 @@
         <a href="track.html">আবেদন ট্র্যাকিং</a>
         <a href="verify.html">সনদ যাচাই</a>
       </nav>
-      <button type="button" id="menuTriggerBtn" class="menu-trigger-btn" aria-label="সব অপশন খুলুন" aria-expanded="false" onclick="toggleSiteDrawer()">
+
+      <button
+        type="button"
+        id="menuTriggerBtn"
+        class="menu-trigger-btn"
+        aria-label="সব অপশন খুলুন"
+        aria-expanded="false"
+        onclick="toggleSiteDrawer()"
+      >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -318,8 +470,8 @@
         <button type="button" class="drawer-close" onclick="toggleSiteDrawer()">✕ বন্ধ</button>
       </div>
       <a href="index.html">হোম</a>
-      <a href="services.html">সেবাসমূহ (৪৫+)</a>
-      <a href="apply.html">নাগরিক আবেদন</a>
+      <a href="services.html">সেবাসমূহ</a>
+      <a href="apply.html">আবেদন করুন</a>
       <a href="track.html">আবেদন ট্র্যাকিং</a>
       <a href="verify.html">সনদ যাচাই</a>
       <a href="about.html">আমাদের সম্পর্কে</a>
@@ -329,146 +481,239 @@
     </div>
   </div>
 
-  <main class="page-main">
-    <div class="home-wrap">
-      <section class="slim-slider" aria-label="হাইলাইট স্লাইডশো">
-        <div class="slim-slide active">
-          <h2>ডিজিটাল সনদ সেবা — দ্রুত ও স্বচ্ছ</h2>
-          <p>নাগরিকত্ব, ওয়ারিশ, চারিত্রিক ও ট্রেড লাইসেন্সসহ ৪৫+ সেবার অনলাইন আবেদন।</p>
-        </div>
-        <div class="slim-slide">
-          <h2>QR কোড ভিত্তিক সত্যতা যাচাই</h2>
-          <p>স্ক্যান করলেই সনদের নম্বর, নাম ও ১০০% যাচাইকৃত স্ট্যাটাস দেখা যাবে।</p>
-        </div>
-        <div class="slim-slide">
-          <h2>রিয়েল-টাইম আবেদন ট্র্যাকিং</h2>
-          <p>আবেদন জমা থেকে ইস্যু পর্যন্ত প্রতিটি ধাপ ট্র্যাক করুন এক ক্লিকে।</p>
-        </div>
-        <div class="slim-dots" id="slimDots"></div>
-      </section>
-
-      <section class="hero-box">
-        <div class="hero-pill">সরকারি নির্দেশনা অনুযায়ী ডিজিটাল সেবা</div>
-        <h1>ডিজিটাল সনদ</h1>
-        <p>স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</p>
-        <div class="hero-cta-row">
-          <a href="apply.html" class="btn-pill-primary">নাগরিক আবেদন শুরু করুন →</a>
-          <a href="services.html" class="btn-pill-secondary">সকল সেবা দেখুন</a>
-        </div>
-      </section>
-
-      <section class="search-dock">
-        <div class="dock-tabs">
-          <button type="button" class="dock-tab active" id="tabTrack" onclick="setSearchMode('track')">আবেদন ট্র্যাকিং</button>
-          <button type="button" class="dock-tab" id="tabVerify" onclick="setSearchMode('verify')">সনদ যাচাই</button>
-        </div>
-        <form class="dock-form" onsubmit="runHomeSearch(event)">
-          <input id="homeSearchInput" type="text" required placeholder="ট্র্যাকিং আইডি বা সনদ নম্বর লিখুন (যেমন: DS-2026-000001)" />
-          <button type="submit">খুঁজুন →</button>
-        </form>
-        <div class="dock-status" id="homeSearchStatus"></div>
-      </section>
-
-      <section class="info-grid">
-        <article class="info-card">
-          <h3>১. সেবা ও আবেদন</h3>
-          <p><a href="services.html">services.html</a> থেকে সেবা বেছে <a href="apply.html">apply.html</a>-এ আবেদন করুন।</p>
-        </article>
-        <article class="info-card">
-          <h3>২. ট্র্যাকিং</h3>
-          <p>জমা দেওয়া আইডি দিয়ে <a href="track.html">track.html</a>-এ ৪-ধাপের অগ্রগতি দেখুন।</p>
-        </article>
-        <article class="info-card">
-          <h3>৩. যাচাই ও প্রিন্ট</h3>
-          <p>QR বা নম্বর দিয়ে <a href="verify.html">verify.html</a> ও <a href="verify-card.html">verify-card.html</a>-এ যাচাই করুন।</p>
-        </article>
-      </section>
+  <div class="home-slideshow-wrap">
+    <div class="thin-slideshow" aria-label="হোম স্লাইডশো">
+      <div id="thinSlides"></div>
+      <div class="thin-dots" id="thinDots"></div>
     </div>
+  </div>
+
+  <main class="home-main">
+    <section class="ds-hero">
+      <h1 class="brand-highlight">ডিজিটাল সনদ</h1>
+      <p>স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</p>
+
+      <div class="search-3d" id="middleSearchDock">
+        <div class="search-tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tabTracking" onclick="setSearchMode('track')">
+            ট্র্যাকিং নম্বর দিয়ে অনুসন্ধান করুন
+          </button>
+          <button type="button" class="tab-btn" id="tabSonod" onclick="setSearchMode('verify')">
+            সনদ নম্বর
+          </button>
+        </div>
+        <form class="search-bar" onsubmit="runMiddleSearch(event)">
+          <input
+            id="middleSearchInput"
+            type="text"
+            required
+            placeholder="আবেদন ট্র্যাকিং নম্বর লিখুন (যেমন: DS-2026-000001)"
+          />
+          <button type="submit" class="search-go">অনুসন্ধান →</button>
+        </form>
+        <div class="search-status" id="middleSearchStatus"></div>
+      </div>
+
+      <div class="below-search-cta">
+        <a href="apply.html" class="cta-round-btn">নাগরিক আবেদন শুরু করুন →</a>
+        <p class="cta-helper-note">নাগরিকদের সকল সনদের জন্য আবেদন করতে উপরে থাকা আবেদন বাটনে ক্লিক করুন।</p>
+      </div>
+
+      <section class="home-notice-card" aria-label="নোটিশ সমূহ">
+        <div class="home-notice-head">
+          <h2>নোটিশ সমূহ</h2>
+          <span class="home-notice-badge">সুপার অ্যাডমিন অনুমোদিত</span>
+        </div>
+        <ul class="home-notice-list" id="homeNoticeList">
+          <li class="home-notice-item">
+            <span>সকল সনদের অনলাইন আবেদন ও QR যাচাই সেবা নিয়মিত চালু রয়েছে।</span>
+            <span class="home-notice-date">সক্রিয়</span>
+          </li>
+        </ul>
+      </section>
+    </section>
   </main>
 
-  <footer class="footer-minimal">
+  <footer class="footer-black">
     <span>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
   </footer>
 
   <script src="config.js"></script>
   <script>
-    let searchMode = "track";
+    const SLIDES_6 = [
+      {
+        tag: "০১ / ০৬",
+        title: "ডিজিটাল সনদ সেবা",
+        sub: "ইউনিয়ন পরিষদ, পৌরসভা ও সিটি কর্পোরেশনের অনলাইন সনদ",
+        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
+          <path d="M14 8h24l12 12v36a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/>
+          <polyline points="38 8 38 20 50 20"/>
+          <line x1="20" y1="30" x2="42" y2="30"/>
+          <line x1="20" y1="39" x2="42" y2="39"/>
+          <circle cx="42" cy="48" r="8" fill="#16a34a" stroke="#ffffff"/>
+          <polyline points="38.5 48 41 50.5 46 45.5"/>
+        </svg>`
+      },
+      {
+        tag: "০২ / ০৬",
+        title: "QR কোড যাচাইযোগ্য সনদ",
+        sub: "স্ক্যান করলেই নাম, সনদ নম্বর ও বৈধতা তাৎক্ষণিক যাচাই",
+        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
+          <rect x="8" y="8" width="18" height="18" rx="3"/>
+          <rect x="38" y="8" width="18" height="18" rx="3"/>
+          <rect x="8" y="38" width="18" height="18" rx="3"/>
+          <rect x="14" y="14" width="6" height="6" fill="#93c5fd" stroke="none"/>
+          <rect x="44" y="14" width="6" height="6" fill="#93c5fd" stroke="none"/>
+          <rect x="14" y="44" width="6" height="6" fill="#93c5fd" stroke="none"/>
+          <path d="M38 38h6v6h-6zM48 48h8v8h-8zM38 52h6"/>
+        </svg>`
+      },
+      {
+        tag: "০৩ / ০৬",
+        title: "সহজ আবেদন ও ট্র্যাকিং",
+        sub: "ট্র্যাকিং নম্বর দিয়ে আবেদনের ধাপ ও সর্বশেষ অবস্থা দেখুন",
+        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
+          <circle cx="28" cy="28" r="15"/>
+          <line x1="39" y1="39" x2="55" y2="55" stroke-width="3.2"/>
+          <polyline points="22 28 26 32 35 23"/>
+        </svg>`
+      },
+      {
+        tag: "০৪ / ০৬",
+        title: "নিরাপদ তথ্য ও অনুমোদন",
+        sub: "রোল-ভিত্তিক প্রশাসনিক যাচাই ও সুরক্ষিত রেকর্ড সংরক্ষণ",
+        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
+          <path d="M32 7l20 8v15c0 13-8.5 22-20 27-11.5-5-20-14-20-27V15l20-8z"/>
+          <polyline points="23 32 29 38 42 25" stroke="#86efac" stroke-width="3"/>
+        </svg>`
+      },
+      {
+        tag: "০৫ / ০৬",
+        title: "স্থানীয় সরকার নেটওয়ার্ক",
+        sub: "ইউনিয়ন, পৌরসভা ও সিটি কর্পোরেশনের একীভূত সেবা",
+        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
+          <path d="M8 26L32 10l24 16"/>
+          <rect x="13" y="26" width="38" height="28" rx="2"/>
+          <line x1="22" y1="26" x2="22" y2="54"/>
+          <line x1="32" y1="26" x2="32" y2="54"/>
+          <line x1="42" y1="26" x2="42" y2="54"/>
+          <line x1="6" y1="54" x2="58" y2="54"/>
+        </svg>`
+      },
+      {
+        tag: "০৬ / ০৬",
+        title: "২৪/৭ ডিজিটাল প্রিন্ট সুবিধা",
+        sub: "অনুমোদিত সনদ যেকোনো সময় ডাউনলোড ও প্রিন্ট করুন",
+        svg: `<svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">
+          <polyline points="18 22 18 10 46 10 46 22"/>
+          <rect x="10" y="22" width="44" height="22" rx="4"/>
+          <rect x="18" y="36" width="28" height="18" fill="#0f4c81"/>
+          <circle cx="46" cy="31" r="2" fill="#86efac" stroke="none"/>
+        </svg>`
+      }
+    ];
+
+    let middleSearchMode = "track";
     let slideIdx = 0;
+
+    function buildSlides6() {
+      const wrap = document.getElementById("thinSlides");
+      const dots = document.getElementById("thinDots");
+      wrap.innerHTML = SLIDES_6.map((s, i) => `
+        <div class="thin-slide ${i === 0 ? "active" : ""}">
+          <div class="slide-copy">
+            <span class="slide-tag">${s.tag}</span>
+            <strong>${s.title}</strong>
+            <span class="slide-sub">${s.sub}</span>
+          </div>
+          <div class="slide-svg-frame" aria-hidden="true">${s.svg}</div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = SLIDES_6.map((_, i) => `
+        <button type="button" class="thin-dot ${i === 0 ? "active" : ""}" onclick="goThinSlide(${i})" aria-label="স্লাইড ${i + 1}"></button>
+      `).join("");
+    }
+
+    function goThinSlide(i) {
+      const slides = document.querySelectorAll(".thin-slide");
+      const dots = document.querySelectorAll(".thin-dot");
+      if (!slides.length) return;
+      slideIdx = i;
+      slides.forEach((el, idx) => el.classList.toggle("active", idx === i));
+      dots.forEach((el, idx) => el.classList.toggle("active", idx === i));
+    }
+
+    buildSlides6();
+    setInterval(() => goThinSlide((slideIdx + 1) % SLIDES_6.length), 4000);
 
     function handleLogoError(img) {
       if (!img.dataset.retried) {
         img.dataset.retried = "1";
-        img.src = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.logoFallback) || "digital-sonod-logo.png";
+        img.src = "assets/logo.png";
+        return;
+      }
+      if (img.dataset.retried === "1") {
+        img.dataset.retried = "2";
+        img.src = "digital-sonod-logo.png";
         return;
       }
       img.style.display = "none";
-      document.getElementById("brandTitle").style.display = "none";
-      document.getElementById("brandFallback").style.display = "inline-flex";
+      const fallback = document.getElementById("brandFallback");
+      if (fallback) fallback.style.display = "inline-flex";
     }
 
     function toggleSiteDrawer() {
       const drawer = document.getElementById("siteDrawer");
       const btn = document.getElementById("menuTriggerBtn");
-      const open = drawer.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
+      const isOpen = drawer.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
     }
 
     function setSearchMode(mode) {
-      searchMode = mode;
-      document.getElementById("tabTrack").classList.toggle("active", mode === "track");
-      document.getElementById("tabVerify").classList.toggle("active", mode === "verify");
-      document.getElementById("homeSearchStatus").textContent = "";
+      middleSearchMode = mode;
+      const isTrack = mode === "track";
+      document.getElementById("tabTracking").classList.toggle("active", isTrack);
+      document.getElementById("tabSonod").classList.toggle("active", !isTrack);
+
+      const input = document.getElementById("middleSearchInput");
+      input.placeholder = isTrack
+        ? "আবেদন ট্র্যাকিং নম্বর লিখুন (যেমন: DS-2026-000001)"
+        : "সনদ নম্বর লিখুন (যেমন: CIT-2026-000001)";
+      document.getElementById("middleSearchStatus").textContent = "";
     }
 
-    async function runHomeSearch(e) {
+    function runMiddleSearch(e) {
       e.preventDefault();
-      const code = document.getElementById("homeSearchInput").value.trim().toUpperCase().replace(/\s+/g, "");
-      const statusEl = document.getElementById("homeSearchStatus");
+      const code = document.getElementById("middleSearchInput").value.trim().toUpperCase().replace(/\s+/g, "");
       if (!code) return;
+      const target = middleSearchMode === "track" ? "track.html" : "verify.html";
+      window.location.href = `${target}?code=${encodeURIComponent(code)}`;
+    }
 
-      const target = searchMode === "track" ? "track.html" : "verify.html";
-      const nextUrl = `${target}?code=${encodeURIComponent(code)}`;
-      const apiUrl = (typeof API_URL !== "undefined" && API_URL) ? API_URL : "";
-
-      if (!apiUrl) {
-        statusEl.innerHTML = `ডেমো লিংক: <a href="${nextUrl}" style="text-decoration:underline;">${nextUrl}</a> খুলুন।`;
-        return;
-      }
-
-      statusEl.textContent = "যাচাই করা হচ্ছে...";
+    async function loadApprovedNotices() {
+      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL)
+        ? DS_CONFIG.API_URL
+        : (typeof API_URL !== "undefined" ? API_URL : "");
+      if (!apiUrl) return;
       try {
-        const action = searchMode === "track" ? "trackApplication" : "verifySonod";
-        const res = await fetch(`${apiUrl}?action=${action}&code=${encodeURIComponent(code)}`);
+        const res = await fetch(`${apiUrl}?action=getApprovedNotices`);
         const data = await res.json();
-        if (data && data.success) {
-          window.location.href = nextUrl;
-          return;
+        if (data && data.success && Array.isArray(data.notices) && data.notices.length) {
+          const list = document.getElementById("homeNoticeList");
+          list.innerHTML = data.notices.map((n) => `
+            <li class="home-notice-item">
+              <span>${String(n.title || n.text || "").replace(/</g, "&lt;")}</span>
+              <span class="home-notice-date">${String(n.date || "হালনাগাদ").replace(/</g, "&lt;")}</span>
+            </li>
+          `).join("");
         }
-        statusEl.textContent = (data && data.message) || "কোনো তথ্য পাওয়া যায়নি।";
       } catch {
-        statusEl.textContent = "সার্ভারে সংযোগ করা যায়নি।";
+        // ডিফল্ট নোটিশ বহাল থাকবে
       }
     }
 
-    (function initSlider() {
-      const slides = Array.from(document.querySelectorAll(".slim-slide"));
-      const dotsEl = document.getElementById("slimDots");
-      dotsEl.innerHTML = slides.map((_, i) =>
-        `<button type="button" class="slim-dot ${i === 0 ? "active" : ""}" aria-label="স্লাইড ${i + 1}"></button>`
-      ).join("");
-
-      const go = (i) => {
-        slideIdx = i;
-        slides.forEach((el, k) => el.classList.toggle("active", k === i));
-        dotsEl.querySelectorAll(".slim-dot").forEach((d, k) => d.classList.toggle("active", k === i));
-      };
-
-      dotsEl.addEventListener("click", (e) => {
-        const idx = Array.from(dotsEl.children).indexOf(e.target);
-        if (idx >= 0) go(idx);
-      });
-      setInterval(() => go((slideIdx + 1) % slides.length), 4000);
-    })();
+    loadApprovedNotices();
   </script>
 </body>
 </html>
