@@ -32,6 +32,20 @@
       background: #fff;
       padding: 3px;
     }
+    .vc-logo-fallback {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green);
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
     .vc-pill {
       display: block;
       width: fit-content;
@@ -65,6 +79,7 @@
       border-radius: 10px;
       font-weight: 800;
     }
+    .vc-badge.warn { background: #0f4c81; }
     .vc-badge.err { background: #991b1b; }
     .vc-actions {
       margin-top: 12px;
@@ -88,7 +103,8 @@
   <main class="page-main">
     <section class="vc-card">
       <div class="vc-head">
-        <img id="vcLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="this.style.display='none'" />
+        <img id="vcLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleVcLogoError(this)" />
+        <span id="vcLogoFallback" class="vc-logo-fallback">DS</span>
         <div>
           <strong id="vcOffice">ডিজিটাল সনদ পোর্টাল</strong>
           <div style="font-size:12px;color:var(--muted);">অনলাইন সত্যতা যাচাই কার্ড</div>
@@ -104,10 +120,11 @@
       <div class="vc-row"><span>সিরিয়াল নম্বর</span><strong id="vcSerial">—</strong></div>
       <div class="vc-row"><span>আবেদন আইডি</span><strong id="vcApp">—</strong></div>
 
-      <div class="vc-badge" id="vcStatus">যাচাই করা হচ্ছে...</div>
+      <div class="vc-badge warn" id="vcStatus">যাচাই করা হচ্ছে...</div>
 
       <div class="vc-actions">
         <a class="vc-link" id="vcFullVerify" href="verify.html">বিস্তারিত যাচাই পেজ →</a>
+        <a class="vc-link" id="vcCertLink" href="certificate.html">A4 প্রিভিউ</a>
         <a class="vc-link" href="index.html">হোম</a>
       </div>
     </section>
@@ -127,8 +144,16 @@
       WAR: "ওয়ারিশ সনদপত্র",
       SUC: "উত্তরাধিকার সনদপত্র",
       TRD: "ট্রেড লাইসেন্স",
-      INC: "আয়ের সনদপত্র"
+      HLD: "হোল্ডিং ট্যাক্স প্রত্যয়ন",
+      INC: "আয়ের সনদপত্র",
+      OTH: "বিবিধ সনদপত্র"
     };
+
+    function handleVcLogoError(img) {
+      img.style.display = "none";
+      const fb = document.getElementById("vcLogoFallback");
+      if (fb) fb.style.display = "inline-flex";
+    }
 
     const q = new URLSearchParams(location.search);
     const code = (q.get("code") || "").trim().toUpperCase();
@@ -142,24 +167,40 @@
     const appId = (q.get("app") || "").trim();
     const office = (q.get("office") || "").trim();
 
+    const defaultOffice = (typeof DS_CONFIG !== "undefined" && (DS_CONFIG.officeName || DS_CONFIG.officeRegion))
+      ? (DS_CONFIG.officeName || DS_CONFIG.officeRegion)
+      : "ডিজিটাল সনদ পোর্টাল";
+
     if (code) document.getElementById("vcCode").textContent = code;
     if (name) document.getElementById("vcName").textContent = name;
     if (father) document.getElementById("vcFather").textContent = father;
     if (address) document.getElementById("vcAddress").textContent = address;
     if (serial) document.getElementById("vcSerial").textContent = serial;
     if (appId) document.getElementById("vcApp").textContent = appId;
-    if (office) document.getElementById("vcOffice").textContent = office;
+    document.getElementById("vcOffice").textContent = office || defaultOffice;
     document.getElementById("vcType").textContent = typeLabel;
 
-    const nextUrl = new URL("verify.html", window.location.href);
-    if (code) nextUrl.searchParams.set("code", code);
-    if (typeKey) nextUrl.searchParams.set("type", typeKey);
-    if (name) nextUrl.searchParams.set("name", name);
-    if (father) nextUrl.searchParams.set("father", father);
-    if (address) nextUrl.searchParams.set("address", address);
-    if (serial) nextUrl.searchParams.set("serial", serial);
-    if (appId) nextUrl.searchParams.set("app", appId);
-    document.getElementById("vcFullVerify").href = nextUrl.toString();
+    function syncLinks(currentCode, currentType, currentName, currentOffice, currentSerial, currentApp) {
+      const nextUrl = new URL("verify.html", window.location.href);
+      if (currentCode) nextUrl.searchParams.set("code", currentCode);
+      if (currentType) nextUrl.searchParams.set("type", currentType);
+      if (currentName) nextUrl.searchParams.set("name", currentName);
+      if (currentOffice) nextUrl.searchParams.set("office", currentOffice);
+      if (currentSerial) nextUrl.searchParams.set("serial", currentSerial);
+      if (currentApp) nextUrl.searchParams.set("app", currentApp);
+      document.getElementById("vcFullVerify").href = nextUrl.toString();
+
+      const certUrl = new URL("certificate.html", window.location.href);
+      if (currentCode) certUrl.searchParams.set("code", currentCode);
+      if (currentType) certUrl.searchParams.set("type", currentType);
+      if (currentName) certUrl.searchParams.set("name", currentName);
+      if (currentOffice) certUrl.searchParams.set("office", currentOffice);
+      if (currentSerial) certUrl.searchParams.set("serial", currentSerial);
+      if (currentApp) certUrl.searchParams.set("app", currentApp);
+      document.getElementById("vcCertLink").href = certUrl.toString();
+    }
+
+    syncLinks(code, typeKey, name, office, serial, appId);
 
     (async function hydrateFromApi() {
       const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL)
@@ -168,7 +209,10 @@
       const badge = document.getElementById("vcStatus");
 
       if (!apiUrl || !code) {
-        badge.textContent = q.get("verified") === "1" ? "১০০% যাচাইকৃত (প্রিভিউ)" : "ডেমো / প্রিভিউ কার্ড";
+        badge.className = "vc-badge warn";
+        badge.textContent = q.get("verified") === "1"
+          ? "প্রিভিউ কার্ড (সার্ভার যাচাই বাকি)"
+          : "ডেমো / প্রিভিউ কার্ড";
         return;
       }
 
@@ -176,22 +220,36 @@
         const res = await fetch(`${apiUrl}?action=verifySonod&code=${encodeURIComponent(code)}`);
         const d = await res.json();
         if (!d || !d.success) {
-          badge.classList.add("err");
+          badge.className = "vc-badge err";
           badge.textContent = (d && d.message) || "যাচাই করা যায়নি";
           return;
         }
-        document.getElementById("vcCode").textContent = d.sonod_no || code;
-        document.getElementById("vcType").textContent = d.service_title || d.title || typeLabel;
-        if (d.holder_name || d.applicant_name) document.getElementById("vcName").textContent = d.holder_name || d.applicant_name;
-        if (d.father_husband || d.father_name) document.getElementById("vcFather").textContent = d.father_husband || d.father_name;
-        if (d.address_full || d.address) document.getElementById("vcAddress").textContent = d.address_full || d.address;
-        if (d.serial_no) document.getElementById("vcSerial").textContent = d.serial_no;
-        if (d.app_id) document.getElementById("vcApp").textContent = d.app_id;
-        if (d.office_name || d.office_code) document.getElementById("vcOffice").textContent = d.office_name || d.office_code;
-        badge.classList.remove("err");
+
+        const finalCode = d.sonod_no || code;
+        const finalType = d.service_code || d.type || typeKey;
+        const finalTitle = d.service_title || d.title || typeLabel;
+        const finalName = d.holder_name || d.applicant_name || name;
+        const finalFather = d.father_husband || d.father_name || father;
+        const finalAddress = d.address_full || d.address || address;
+        const finalSerial = d.serial_no || serial;
+        const finalApp = d.app_id || appId;
+        const finalOffice = d.office_name || d.office_code || office || defaultOffice;
+
+        document.getElementById("vcCode").textContent = finalCode;
+        document.getElementById("vcType").textContent = finalTitle;
+        if (finalName) document.getElementById("vcName").textContent = finalName;
+        if (finalFather) document.getElementById("vcFather").textContent = finalFather;
+        if (finalAddress) document.getElementById("vcAddress").textContent = finalAddress;
+        if (finalSerial) document.getElementById("vcSerial").textContent = finalSerial;
+        if (finalApp) document.getElementById("vcApp").textContent = finalApp;
+        document.getElementById("vcOffice").textContent = finalOffice;
+
+        syncLinks(finalCode, finalType, finalName, d.office_code || office, finalSerial, finalApp);
+
+        badge.className = "vc-badge";
         badge.textContent = d.verify_status || "১০০% যাচাইকৃত";
       } catch {
-        badge.classList.add("err");
+        badge.className = "vc-badge err";
         badge.textContent = "সার্ভারে সংযোগ করা যায়নি";
       }
     })();
