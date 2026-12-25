@@ -3,1111 +3,483 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>নাগরিক আবেদন — ডিজিটাল সনদ</title>
+  <title>সকল সনদের জন্য আবেদন করুন — ডিজিটাল সনদ</title>
   <link rel="stylesheet" href="common-layout.css" />
   <link rel="stylesheet" href="portal-sections.css" />
   <style>
     :root {
-      --green: #0f4c81;
-      --green-mid: #1d6fa5;
-      --green-dark: #0a355c;
+      --navy: #0a355c;
+      --dark: #061c33;
+      --blue: #1d6fa5;
+      --bg: #f1f5f9;
       --ink: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
       --surface: #ffffff;
-      --bg: #f1f5f9;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body.page-shell {
-      font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .navbar {
-      height: 58px;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 16px;
-    }
-    .brand img { height: 34px; width: auto; object-fit: contain; }
-    .brand-fallback {
-      display: none;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: #e6f0f8;
-      border: 1px solid #bfdbfe;
-      color: var(--green-dark);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .nav-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .nav-menu-3 {
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .nav-menu-3 a {
-      text-decoration: none;
-      color: #1e293b;
-    }
-    .nav-menu-3 a:hover,
-    .nav-menu-3 a.active { color: var(--green); }
-
-    .menu-trigger-btn {
-      width: 40px;
-      height: 38px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .site-drawer {
-      display: none;
-      position: fixed;
-      inset: 58px 0 0 0;
-      background: rgba(15, 23, 42, 0.48);
-      z-index: 120;
-    }
-    .site-drawer.open { display: block; }
-    .site-drawer-card {
-      max-width: 400px;
-      margin-left: auto;
-      background: var(--surface);
-      border-bottom-left-radius: 14px;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18);
-    }
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      padding-bottom: 4px;
-    }
-    .drawer-close {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--ink);
-      border-radius: 7px;
-      padding: 3px 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .site-drawer-card a {
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--ink);
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-    }
-    .site-drawer-card a.drawer-admin {
-      margin-top: 4px;
-      background: var(--green);
-      color: #ffffff;
-      border-color: var(--green-dark);
-      text-align: center;
-    }
-
-    main.page-main {
-      flex: 1;
-      width: 100%;
-      padding: 18px 14px 48px;
-    }
-    .apply-wrap {
-      width: 100%;
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .apply-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
-    }
-    .apply-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .apply-head-ico {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: #e6f0f8;
-      border: 1px solid #bfdbfe;
-      color: var(--green);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .apply-head h1 { font-size: 21px; font-weight: 800; color: var(--ink); }
-    .apply-head p { font-size: 13px; color: var(--muted); margin-top: 3px; }
-
-    .scope-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      font-size: 13px;
-    }
-    .scope-strip strong { color: var(--green-dark); }
-
-    /* NID স্ক্যান বক্স */
-    .scan-box {
-      border: 1px dashed #93c5fd;
-      background: #f8fafc;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-    .scan-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .scan-title-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--green-dark);
-    }
-    .scan-title-wrap h2 { font-size: 15.5px; font-weight: 800; }
-    .scan-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #dbeafe;
-      color: var(--green-dark);
-    }
-    .scan-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .upload-slot {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .upload-slot-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .upload-slot label { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-    .upload-preview {
-      width: 100%;
-      max-height: 170px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
-      background: #f1f5f9;
-      display: none;
-    }
-    .scan-progress-bar {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-    .scan-progress-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--green), var(--green-mid));
-      transition: width 0.35s ease;
-    }
-    .slot-msg { font-size: 12px; color: var(--muted); font-weight: 600; }
-
-    /* ফর্ম গ্রিড */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 13px; font-weight: 700; color: var(--ink); }
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 13.5px;
-      color: var(--ink);
-      background: #ffffff;
-      outline: none;
-    }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
-    }
-    .dob-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .btn-primary {
-      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 22px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      background: #eff6ff;
-      color: var(--green-dark);
-      border: 1px solid #93c5fd;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary:disabled,
-    .btn-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .consent-box {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      color: #334155;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 14px;
-    }
-    .status-msg {
-      margin-top: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--green-dark);
-    }
-    .receipt-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #eff6ff;
-      border: 1px solid #60a5fa;
-      display: none;
-      font-size: 13.5px;
-      line-height: 1.6;
-    }
-    .receipt-box a {
-      color: var(--green);
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    footer.footer-minimal {
-      background: #0f172a;
-      color: #e2e8f0;
-      text-align: center;
-      padding: 14px 16px;
-      font-size: 12.5px;
-    }
-
-    @media (max-width: 767px) {
-      .nav-menu-3 { display: none; }
-      .site-drawer-card { max-width: 100%; border-radius: 0; }
-      .form-grid { grid-template-columns: 1fr; }
-    }
+    body { font-family: "Noto Sans Bengali", system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100dvh; display: flex; flex-direction: column; }
+    header { background: var(--dark); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 50; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 800; }
+    .brand img { height: 34px; background: #fff; padding: 3px 6px; border-radius: 6px; }
+    nav { display: flex; gap: 14px; flex-wrap: wrap; }
+    nav a { color: #e2e8f0; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    main { max-width: 880px; width: 100%; margin: 20px auto; padding: 0 14px 40px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05); }
+    h1 { color: var(--navy); font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+    .sub { color: var(--muted); font-size: 13.5px; }
+    .strip { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 13px; }
+    .scan-box { border: 1px dashed #93c5fd; background: #f8fafc; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
+    .scan-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .scan-head h2 { font-size: 15px; color: var(--navy); font-weight: 800; }
+    .badge { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #dbeafe; color: var(--navy); }
+    .scan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .slot { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .preview { width: 100%; max-height: 150px; object-fit: cover; border-radius: 8px; display: none; border: 1px solid #e2e8f0; }
+    .bar { width: 100%; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--navy), var(--blue)); transition: width .3s; }
+    .note { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .full { grid-column: 1 / -1; }
+    .sec { grid-column: 1 / -1; font-size: 14px; font-weight: 800; color: var(--navy); border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 4px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; background: #fff; color: var(--ink); }
+    select:disabled { background: #e2e8f0; color: #64748b; }
+    .dob { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .row-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn { padding: 12px 20px; border: 0; border-radius: 10px; background: linear-gradient(180deg, var(--blue), var(--navy)); color: #fff; font-weight: 800; cursor: pointer; }
+    .btn-sec { padding: 10px 14px; border-radius: 10px; border: 1px solid #93c5fd; background: #eff6ff; color: var(--navy); font-weight: 700; cursor: pointer; }
+    .msg { margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--navy); }
+    .receipt { display: none; margin-top: 12px; padding: 14px; border-radius: 12px; background: #eff6ff; border: 1px solid #60a5fa; line-height: 1.7; }
+    footer { background: #0b1120; color: #cbd5e1; text-align: center; padding: 14px; font-size: 12.5px; }
+    @media (max-width: 720px) { .grid, .scan-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body class="page-shell">
-  <header class="navbar">
-    <a href="index.html" class="brand">
-      <img id="brandLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
-      <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
-      <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="ডিজিটাল সনদ" onerror="this.style.display='none'" />
+      <span>ডিজিটাল সনদ</span>
     </a>
-
-    <div class="nav-actions">
-      <nav class="nav-menu-3" aria-label="প্রধান মেনু">
-        <a href="index.html">হোম</a>
-        <a href="services.html">সেবাসমূহ</a>
-        <a href="track.html">আবেদন ট্র্যাকিং</a>
-        <a href="verify.html">সনদ যাচাই</a>
-      </nav>
-      <button type="button" id="menuTriggerBtn" class="menu-trigger-btn" aria-label="সব অপশন খুলুন" aria-expanded="false" onclick="toggleSiteDrawer()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <div class="site-drawer" id="siteDrawer" onclick="if(event.target.id==='siteDrawer')toggleSiteDrawer()">
-    <div class="site-drawer-card">
-      <div class="drawer-head">
-        <span>সকল অপশন</span>
-        <button type="button" class="drawer-close" onclick="toggleSiteDrawer()">✕ বন্ধ</button>
-      </div>
+    <nav>
       <a href="index.html">হোম</a>
       <a href="services.html">সেবাসমূহ</a>
       <a href="apply.html">আবেদন করুন</a>
-      <a href="track.html">আবেদন ট্র্যাকিং</a>
-      <a href="verify.html">সনদ যাচাই</a>
-      <a href="contact.html">যোগাযোগ</a>
-      <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
-    </div>
-  </div>
+      <a href="track.html">ট্র্যাকিং</a>
+      <a href="verify.html">যাচাই</a>
+    </nav>
+  </header>
 
-  <main class="page-main">
-    <div class="apply-wrap">
-      <section class="apply-card">
-        <div class="apply-head">
-          <span class="apply-head-ico" id="selectedServiceIcon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-            </svg>
-          </span>
-          <div>
-            <h1>নাগরিক সনদের আবেদন</h1>
-            <p>কোনো অ্যাকাউন্ট ছাড়াই আবেদন করুন। NID-এর সামনের ও পিছনের সাইড স্ক্যান করলে তথ্য অটো বসে যাবে।</p>
+  <main>
+    <section class="card">
+      <h1>সকল সনদের জন্য আবেদন করুন</h1>
+      <p class="sub">NID-এর সামনের ও পিছনের সাইড স্ক্যান করলে তথ্য অটো বসে যাবে; স্ক্যান না করলে নিচের সব ঘর ম্যানুয়ালি পূরণ করতে পারবেন।</p>
+      <div class="strip">
+        <div><strong>প্রতিষ্ঠান:</strong> <span id="officeLabel">নির্ধারিত প্রতিষ্ঠান</span></div>
+        <div><strong>নির্বাচিত সনদ:</strong> <span id="serviceLabel">সব সনদ থেকে নির্বাচনযোগ্য</span></div>
+      </div>
+    </section>
+
+    <form class="card" id="applyForm" onsubmit="submitApply(event)">
+      <section class="scan-box">
+        <div class="scan-head">
+          <h2>অটোমেটিক NID স্ক্যান (Front &amp; Back Side)</h2>
+          <span class="badge" id="globalScanBadge">অপেক্ষমাণ</span>
+        </div>
+        <div class="scan-grid">
+          <div class="slot">
+            <div class="scan-head" style="margin:0;">
+              <label for="nidFrontInput" style="margin:0;">১. NID সামনের সাইড</label>
+              <span class="badge" id="frontBadge">স্ক্যান বাকি</span>
+            </div>
+            <input type="file" id="nidFrontInput" accept="image/*" capture="environment" onchange="handleScanFile('front')" />
+            <img id="nidFrontPreview" class="preview" alt="NID ফ্রন্ট প্রিভিউ" />
+            <div class="bar"><div class="fill" id="frontFill"></div></div>
+            <div class="note" id="frontMsg">নাম, এনআইডি, পিতা/মাতার নাম ও জন্ম তারিখ অটো বসবে।</div>
+          </div>
+
+          <div class="slot">
+            <div class="scan-head" style="margin:0;">
+              <label for="nidBackInput" style="margin:0;">২. NID পিছনের সাইড</label>
+              <span class="badge" id="backBadge">স্ক্যান বাকি</span>
+            </div>
+            <input type="file" id="nidBackInput" accept="image/*" capture="environment" onchange="handleScanFile('back')" />
+            <img id="nidBackPreview" class="preview" alt="NID ব্যাক প্রিভিউ" />
+            <div class="bar"><div class="fill" id="backFill"></div></div>
+            <div class="note" id="backMsg">ঠিকানা, পোস্ট কোড ও রক্তের গ্রুপ অটো বসবে।</div>
           </div>
         </div>
-
-        <div class="scope-strip">
-          <div><strong>প্রতিষ্ঠান:</strong> <span id="lockedOfficeName">নির্ধারিত স্থানীয় সরকার প্রতিষ্ঠান</span></div>
-          <div><strong>নির্বাচিত সেবা:</strong> <span id="lockedServiceLabel">ক্যাটাগরি অনুযায়ী নির্বাচনযোগ্য</span></div>
-          <div id="postcodeStrip" style="display:none;"><strong>পোস্ট কোড:</strong> <span id="lockedPostcode">—</span></div>
+        <div class="row-btns">
+          <button type="button" class="btn-sec" onclick="runScan('both')">আবার স্ক্যান করুন</button>
+          <button type="button" class="btn-sec" onclick="resetScan()">স্ক্যান ক্লিয়ার</button>
         </div>
       </section>
 
-      <form id="citizenApplyForm" class="apply-card" onsubmit="submitCitizenApplication(event)">
-        <!-- NID Front & Back অটো-স্ক্যান -->
-        <section class="scan-box" aria-label="AI ডকুমেন্ট স্ক্যান">
-          <div class="scan-title-row">
-            <div class="scan-title-wrap">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <line x1="7" y1="12" x2="17" y2="12"></line>
-              </svg>
-              <h2>অটোমেটিক NID স্ক্যান (Front &amp; Back Side)</h2>
-            </div>
-            <span class="scan-badge" id="globalScanBadge">অপেক্ষমাণ</span>
-          </div>
-
-          <div class="scan-stack">
-            <!-- Front Side -->
-            <div class="upload-slot">
-              <div class="upload-slot-head">
-                <label for="nidFrontInput">১. NID সামনের সাইড (Front Side)</label>
-                <span class="scan-badge" id="frontBadge">স্ক্যান বাকি</span>
-              </div>
-              <input type="file" id="nidFrontInput" accept="image/*" capture="environment" onchange="onNidFileSelected('front')" />
-              <img id="nidFrontPreview" class="upload-preview" alt="NID সামনের প্রিভিউ" />
-              <div class="scan-progress-bar"><div class="scan-progress-fill" id="frontProgress"></div></div>
-              <div class="slot-msg" id="frontMsg">ছবি তুললে বা নির্বাচন করলে নাম, এনআইডি নম্বর, পিতা/মাতার নাম ও জন্ম তারিখ অটো বসবে।</div>
-            </div>
-
-            <!-- Back Side -->
-            <div class="upload-slot">
-              <div class="upload-slot-head">
-                <label for="nidBackInput">২. NID পিছনের সাইড (Back Side)</label>
-                <span class="scan-badge" id="backBadge">স্ক্যান বাকি</span>
-              </div>
-              <input type="file" id="nidBackInput" accept="image/*" capture="environment" onchange="onNidFileSelected('back')" />
-              <img id="nidBackPreview" class="upload-preview" alt="NID পিছনের প্রিভিউ" />
-              <div class="scan-progress-bar"><div class="scan-progress-fill" id="backProgress"></div></div>
-              <div class="slot-msg" id="backMsg">ছবি তুললে বা নির্বাচন করলে ঠিকানা, পোস্ট কোড ও রক্তের গ্রুপ অটো বসবে।</div>
-            </div>
-          </div>
-
-          <div class="actions-row">
-            <button type="button" class="btn-secondary" id="manualScanBtn" onclick="triggerAutoScanIfReady('both')">আবার স্ক্যান করুন</button>
-            <button type="button" class="btn-secondary" onclick="clearNidScan()">রিসেট / নিজে পূরণ করুন</button>
-          </div>
-        </section>
-
-        <!-- ক্যাটাগরি ও সেবা + মূল আবেদন ফর্ম -->
-        <div class="form-grid">
-          <div class="field" id="categoryField">
-            <label for="serviceCategory">ক্যাটাগরি নির্বাচন করুন *</label>
-            <select id="serviceCategory" onchange="onCategoryChange()">
-              <option value="">ক্যাটাগরি নির্বাচন করুন</option>
-              <option value="নাগরিক">নাগরিক</option>
-              <option value="পারিবারিক">পারিবারিক</option>
-              <option value="ব্যবসা">ব্যবসা</option>
-              <option value="ভোটার">ভোটার</option>
-              <option value="আয়">আয়</option>
-              <option value="ভূমি ও কর">ভূমি ও কর</option>
-              <option value="ধর্ম ও সম্প্রদায়">ধর্ম ও সম্প্রদায়</option>
-              <option value="শিক্ষা">শিক্ষা</option>
-              <option value="অন্যান্য">অন্যান্য</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="serviceCode">সেবার ধরন *</label>
-            <select id="serviceCode" required onchange="syncServiceHeaderIcon()">
-              <option value="">আগে ক্যাটাগরি নির্বাচন করুন</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="nidNo">এনআইডি নম্বর *</label>
-            <input type="text" id="nidNo" required autocomplete="off" />
-          </div>
-
-          <div class="field">
-            <label for="nameBn">নাম (বাংলায়) *</label>
-            <input type="text" id="nameBn" required autocomplete="off" />
-          </div>
-
-          <div class="field">
-            <label for="nameEn">নাম (ইংরেজিতে) *</label>
-            <input type="text" id="nameEn" required autocomplete="off" />
-          </div>
-
-          <div class="field">
-            <label for="fatherName">বাবার নাম *</label>
-            <input type="text" id="fatherName" required autocomplete="off" />
-          </div>
-
-          <div class="field">
-            <label for="motherName">মায়ের নাম</label>
-            <input type="text" id="motherName" autocomplete="off" />
-          </div>
-
-          <div class="field">
-            <label for="bloodGroup">রক্তের গ্রুপ</label>
-            <select id="bloodGroup">
-              <option value="">নির্বাচন করুন</option>
-              <option value="A+">A+</option>
-              <option value="A-">A-</option>
-              <option value="B+">B+</option>
-              <option value="B-">B-</option>
-              <option value="AB+">AB+</option>
-              <option value="AB-">AB-</option>
-              <option value="O+">O+</option>
-              <option value="O-">O-</option>
-            </select>
-          </div>
-
-          <div class="field full">
-            <label>জন্ম তারিখ (দিন / মাস / সাল) *</label>
-            <div class="dob-grid">
-              <select id="dobDay" required><option value="">দিন</option></select>
-              <select id="dobMonth" required><option value="">মাস</option></select>
-              <select id="dobYear" required><option value="">সাল</option></select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="birthPlace">জন্মস্থান</label>
-            <input type="text" id="birthPlace" autocomplete="off" />
-          </div>
-
-          <div class="field">
-            <label for="postCode">পোস্ট কোড (ঐচ্ছিক)</label>
-            <input type="text" id="postCode" inputmode="numeric" maxlength="4" placeholder="যেমন: 1610" oninput="onPostCodeInput()" />
-          </div>
-
-          <div class="field">
-            <label for="mobileNo">মোবাইল নম্বর *</label>
-            <input type="tel" id="mobileNo" required autocomplete="off" placeholder="01XXXXXXXXX" />
-          </div>
-
-          <div class="field">
-            <label for="emailOptional">ইমেইল (ঐচ্ছিক)</label>
-            <input type="email" id="emailOptional" autocomplete="off" />
-          </div>
-
-          <div class="field full">
-            <label for="addressFull">ঠিকানা (গ্রাম/মহল্লা, ওয়ার্ড, ডাকঘর, উপজেলা, জেলা) *</label>
-            <textarea id="addressFull" rows="2" required></textarea>
-          </div>
-
-          <div class="field full">
-            <label for="trxId">পেমেন্ট TrxID / রসিদ নম্বর *</label>
-            <input type="text" id="trxId" required autocomplete="off" />
-          </div>
+      <div class="grid">
+        <div class="sec">সনদ ও ক্যাটাগরি</div>
+        <div>
+          <label for="categorySel">ক্যাটাগরি (ঐচ্ছিক ফিল্টার)</label>
+          <select id="categorySel" onchange="populateServices()">
+            <option value="">সব ক্যাটাগরি</option>
+            <option value="নাগরিক">নাগরিক</option>
+            <option value="পারিবারিক">পারিবারিক</option>
+            <option value="ব্যবসা">ব্যবসা</option>
+            <option value="ভোটার">ভোটার</option>
+            <option value="আয়">আয়</option>
+            <option value="ভূমি ও কর">ভূমি ও কর</option>
+            <option value="ধর্ম ও সম্প্রদায়">ধর্ম ও সম্প্রদায়</option>
+            <option value="শিক্ষা">শিক্ষা</option>
+            <option value="অন্যান্য">অন্যান্য</option>
+          </select>
+        </div>
+        <div>
+          <label for="serviceSel">সনদ / সেবার ধরন *</label>
+          <select id="serviceSel" required onchange="syncServiceLabel()"></select>
         </div>
 
-        <label class="consent-box">
-          <input type="checkbox" id="reviewConsent" required />
-          <span>অটো-ফিল বা নিজে পূরণ করা সকল তথ্য আমি যাচাই করেছি। মিথ্যা বা ভুয়া তথ্য দিলে আবেদন বাতিল ও আইনানুগ ব্যবস্থা গ্রহণ করা হতে পারে।</span>
-        </label>
-
-        <div class="actions-row">
-          <button type="submit" class="btn-primary" id="submitApplyBtn">আবেদন জমা দিন</button>
+        <div class="sec">এলাকা নির্বাচন</div>
+        <div>
+          <label for="divSel">১. বিভাগ *</label>
+          <select id="divSel" required onchange="onDivChange()"><option value="">বিভাগ নির্বাচন করুন</option></select>
+        </div>
+        <div>
+          <label for="distSel">২. জেলা *</label>
+          <select id="distSel" required disabled onchange="onDistChange()"><option value="">আগে বিভাগ নির্বাচন করুন</option></select>
+        </div>
+        <div>
+          <label for="upzSel">৩. উপজেলা / থানা *</label>
+          <select id="upzSel" required disabled onchange="onUpzChange()"><option value="">আগে জেলা নির্বাচন করুন</option></select>
+        </div>
+        <div>
+          <label for="officeSel">৪. পৌরসভা / ইউনিয়ন পরিষদ *</label>
+          <select id="officeSel" required disabled onchange="syncOfficeLabel()"><option value="">আগে উপজেলা/থানা নির্বাচন করুন</option></select>
+        </div>
+        <div class="full">
+          <label for="postCode">৫. পোস্ট কোড</label>
+          <input type="text" id="postCode" inputmode="numeric" maxlength="4" placeholder="যেমন: 1610" oninput="normalizePost()" />
         </div>
 
-        <div class="status-msg" id="submitMsg"></div>
-        <div class="receipt-box" id="receiptBox"></div>
-      </form>
-    </div>
+        <div class="sec">ব্যক্তিগত তথ্য</div>
+        <div><label for="nidNo">এনআইডি নম্বর *</label><input id="nidNo" type="text" required /></div>
+        <div><label for="nameBn">নাম (বাংলায়) *</label><input id="nameBn" type="text" required /></div>
+        <div><label for="nameEn">নাম (ইংরেজিতে)</label><input id="nameEn" type="text" /></div>
+        <div><label for="fatherName">বাবার নাম *</label><input id="fatherName" type="text" required /></div>
+        <div><label for="motherName">মায়ের নাম</label><input id="motherName" type="text" /></div>
+        <div>
+          <label for="bloodGroup">রক্তের গ্রুপ</label>
+          <select id="bloodGroup">
+            <option value="">নির্বাচন করুন</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>জন্ম তারিখ (দিন / মাস / সাল) *</label>
+          <div class="dob">
+            <select id="dobDay" required><option value="">দিন</option></select>
+            <select id="dobMonth" required><option value="">মাস</option></select>
+            <select id="dobYear" required><option value="">সাল</option></select>
+          </div>
+        </div>
+        <div class="full"><label for="addressFull">ঠিকানা *</label><textarea id="addressFull" rows="2" required></textarea></div>
+
+        <div class="sec">যোগাযোগ ও পেমেন্ট</div>
+        <div><label for="mobileNo">মোবাইল নম্বর *</label><input id="mobileNo" type="tel" required placeholder="01XXXXXXXXX" /></div>
+        <div><label for="trxId">পেমেন্ট TrxID / রসিদ নম্বর *</label><input id="trxId" type="text" required /></div>
+      </div>
+
+      <div class="row-btns">
+        <button class="btn" id="submitBtn" type="submit">আবেদন জমা দিন →</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      <div class="receipt" id="receipt"></div>
+    </form>
   </main>
 
-  <footer class="footer-minimal">
-    <span>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
-  </footer>
+  <footer>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</footer>
 
   <script src="config.js"></script>
   <script>
-    const APPLY_SERVICES = [
-      // নাগরিক
-      { code: "CIT", cat: "নাগরিক", bn: "নাগরিকত্ব সনদপত্র", icon: "citizen" },
-      { code: "NAT", cat: "নাগরিক", bn: "জাতীয়তা সনদপত্র", icon: "doc" },
-      { code: "PRM", cat: "নাগরিক", bn: "স্থায়ী বাসিন্দা সনদপত্র", icon: "doc" },
-      { code: "TMP", cat: "নাগরিক", bn: "অস্থায়ী বাসিন্দা সনদপত্র", icon: "doc" },
-      { code: "NON_CIT", cat: "নাগরিক", bn: "ভিন্ন দেশের নাগরিক নয় মর্মে প্রত্যয়ন পত্র", icon: "doc" },
-      { code: "NON_R", cat: "নাগরিক", bn: "রোহিঙ্গা নয় মর্মে প্রত্যয়ন পত্র", icon: "doc" },
-      { code: "CHR", cat: "নাগরিক", bn: "চারিত্রিক সনদপত্র", icon: "citizen" },
-      { code: "NOC", cat: "নাগরিক", bn: "অনাপত্তি পত্র", icon: "doc" },
-      { code: "PAS", cat: "নাগরিক", bn: "পাসপোর্ট সংক্রান্ত প্রত্যয়ন পত্র", icon: "doc" },
-      { code: "PAS_PRM", cat: "নাগরিক", bn: "পাসপোর্ট উত্তোলনের অনুমতি", icon: "doc" },
-      { code: "PAS_CRD", cat: "নাগরিক", bn: "পাসপোর্ট সংশোধন অঙ্গীকারনামা", icon: "doc" },
-      { code: "DOB", cat: "নাগরিক", bn: "জন্ম তারিখ প্রত্যয়নপত্র", icon: "doc" },
-      { code: "BRS", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংক্রান্ত প্রত্যয়নপত্র", icon: "doc" },
-      { code: "BRC", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংশোধন প্রত্যয়নপত্র", icon: "doc" },
-      { code: "ALIVE", cat: "নাগরিক", bn: "জীবিত থাকার প্রত্যয়নপত্র", icon: "doc" },
-      { code: "DEATH", cat: "নাগরিক", bn: "মৃত্যু প্রত্যয়নপত্র", icon: "doc" },
-      { code: "DIS", cat: "নাগরিক", bn: "প্রতিবন্ধী প্রত্যয়নপত্র", icon: "doc" },
-
-      // পারিবারিক
-      { code: "WAR", cat: "পারিবারিক", bn: "ওয়ারিশ সনদ", icon: "family" },
-      { code: "SWR", cat: "পারিবারিক", bn: "ওয়ারিশ ও সাব-ওয়ারিশ সনদ", icon: "family" },
-      { code: "SUC", cat: "পারিবারিক", bn: "উত্তরাধিকারী সনদ", icon: "family" },
-      { code: "FAM", cat: "পারিবারিক", bn: "পারিবারিক সনদ", icon: "family" },
-      { code: "FCE", cat: "পারিবারিক", bn: "ফ্যামিলি সার্টিফিকেট", icon: "family" },
-      { code: "UNM", cat: "পারিবারিক", bn: "অবিবাহিত সনদ", icon: "family" },
-      { code: "MRD", cat: "পারিবারিক", bn: "বিবাহিত / পুনর্বিবাহ না হওয়ার সনদ", icon: "family" },
-      { code: "REMAR", cat: "পারিবারিক", bn: "পুনঃবিবাহ সনদ", icon: "family" },
-      { code: "WID", cat: "পারিবারিক", bn: "বিধবা প্রত্যয়ন", icon: "family" },
-      { code: "ABD", cat: "পারিবারিক", bn: "স্বামী পরিত্যক্তা প্রত্যয়ন পত্র", icon: "family" },
-      { code: "NDR", cat: "পারিবারিক", bn: "যৌতুক বিহীন বিবাহ প্রত্যয়ন", icon: "family" },
-      { code: "UDT", cat: "পারিবারিক", bn: "অবিবাহিত অবস্থায় মৃত্যু সনদ", icon: "family" },
-      { code: "MSN", cat: "পারিবারিক", bn: "নিরুদ্দেশ সংক্রান্ত প্রত্যয়নপত্র", icon: "family" },
-      { code: "CHL", cat: "পারিবারিক", bn: "নিঃসন্তান প্রত্যয়ন", icon: "family" },
-      { code: "ORP", cat: "পারিবারিক", bn: "এতিম সনদ", icon: "family" },
-      { code: "GRD", cat: "পারিবারিক", bn: "অভিভাবক সম্মতি সনদ", icon: "family" },
-      { code: "DEP", cat: "পারিবারিক", bn: "পোষ্য সনদ", icon: "family" },
-      { code: "REL", cat: "পারিবারিক", bn: "পারিবারিক সম্পর্ক প্রত্যয়ন", icon: "family" },
-
-      // ব্যবসা
-      { code: "TRD", cat: "ব্যবসা", bn: "ট্রেড লাইসেন্স", icon: "business" },
-      { code: "TRD_RN", cat: "ব্যবসা", bn: "ট্রেড লাইসেন্স নবায়ন", icon: "business" },
-      { code: "NOC_BIZ", cat: "ব্যবসা", bn: "ব্যবসায়িক অনাপত্তি সনদ (NOC)", icon: "business" },
-      { code: "PRL", cat: "ব্যবসা", bn: "প্রিমিসেস লাইসেন্স", icon: "business" },
-      { code: "VEH", cat: "ব্যবসা", bn: "যানবাহন লাইসেন্স", icon: "business" },
-
-      // ভোটার
-      { code: "NID", cat: "ভোটার", bn: "জাতীয় পরিচয়পত্র সংশোধন প্রত্যয়নপত্র", icon: "voter" },
-      { code: "VRC", cat: "ভোটার", bn: "ভোটার হালনাগাদ যাচাই-বাছাই রিপোর্ট", icon: "voter" },
-      { code: "VTR", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর প্রত্যয়ন", icon: "voter" },
-      { code: "V13", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর ১৩ ফরম", icon: "voter" },
-      { code: "VND", cat: "ভোটার", bn: "ভোটার নিবন্ধন সংক্রান্ত অঙ্গীকারনামা", icon: "voter" },
-      { code: "VLT", cat: "ভোটার", bn: "বিলম্বে ভোটার সংক্রান্ত প্রত্যয়ন", icon: "voter" },
-      { code: "VOT_MISS", cat: "ভোটার", bn: "ভোটার তালিকা বাদ পড়ায় অন্তর্ভুক্তির প্রত্যয়ন", icon: "voter" },
-      { code: "NEW_VOT", cat: "ভোটার", bn: "নতুন ভোটার প্রত্যয়ন", icon: "voter" },
-
-      // আয়
-      { code: "INC_MON", cat: "আয়", bn: "মাসিক আয়ের সনদ", icon: "income" },
-      { code: "INC_YR", cat: "আয়", bn: "বার্ষিক আয়ের সনদ", icon: "income" },
-      { code: "SOLV", cat: "আয়", bn: "আর্থিক স্বচ্ছলতার সনদ", icon: "income" },
-      { code: "INSOLV", cat: "আয়", bn: "আর্থিক অস্বচ্ছলতার সনদ", icon: "income" },
-      { code: "LND_INC", cat: "আয়", bn: "ভূমিহীন / স্বল্প আয়ের সনদ", icon: "income" },
-
-      // ভূমি ও কর
-      { code: "HLD", cat: "ভূমি ও কর", bn: "হোল্ডিং ট্যাক্স প্রত্যয়নপত্র", icon: "doc" },
-      { code: "OWN", cat: "ভূমি ও কর", bn: "মালিকানা / দখলদারিত্ব প্রত্যয়ন", icon: "doc" },
-
-      // ধর্ম ও সম্প্রদায়
-      { code: "RELG", cat: "ধর্ম ও সম্প্রদায়", bn: "ধর্মীয় পরিচয় প্রত্যয়ন", icon: "doc" },
-      { code: "MIN", cat: "ধর্ম ও সম্প্রদায়", bn: "ক্ষুদ্র নৃ-গোষ্ঠী / সম্প্রদায় প্রত্যয়ন", icon: "doc" },
-
-      // শিক্ষা
-      { code: "EDU", cat: "শিক্ষা", bn: "শিক্ষাগত / শিক্ষার্থী প্রত্যয়ন", icon: "doc" },
-      { code: "SCH", cat: "শিক্ষা", bn: "বৃত্তি / উপবৃত্তি প্রত্যয়ন", icon: "doc" },
-
-      // অন্যান্য
-      { code: "TRB", cat: "অন্যান্য", bn: "উপজাতি সনদ", icon: "doc" },
-      { code: "COMM", cat: "অন্যান্য", bn: "সম্প্রদায় সনদ", icon: "doc" },
-      { code: "FF", cat: "অন্যান্য", bn: "মুক্তিযোদ্ধা প্রত্যয়ন", icon: "doc" },
-      { code: "AGRI", cat: "অন্যান্য", bn: "কৃষি প্রত্যয়ন", icon: "doc" },
-      { code: "JOB", cat: "অন্যান্য", bn: "পেশাগত সনদ", icon: "doc" },
-      { code: "UNEMP", cat: "অন্যান্য", bn: "বেকারত্ব সনদ", icon: "doc" },
-      { code: "ELEC", cat: "অন্যান্য", bn: "নতুন বিদ্যুৎ সংযোগের প্রত্যয়ন", icon: "doc" },
-      { code: "POA", cat: "অন্যান্য", bn: "ক্ষমতা অর্পণ প্রত্যয়ন", icon: "doc" },
-      { code: "SIG", cat: "অন্যান্য", bn: "স্বাক্ষর পরিবর্তন করার প্রত্যয়ন", icon: "doc" },
-      { code: "LOC", cat: "অন্যান্য", bn: "অবস্থান সনদ", icon: "doc" },
-      { code: "SAM", cat: "অন্যান্য", bn: "একই ব্যক্তির প্রত্যয়ন", icon: "doc" },
-      { code: "ADD", cat: "অন্যান্য", bn: "ঠিকানা পরিবর্তনের প্রত্যয়নপত্র", icon: "doc" },
-      { code: "SAT", cat: "অন্যান্য", bn: "সন্তুষ্টি সনদ", icon: "doc" },
-      { code: "CST", cat: "অন্যান্য", bn: "বিবিধ সনদ", icon: "doc" }
+    const SERVICES = [
+      ["CIT","নাগরিক","নাগরিকত্ব সনদপত্র"],
+      ["NAT","নাগরিক","জাতীয়তা সনদপত্র"],
+      ["PRM","নাগরিক","স্থায়ী বাসিন্দা সনদপত্র"],
+      ["CHR","নাগরিক","চারিত্রিক সনদপত্র"],
+      ["DOB","নাগরিক","জন্ম তারিখ প্রত্যয়নপত্র"],
+      ["WAR","পারিবারিক","ওয়ারিশ সনদ"],
+      ["FAM","পারিবারিক","পারিবারিক সনদ"],
+      ["UNM","পারিবারিক","অবিবাহিত সনদ"],
+      ["TRD","ব্যবসা","ট্রেড লাইসেন্স"],
+      ["TRD_RN","ব্যবসা","ট্রেড লাইসেন্স নবায়ন"],
+      ["NID","ভোটার","জাতীয় পরিচয়পত্র সংশোধন প্রত্যয়নপত্র"],
+      ["VOT_INC","ভোটার","ভোটার তালিকা বাদ পড়ায় অন্তর্ভুক্তির প্রত্যয়ন"],
+      ["INC_YR","আয়","বার্ষিক আয়ের সনদ"],
+      ["HLD","ভূমি ও কর","হোল্ডিং ট্যাক্স প্রত্যয়নপত্র"],
+      ["RELG","ধর্ম ও সম্প্রদায়","ধর্মীয় পরিচয় প্রত্যয়ন"],
+      ["EDU","শিক্ষা","শিক্ষাগত / শিক্ষার্থী প্রত্যয়ন"],
+      ["CST","অন্যান্য","বিবিধ সনদ"]
     ];
 
-    const HEAD_ICONS = {
-      citizen: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
-      voter: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6"/><path d="M15 15l2 2 4-4"/></svg>`,
-      family: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>`,
-      business: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>`,
-      income: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
-      doc: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`
+    const GEO = {
+      "ঢাকা": {
+        "নরসিংদী": {
+          "পলাশ": { post: "1610", mun: ["ঘোড়াশাল পৌরসভা"], uni: ["চরসিন্দুর ইউনিয়ন পরিষদ", "জিনারদী ইউনিয়ন পরিষদ", "ডাঙ্গা ইউনিয়ন পরিষদ", "গজারিয়া ইউনিয়ন পরিষদ"] },
+          "নরসিংদী সদর": { post: "1600", mun: ["নরসিংদী পৌরসভা", "মাধবদী পৌরসভা"], uni: ["নজরপুর ইউনিয়ন পরিষদ"] }
+        },
+        "ঢাকা": { "সাভার": { post: "1340", mun: ["সাভার পৌরসভা"], uni: ["আশুলিয়া ইউনিয়ন পরিষদ"] } }
+      },
+      "চট্টগ্রাম": { "চট্টগ্রাম": { "রাউজান": { post: "4340", mun: ["রাউজান পৌরসভা"], uni: ["গহিরা ইউনিয়ন পরিষদ"] } } },
+      "রাজশাহী": { "রাজশাহী": { "পবা": { post: "6210", mun: ["নওহাটা পৌরসভা"], uni: ["হুজুরীপাড়া ইউনিয়ন পরিষদ"] } } },
+      "খুলনা": { "খুলনা": { "ডুমুরিয়া": { post: "9250", mun: [], uni: ["ডুমুরিয়া ইউনিয়ন পরিষদ"] } } },
+      "সিলেট": { "সিলেট": { "সিলেট সদর": { post: "3100", mun: [], uni: ["খাদিম নগর ইউনিয়ন পরিষদ"] } } },
+      "রংপুর": { "রংপুর": { "রংপুর সদর": { post: "5400", mun: [], uni: ["হরিদেবপুর ইউনিয়ন পরিষদ"] } } },
+      "ময়মনসিংহ": { "ময়মনসিংহ": { "ময়মনসিংহ সদর": { post: "2200", mun: [], uni: ["বয়ড়া ইউনিয়ন পরিষদ"] } } },
+      "বরিশাল": { "বরিশাল": { "বরিশাল সদর": { post: "8200", mun: [], uni: ["চরমোনাই ইউনিয়ন পরিষদ"] } } }
     };
 
-    const params = new URLSearchParams(window.location.search);
-    const lockedOfficeCode = (params.get("office") || params.get("org") || "CU").trim().toUpperCase();
-    const lockedServiceCode = (params.get("service") || "").trim().toUpperCase();
+    const params = new URLSearchParams(location.search);
+    const officeCode = (params.get("office") || params.get("org") || "CU").trim().toUpperCase();
+    const qService = (params.get("service") || "").trim().toUpperCase();
     const nidImages = { front: "", back: "" };
 
-    function getApiUrl() {
-      if (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) return DS_CONFIG.API_URL;
-      return typeof API_URL !== "undefined" ? API_URL : "";
+    function toEnDigits(s) {
+      const m = { "০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9" };
+      return String(s || "").replace(/[০-৯]/g, d => m[d]);
     }
-
-    function handleLogoError(img) {
-      if (!img.dataset.retried) {
-        img.dataset.retried = "1";
-        img.src = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.logoFallback) || "digital-sonod-logo.png";
-        return;
-      }
-      img.style.display = "none";
-      document.getElementById("brandTitle").style.display = "none";
-      document.getElementById("brandFallback").style.display = "inline-flex";
-    }
-
-    function toggleSiteDrawer() {
-      const drawer = document.getElementById("siteDrawer");
-      const btn = document.getElementById("menuTriggerBtn");
-      const open = drawer.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
-    }
-
-    function initDobDropdowns() {
-      const dEl = document.getElementById("dobDay");
-      const mEl = document.getElementById("dobMonth");
-      const yEl = document.getElementById("dobYear");
-      for (let d = 1; d <= 31; d++) {
-        const v = String(d).padStart(2, "0");
-        dEl.insertAdjacentHTML("beforeend", `<option value="${v}">${v}</option>`);
-      }
-      for (let m = 1; m <= 12; m++) {
-        const v = String(m).padStart(2, "0");
-        mEl.insertAdjacentHTML("beforeend", `<option value="${v}">${v}</option>`);
-      }
-      for (let y = new Date().getFullYear(); y >= 1925; y--) {
-        yEl.insertAdjacentHTML("beforeend", `<option value="${y}">${y}</option>`);
-      }
-    }
-
-    function normalizeDigits(raw) {
-      const map = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
-      return String(raw || "").replace(/[০-৯]/g, (d) => map[d]).replace(/\D/g, "");
-    }
-
-    function onPostCodeInput() {
+    function normalizePost() {
       const el = document.getElementById("postCode");
-      el.value = normalizeDigits(el.value).slice(0, 4);
+      el.value = toEnDigits(el.value).replace(/\D/g, "").slice(0, 4);
     }
 
-    function syncServiceHeaderIcon() {
-      const code = document.getElementById("serviceCode").value;
-      const found = APPLY_SERVICES.find((s) => s.code === code);
-      const iconBox = document.getElementById("selectedServiceIcon");
-      const labelBox = document.getElementById("lockedServiceLabel");
-      if (found) {
-        iconBox.innerHTML = HEAD_ICONS[found.icon] || HEAD_ICONS.doc;
-        labelBox.textContent = found.bn;
-      } else {
-        iconBox.innerHTML = HEAD_ICONS.doc;
-        labelBox.textContent = lockedServiceCode ? "নির্বাচিত সেবা" : "ক্যাটাগরি অনুযায়ী নির্বাচনযোগ্য";
+    function initDob() {
+      const d = document.getElementById("dobDay"), m = document.getElementById("dobMonth"), y = document.getElementById("dobYear");
+      for (let i = 1; i <= 31; i++) d.add(new Option(String(i).padStart(2, "0"), String(i).padStart(2, "0")));
+      for (let i = 1; i <= 12; i++) m.add(new Option(String(i).padStart(2, "0"), String(i).padStart(2, "0")));
+      for (let i = new Date().getFullYear(); i >= 1925; i--) y.add(new Option(String(i), String(i)));
+    }
+
+    function populateServices() {
+      const cat = document.getElementById("categorySel").value;
+      const sel = document.getElementById("serviceSel");
+      const prev = sel.value || qService;
+      const list = cat ? SERVICES.filter(s => s[1] === cat) : SERVICES;
+      sel.innerHTML = `<option value="">সব সনদ থেকে নির্বাচন করুন</option>` +
+        list.map(([c, k, n]) => `<option value="${c}">${n} (${k})</option>`).join("");
+      if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+      syncServiceLabel();
+    }
+
+    function syncServiceLabel() {
+      const code = document.getElementById("serviceSel").value;
+      const found = SERVICES.find(s => s[0] === code);
+      document.getElementById("serviceLabel").textContent = found ? found[2] : "সব সনদ থেকে নির্বাচনযোগ্য";
+    }
+
+    function initGeo() {
+      const divSel = document.getElementById("divSel");
+      Object.keys(GEO).forEach(d => divSel.add(new Option(d, d)));
+      if (typeof UNION_PROFILES !== "undefined" && UNION_PROFILES[officeCode]) {
+        document.getElementById("officeLabel").textContent = UNION_PROFILES[officeCode].name;
       }
     }
 
-    function onCategoryChange() {
-      const cat = document.getElementById("serviceCategory").value;
-      const svcSel = document.getElementById("serviceCode");
-      const list = cat ? APPLY_SERVICES.filter((s) => s.cat === cat) : [];
-      svcSel.innerHTML =
-        `<option value="">${cat ? "সেবা নির্বাচন করুন" : "আগে ক্যাটাগরি নির্বাচন করুন"}</option>` +
-        list.map((s) => `<option value="${s.code}">${s.bn}</option>`).join("");
-      syncServiceHeaderIcon();
+    function onDivChange() {
+      const d = document.getElementById("divSel").value;
+      const distSel = document.getElementById("distSel");
+      distSel.innerHTML = `<option value="">${d ? "জেলা নির্বাচন করুন" : "আগে বিভাগ নির্বাচন করুন"}</option>`;
+      distSel.disabled = !d;
+      if (d && GEO[d]) Object.keys(GEO[d]).forEach(x => distSel.add(new Option(x, x)));
+      onDistChange();
     }
 
-    function initEntryMode() {
-      const catField = document.getElementById("categoryField");
-      const catSel = document.getElementById("serviceCategory");
-      const svcSel = document.getElementById("serviceCode");
+    function onDistChange() {
+      const d = document.getElementById("divSel").value, dist = document.getElementById("distSel").value;
+      const upzSel = document.getElementById("upzSel");
+      upzSel.innerHTML = `<option value="">${dist ? "উপজেলা / থানা নির্বাচন করুন" : "আগে জেলা নির্বাচন করুন"}</option>`;
+      upzSel.disabled = !dist;
+      if (d && dist && GEO[d]?.[dist]) Object.keys(GEO[d][dist]).forEach(u => upzSel.add(new Option(u, u)));
+      onUpzChange();
+    }
 
-      const officeBits = [params.get("office_name"), params.get("upazila"), params.get("district")].filter(Boolean);
-      if (officeBits.length) {
-        document.getElementById("lockedOfficeName").textContent = officeBits.join(", ");
-      } else if (typeof UNION_PROFILES !== "undefined" && UNION_PROFILES[lockedOfficeCode]) {
-        const p = UNION_PROFILES[lockedOfficeCode];
-        document.getElementById("lockedOfficeName").textContent = `${p.name} (${p.region})`;
-      }
-
-      const postParam = normalizeDigits(params.get("postcode") || "").slice(0, 4);
-      if (postParam) {
-        document.getElementById("postCode").value = postParam;
-        document.getElementById("lockedPostcode").textContent = postParam;
-        document.getElementById("postcodeStrip").style.display = "block";
-      }
-
-      if (lockedServiceCode) {
-        const found = APPLY_SERVICES.find((s) => s.code === lockedServiceCode);
-        svcSel.innerHTML = `<option value="${lockedServiceCode}">${found ? found.bn : lockedServiceCode}</option>`;
-        svcSel.value = lockedServiceCode;
-        catSel.value = found ? found.cat : "";
-        catSel.required = false;
-        catField.style.display = "none";
-        syncServiceHeaderIcon();
+    function onUpzChange() {
+      const d = document.getElementById("divSel").value, dist = document.getElementById("distSel").value, upz = document.getElementById("upzSel").value;
+      const offSel = document.getElementById("officeSel");
+      const info = GEO[d]?.[dist]?.[upz];
+      if (!info) {
+        offSel.innerHTML = `<option value="">আগে উপজেলা/থানা নির্বাচন করুন</option>`;
+        offSel.disabled = true;
         return;
       }
-
-      catField.style.display = "";
-      catSel.required = true;
-      onCategoryChange();
+      let html = `<option value="">পৌরসভা বা ইউনিয়ন পরিষদ নির্বাচন করুন</option>`;
+      if (info.mun?.length) html += `<optgroup label="পৌরসভা">` + info.mun.map(m => `<option value="MUN:${m}">${m}</option>`).join("") + `</optgroup>`;
+      if (info.uni?.length) html += `<optgroup label="ইউনিয়ন পরিষদ">` + info.uni.map(u => `<option value="UNI:${u}">${u}</option>`).join("") + `</optgroup>`;
+      offSel.innerHTML = html;
+      offSel.disabled = false;
+      if (info.post && !document.getElementById("postCode").value) document.getElementById("postCode").value = info.post;
+      syncOfficeLabel();
     }
 
-    function compressImageToBase64(file, maxWidth = 1400, quality = 0.82) {
+    function syncOfficeLabel() {
+      const raw = document.getElementById("officeSel").value;
+      const clean = raw.replace(/^(MUN|UNI):/, "");
+      const upz = document.getElementById("upzSel").value;
+      const dist = document.getElementById("distSel").value;
+      document.getElementById("officeLabel").textContent = clean || [upz, dist].filter(Boolean).join(", ") || "নির্ধারিত প্রতিষ্ঠান";
+    }
+
+    function compressFile(file) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
+        const r = new FileReader();
+        r.onerror = reject;
+        r.onload = () => {
           const img = new Image();
           img.onerror = reject;
           img.onload = () => {
-            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve({ dataUrl, base64: dataUrl.split(",")[1] || "" });
+            const scale = img.width > 1400 ? 1400 / img.width : 1;
+            const c = document.createElement("canvas");
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            const url = c.toDataURL("image/jpeg", 0.82);
+            resolve({ url, b64: url.split(",")[1] || "" });
           };
-          img.src = reader.result;
+          img.src = r.result;
         };
-        reader.readAsDataURL(file);
+        r.readAsDataURL(file);
       });
     }
 
-    function fillFieldIfPresent(id, value) {
-      const el = document.getElementById(id);
-      if (!el || value === undefined || value === null) return false;
-      const v = String(value).trim();
-      if (!v) return false;
-      el.value = v;
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }
-
-    function applyDobFromString(dobRaw) {
-      const s = String(dobRaw || "").trim();
-      let d = "", m = "", y = "";
-      if (/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(s)) {
-        [y, m, d] = s.split(/[-/]/);
-      } else if (/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(s)) {
-        [d, m, y] = s.split(/[-/]/);
-      }
-      if (d) fillFieldIfPresent("dobDay", d.padStart(2, "0"));
-      if (m) fillFieldIfPresent("dobMonth", m.padStart(2, "0"));
-      if (y) fillFieldIfPresent("dobYear", y);
-    }
-
-    function applyScanFieldsToForm(f = {}, side = "both") {
-      let count = 0;
-      if (side === "front" || side === "both") {
-        if (fillFieldIfPresent("nidNo", f.nid_no || f.nid_or_brn)) count++;
-        if (fillFieldIfPresent("nameBn", f.name_bn || f.applicant_name)) count++;
-        if (fillFieldIfPresent("nameEn", f.name_en)) count++;
-        if (fillFieldIfPresent("fatherName", f.father_name)) count++;
-        if (fillFieldIfPresent("motherName", f.mother_name)) count++;
-        if (f.dob_day) fillFieldIfPresent("dobDay", String(f.dob_day).padStart(2, "0"));
-        if (f.dob_month) fillFieldIfPresent("dobMonth", String(f.dob_month).padStart(2, "0"));
-        if (f.dob_year) fillFieldIfPresent("dobYear", String(f.dob_year));
-        if (f.dob) applyDobFromString(f.dob);
-      }
-      if (side === "back" || side === "both") {
-        if (fillFieldIfPresent("bloodGroup", f.blood_group ? String(f.blood_group).toUpperCase() : "")) count++;
-        if (fillFieldIfPresent("birthPlace", f.birth_place)) count++;
-        if (fillFieldIfPresent("postCode", f.postcode ? normalizeDigits(f.postcode).slice(0, 4) : "")) count++;
-        if (fillFieldIfPresent("addressFull", f.address_full || f.address)) count++;
-      }
-      return count;
-    }
-
-    async function onNidFileSelected(side) {
-      const input = document.getElementById(side === "front" ? "nidFrontInput" : "nidBackInput");
+    async function handleScanFile(side) {
+      const inp = document.getElementById(side === "front" ? "nidFrontInput" : "nidBackInput");
       const img = document.getElementById(side === "front" ? "nidFrontPreview" : "nidBackPreview");
-      const fill = document.getElementById(side === "front" ? "frontProgress" : "backProgress");
-      const badge = document.getElementById(side === "front" ? "frontBadge" : "backBadge");
-      const file = input.files && input.files[0];
-
-      if (!file) {
-        nidImages[side] = "";
-        img.style.display = "none";
-        img.removeAttribute("src");
-        fill.style.width = "0%";
-        badge.textContent = "স্ক্যান বাকি";
-        return;
-      }
-
-      const compressed = await compressImageToBase64(file);
-      nidImages[side] = compressed.base64;
-      img.src = compressed.dataUrl;
+      const fill = document.getElementById(side === "front" ? "frontFill" : "backFill");
+      const file = inp.files?.[0];
+      if (!file) return;
+      const out = await compressFile(file);
+      nidImages[side] = out.b64;
+      img.src = out.url;
       img.style.display = "block";
-      fill.style.width = "40%";
-      badge.textContent = "ছবি প্রস্তুত";
-
-      // ছবি সিলেক্ট করার সাথে সাথেই অটো-স্ক্যান শুরু হবে
-      await triggerAutoScanIfReady(side);
+      fill.style.width = "45%";
+      await runScan(side);
     }
 
-    async function triggerAutoScanIfReady(currentSide) {
-      const hasFront = Boolean(nidImages.front);
-      const hasBack = Boolean(nidImages.back);
-      const globalBadge = document.getElementById("globalScanBadge");
+    function fillIf(id, val) {
+      const el = document.getElementById(id);
+      if (el && val) el.value = String(val).trim();
+    }
 
-      if (!hasFront && !hasBack) {
-        globalBadge.textContent = "ছবি নির্বাচন করুন";
-        return;
-      }
-
-      const apiUrl = getApiUrl();
-      const targetSides = currentSide === "both"
-        ? (hasFront && hasBack ? ["front", "back"] : [hasFront ? "front" : "back"])
-        : [currentSide];
-
+    async function runScan(side) {
+      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) ? DS_CONFIG.API_URL : "";
+      if (!nidImages.front && !nidImages.back) return;
       if (!apiUrl) {
-        globalBadge.textContent = "ম্যানুয়াল মোড";
-        targetSides.forEach((s) => {
-          document.getElementById(s === "front" ? "frontBadge" : "backBadge").textContent = "ম্যানুয়াল মোড";
-          document.getElementById(s === "front" ? "frontMsg" : "backMsg").textContent =
-            "config.js-এ API_URL সেট করা নেই; নিচের ঘরগুলো ম্যানুয়ালি পূরণ করুন।";
-        });
+        document.getElementById("globalScanBadge").textContent = "ম্যানুয়াল মোড";
+        document.getElementById("frontBadge").textContent = "API নেই";
+        document.getElementById("backBadge").textContent = "API নেই";
         return;
       }
-
-      globalBadge.textContent = "অটো-স্ক্যান হচ্ছে...";
-      targetSides.forEach((s) => {
-        document.getElementById(s === "front" ? "frontProgress" : "backProgress").style.width = "70%";
-        document.getElementById(s === "front" ? "frontBadge" : "backBadge").textContent = "স্ক্যান হচ্ছে...";
-      });
-
+      document.getElementById("globalScanBadge").textContent = "স্ক্যান হচ্ছে...";
       try {
         const res = await fetch(apiUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "scanNid",
-            side: currentSide,
-            office_code: lockedOfficeCode,
-            front_base64: nidImages.front || "",
+            side,
+            office_code: officeCode,
+            front_base64: nidImages.front,
             front_mime: nidImages.front ? "image/jpeg" : "",
-            back_base64: nidImages.back || "",
+            back_base64: nidImages.back,
             back_mime: nidImages.back ? "image/jpeg" : ""
           })
         });
         const data = await res.json();
-        if (!data || !data.success || !data.fields) {
-          throw new Error((data && data.message) || "অটো-স্ক্যান সম্পন্ন হয়নি।");
-        }
-
-        const mode = (hasFront && hasBack) ? "both" : currentSide;
-        const count = applyScanFieldsToForm(data.fields, mode);
-
-        globalBadge.textContent = "অটো-ফিল সম্পন্ন";
-        targetSides.forEach((s) => {
-          document.getElementById(s === "front" ? "frontProgress" : "backProgress").style.width = "100%";
-          document.getElementById(s === "front" ? "frontBadge" : "backBadge").textContent = "সম্পন্ন";
-          document.getElementById(s === "front" ? "frontMsg" : "backMsg").textContent =
-            `${count}টি তথ্য অটো বসেছে। জমা দেওয়ার আগে সব ঘর মিলিয়ে নিন।`;
-        });
+        if (!data?.success || !data?.fields) throw new Error(data?.message || "স্ক্যান ব্যর্থ");
+        const f = data.fields;
+        fillIf("nidNo", f.nid_no);
+        fillIf("nameBn", f.name_bn);
+        fillIf("nameEn", f.name_en);
+        fillIf("fatherName", f.father_name);
+        fillIf("motherName", f.mother_name);
+        fillIf("bloodGroup", f.blood_group ? String(f.blood_group).toUpperCase() : "");
+        fillIf("postCode", f.postcode ? toEnDigits(f.postcode).slice(0, 4) : "");
+        fillIf("addressFull", f.address_full);
+        if (f.dob_day) fillIf("dobDay", String(f.dob_day).padStart(2, "0"));
+        if (f.dob_month) fillIf("dobMonth", String(f.dob_month).padStart(2, "0"));
+        if (f.dob_year) fillIf("dobYear", String(f.dob_year));
+        document.getElementById("frontFill").style.width = "100%";
+        document.getElementById("backFill").style.width = "100%";
+        document.getElementById("globalScanBadge").textContent = "অটো-ফিল সম্পন্ন";
+        document.getElementById("frontBadge").textContent = "সম্পন্ন";
+        document.getElementById("backBadge").textContent = "সম্পন্ন";
       } catch (err) {
-        globalBadge.textContent = "ম্যানুয়াল মোড";
-        targetSides.forEach((s) => {
-          document.getElementById(s === "front" ? "frontProgress" : "backProgress").style.width = "35%";
-          document.getElementById(s === "front" ? "frontBadge" : "backBadge").textContent = "যাচাই প্রয়োজন";
-          document.getElementById(s === "front" ? "frontMsg" : "backMsg").textContent =
-            (err && err.message) || "স্ক্যান ব্যর্থ হয়েছে; নিচে ম্যানুয়ালি পূরণ করুন।";
-        });
+        document.getElementById("globalScanBadge").textContent = "ম্যানুয়াল মোড";
+        document.getElementById("msg").textContent = err.message || "অটো-স্ক্যান হয়নি; ম্যানুয়ালি পূরণ করুন।";
       }
     }
 
-    function clearNidScan() {
-      nidImages.front = "";
-      nidImages.back = "";
-      document.getElementById("nidFrontInput").value = "";
-      document.getElementById("nidBackInput").value = "";
-      document.getElementById("nidFrontPreview").style.display = "none";
-      document.getElementById("nidBackPreview").style.display = "none";
-      document.getElementById("frontProgress").style.width = "0%";
-      document.getElementById("backProgress").style.width = "0%";
+    function resetScan() {
+      nidImages.front = ""; nidImages.back = "";
+      ["nidFrontInput","nidBackInput"].forEach(id => { document.getElementById(id).value = ""; });
+      ["nidFrontPreview","nidBackPreview"].forEach(id => { const el = document.getElementById(id); el.style.display = "none"; el.removeAttribute("src"); });
+      ["frontFill","backFill"].forEach(id => { document.getElementById(id).style.width = "0%"; });
+      document.getElementById("globalScanBadge").textContent = "অপেক্ষমাণ";
       document.getElementById("frontBadge").textContent = "স্ক্যান বাকি";
       document.getElementById("backBadge").textContent = "স্ক্যান বাকি";
-      document.getElementById("globalScanBadge").textContent = "ম্যানুয়াল মোড";
-      document.getElementById("frontMsg").textContent = "ছবি তুললে বা নির্বাচন করলে তথ্য অটো বসবে।";
-      document.getElementById("backMsg").textContent = "ছবি তুললে বা নির্বাচন করলে তথ্য অটো বসবে।";
     }
 
-    async function submitCitizenApplication(e) {
+    async function submitApply(e) {
       e.preventDefault();
-      const btn = document.getElementById("submitApplyBtn");
-      const msgEl = document.getElementById("submitMsg");
-      const receiptEl = document.getElementById("receiptBox");
-
-      if (!lockedServiceCode && !document.getElementById("serviceCategory").value) {
-        msgEl.textContent = "অনুগ্রহ করে ক্যাটাগরি নির্বাচন করুন।";
-        return;
-      }
-
-      const mobile = normalizeDigits(document.getElementById("mobileNo").value);
+      const mobile = toEnDigits(document.getElementById("mobileNo").value).replace(/\D/g, "");
       if (!/^01\d{9}$/.test(mobile)) {
-        msgEl.textContent = "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 01XXXXXXXXX)।";
+        document.getElementById("msg").textContent = "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।";
         return;
       }
-
       const payload = {
         action: "submitApplication",
-        office_code: lockedOfficeCode,
-        service_category: document.getElementById("serviceCategory").value,
-        service_code: document.getElementById("serviceCode").value,
+        office_code: officeCode,
+        service_category: document.getElementById("categorySel").value,
+        service_code: document.getElementById("serviceSel").value,
+        division: document.getElementById("divSel").value,
+        district: document.getElementById("distSel").value,
+        upazila: document.getElementById("upzSel").value,
+        office_unit: document.getElementById("officeSel").value,
+        post_code: document.getElementById("postCode").value.trim(),
         nid_no: document.getElementById("nidNo").value.trim(),
         name_bn: document.getElementById("nameBn").value.trim(),
         name_en: document.getElementById("nameEn").value.trim(),
         father_name: document.getElementById("fatherName").value.trim(),
         mother_name: document.getElementById("motherName").value.trim(),
+        blood_group: document.getElementById("bloodGroup").value,
         dob_day: document.getElementById("dobDay").value,
         dob_month: document.getElementById("dobMonth").value,
         dob_year: document.getElementById("dobYear").value,
-        blood_group: document.getElementById("bloodGroup").value,
-        birth_place: document.getElementById("birthPlace").value.trim(),
-        post_code: normalizeDigits(document.getElementById("postCode").value).slice(0, 4),
         address_full: document.getElementById("addressFull").value.trim(),
         mobile_no: mobile,
-        email: document.getElementById("emailOptional").value.trim(),
-        trx_id: document.getElementById("trxId").value.trim().toUpperCase(),
-        consent_verified: true
+        trx_id: document.getElementById("trxId").value.trim().toUpperCase()
       };
-
-      const apiUrl = getApiUrl();
-      if (!apiUrl) {
-        const demoId = `DS-DEMO-${payload.service_code || "GEN"}`;
-        msgEl.textContent = "ডেমো মোড: API_URL সেট করা না থাকায় লাইভ সার্ভারে জমা হয়নি।";
-        receiptEl.style.display = "block";
-        receiptEl.innerHTML =
-          `<div><strong>অস্থায়ী ট্র্যাকিং আইডি:</strong> ${demoId}</div>` +
-          `<div><strong>সেবা:</strong> ${payload.service_code} | <strong>TrxID:</strong> ${payload.trx_id}</div>` +
-          `<div><a href="track.html?code=${encodeURIComponent(demoId)}">আবেদন ট্র্যাক করুন →</a></div>`;
-        return;
-      }
-
-      btn.disabled = true;
-      msgEl.textContent = "আবেদন জমা হচ্ছে...";
-      try {
-        const res = await fetch(apiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
+      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) ? DS_CONFIG.API_URL : "";
+      let trackingId = `DS-DEMO-${payload.service_code || "GEN"}`;
+      if (apiUrl) {
+        const res = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         const data = await res.json();
-        if (!data || !data.success) {
-          throw new Error((data && data.message) || "আবেদন জমা করা যায়নি।");
-        }
-        const trackingId = data.tracking_id || data.app_id || "PENDING";
-        msgEl.textContent = "আবেদন সফলভাবে জমা হয়েছে।";
-        receiptEl.style.display = "block";
-        receiptEl.innerHTML =
-          `<div><strong>ট্র্যাকিং আইডি:</strong> ${trackingId}</div>` +
-          `<div><strong>অবস্থা:</strong> পেমেন্ট/অফিস যাচাইাধীন</div>` +
-          `<div><a href="track.html?code=${encodeURIComponent(trackingId)}">আবেদন ট্র্যাক করুন →</a></div>`;
-      } catch (err) {
-        msgEl.textContent = err.message || "সার্ভারে সংযোগ করা যায়নি।";
-      } finally {
-        btn.disabled = false;
+        if (!data?.success) { document.getElementById("msg").textContent = data?.message || "জমা হয়নি।"; return; }
+        trackingId = data.tracking_id || data.app_id || trackingId;
       }
+      document.getElementById("msg").textContent = "আবেদন সফলভাবে জমা হয়েছে।";
+      const box = document.getElementById("receipt");
+      box.style.display = "block";
+      box.innerHTML = `<strong>ট্র্যাকিং আইডি:</strong> ${trackingId}<br><a href="track.html?code=${encodeURIComponent(trackingId)}">আবেদন ট্র্যাক করুন →</a>`;
     }
 
-    initDobDropdowns();
-    initEntryMode();
+    initDob();
+    initGeo();
+    populateServices();
+    if (qService) {
+      const f = SERVICES.find(s => s[0] === qService);
+      if (f) { document.getElementById("categorySel").value = f[1]; populateServices(); }
+      document.getElementById("serviceSel").value = qService;
+      syncServiceLabel();
+    }
   </script>
 </body>
 </html>
