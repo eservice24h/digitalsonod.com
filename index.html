@@ -329,6 +329,7 @@
     /* নাগরিক আবেদন বাটন */
     .below-search-cta {
       margin-top: 14px;
+      padding-bottom: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -348,13 +349,19 @@
       font-weight: 800;
       box-shadow: 0 4px 0 var(--green-dark), 0 10px 20px var(--ring);
     }
-    .cta-helper-note { font-size: 12px; color: var(--muted); text-align: center; max-width: 480px; line-height: 1.45; }
+    .cta-helper-note {
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 390px;
+      line-height: 1.6;
+    }
 
     /* নোটিশ সমূহ */
     .home-notice-card {
       width: 100%;
       max-width: 700px;
-      margin: 18px auto 0;
+      margin: 12px auto 0;
       background: #ffffff;
       border: 1px solid var(--border);
       border-top: 4px solid var(--green);
@@ -427,7 +434,7 @@
 </head>
 <body class="page-shell">
   <header class="navbar">
-    <a href="index.html" class="brand">
+    <a href="index.html" class="brand" aria-label="ডিজিটাল সনদ হোম">
       <span class="logo-box">
         <img
           id="brandLogo"
@@ -516,13 +523,16 @@
 
       <div class="below-search-cta">
         <a href="apply.html" class="cta-round-btn">নাগরিক আবেদন শুরু করুন →</a>
-        <p class="cta-helper-note">নাগরিকদের সকল সনদের জন্য আবেদন করতে উপরে থাকা আবেদন বাটনে ক্লিক করুন।</p>
+        <p class="cta-helper-note">
+          নাগরিকদের সকল সনদের জন্য আবেদন করতে<br />
+          উপরে থাকা আবেদন বাটনে ক্লিক করুন।
+        </p>
       </div>
 
       <section class="home-notice-card" aria-label="নোটিশ সমূহ">
         <div class="home-notice-head">
           <h2>নোটিশ সমূহ</h2>
-          <span class="home-notice-badge">সুপার অ্যাডমিন অনুমোদিত</span>
+          <span class="home-notice-badge">চিফ অ্যাডমিনিস্ট্রেটর অনুমোদিত</span>
         </div>
         <ul class="home-notice-list" id="homeNoticeList">
           <li class="home-notice-item">
@@ -540,6 +550,19 @@
 
   <script src="config.js"></script>
   <script>
+    const PORTAL_ROUTES = {
+      home: "index.html",
+      services: "services.html",
+      apply: "apply.html",
+      track: "track.html",
+      verify: "verify.html",
+      verifyCard: "verify-card.html",
+      about: "about.html",
+      contact: "contact.html",
+      terms: "terms.html",
+      login: "login.html"
+    };
+
     const SLIDES_6 = [
       {
         tag: "০১ / ০৬",
@@ -687,7 +710,7 @@
       e.preventDefault();
       const code = document.getElementById("middleSearchInput").value.trim().toUpperCase().replace(/\s+/g, "");
       if (!code) return;
-      const target = middleSearchMode === "track" ? "track.html" : "verify.html";
+      const target = middleSearchMode === "track" ? PORTAL_ROUTES.track : PORTAL_ROUTES.verify;
       window.location.href = `${target}?code=${encodeURIComponent(code)}`;
     }
 
@@ -712,6 +735,13 @@
         // ডিফল্ট নোটিশ বহাল থাকবে
       }
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("siteDrawer").classList.remove("open");
+        document.getElementById("menuTriggerBtn").setAttribute("aria-expanded", "false");
+      }
+    });
 
     loadApprovedNotices();
   </script>
