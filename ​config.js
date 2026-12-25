@@ -1,68 +1,18 @@
-// config.js — ডিজিটাল সনদ (Digital Sonod) কমন কনফিগারেশন
-
 const DS_CONFIG = Object.freeze({
   brandName: "ডিজিটাল সনদ",
   supportEmail: "sonoddigital@gmail.com",
-  supportPhone: "+8809638457046",
   officeRegion: "পলাশ, নরসিংদী — স্থানীয় সরকার ডিজিটাল ডেস্ক",
-  // লাইভ ব্যাকএন্ড চালু হলে নিচের URL বসান (খালি থাকলে ডেমো/লোকাল মোড)
   API_URL: "",
-  officeRoutes: {
-    CU: "charsindur-dashboard.html",
-    GP: "ghorashal-dashboard.html"
-  },
+  logoPrimary: "logo.png",
+  logoFallback: "digital-sonod-logo.png",
   sessionKeys: [
     "ds_token",
     "ds_role",
     "ds_admin_id",
     "ds_admin_name",
-    "ds_office"
+    "ds_office",
+    "ds_org_code"
   ]
 });
 
-// ইউনিয়ন পরিষদ / পৌরসভা অনুযায়ী নাম ও লোগো ম্যাপ
-const UNION_PROFILES = Object.freeze({
-  CU: {
-    name: "চরসিন্দুর ইউনিয়ন পরিষদ",
-    region: "পলাশ, নরসিংদী",
-    logo: "union-cu.png"
-  },
-  GP: {
-    name: "ঘোড়াশাল ইউনিয়ন / পৌর ডেস্ক",
-    region: "পলাশ, নরসিংদী",
-    logo: "union-gp.png"
-  }
-});
-
-// আগের কোডের সাথে সামঞ্জস্য রাখতে গ্লোবাল রেফারেন্স
 const API_URL = DS_CONFIG.API_URL;
-const OFFICE_ROUTES = DS_CONFIG.officeRoutes;
-
-// সনদ, যাচাই কার্ড ও অন্যান্য পেজে ইউনিয়নের নাম ও লোগো অটো-বসানোর হেল্পার
-function applyUnionProfile({ officeCode = "", officeName = "", nameElId, regionElId, logoElId }) {
-  const code = String(officeCode || "").trim().toUpperCase();
-  const profile = UNION_PROFILES[code] || null;
-
-  const finalName = (officeName && officeName.trim()) || (profile && profile.name) || "স্থানীয় সরকার ডিজিটাল ডেস্ক";
-  const finalRegion = (profile && profile.region) || DS_CONFIG.officeRegion || "";
-  const finalLogo = (profile && profile.logo) || "logo.png";
-
-  const nameEl = document.getElementById(nameElId);
-  if (nameEl) nameEl.textContent = finalName;
-
-  const regionEl = document.getElementById(regionElId);
-  if (regionEl && finalRegion) regionEl.textContent = finalRegion;
-
-  const logoEl = document.getElementById(logoElId);
-  if (logoEl) {
-    logoEl.dataset.fallbackLogo = "logo.png";
-    logoEl.onerror = function () {
-      if (this.dataset.fallbackLogo && this.src.indexOf(this.dataset.fallbackLogo) === -1) {
-        this.src = this.dataset.fallbackLogo;
-      } else {
-        this.style.display = "none";
-      }
-    };
-    logoEl.src = finalLogo;
-  }
-}
