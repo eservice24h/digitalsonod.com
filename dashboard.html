@@ -6,32 +6,151 @@
   <title>অফিস ড্যাশবোর্ড — ডিজিটাল সনদ</title>
   <link rel="stylesheet" href="common-layout.css" />
   <style>
-    .office-bar {
-      background: #ffffff; border-bottom: 1px solid var(--border);
-      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
     }
-    .office-bar-inner { max-width: 980px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .office-meta { display: flex; align-items: center; gap: 10px; }
-    .office-meta img { height: 34px; width: auto; object-fit: contain; }
-    .btn-logout { padding: 7px 13px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; }
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-    .stat-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .stat-num { font-size: 24px; font-weight: 900; color: var(--green-dark); }
+    .admin-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .btn-logout {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .office-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+    }
+    .office-bar-inner {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .office-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .office-meta img, .gov-crest {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 3px 6px;
+    }
+    .office-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dash-wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .stat-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--green-dark);
+      margin-top: 4px;
+    }
+    .toolbar-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .toolbar-row input, .toolbar-row select {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .toolbar-row input { flex: 1; min-width: 210px; }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-primary { background: var(--green); color: #ffffff; }
+    .btn-danger { background: #dc2626; color: #ffffff; }
+    .btn-light { background: #f1f5f9; color: var(--ink); border: 1px solid #cbd5e1; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-approved { background: #e6f0f8; color: var(--green-dark); }
+    .badge-rejected { background: #fee2e2; color: #991b1b; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    @media (max-width: 767px) { .stats-grid { grid-template-columns: 1fr; } }
+    th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; white-space: nowrap; }
+    th { background: #f8fafc; font-weight: 800; }
+    .dash-msg { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--green-dark); }
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .stats-grid { grid-template-columns: 1fr; } .admin-pill { display: none; } }
   </style>
 </head>
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
       <span class="logo-box">
-        <img src="logo.png" alt="ডিজিটাল সনদ" onerror="this.style.display='none'" />
+        <img id="brandLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
+        <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
       </span>
-      <span class="brand-title">ডিজিটাল সনদ</span>
+      <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
     </a>
-    <div style="display:flex;align-items:center;gap:10px;color:#fff;font-size:12.5px;">
-      <span id="adminBadge">প্রশাসক</span>
+    <div class="header-right">
+      <span class="admin-pill" id="adminBadge">প্রশাসক</span>
+      <button type="button" class="btn-light" onclick="loadApplications()">রিফ্রেশ</button>
       <button type="button" class="btn-logout" onclick="logoutDs('login.html')">লগআউট</button>
     </div>
   </header>
@@ -39,54 +158,213 @@
   <div class="office-bar">
     <div class="office-bar-inner">
       <div class="office-meta">
-        <img src="logo.png" alt="প্রতিষ্ঠানের লোগো" onerror="this.style.display='none'" />
+        <img id="officeLogo" src="logo.png" alt="প্রতিষ্ঠানের লোগো" onerror="this.style.display='none'" />
         <div>
           <strong id="officeName">স্থানীয় সরকার ডিজিটাল ডেস্ক</strong>
           <div id="officeRegion" style="font-size:12px;color:var(--muted);">পলাশ, নরসিংদী</div>
         </div>
       </div>
-      <a href="certificate.html?code=CIT-2026-000001&serial=001&type=CIT&name=ডেমো+নাগরিক" class="admin-login-btn">প্রিন্ট প্রিভিউ →</a>
+      <div class="office-right">
+        <a id="previewCertBtn" href="certificate.html?code=CIT-2026-000001&serial=001&type=CIT&name=ডেমো+নাগরিক" class="admin-login-btn">প্রিন্ট প্রিভিউ →</a>
+        <img id="govLogo" class="gov-crest" src="gov-logo.png" alt="সরকারি লোগো" onerror="this.style.display='none'" />
+      </div>
     </div>
   </div>
 
   <main class="page-main">
-    <div class="stats-grid">
-      <div class="stat-box"><div style="font-size:12px;color:var(--muted);">মোট আবেদন</div><div class="stat-num" id="stTotal">0</div></div>
-      <div class="stat-box"><div style="font-size:12px;color:var(--muted);">অপেক্ষমাণ</div><div class="stat-num" id="stPending">0</div></div>
-      <div class="stat-box"><div style="font-size:12px;color:var(--muted);">ইস্যুকৃত সনদ</div><div class="stat-num" id="stIssued">0</div></div>
-    </div>
-
-    <section class="card">
-      <h2 style="font-size:16px;margin-bottom:10px;">আবেদন তালিকা</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr><th>App ID</th><th>নাম</th><th>সনদ</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr>
-          </thead>
-          <tbody id="appRows">
-            <tr><td colspan="5" style="color:var(--muted);">API সংযোগ হলে লাইভ আবেদন লোড হবে।</td></tr>
-          </tbody>
-        </table>
+    <div class="dash-wrap">
+      <div class="stats-grid">
+        <div class="stat-box"><div style="font-size:12px;color:var(--muted);">মোট আবেদন</div><div class="stat-num" id="stTotal">0</div></div>
+        <div class="stat-box"><div style="font-size:12px;color:var(--muted);">অপেক্ষমাণ</div><div class="stat-num" id="stPending">0</div></div>
+        <div class="stat-box"><div style="font-size:12px;color:var(--muted);">ইস্যুকৃত সনদ</div><div class="stat-num" id="stIssued">0</div></div>
+        <div class="stat-box"><div style="font-size:12px;color:var(--muted);">বাতিলকৃত</div><div class="stat-num" id="stRejected">0</div></div>
       </div>
-    </section>
+
+      <section class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <h2 style="font-size:16px;">আবেদন তালিকা</h2>
+          <a href="apply.html" class="btn btn-light">+ নতুন আবেদন</a>
+        </div>
+
+        <div class="toolbar-row">
+          <input id="searchApp" type="search" placeholder="App ID, নাম বা সনদ কোড দিয়ে খুঁজুন..." oninput="renderRows()" />
+          <select id="statusFilter" onchange="renderRows()">
+            <option value="ALL">সব অবস্থা</option>
+            <option value="PENDING">অপেক্ষমাণ</option>
+            <option value="APPROVED">ইস্যুকৃত / অনুমোদিত</option>
+            <option value="REJECTED">বাতিলকৃত</option>
+          </select>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>App ID</th><th>নাম</th><th>সনদ</th><th>সিরিয়াল</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr>
+            </thead>
+            <tbody id="appRows">
+              <tr><td colspan="6" style="color:var(--muted);">লোড হচ্ছে...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dash-msg" id="dashMsg"></div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer-minimal">
-    <span>© ২০২৫ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
+    <span>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
   </footer>
 
   <script src="config.js"></script>
   <script src="auth.js"></script>
   <script>
-    const auth = requireDsAuth({ allowedRoles: ["ORG", "ADMIN", "SUPER_ADMIN"], allowDemoWithoutApi: true });
-    if (auth.ok) {
-      document.getElementById("adminBadge").textContent = `${auth.session.adminName} (${auth.session.role})`;
-      applyUnionProfile({
-        officeCode: auth.session.orgCode,
-        nameElId: "officeName",
-        regionElId: "officeRegion"
-      });
+    const DEMO_ROWS = [
+      { app_id: "DS-2026-000101", name: "রফিকুল ইসলাম", type: "CIT", service: "নাগরিকত্ব সনদপত্র", serial: "001", sonod_no: "CIT-2026-000101", status: "PENDING" },
+      { app_id: "DS-2026-000102", name: "সালমা খাতুন", type: "WAR", service: "ওয়ারিশ সনদপত্র", serial: "002", sonod_no: "WAR-2026-000102", status: "APPROVED" },
+      { app_id: "DS-2026-000103", name: "করিম উদ্দিন", type: "TRD", service: "ট্রেড লাইসেন্স", serial: "003", sonod_no: "", status: "REJECTED" }
+    ];
+
+    let rowsData = [];
+    let currentOfficeCode = "CU";
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
     }
+
+    function handleLogoError(img) {
+      img.style.display = "none";
+      const t = document.getElementById("brandTitle");
+      if (t) t.style.display = "none";
+      const fb = document.getElementById("brandFallback");
+      if (fb) fb.style.display = "inline-flex";
+    }
+
+    function updateStats() {
+      document.getElementById("stTotal").textContent = rowsData.length;
+      document.getElementById("stPending").textContent = rowsData.filter(r => String(r.status).toUpperCase() === "PENDING").length;
+      document.getElementById("stIssued").textContent = rowsData.filter(r => ["APPROVED", "ISSUED"].includes(String(r.status).toUpperCase())).length;
+      document.getElementById("stRejected").textContent = rowsData.filter(r => String(r.status).toUpperCase() === "REJECTED").length;
+    }
+
+    function statusBadge(st) {
+      const s = String(st || "PENDING").toUpperCase();
+      if (s === "APPROVED" || s === "ISSUED") return `<span class="badge badge-approved">ইস্যুকৃত</span>`;
+      if (s === "REJECTED") return `<span class="badge badge-rejected">বাতিলকৃত</span>`;
+      return `<span class="badge badge-pending">অপেক্ষমাণ</span>`;
+    }
+
+    function buildCertUrl(r) {
+      const u = new URL("certificate.html", window.location.href);
+      u.searchParams.set("code", r.sonod_no || r.app_id || "");
+      if (r.serial) u.searchParams.set("serial", r.serial);
+      if (r.type) u.searchParams.set("type", r.type);
+      if (r.name) u.searchParams.set("name", r.name);
+      if (currentOfficeCode) u.searchParams.set("office", currentOfficeCode);
+      return u.toString();
+    }
+
+    function renderRows() {
+      const q = (document.getElementById("searchApp").value || "").trim().toLowerCase();
+      const filter = document.getElementById("statusFilter").value;
+      const list = rowsData.filter(r => {
+        const st = String(r.status || "PENDING").toUpperCase();
+        const matchSt = filter === "ALL"
+          || (filter === "APPROVED" && (st === "APPROVED" || st === "ISSUED"))
+          || st === filter;
+        const matchQ = !q
+          || String(r.app_id || "").toLowerCase().includes(q)
+          || String(r.name || "").toLowerCase().includes(q)
+          || String(r.sonod_no || "").toLowerCase().includes(q);
+        return matchSt && matchQ;
+      });
+
+      const tbody = document.getElementById("appRows");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">কোনো আবেদন পাওয়া যায়নি।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.app_id)}</strong></td>
+          <td>${escapeHtml(r.name)}</td>
+          <td>${escapeHtml(r.service || r.type || "সনদ")}</td>
+          <td>${escapeHtml(r.serial || "—")}</td>
+          <td>${statusBadge(r.status)}</td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary" onclick="changeStatus('${escapeHtml(r.app_id)}','APPROVED')">ইস্যু</button>
+              <button type="button" class="btn btn-danger" onclick="changeStatus('${escapeHtml(r.app_id)}','REJECTED')">বাতিল</button>
+              <a class="btn btn-light" href="${escapeHtml(buildCertUrl(r))}">প্রিন্ট</a>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function changeStatus(appId, nextStatus) {
+      const msg = document.getElementById("dashMsg");
+      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) ? DS_CONFIG.API_URL : "";
+      if (!apiUrl) {
+        rowsData = rowsData.map(r => r.app_id === appId ? { ...r, status: nextStatus } : r);
+        updateStats();
+        renderRows();
+        msg.textContent = `ডেমো মোড: ${appId} → ${nextStatus}`;
+        return;
+      }
+      try {
+        const res = await dsApiFetch("updateApplicationStatus", { app_id: appId, status: nextStatus });
+        msg.textContent = (res && res.message) || "স্ট্যাটাস আপডেট হয়েছে।";
+        await loadApplications();
+      } catch {
+        msg.textContent = "স্ট্যাটাস আপডেট করা যায়নি।";
+      }
+    }
+
+    async function loadApplications() {
+      const msg = document.getElementById("dashMsg");
+      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) ? DS_CONFIG.API_URL : "";
+      if (!apiUrl) {
+        rowsData = [...DEMO_ROWS];
+        updateStats();
+        renderRows();
+        msg.textContent = "ডেমো ডেটা প্রদর্শিত হচ্ছে (config.js-এ API_URL দিলে লাইভ তালিকা আসবে)।";
+        return;
+      }
+      try {
+        const res = await dsApiFetch("listApplications", { office_code: currentOfficeCode }, "GET");
+        rowsData = Array.isArray(res.applications) ? res.applications : [];
+        updateStats();
+        renderRows();
+        msg.textContent = "";
+      } catch {
+        msg.textContent = "আবেদন তালিকা লোড করা যায়নি।";
+      }
+    }
+
+    (function initDash() {
+      const auth = requireDsAuth({
+        allowedRoles: ["ORG", "ORG_ADMIN", "ADMIN", "SUPER_ADMIN"],
+        allowDemoWithoutApi: true
+      });
+      if (!auth.ok) return;
+
+      const qOffice = (new URLSearchParams(location.search).get("office") || "").trim().toUpperCase();
+      currentOfficeCode = qOffice || auth.session.orgCode || auth.session.office || "CU";
+
+      document.getElementById("adminBadge").textContent = `${auth.session.adminName} (${auth.session.role})`;
+      if (typeof applyUnionProfile === "function") {
+        applyUnionProfile({
+          officeCode: currentOfficeCode,
+          nameElId: "officeName",
+          regionElId: "officeRegion",
+          logoElId: "officeLogo"
+        });
+      }
+      loadApplications();
+    })();
   </script>
 </body>
 </html>
