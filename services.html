@@ -50,9 +50,11 @@
       border-radius: 9px; background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
       color: #ffffff; font-size: 12.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
     }
+    .svc-empty { justify-content: center; text-align: center; padding: 28px 18px; }
     @media (min-width: 1024px) {
       .svc-list { display: grid; grid-template-columns: repeat(2, 1fr); }
       .svc-row:nth-child(odd) { border-right: 1px solid var(--border); }
+      .svc-empty { grid-column: 1 / -1; border-right: none !important; }
     }
     @media (max-width: 767px) {
       .nav-menu-3 { display: none; }
@@ -90,7 +92,9 @@
       <a href="apply.html">আবেদন করুন</a>
       <a href="track.html">আবেদন ট্র্যাকিং</a>
       <a href="verify.html">সনদ যাচাই</a>
+      <a href="about.html">আমাদের সম্পর্কে</a>
       <a href="contact.html">যোগাযোগ</a>
+      <a href="terms.html">শর্তাবলী</a>
       <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
     </div>
   </div>
@@ -108,67 +112,73 @@
   </main>
 
   <footer class="footer-black">
-    <div class="footer-inner">© ২০২৫ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</div>
+    <div class="footer-inner">© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</div>
   </footer>
 
   <script src="config.js"></script>
   <script>
     const CATS = ["সব", "নাগরিক", "পারিবারিক", "ব্যবসা", "ভোটার", "আয়", "অন্যান্য"];
-    const SERVICES = [
-      { code: "CIT", cat: "নাগরিক", bn: "নাগরিকত্ব সনদপত্র" },
-      { code: "NAT", cat: "নাগরিক", bn: "জাতীয়তা সনদপত্র" },
-      { code: "PRM", cat: "নাগরিক", bn: "স্থায়ী বাসিন্দা সনদপত্র" },
-      { code: "CHR", cat: "নাগরিক", bn: "চারিত্রিক সনদপত্র" },
-      { code: "NOC", cat: "নাগরিক", bn: "অনাপত্তি পত্র" },
-      { code: "NON_R", cat: "নাগরিক", bn: "রোহিঙ্গা নয় মর্মে প্রত্যয়ন পত্র" },
-      { code: "PAS", cat: "নাগরিক", bn: "পাসপোর্ট সংক্রান্ত প্রত্যয়ন পত্র" },
-      { code: "DOB", cat: "নাগরিক", bn: "জন্ম তারিখ প্রত্যয়নপত্র" },
-      { code: "BRS", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংক্রান্ত প্রত্যয়নপত্র" },
-      { code: "BRC", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংশোধন প্রত্যয়নপত্র" },
-      { code: "NID", cat: "ভোটার", bn: "জাতীয় পরিচয়পত্র সংশোধন প্রত্যয়নপত্র" },
-      { code: "VRC", cat: "ভোটার", bn: "ভোটার হালনাগাদ যাচাই-বাছাই রিপোর্ট" },
-      { code: "VTR", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর প্রত্যয়ন" },
-      { code: "V13", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর ১৩ ফরম" },
-      { code: "VOT_MISS", cat: "ভোটার", bn: "ভোটার তালিকা বাদ পড়ায় অন্তর্ভুক্তির প্রত্যয়ন" },
-      { code: "NEW_VOT", cat: "ভোটার", bn: "নতুন ভোটার প্রত্যয়ন" },
-      { code: "WAR", cat: "পারিবারিক", bn: "ওয়ারিশ সনদ" },
-      { code: "SWR", cat: "পারিবারিক", bn: "ওয়ারিশ ও সাব-ওয়ারিশ সনদ" },
-      { code: "SUC", cat: "পারিবারিক", bn: "উত্তরাধিকারী সনদ" },
-      { code: "FAM", cat: "পারিবারিক", bn: "পারিবারিক সনদ" },
-      { code: "UNM", cat: "পারিবারিক", bn: "অবিবাহিত সনদ" },
-      { code: "MRD", cat: "পারিবারিক", bn: "বিবাহিত প্রত্যয়ন" },
-      { code: "RMD", cat: "পারিবারিক", bn: "পুনঃবিবাহ না হওয়ার প্রত্যয়ন" },
-      { code: "WID", cat: "পারিবারিক", bn: "বিধবা প্রত্যয়ন" },
-      { code: "NDR", cat: "পারিবারিক", bn: "যৌতুক বিহীন বিবাহ প্রত্যয়ন" },
-      { code: "DTH", cat: "পারিবারিক", bn: "মৃত্যু সনদ" },
-      { code: "UDT", cat: "পারিবারিক", bn: "অবিবাহিত অবস্থায় মৃত্যু সনদ" },
-      { code: "ALV", cat: "পারিবারিক", bn: "জীবিত ব্যক্তির প্রত্যয়ন" },
-      { code: "CHL", cat: "পারিবারিক", bn: "নিঃসন্তান প্রত্যয়ন" },
-      { code: "ORP", cat: "পারিবারিক", bn: "এতিম সনদ" },
-      { code: "GRD", cat: "পারিবারিক", bn: "অভিভাবক সম্মতি সনদ" },
-      { code: "TRD", cat: "ব্যবসা", bn: "ট্রেড লাইসেন্স" },
-      { code: "PRL", cat: "ব্যবসা", bn: "প্রিমিসেস লাইসেন্স" },
-      { code: "VEH", cat: "ব্যবসা", bn: "যানবাহন লাইসেন্স" },
-      { code: "INC_MON", cat: "আয়", bn: "মাসিক আয়ের সনদ" },
-      { code: "INC_YR", cat: "আয়", bn: "বার্ষিক আয়ের সনদ" },
-      { code: "SOLV", cat: "আয়", bn: "আর্থিক স্বচ্ছলতার সনদ" },
-      { code: "INSOLV", cat: "আয়", bn: "আর্থিক অস্বচ্ছলতার সনদ" },
-      { code: "DIS", cat: "অন্যান্য", bn: "প্রতিবন্ধী সনদ" },
-      { code: "TRB", cat: "অন্যান্য", bn: "উপজাতি সনদ" },
-      { code: "COMM", cat: "অন্যান্য", bn: "সম্প্রদায় সনদ" },
-      { code: "FF", cat: "অন্যান্য", bn: "মুক্তিযোদ্ধা প্রত্যয়ন" },
-      { code: "AGRI", cat: "অন্যান্য", bn: "কৃষি প্রত্যয়ন" },
-      { code: "JOB", cat: "অন্যান্য", bn: "পেশাগত সনদ" },
-      { code: "UNEMP", cat: "অন্যান্য", bn: "বেকারত্ব সনদ" },
-      { code: "LAND", cat: "অন্যান্য", bn: "ভূমিহীন সনদ" },
-      { code: "ELEC", cat: "অন্যান্য", bn: "নতুন বিদ্যুৎ সংযোগের প্রত্যয়ন" },
-      { code: "POA", cat: "অন্যান্য", bn: "ক্ষমতা অর্পণ প্রত্যয়ন" },
-      { code: "SAM", cat: "অন্যান্য", bn: "একই ব্যক্তির প্রত্যয়ন" },
-      { code: "CST", cat: "অন্যান্য", bn: "বিবিধ সনদ" }
+    const DEFAULT_SERVICES = [
+      { code: "CIT", cat: "নাগরিক", bn: "নাগরিকত্ব সনদপত্র", enabled: true },
+      { code: "NAT", cat: "নাগরিক", bn: "জাতীয়তা সনদপত্র", enabled: true },
+      { code: "PRM", cat: "নাগরিক", bn: "স্থায়ী বাসিন্দা সনদপত্র", enabled: true },
+      { code: "CHR", cat: "নাগরিক", bn: "চারিত্রিক সনদপত্র", enabled: true },
+      { code: "NOC", cat: "নাগরিক", bn: "অনাপত্তি পত্র", enabled: true },
+      { code: "NON_R", cat: "নাগরিক", bn: "রোহিঙ্গা নয় মর্মে প্রত্যয়ন পত্র", enabled: true },
+      { code: "PAS", cat: "নাগরিক", bn: "পাসপোর্ট সংক্রান্ত প্রত্যয়ন পত্র", enabled: true },
+      { code: "DOB", cat: "নাগরিক", bn: "জন্ম তারিখ প্রত্যয়নপত্র", enabled: true },
+      { code: "BRS", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংক্রান্ত প্রত্যয়নপত্র", enabled: true },
+      { code: "BRC", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংশোধন প্রত্যয়নপত্র", enabled: true },
+      { code: "NID", cat: "ভোটার", bn: "জাতীয় পরিচয়পত্র সংশোধন প্রত্যয়নপত্র", enabled: true },
+      { code: "VRC", cat: "ভোটার", bn: "ভোটার হালনাগাদ যাচাই-বাছাই রিপোর্ট", enabled: true },
+      { code: "VTR", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর প্রত্যয়ন", enabled: true },
+      { code: "V13", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর ১৩ ফরম", enabled: true },
+      { code: "VOT_MISS", cat: "ভোটার", bn: "ভোটার তালিকা বাদ পড়ায় অন্তর্ভুক্তির প্রত্যয়ন", enabled: true },
+      { code: "NEW_VOT", cat: "ভোটার", bn: "নতুন ভোটার প্রত্যয়ন", enabled: true },
+      { code: "WAR", cat: "পারিবারিক", bn: "ওয়ারিশ সনদ", enabled: true },
+      { code: "SWR", cat: "পারিবারিক", bn: "ওয়ারিশ ও সাব-ওয়ারিশ সনদ", enabled: true },
+      { code: "SUC", cat: "পারিবারিক", bn: "উত্তরাধিকারী সনদ", enabled: true },
+      { code: "FAM", cat: "পারিবারিক", bn: "পারিবারিক সনদ", enabled: true },
+      { code: "UNM", cat: "পারিবারিক", bn: "অবিবাহিত সনদ", enabled: true },
+      { code: "MRD", cat: "পারিবারিক", bn: "বিবাহিত প্রত্যয়ন", enabled: true },
+      { code: "RMD", cat: "পারিবারিক", bn: "পুনঃবিবাহ না হওয়ার প্রত্যয়ন", enabled: true },
+      { code: "WID", cat: "পারিবারিক", bn: "বিধবা প্রত্যয়ন", enabled: true },
+      { code: "NDR", cat: "পারিবারিক", bn: "যৌতুক বিহীন বিবাহ প্রত্যয়ন", enabled: true },
+      { code: "DTH", cat: "পারিবারিক", bn: "মৃত্যু সনদ", enabled: true },
+      { code: "UDT", cat: "পারিবারিক", bn: "অবিবাহিত অবস্থায় মৃত্যু সনদ", enabled: true },
+      { code: "ALV", cat: "পারিবারিক", bn: "জীবিত ব্যক্তির প্রত্যয়ন", enabled: true },
+      { code: "CHL", cat: "পারিবারিক", bn: "নিঃসন্তান প্রত্যয়ন", enabled: true },
+      { code: "ORP", cat: "পারিবারিক", bn: "এতিম সনদ", enabled: true },
+      { code: "GRD", cat: "পারিবারিক", bn: "অভিভাবক সম্মতি সনদ", enabled: true },
+      { code: "TRD", cat: "ব্যবসা", bn: "ট্রেড লাইসেন্স", enabled: true },
+      { code: "PRL", cat: "ব্যবসা", bn: "প্রিমিসেস লাইসেন্স", enabled: true },
+      { code: "VEH", cat: "ব্যবসা", bn: "যানবাহন লাইসেন্স", enabled: true },
+      { code: "INC_MON", cat: "আয়", bn: "মাসিক আয়ের সনদ", enabled: true },
+      { code: "INC_YR", cat: "আয়", bn: "বার্ষিক আয়ের সনদ", enabled: true },
+      { code: "SOLV", cat: "আয়", bn: "আর্থিক স্বচ্ছলতার সনদ", enabled: true },
+      { code: "INSOLV", cat: "আয়", bn: "আর্থিক অস্বচ্ছলতার সনদ", enabled: true },
+      { code: "DIS", cat: "অন্যান্য", bn: "প্রতিবন্ধী সনদ", enabled: true },
+      { code: "TRB", cat: "অন্যান্য", bn: "উপজাতি সনদ", enabled: true },
+      { code: "COMM", cat: "অন্যান্য", bn: "সম্প্রদায় সনদ", enabled: true },
+      { code: "FF", cat: "অন্যান্য", bn: "মুক্তিযোদ্ধা প্রত্যয়ন", enabled: true },
+      { code: "AGRI", cat: "অন্যান্য", bn: "কৃষি প্রত্যয়ন", enabled: true },
+      { code: "JOB", cat: "অন্যান্য", bn: "পেশাগত সনদ", enabled: true },
+      { code: "UNEMP", cat: "অন্যান্য", bn: "বেকারত্ব সনদ", enabled: true },
+      { code: "LAND", cat: "অন্যান্য", bn: "ভূমিহীন সনদ", enabled: true },
+      { code: "ELEC", cat: "অন্যান্য", bn: "নতুন বিদ্যুৎ সংযোগের প্রত্যয়ন", enabled: true },
+      { code: "POA", cat: "অন্যান্য", bn: "ক্ষমতা অর্পণ প্রত্যয়ন", enabled: true },
+      { code: "SAM", cat: "অন্যান্য", bn: "একই ব্যক্তির প্রত্যয়ন", enabled: true },
+      { code: "CST", cat: "অন্যান্য", bn: "বিবিধ সনদ", enabled: true }
     ];
 
+    let SERVICES = DEFAULT_SERVICES.slice();
     let activeCat = window.location.hash === "#trade" ? "ব্যবসা" : "সব";
 
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
     function handleLogoError(img) {
       img.style.display = "none";
       const fb = document.getElementById("brandFallback");
@@ -182,7 +192,7 @@
     }
     function buildApplyHref(code) {
       const params = new URLSearchParams(window.location.search);
-      const qs = new URLSearchParams({ service: code });
+      const qs = new URLSearchParams({ service: String(code || "").trim().toUpperCase() });
       ["division", "district", "upazila", "office", "postcode"].forEach((k) => {
         const v = params.get(k);
         if (v) qs.set(k, v);
@@ -191,33 +201,69 @@
     }
     function renderPills() {
       document.getElementById("catPills").innerHTML = CATS.map((cat) =>
-        `<button type="button" class="cat-pill ${cat === activeCat ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+        `<button type="button" class="cat-pill ${cat === activeCat ? "active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
       ).join("");
     }
     function renderList() {
-      const filtered = SERVICES.filter((s) => activeCat === "সব" || s.cat === activeCat);
-      document.getElementById("svcList").innerHTML = filtered.map((s) => `
+      const filtered = SERVICES.filter((s) => {
+        const isEnabled = s.enabled !== false && String(s.status || "ACTIVE").toUpperCase() !== "INACTIVE";
+        return isEnabled && (activeCat === "সব" || s.cat === activeCat);
+      });
+      const listEl = document.getElementById("svcList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="svc-row svc-empty"><div class="svc-title">কোনো সেবা পাওয়া যায়নি।</div></div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map((s) => `
         <article class="svc-row">
           <div class="svc-left">
             <span class="svc-ico" aria-hidden="true">📄</span>
             <div>
-              <span class="svc-cat">${s.cat}</span>
-              <div class="svc-title">${s.bn}</div>
+              <span class="svc-cat">${escapeHtml(s.cat)}</span>
+              <div class="svc-title">${escapeHtml(s.bn)}</div>
             </div>
           </div>
-          <a class="svc-apply-btn" href="${buildApplyHref(s.code)}">আবেদন করুন →</a>
+          <a class="svc-apply-btn" href="${escapeHtml(buildApplyHref(s.code))}">আবেদন করুন →</a>
         </article>
       `).join("");
     }
     document.getElementById("catPills").addEventListener("click", (e) => {
       const btn = e.target.closest(".cat-pill");
       if (!btn) return;
-      activeCat = btn.dataset.cat;
+      activeCat = btn.dataset.cat || "সব";
       renderPills();
       renderList();
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("siteDrawer").classList.remove("open");
+        document.getElementById("menuTriggerBtn").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    async function loadLiveServices() {
+      const apiUrl = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) ? DS_CONFIG.API_URL : "";
+      if (!apiUrl) return;
+      try {
+        const res = await fetch(`${apiUrl}?action=getServices`);
+        const data = await res.json();
+        if (data && data.success && Array.isArray(data.services) && data.services.length) {
+          SERVICES = data.services.map((item) => ({
+            code: String(item.service_code || item.code || "").trim().toUpperCase(),
+            cat: String(item.category || item.cat || "অন্যান্য").trim(),
+            bn: String(item.title_bn || item.bn || "").trim(),
+            enabled: item.enabled !== false && String(item.status || "ACTIVE").toUpperCase() !== "INACTIVE"
+          })).filter((s) => s.code && s.bn);
+          renderList();
+        }
+      } catch {
+        // অফলাইন বা ডেমো অবস্থায় DEFAULT_SERVICES বহাল থাকবে
+      }
+    }
+
     renderPills();
     renderList();
+    loadLiveServices();
   </script>
 </body>
 </html>
