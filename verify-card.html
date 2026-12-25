@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সনদ যাচাই কার্ড — ডিজিটাল সনদ</title>
+  <link rel="stylesheet" href="common-layout.css" />
+  <style>
+    .vc-card { max-width: 440px; margin: 24px auto; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 12px 28px rgba(15,23,42,.08); }
+    .vc-head { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .vc-head img { width: 46px; height: 46px; border-radius: 999px; object-fit: contain; border: 1px solid #cbd5e1; background: #fff; padding: 3px; }
+    .vc-pill { display: inline-block; margin: 12px 0; background: var(--accent-soft); color: var(--green-dark); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; }
+    .vc-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; font-size: 13.5px; }
+    .vc-row:last-of-type { border-bottom: none; }
+    .vc-badge { margin-top: 14px; text-align: center; background: var(--green); color: #fff; padding: 10px; border-radius: 10px; font-weight: 800; }
+    .vc-link { display: block; margin-top: 10px; text-align: center; font-size: 13px; font-weight: 700; color: var(--green-dark); }
+  </style>
+</head>
+<body class="page-shell">
+  <main class="page-main">
+    <section class="vc-card">
+      <div class="vc-head">
+        <img id="vcLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="this.style.display='none'" />
+        <div>
+          <strong id="vcOffice">ডিজিটাল সনদ পোর্টাল</strong>
+          <div style="font-size:12px;color:var(--muted);">অনলাইন সত্যতা যাচাই কার্ড</div>
+        </div>
+      </div>
+      <div class="vc-pill" id="vcType">ডিজিটাল সনদপত্র</div>
+      <div class="vc-row"><span>সনদ নং-</span><strong id="vcCode">—</strong></div>
+      <div class="vc-row"><span>নাম</span><strong id="vcName">—</strong></div>
+      <div class="vc-row"><span>সিরিয়াল নম্বর</span><strong id="vcSerial">—</strong></div>
+      <div class="vc-badge" id="vcStatus">১০০% যাচাইকৃত</div>
+      <a class="vc-link" id="vcFullVerify" href="verify.html">বিস্তারিত যাচাই পেজে দেখুন →</a>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const code = (q.get("code") || "").trim().toUpperCase();
+    const type = (q.get("type") || "").trim().toUpperCase();
+    const name = (q.get("name") || "").trim();
+    const serial = (q.get("serial") || "").trim();
+    const office = (q.get("office") || "").trim();
+    if (code) document.getElementById("vcCode").textContent = code;
+    if (name) document.getElementById("vcName").textContent = name;
+    if (serial) document.getElementById("vcSerial").textContent = serial;
+    if (office) document.getElementById("vcOffice").textContent = office;
+    if (type) document.getElementById("vcType").textContent = type;
+    const nextUrl = new URL("verify.html", window.location.href);
+    if (code) nextUrl.searchParams.set("code", code);
+    if (type) nextUrl.searchParams.set("type", type);
+    if (name) nextUrl.searchParams.set("name", name);
+    document.getElementById("vcFullVerify").href = nextUrl.toString();
+  </script>
+</body>
+</html>
