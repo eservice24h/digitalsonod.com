@@ -83,6 +83,7 @@
       <a href="apply.html">আবেদন করুন</a>
       <a href="track.html">আবেদন ট্র্যাকিং</a>
       <a href="verify.html">সনদ যাচাই</a>
+      <a href="about.html">আমাদের সম্পর্কে</a>
       <a href="contact.html">যোগাযোগ</a>
       <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
     </div>
@@ -102,7 +103,15 @@
         <form id="loginForm" onsubmit="handleLogin(event)">
           <div class="field" id="orgField">
             <label for="orgCode">Organization Code (৫ ডিজিট)</label>
-            <input id="orgCode" type="text" maxlength="5" inputmode="numeric" autocomplete="off" placeholder="যেমন: 10001" />
+            <input
+              id="orgCode"
+              type="text"
+              maxlength="5"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="যেমন: 10001"
+              oninput="this.value=this.value.replace(/\D/g,'').slice(0,5)"
+            />
           </div>
           <div class="field">
             <label for="userId" id="userLabel">Username</label>
@@ -156,7 +165,7 @@
     (function redirectIfAuthenticated() {
       if (typeof getDsSession !== "function") return;
       const s = getDsSession();
-      if (s && (s.token || s.role)) {
+      if (s && s.token) {
         window.location.replace(resolveTarget(s.role, s.orgCode || s.office));
       }
     })();
@@ -237,6 +246,7 @@
             password
           })
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (!data || !data.success) {
           msg.className = "msg err";
