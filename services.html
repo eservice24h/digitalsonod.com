@@ -22,7 +22,7 @@
     }
     .nav-menu-3 a:hover,
     .nav-menu-3 a.active {
-      color: var(--green);
+      color: var(--green, #0f4c81);
     }
 
     .menu-trigger-btn {
@@ -31,16 +31,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #cbd5e1);
       border-radius: 9px;
-      color: var(--ink);
+      color: var(--ink, #0f172a);
       cursor: pointer;
       flex-shrink: 0;
     }
     .menu-trigger-btn:hover {
-      border-color: var(--green);
-      color: var(--green);
+      border-color: var(--green, #0f4c81);
+      color: var(--green, #0f4c81);
     }
 
     .site-drawer {
@@ -56,9 +56,9 @@
     .site-drawer-card {
       max-width: 420px;
       margin-left: auto;
-      background: var(--surface);
+      background: var(--surface, #ffffff);
       border-bottom-left-radius: 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border, #cbd5e1);
       padding: 14px 16px 18px;
       display: flex;
       flex-direction: column;
@@ -71,13 +71,13 @@
       justify-content: space-between;
       font-size: 12px;
       font-weight: 800;
-      color: var(--muted);
+      color: var(--muted, #475569);
       padding: 0 2px 4px;
     }
     .drawer-close {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border, #cbd5e1);
       background: #f8fafc;
-      color: var(--ink);
+      color: var(--ink, #0f172a);
       border-radius: 7px;
       padding: 3px 9px;
       font-size: 12px;
@@ -89,15 +89,15 @@
       border-radius: 9px;
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--ink, #0f172a);
       background: #f8fafc;
       border: 1px solid #e2e8f0;
     }
     .site-drawer-card a.drawer-admin {
       margin-top: 4px;
-      background: var(--green);
+      background: var(--green, #0f4c81);
       color: #ffffff;
-      border-color: var(--green-dark);
+      border-color: var(--green-dark, #0a355c);
       text-align: center;
     }
 
@@ -114,12 +114,12 @@
     .svc-hero h1 {
       font-size: clamp(22px, 3vw, 30px);
       font-weight: 800;
-      color: var(--ink);
+      color: var(--ink, #0f172a);
     }
 
     .filter-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #cbd5e1);
       border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 16px;
@@ -132,24 +132,24 @@
       flex-wrap: wrap;
     }
     .cat-pill {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border, #cbd5e1);
       background: #f8fafc;
-      color: var(--ink);
-      padding: 6px 13px;
+      color: var(--ink, #0f172a);
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .cat-pill.active {
-      background: var(--green);
+      background: var(--green, #0f4c81);
       color: #ffffff;
-      border-color: var(--green-dark);
+      border-color: var(--green-dark, #0a355c);
     }
 
     .svc-list {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #cbd5e1);
       border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
@@ -157,7 +157,7 @@
 
     .svc-row {
       padding: 15px 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border, #cbd5e1);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -167,26 +167,36 @@
       border-bottom: none;
     }
 
-    .svc-code {
+    .svc-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .svc-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: var(--accent-soft, #e6f0f8);
+      color: var(--green, #0f4c81);
+      border: 1px solid #bfdbfe;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svc-cat {
       display: inline-block;
       font-size: 11px;
-      font-weight: 800;
-      color: var(--green-dark);
-      background: #e6f0f8;
-      border: 1px solid #bfdbfe;
-      border-radius: 999px;
-      padding: 2px 9px;
-      margin-bottom: 5px;
+      font-weight: 700;
+      color: var(--muted, #475569);
+      margin-bottom: 2px;
     }
     .svc-title {
       font-size: 15px;
       font-weight: 800;
-      color: var(--ink);
-    }
-    .svc-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
+      color: var(--ink, #0f172a);
+      line-height: 1.35;
     }
 
     .svc-apply-btn {
@@ -195,7 +205,7 @@
       justify-content: center;
       padding: 9px 14px;
       border-radius: 9px;
-      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
+      background: linear-gradient(180deg, var(--green-mid, #1d6fa5) 0%, var(--green, #0f4c81) 100%);
       color: #ffffff;
       font-size: 12.5px;
       font-weight: 700;
@@ -215,10 +225,10 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .svc-row {
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--border, #cbd5e1);
       }
       .svc-row:nth-child(odd) {
-        border-right: 1px solid var(--border);
+        border-right: 1px solid var(--border, #cbd5e1);
       }
       .svc-row:nth-last-child(1):nth-child(odd),
       .svc-row:nth-last-child(2):nth-child(odd):has(+ .svc-row:last-child) {
@@ -242,13 +252,8 @@
 <body class="page-shell">
   <header class="navbar">
     <a href="index.html" class="brand">
-      <img
-        id="brandLogo"
-        src="assets/logo.png"
-        alt="ডিজিটাল সনদ"
-        onerror="handleLogoError(this)"
-      />
-      <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
+      <img id="brandLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
+      <span id="brandFallback" class="brand-fallback" style="display:none;">ডিজিটাল সনদ</span>
       <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
     </a>
 
@@ -317,52 +322,96 @@
     const CATS = ["সব", "নাগরিক", "পারিবারিক", "ব্যবসা", "ভোটার", "আয়", "অন্যান্য"];
 
     const DEFAULT_SERVICES = [
-      { code: "CIT", cat: "নাগরিক", bn: "নাগরিকত্ব সনদপত্র", en: "Citizenship Certificate", enabled: true },
-      { code: "NAT", cat: "নাগরিক", bn: "জাতীয়তা সনদপত্র", en: "Nationality Certificate", enabled: true },
-      { code: "PRM", cat: "নাগরিক", bn: "স্থায়ী বাসিন্দা সনদপত্র", en: "Permanent Resident Certificate", enabled: true },
-      { code: "TMP", cat: "নাগরিক", bn: "অস্থায়ী বাসিন্দা সনদপত্র", en: "Temporary Resident Certificate", enabled: true },
-      { code: "NON_CIT", cat: "নাগরিক", bn: "ভিন্ন দেশের নাগরিক নয় মর্মে প্রত্যয়ন পত্র", en: "Non-Foreign Citizen Certificate", enabled: true },
-      { code: "NON_R", cat: "নাগরিক", bn: "রোহিঙ্গা নয় মর্মে প্রত্যয়ন পত্র", en: "Non-Rohingya Certificate", enabled: true },
-      { code: "CHR", cat: "নাগরিক", bn: "চারিত্রিক সনদপত্র", en: "Character Certificate", enabled: true },
-      { code: "NOC", cat: "নাগরিক", bn: "অনাপত্তি পত্র", en: "No Objection Certificate", enabled: true },
-      { code: "PAS", cat: "নাগরিক", bn: "পাসপোর্ট সংক্রান্ত প্রত্যয়ন পত্র", en: "Passport Certificate", enabled: true },
-      { code: "PAS_PRM", cat: "নাগরিক", bn: "পাসপোর্ট উত্তোলনের অনুমতি (ফরম)", en: "Passport Collection Permission", enabled: true },
-      { code: "PAS_CRD", cat: "নাগরিক", bn: "পাসপোর্ট সংশোধন অঙ্গীকারনামা (ফরম)", en: "Passport Correction Undertaking", enabled: true },
-      { code: "DOB", cat: "নাগরিক", bn: "জন্ম তারিখ প্রত্যয়নপত্র", en: "Date of Birth Certificate", enabled: true },
-      { code: "BRS", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংক্রান্ত প্রত্যয়নপত্র", en: "Birth Registration Certificate", enabled: true },
-      { code: "BRC", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংশোধন প্রত্যয়নপত্র", en: "Birth Registration Correction", enabled: true },
-      { code: "NID", cat: "ভোটার", bn: "জাতীয় পরিচয়পত্র সংশোধন প্রত্যয়নপত্র", en: "NID Correction Certificate", enabled: true },
-      { code: "SIG", cat: "অন্যান্য", bn: "স্বাক্ষর পরিবর্তন করার প্রত্যয়ন", en: "Signature Change Certificate", enabled: true },
-      { code: "VRC", cat: "ভোটার", bn: "ভোটার হালনাগাদ যাচাই-বাছাই রিপোর্ট", en: "Voter Update Verification Report", enabled: true },
-      { code: "VTR", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর প্রত্যয়ন", en: "Voter Area Transfer Certificate", enabled: true },
-      { code: "V13", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর ১৩ ফরম", en: "Voter Transfer Form-13", enabled: true },
-      { code: "VND", cat: "ভোটার", bn: "ভোটার নিবন্ধন সংক্রান্ত অঙ্গীকারনামা", en: "Voter Registration Undertaking", enabled: true },
-      { code: "VLT", cat: "ভোটার", bn: "বিলম্বে ভোটার সংক্রান্ত প্রত্যয়ন", en: "Delayed Voter Certificate", enabled: true },
-      { code: "LOC", cat: "অন্যান্য", bn: "অবস্থান সনদ", en: "Location Certificate", enabled: true },
-      { code: "SAM", cat: "অন্যান্য", bn: "একই নামের প্রত্যয়ন", en: "Same Person Name Certificate", enabled: true },
-      { code: "SAT", cat: "অন্যান্য", bn: "সন্তুষ্টি সনদ", en: "Satisfaction Certificate", enabled: true },
-      { code: "CST", cat: "অন্যান্য", bn: "কাস্টম প্রত্যয়ন/সনদ", en: "Custom Certificate", enabled: true },
-      { code: "WAR", cat: "পারিবারিক", bn: "ওয়ারিশ সনদ", en: "Heirship Certificate", enabled: true },
-      { code: "SWR", cat: "পারিবারিক", bn: "ওয়ারিশ ও সাব-ওয়ারিশ সনদ", en: "Heir & Sub-Heir Certificate", enabled: true },
-      { code: "SUC", cat: "পারিবারিক", bn: "উত্তরাধিকারী সনদ", en: "Succession Certificate", enabled: true },
-      { code: "FAM", cat: "পারিবারিক", bn: "পারিবারিক সনদ", en: "Family Certificate", enabled: true },
-      { code: "FCE", cat: "পারিবারিক", bn: "ফ্যামিলি সার্টিফিকেট (ইংরেজি)", en: "Family Certificate (English)", enabled: true },
-      { code: "UNM", cat: "পারিবারিক", bn: "অবিবাহিত সনদ", en: "Unmarried Certificate", enabled: true },
-      { code: "MRD", cat: "পারিবারিক", bn: "বিবাহিত সনদ পত্র", en: "Married Certificate", enabled: true },
-      { code: "RMD", cat: "পারিবারিক", bn: "পুনঃ বিবাহ না হওয়া সনদ", en: "Not Remarried Certificate", enabled: true },
-      { code: "WID", cat: "পারিবারিক", bn: "বিধবা প্রত্যয়ন", en: "Widow Certificate", enabled: true },
-      { code: "ABD", cat: "পারিবারিক", bn: "স্বামী পরিত্যক্তা প্রত্যয়ন পত্র", en: "Abandoned Spouse Certificate", enabled: true },
-      { code: "NDR", cat: "পারিবারিক", bn: "যৌতুক বিহীন প্রত্যয়ন", en: "Dowry-Free Certificate", enabled: true },
-      { code: "DTH", cat: "পারিবারিক", bn: "মৃত্যু সনদ", en: "Death Certificate", enabled: true },
-      { code: "UDT", cat: "পারিবারিক", bn: "অবিবাহিত অবস্থায় মৃত্যু সনদ", en: "Unmarried Death Certificate", enabled: true },
-      { code: "ALV", cat: "পারিবারিক", bn: "জীবিত থাকার প্রত্যয়ন", en: "Alive Certificate", enabled: true },
-      { code: "MSN", cat: "পারিবারিক", bn: "নিরুদ্দেশ সংক্রান্ত প্রত্যয়নপত্র", en: "Missing Person Certificate", enabled: true },
-      { code: "CHL", cat: "পারিবারিক", bn: "নিঃসন্তান প্রত্যয়ন", en: "Childless Certificate", enabled: true },
-      { code: "ORP", cat: "পারিবারিক", bn: "এতিম প্রত্যয়ন", en: "Orphan Certificate", enabled: true },
-      { code: "TRD", cat: "ব্যবসা", bn: "ট্রেড লাইসেন্স", en: "Trade License", enabled: true },
-      { code: "PRL", cat: "ব্যবসা", bn: "প্রিমিসেস লাইসেন্স", en: "Premises License", enabled: true },
-      { code: "INC", cat: "আয়", bn: "আয়ের সনদ / আর্থিক সচ্ছলতা সনদ", en: "Income / Solvency Certificate", enabled: true }
+      { code: "CIT", cat: "নাগরিক", bn: "নাগরিকত্ব সনদপত্র", icon: "citizen", enabled: true },
+      { code: "NAT", cat: "নাগরিক", bn: "জাতীয়তা সনদপত্র", icon: "id", enabled: true },
+      { code: "PRM", cat: "নাগরিক", bn: "স্থায়ী বাসিন্দা সনদপত্র", icon: "home", enabled: true },
+      { code: "TMP", cat: "নাগরিক", bn: "অস্থায়ী বাসিন্দা সনদপত্র", icon: "home", enabled: true },
+      { code: "NON_CIT", cat: "নাগরিক", bn: "ভিন্ন দেশের নাগরিক নয় মর্মে প্রত্যয়ন পত্র", icon: "shield", enabled: true },
+      { code: "NON_R", cat: "নাগরিক", bn: "রোহিঙ্গা নয় মর্মে প্রত্যয়ন পত্র", icon: "shield", enabled: true },
+      { code: "CHR", cat: "নাগরিক", bn: "চারিত্রিক সনদপত্র", icon: "award", enabled: true },
+      { code: "NOC", cat: "নাগরিক", bn: "অনাপত্তি পত্র", icon: "check", enabled: true },
+      { code: "PAS", cat: "নাগরিক", bn: "পাসপোর্ট সংক্রান্ত প্রত্যয়ন পত্র", icon: "passport", enabled: true },
+      { code: "PAS_PRM", cat: "নাগরিক", bn: "পাসপোর্ট উত্তোলনের অনুমতি", icon: "passport", enabled: true },
+      { code: "PAS_CRD", cat: "নাগরিক", bn: "পাসপোর্ট সংশোধন অঙ্গীকারনামা", icon: "passport", enabled: true },
+      { code: "DOB", cat: "নাগরিক", bn: "জন্ম তারিখ প্রত্যয়নপত্র", icon: "calendar", enabled: true },
+      { code: "BRS", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংক্রান্ত প্রত্যয়নপত্র", icon: "doc", enabled: true },
+      { code: "BRC", cat: "নাগরিক", bn: "জন্ম নিবন্ধন সংশোধন প্রত্যয়নপত্র", icon: "edit", enabled: true },
+      { code: "NID", cat: "ভোটার", bn: "জাতীয় পরিচয়পত্র সংশোধন প্রত্যয়নপত্র", icon: "edit", enabled: true },
+      { code: "VRC", cat: "ভোটার", bn: "ভোটার হালনাগাদ যাচাই-বাছাই রিপোর্ট", icon: "voter", enabled: true },
+      { code: "VTR", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর প্রত্যয়ন", icon: "pin", enabled: true },
+      { code: "V13", cat: "ভোটার", bn: "ভোটার এলাকা স্থানান্তর ১৩ ফরম", icon: "pin", enabled: true },
+      { code: "VND", cat: "ভোটার", bn: "ভোটার নিবন্ধন সংক্রান্ত অঙ্গীকারনামা", icon: "voter", enabled: true },
+      { code: "VLT", cat: "ভোটার", bn: "বিলম্বে ভোটার সংক্রান্ত প্রত্যয়ন", icon: "voter", enabled: true },
+      { code: "VOT_MISS", cat: "ভোটার", bn: "ভোটার তালিকা বাদ পড়ায় অন্তর্ভুক্তির প্রত্যয়ন", icon: "voter", enabled: true },
+      { code: "NEW_VOT", cat: "ভোটার", bn: "নতুন ভোটার প্রত্যয়ন", icon: "voter", enabled: true },
+      { code: "WAR", cat: "পারিবারিক", bn: "ওয়ারিশ সনদ", icon: "family", enabled: true },
+      { code: "SWR", cat: "পারিবারিক", bn: "ওয়ারিশ ও সাব-ওয়ারিশ সনদ", icon: "family", enabled: true },
+      { code: "SUC", cat: "পারিবারিক", bn: "উত্তরাধিকারী সনদ", icon: "family", enabled: true },
+      { code: "FAM", cat: "পারিবারিক", bn: "পারিবারিক সনদ", icon: "family", enabled: true },
+      { code: "FCE", cat: "পারিবারিক", bn: "ফ্যামিলি সার্টিফিকেট", icon: "family", enabled: true },
+      { code: "UNM", cat: "পারিবারিক", bn: "অবিবাহিত সনদ", icon: "citizen", enabled: true },
+      { code: "MRD", cat: "পারিবারিক", bn: "বিবাহিত প্রত্যয়ন", icon: "ring", enabled: true },
+      { code: "RMD", cat: "পারিবারিক", bn: "পুনঃবিবাহ না হওয়ার প্রত্যয়ন", icon: "ring", enabled: true },
+      { code: "REMAR", cat: "পারিবারিক", bn: "পুনঃবিবাহ সনদ", icon: "ring", enabled: true },
+      { code: "WID", cat: "পারিবারিক", bn: "বিধবা প্রত্যয়ন", icon: "family", enabled: true },
+      { code: "ABD", cat: "পারিবারিক", bn: "স্বামী পরিত্যক্তা প্রত্যয়ন পত্র", icon: "family", enabled: true },
+      { code: "NDR", cat: "পারিবারিক", bn: "যৌতুক বিহীন বিবাহ প্রত্যয়ন", icon: "shield", enabled: true },
+      { code: "DTH", cat: "পারিবারিক", bn: "মৃত্যু সনদ", icon: "doc", enabled: true },
+      { code: "UDT", cat: "পারিবারিক", bn: "অবিবাহিত অবস্থায় মৃত্যু সনদ", icon: "doc", enabled: true },
+      { code: "ALV", cat: "পারিবারিক", bn: "জীবিত ব্যক্তির প্রত্যয়ন", icon: "heart", enabled: true },
+      { code: "MSN", cat: "পারিবারিক", bn: "নিরুদ্দেশ সংক্রান্ত প্রত্যয়নপত্র", icon: "pin", enabled: true },
+      { code: "CHL", cat: "পারিবারিক", bn: "নিঃসন্তান প্রত্যয়ন", icon: "family", enabled: true },
+      { code: "ORP", cat: "পারিবারিক", bn: "এতিম সনদ", icon: "heart", enabled: true },
+      { code: "GRD", cat: "পারিবারিক", bn: "অভিভাবক সম্মতি সনদ", icon: "check", enabled: true },
+      { code: "TRD", cat: "ব্যবসা", bn: "ট্রেড লাইসেন্স", icon: "business", enabled: true },
+      { code: "PRL", cat: "ব্যবসা", bn: "প্রিমিসেস লাইসেন্স", icon: "business", enabled: true },
+      { code: "VEH", cat: "ব্যবসা", bn: "যানবাহন লাইসেন্স", icon: "car", enabled: true },
+      { code: "INC_MON", cat: "আয়", bn: "মাসিক আয়ের সনদ", icon: "income", enabled: true },
+      { code: "INC_YR", cat: "আয়", bn: "বার্ষিক আয়ের সনদ", icon: "income", enabled: true },
+      { code: "SOLV", cat: "আয়", bn: "আর্থিক স্বচ্ছলতার সনদ", icon: "income", enabled: true },
+      { code: "INSOLV", cat: "আয়", bn: "আর্থিক অস্বচ্ছলতার সনদ", icon: "income", enabled: true },
+      { code: "DIS", cat: "অন্যান্য", bn: "প্রতিবন্ধী সনদ", icon: "accessibility", enabled: true },
+      { code: "TRB", cat: "অন্যান্য", bn: "উপজাতি সনদ", icon: "users", enabled: true },
+      { code: "COMM", cat: "অন্যান্য", bn: "সম্প্রদায় সনদ", icon: "users", enabled: true },
+      { code: "FF", cat: "অন্যান্য", bn: "মুক্তিযোদ্ধা প্রত্যয়ন", icon: "award", enabled: true },
+      { code: "AGRI", cat: "অন্যান্য", bn: "কৃষি প্রত্যয়ন", icon: "leaf", enabled: true },
+      { code: "JOB", cat: "অন্যান্য", bn: "পেশাগত সনদ", icon: "briefcase", enabled: true },
+      { code: "UNEMP", cat: "অন্যান্য", bn: "বেকারত্ব সনদ", icon: "briefcase", enabled: true },
+      { code: "LAND", cat: "অন্যান্য", bn: "ভূমিহীন সনদ", icon: "home", enabled: true },
+      { code: "ELEC", cat: "অন্যান্য", bn: "নতুন বিদ্যুৎ সংযোগের প্রত্যয়ন", icon: "zap", enabled: true },
+      { code: "POA", cat: "অন্যান্য", bn: "ক্ষমতা অর্পণ প্রত্যয়ন", icon: "doc", enabled: true },
+      { code: "SIG", cat: "অন্যান্য", bn: "স্বাক্ষর পরিবর্তন করার প্রত্যয়ন", icon: "edit", enabled: true },
+      { code: "LOC", cat: "অন্যান্য", bn: "অবস্থান সনদ", icon: "pin", enabled: true },
+      { code: "SAM", cat: "অন্যান্য", bn: "একই ব্যক্তির প্রত্যয়ন", icon: "id", enabled: true },
+      { code: "SAT", cat: "অন্যান্য", bn: "সন্তুষ্টি সনদ", icon: "check", enabled: true },
+      { code: "CST", cat: "অন্যান্য", bn: "বিবিধ সনদ", icon: "doc", enabled: true }
     ];
+
+    const SVC_ICONS = {
+      citizen: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+      id: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h5"/><path d="M13 14h4"/></svg>`,
+      home: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>`,
+      shield: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-4z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+      award: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 13L7 22l5-3 5 3-1.5-9"/></svg>`,
+      check: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>`,
+      passport: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg>`,
+      calendar: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>`,
+      edit: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,
+      voter: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6"/><path d="M7 13h4"/><path d="M15 15l2 2 4-4"/></svg>`,
+      pin: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      family: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      users: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M15 19c0-2 1.6-3.5 4-3.5 1.2 0 2 .5 2 1.5"/></svg>`,
+      ring: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="10" r="5"/></svg>`,
+      heart: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
+      business: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>`,
+      car: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5h14l2 5v5h-2v-2H5v2H3z"/><circle cx="7.5" cy="14" r="1.2"/><circle cx="16.5" cy="14" r="1.2"/></svg>`,
+      income: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+      accessibility: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 9h14"/><path d="M12 9v5l-3 6"/><path d="M12 14l3 6"/></svg>`,
+      leaf: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.1 2 8 0 5.5-4.7 10-10 10z"/><path d="M2 21c0-3 1.8-5.3 5-6"/></svg>`,
+      briefcase: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,
+      zap: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      doc: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`
+    };
 
     let SERVICES = DEFAULT_SERVICES.slice();
     let activeCat = window.location.hash === "#trade" ? "ব্যবসা" : "সব";
@@ -376,7 +425,7 @@
     function handleLogoError(img) {
       if (!img.dataset.retried) {
         img.dataset.retried = "1";
-        img.src = "logo.png";
+        img.src = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.logoFallback) || "digital-sonod-logo.png";
         return;
       }
       img.style.display = "none";
@@ -403,6 +452,16 @@
       return `apply.html?${qs.toString()}`;
     }
 
+    function getServiceSvg(service) {
+      if (service.icon && SVC_ICONS[service.icon]) return SVC_ICONS[service.icon];
+      if (service.cat === "ব্যবসা") return SVC_ICONS.business;
+      if (service.cat === "আয়") return SVC_ICONS.income;
+      if (service.cat === "ভোটার") return SVC_ICONS.voter;
+      if (service.cat === "পারিবারিক") return SVC_ICONS.family;
+      if (service.cat === "নাগরিক") return SVC_ICONS.citizen;
+      return SVC_ICONS.doc;
+    }
+
     function renderPills() {
       const pillsEl = document.getElementById("catPills");
       pillsEl.innerHTML = CATS.map((cat) => `
@@ -424,7 +483,7 @@
         listEl.innerHTML = `
           <div class="svc-row svc-empty">
             <div>
-              <div class="svc-title">কোনো সেবা পাওয়া যায়নি।</div>
+              <div class="svc-title">কোনো সেবা পাওয়া যায়নি।</div>
             </div>
           </div>
         `;
@@ -432,11 +491,13 @@
       }
 
       listEl.innerHTML = filtered.map((s) => `
-        <article class="svc-row">
-          <div>
-            <span class="svc-code">${escapeHtml(s.code)} • ${escapeHtml(s.cat)}</span>
-            <div class="svc-title">${escapeHtml(s.bn)}</div>
-            <div class="svc-sub">${escapeHtml(s.en || "")}</div>
+        <article class="svc-row" data-code="${escapeHtml(s.code)}">
+          <div class="svc-left">
+            <span class="svc-ico" aria-hidden="true">${getServiceSvg(s)}</span>
+            <div>
+              <span class="svc-cat">${escapeHtml(s.cat)}</span>
+              <div class="svc-title">${escapeHtml(s.bn)}</div>
+            </div>
           </div>
           <a class="svc-apply-btn" href="${buildApplyHref(s.code)}">আবেদন করুন →</a>
         </article>
@@ -465,7 +526,7 @@
             code: String(item.service_code || item.code || "").trim().toUpperCase(),
             cat: String(item.category || item.cat || "অন্যান্য").trim(),
             bn: String(item.title_bn || item.bn || "").trim(),
-            en: String(item.title_en || item.en || "").trim(),
+            icon: String(item.icon || "").trim(),
             enabled: item.enabled !== false && String(item.status || "ACTIVE").toUpperCase() !== "INACTIVE"
           })).filter((s) => s.code && s.bn);
           renderList();
