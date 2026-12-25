@@ -3,434 +3,451 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ডিজিটাল সনদ — A4 প্রিন্ট ও PDF ভিউ</title>
+  <title>ডিজিটাল সনদ — A4 প্রিন্ট ভিউ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-top: #e0ecff;
-      --bg-bot: #f4f7fb;
-      --paper: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --green: #0f4c81;
-      --green-mid: #1d6fa5;
-      --green-dark: #0a355c;
-      --border: #cbd5e1;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'SolaimanLipi', 'Noto Sans Bengali', system-ui, sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background:
-        radial-gradient(ellipse 80% 55% at 50% 10%, var(--bg-top) 0%, transparent 70%),
-        linear-gradient(180deg, #f8fafc 0%, var(--bg-bot) 100%);
-      color: var(--ink);
-      min-height: 100dvh;
-      padding: 18px 14px 28px;
+      font-family: 'Noto Serif Bengali', 'SolaimanLipi', serif;
+      background: #e2e8f0;
+      color: #111827;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      padding: 20px;
     }
 
     .toolbar {
-      width: 100%;
-      max-width: 210mm;
-      background: #0b1120;
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 10px 14px;
+      width: 210mm;
+      max-width: 100%;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
-    }
-
-    .toolbar-left { font-size: 13px; font-weight: 700; }
-    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .t-btn {
-      border: none;
-      border-radius: 8px;
-      padding: 7px 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      background: #0a355c;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-family: system-ui, sans-serif;
+    }
+    .toolbar button, .toolbar a {
+      background: #fff;
+      color: #0a355c;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
       text-decoration: none;
     }
-    .t-btn.green {
-      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #ffffff;
-      box-shadow: 0 2px 0 var(--green-dark);
-    }
-    .t-btn.light {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      position: relative;
+      padding: 12mm 14mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
     }
 
-    .sheet {
-      width: 100%;
-      max-width: 210mm;
-      min-height: 297mm;
-      background: var(--paper);
-      border: 2px solid var(--green-dark);
-      border-radius: 6px;
-      padding: 14mm 15mm;
+    .outer-frame {
+      border: 1.5px solid #475569;
+      min-height: 273mm;
+      padding: 10mm 12mm 8mm;
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
     }
-    .sheet::before {
-      content: "";
+
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ডানদিকের উপরের QR কোড */
+    .top-qr {
       position: absolute;
-      inset: 4mm;
-      border: 1px solid #94a3b8;
-      pointer-events: none;
-    }
-
-    .cert-header {
-      text-align: center;
-      border-bottom: 2px solid var(--green);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      position: relative;
-      z-index: 1;
-    }
-    .cert-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .cert-brand img { height: 52px; width: auto; object-fit: contain; }
-    .cert-brand-fallback {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: #e6f0f8;
-      border: 1px solid #bfdbfe;
-      color: var(--green-dark);
-      font-weight: 800;
-    }
-    .cert-office { font-size: 21px; font-weight: 800; color: var(--ink); }
-    .cert-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .cert-title-pill {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 18px;
-      border-radius: 999px;
-      background: #e6f0f8;
-      border: 1px solid #93c5fd;
-      color: var(--green-dark);
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .meta-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
-      position: relative;
-      z-index: 1;
-    }
-    .meta-box {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 6px;
-      padding: 7px 9px;
-    }
-    .meta-box span { color: var(--muted); font-size: 11px; display: block; }
-    .meta-box strong { color: var(--ink); font-size: 12.5px; word-break: break-word; }
-
-    .info-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 14px;
-      font-size: 13.5px;
-      position: relative;
-      z-index: 1;
-    }
-    .info-table th, .info-table td {
-      border: 1px solid var(--border);
-      padding: 8px 11px;
-      text-align: left;
-    }
-    .info-table th {
-      width: 32%;
-      background: #f1f5f9;
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .cert-body {
-      font-size: 14.5px;
-      line-height: 1.85;
-      color: var(--ink);
-      text-align: justify;
-      margin: 10px 0 22px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .cert-footer {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: end;
-      gap: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed #94a3b8;
-      position: relative;
-      z-index: 1;
-    }
-    .verify-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 11.5px;
-      color: var(--muted);
-      text-align: center;
-      background: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      min-width: 136px;
-    }
-    .qr-holder {
-      width: 88px;
-      height: 88px;
-      background: #ffffff;
+      top: 0;
+      right: 0;
+      width: 82px;
+      height: 82px;
+      padding: 3px;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 4px;
+      background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .qr-holder canvas, .qr-holder img {
-      width: 100% !important;
-      height: 100% !important;
+
+    /* হেডার ও লোগো (certificate-1.jpg) */
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .office-logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 68px;
+      margin-bottom: 6px;
+    }
+    .gov-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
       display: block;
     }
-
-    .sign-box { text-align: center; font-size: 12.5px; }
-    .sign-line {
-      border-top: 1px solid var(--ink);
-      padding-top: 4px;
-      margin-top: 38px;
+    .office-name {
+      font-size: 26px;
       font-weight: 700;
+      color: #1f2937;
+      letter-spacing: 0.3px;
+    }
+    .office-sub {
+      font-size: 13.5px;
+      color: #374151;
+      line-height: 1.5;
     }
 
-    @page { size: A4 portrait; margin: 0; }
+    /* সবুজ রিবন ব্যানার */
+    .cert-title-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0 18px;
+    }
+    .cert-title-ribbon {
+      background: linear-gradient(90deg, #65a30d 0%, #84cc16 50%, #65a30d 100%);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 6px 34px;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(101, 163, 13, 0.25);
+      border: 1px solid #4d7c0f;
+    }
+
+    /* সনদ নং ও ইস্যু তারিখ (সিরিয়াল বাদ) */
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #9ca3af;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 14.5px;
+    }
+    .info-table td {
+      padding: 5px 4px;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .info-table td.label-col { width: 34%; color: #1f2937; }
+    .info-table td.colon-col { width: 3%; text-align: center; }
+    .info-table td.val-col { width: 63%; color: #111827; font-weight: 600; }
+
+    .cert-body {
+      font-size: 14.5px;
+      line-height: 1.8;
+      text-align: justify;
+      margin-top: 10px;
+      margin-bottom: 34px;
+      color: #111827;
+    }
+
+    /* স্বাক্ষর অংশ (সিল বাদ, শুধু ডান পাশে দায়িত্বশীল ব্যক্তির নাম ও পদবি) */
+    .signature-section {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      margin-top: 28px;
+      padding: 0 10px;
+      text-align: center;
+      font-size: 13.5px;
+    }
+    .sig-box {
+      width: 48%;
+    }
+    .sig-line {
+      border-top: 1px dotted #4b5563;
+      padding-top: 8px;
+      margin-top: 44px;
+      line-height: 1.6;
+    }
+    .sig-name {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .bottom-note {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 8px;
+      margin-top: 20px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
     @media print {
-      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      body { background: #ffffff; padding: 0; }
-      .toolbar { display: none; }
-      .sheet {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .a4-sheet {
         box-shadow: none;
-        border-radius: 0;
-        border-width: 2px;
+        border: none;
         margin: 0;
         width: 210mm;
-        min-height: 297mm;
-        page-break-after: avoid;
+        height: 297mm;
       }
-    }
-    @media (max-width: 700px) {
-      .sheet { padding: 10mm; min-height: auto; }
-      .meta-row { grid-template-columns: repeat(2, 1fr); }
-      .cert-footer { grid-template-columns: 1fr; }
-      .verify-box { margin: 0 auto; }
     }
   </style>
 </head>
 <body>
+
   <div class="toolbar">
-    <div class="toolbar-left">ডিজিটাল সনদ — A4 প্রিন্ট প্রিভিউ (QR কোডসহ)</div>
-    <div class="toolbar-actions">
-      <button type="button" class="t-btn green" onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button>
-      <a class="t-btn light" id="verifyLink" href="verify.html">অনলাইন যাচাই</a>
-      <a class="t-btn light" href="dashboard.html">ড্যাশবোর্ড</a>
+    <div><strong>ডিজিটাল সনদ</strong> — A4 প্রিন্ট প্রিভিউ</div>
+    <div style="display:flex;gap:8px;">
+      <a id="verifyBtn" href="verify-card.html">যাচাই কার্ড</a>
+      <button onclick="window.print()">প্রিন্ট / PDF সেভ করুন</button>
     </div>
   </div>
 
-  <article class="sheet">
-    <div>
-      <header class="cert-header">
-        <div class="cert-brand">
-          <!-- A4 সনদের আলাদা লোগো: cert-logo.png (না থাকলে logo.png বা ব্যাজ দেখাবে) -->
-          <img id="certLogo" src="cert-logo.png" alt="প্রতিষ্ঠানের সিল ও লোগো" onerror="handleCertLogoError(this)" />
-          <span id="brandFallback" class="cert-brand-fallback">ডিজিটাল সনদ</span>
-        </div>
-        <div class="cert-office" id="officeName">স্থানীয় সরকার ডিজিটাল ডেস্ক</div>
-        <div class="cert-sub" id="officeRegion">পলাশ, নরসিংদী — আইনত বৈধ ও অনলাইনে যাচাইযোগ্য ই-সনদ</div>
-        <div class="cert-title-pill" id="certTitle">নাগরিকত্ব সনদপত্র</div>
-      </header>
+  <div class="a4-sheet" data-cert-design="design_1">
+    <div class="outer-frame">
+      <div class="content-layer">
+        <!-- ডানদিকের উপরের QR কোড -->
+        <div class="top-qr" id="qrHolder" title="স্ক্যান করে যাচাই করুন"></div>
 
-      <section class="meta-row">
-        <div class="meta-box">
-          <span>সনদ নম্বর</span>
-          <strong id="sonodNo">CIT-2026-000001</strong>
-        </div>
-        <div class="meta-box">
-          <span>সিরিয়াল নম্বর</span>
-          <strong id="serialNo">001</strong>
-        </div>
-        <div class="meta-box">
-          <span>ট্র্যাকিং আইডি</span>
-          <strong id="appId">DS-2026-000001</strong>
-        </div>
-        <div class="meta-box">
-          <span>ইস্যুর তারিখ</span>
-          <strong id="issueDate">২৫ ডিসেম্বর ২০২৬</strong>
-        </div>
-      </section>
+        <!-- হেডার ও লোগো (certificate-1.jpg) -->
+        <header class="header">
+          <div class="office-logo-wrap" data-cert-design="design_1" data-logo-slot="certificate-1">
+            <img id="officeLogo" class="gov-logo" src="certificate-1.jpg" alt="সনদ লোগো" onerror="this.style.display='none'" />
+          </div>
+          <div class="office-name" id="officeName">চরসিন্দুর ইউনিয়ন পরিষদ</div>
+          <div class="office-sub" id="officeAddress">পলাশ, নরসিংদী</div>
+          <div class="office-sub">ই-মেইল: <span id="officeEmail">charsindurup@gmail.com</span></div>
+          <div class="office-sub">মোবাইল: <span id="officePhone">০১৭৬২৯৮৭১৬২</span></div>
+        </header>
 
-      <table class="info-table">
-        <tr><th>আবেদনকারীর নাম</th><td id="holderName">—</td></tr>
-        <tr><th>পিতা / স্বামীর নাম</th><td id="fatherHusband">—</td></tr>
-        <tr><th>NID / জন্মনিবন্ধন নম্বর</th><td id="nidBrn">—</td></tr>
-        <tr><th>ওয়ার্ড / এলাকা</th><td id="wardNo">—</td></tr>
-        <tr><th>স্থায়ী ঠিকানা</th><td id="addressFull">—</td></tr>
-      </table>
+        <!-- সনদের ধরন -->
+        <div class="cert-title-wrap">
+          <div class="cert-title-ribbon" id="certTitle">নাগরিকত্ব সনদ</div>
+        </div>
 
-      <p class="cert-body" id="certBody">
-        এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, উল্লিখিত ব্যক্তি অত্র প্রতিষ্ঠানের আওতাধীন এলাকার একজন স্থায়ী বাসিন্দা। আমাদের জানামতে তাঁর চরিত্র ও আচরণ সন্তোষজনক এবং তিনি রাষ্ট্র বা সমাজবিরোধী কোনো কার্যকলাপে লিপ্ত নন। আমি তাঁর সর্বাঙ্গীণ মঙ্গল ও সাফল্য কামনা করি।
-      </p>
+        <!-- সনদ নং ও ইস্যু তারিখ -->
+        <div class="meta-bar">
+          <div>সনদ নং: <span id="sonodNo">১১৪০৩০০০৩২২০</span></div>
+          <div>ইস্যু তারিখ: <span id="issueDate">০৫-০৫-২০২৬ খ্রিঃ</span></div>
+        </div>
+
+        <!-- নাগরিক তথ্য -->
+        <div class="section-heading">নাগরিক তথ্যঃ</div>
+
+        <table class="info-table">
+          <tr>
+            <td class="label-col">১) নাম</td>
+            <td class="colon-col">:</td>
+            <td class="val-col" id="holderName">মরিয়ম বেগম</td>
+          </tr>
+          <tr>
+            <td class="label-col">২) পিতা</td>
+            <td class="colon-col">:</td>
+            <td class="val-col" id="fatherName">মোঃ বখতিয়ার হোসেন ভূঁইয়া</td>
+          </tr>
+          <tr>
+            <td class="label-col">৩) মাতা</td>
+            <td class="colon-col">:</td>
+            <td class="val-col" id="motherName">নাসরীন বেগম</td>
+          </tr>
+          <tr>
+            <td class="label-col">৪) স্বামী/স্ত্রী</td>
+            <td class="colon-col">:</td>
+            <td class="val-col" id="spouseName"></td>
+          </tr>
+          <tr>
+            <td class="label-col">৫) জন্ম তারিখ</td>
+            <td class="colon-col">:</td>
+            <td class="val-col" id="dob">০৩-০১-২০০৪ খ্রিঃ</td>
+          </tr>
+          <tr>
+            <td class="label-col">৬) জন্ম নিবন্ধন নম্বর</td>
+            <td class="colon-col">:</td>
+            <td class="val-col" id="brn">২০০৪৬৮১৬৩১৫১১২২৮৯</td>
+          </tr>
+          <tr>
+            <td class="label-col">৭) জাতীয় পরিচয় পত্র নম্বর</td>
+            <td class="colon-col">:</td>
+            <td class="val-col" id="nid"></td>
+          </tr>
+          <tr>
+            <td class="label-col">৮) হোল্ডিং</td>
+            <td class="colon-col">:</td>
+            <td class="val-col" id="holding"></td>
+          </tr>
+          <tr>
+            <td class="label-col">৯) স্থায়ী ঠিকানা</td>
+            <td class="colon-col">:</td>
+            <td class="val-col" id="addressLine1">ওয়ার্ড নং-১, গ্রাম: চরআলীনগর, ডাকঘর: পাড়াতলা-১৬১২</td>
+          </tr>
+          <tr>
+            <td class="label-col"></td>
+            <td class="colon-col">:</td>
+            <td class="val-col" id="addressLine2">থানা: পলাশ, উপজেলা: পলাশ, জেলা: নরসিংদী।</td>
+          </tr>
+        </table>
+
+        <!-- মূল প্রত্যয়ন বিবৃতি -->
+        <p class="cert-body" id="certBody">
+          এই মর্মে সনদ প্রদান করা যাইতেছে যে, তিনি অত্র ইউনিয়নের একজন স্থায়ী বাসিন্দা এবং জন্মসূত্রে বাংলাদেশের নাগরিক। আমি তাঁর সর্বাঙ্গীণ উন্নতি ও মঙ্গল কামনা করি।
+        </p>
+      </div>
+
+      <div>
+        <!-- স্বাক্ষর অংশ -->
+        <div class="signature-section">
+          <div class="sig-box">
+            <div class="sig-line">
+              <div class="sig-name" id="authorityName">মোহাম্মদ রাকিব মাশরুর খান</div>
+              <div id="authorityTitle">প্রশাসক</div>
+              <div id="authorityOffice">চরসিন্দুর ইউনিয়ন পরিষদ<br />পলাশ, নরসিংদী।</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ফুটার -->
+        <div class="bottom-note">
+          সনদ যাচাই করতে QR কোড স্ক্যান করুন।<br />
+          কারিগরি সহায়তায়: ডিজিটাল সনদ — স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা।
+        </div>
+      </div>
     </div>
-
-    <footer class="cert-footer">
-      <div class="sign-box">
-        <div class="sign-line">সংশ্লিষ্ট ওয়ার্ড / অফিস যাচাইকারী</div>
-      </div>
-
-      <div class="verify-box">
-        <div class="qr-holder" id="qrHolder" aria-label="সনদ যাচাই QR কোড"></div>
-        <div>স্ক্যান করে যাচাই করুন</div>
-        <strong id="verifyCode" style="color:var(--ink);font-size:12px;">CIT-2026-000001</strong>
-      </div>
-
-      <div class="sign-box">
-        <div class="sign-line">চেয়ারম্যান / মেয়র / অনুমোদিত কর্মকর্তা</div>
-      </div>
-    </footer>
-  </article>
+  </div>
 
   <script src="config.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="qr-sonod.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
-    const SERVICE_TITLES = {
-      CIT: "নাগরিকত্ব সনদপত্র",
-      CHR: "চারিত্রিক সনদপত্র",
-      PRM: "স্থায়ী বাসিন্দা সনদপত্র",
-      WAR: "ওয়ারিশ সনদপত্র",
-      SUC: "উত্তরাধিকার সনদপত্র",
-      TRD: "ট্রেড লাইসেন্স",
-      HLD: "হোল্ডিং ট্যাক্স প্রত্যয়ন",
-      INC: "বার্ষিক আয়ের সনদপত্র",
-      OTH: "বিবিধ সনদপত্র"
-    };
+    const q = new URLSearchParams(window.location.search);
 
-    const params = new URLSearchParams(window.location.search);
-
-    function setIf(elId, paramKey) {
-      const val = params.get(paramKey);
-      if (val && val.trim()) {
+    const setIf = (elId, paramName) => {
+      const val = q.get(paramName);
+      if (val !== null && val.trim() !== "") {
         document.getElementById(elId).textContent = val.trim();
       }
-    }
-
-    function handleCertLogoError(img) {
-      if (!img.dataset.retried) {
-        img.dataset.retried = "1";
-        img.src = "logo.png";
-        return;
-      }
-      img.style.display = "none";
-      document.getElementById("brandFallback").style.display = "inline-flex";
-    }
-
-    const code = (params.get("code") || "CIT-2026-000001").trim().toUpperCase();
-    const serial = (params.get("serial") || "001").trim();
-    const type = (params.get("type") || "CIT").trim().toUpperCase();
-    const officeCode = (params.get("office") || "").trim();
-    const officeNameParam = (params.get("officeName") || "").trim();
-    const title = (params.get("title") || SERVICE_TITLES[type] || "নাগরিকত্ব সনদপত্র").trim();
-    const holderName = (params.get("name") || "").trim();
-
-    document.getElementById("sonodNo").textContent = code;
-    document.getElementById("serialNo").textContent = serial;
-    document.getElementById("verifyCode").textContent = code;
-    document.getElementById("certTitle").textContent = title;
-    if (officeNameParam) document.getElementById("officeName").textContent = officeNameParam;
-
-    if (typeof DS_CONFIG !== "undefined" && DS_CONFIG.officeRegion) {
-      document.getElementById("officeRegion").textContent = DS_CONFIG.officeRegion;
-    }
-
-    setIf("appId", "app");
-    setIf("issueDate", "date");
-    setIf("holderName", "name");
-    setIf("fatherHusband", "father");
-    setIf("nidBrn", "nid");
-    setIf("wardNo", "ward");
-    setIf("addressFull", "address");
-    setIf("certBody", "body");
-
-    const qrOpts = {
-      code,
-      type,
-      office: officeCode,
-      name: holderName,
-      serial,
-      view: "page"
     };
 
-    let verifyUrl = "";
-    if (typeof renderSonodQr === "function") {
-      verifyUrl = renderSonodQr("qrHolder", qrOpts, 80);
-    } else {
-      const u = new URL("verify.html", window.location.href);
-      u.searchParams.set("code", code);
-      if (type) u.searchParams.set("type", type);
-      if (title) u.searchParams.set("title", title);
-      if (holderName) u.searchParams.set("name", holderName);
-      if (serial) u.searchParams.set("serial", serial);
-      if (officeCode) u.searchParams.set("office", officeCode);
-      u.searchParams.set("verified", "1");
-      verifyUrl = u.toString();
+    setIf("officeName", "officeName");
+    setIf("officeAddress", "officeAddress");
+    setIf("officeEmail", "email");
+    setIf("officePhone", "phone");
+    setIf("certTitle", "title");
+    setIf("sonodNo", "code");
+    setIf("issueDate", "date");
 
-      const holder = document.getElementById("qrHolder");
-      if (typeof QRCode === "function") {
-        new QRCode(holder, {
-          text: verifyUrl,
-          width: 80,
-          height: 80,
-          colorDark: "#0a355c",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      }
+    setIf("holderName", "name");
+    setIf("fatherName", "father");
+    setIf("motherName", "mother");
+    setIf("spouseName", "spouse");
+    setIf("dob", "dob");
+    setIf("brn", "brn");
+    setIf("nid", "nid");
+    setIf("holding", "holding");
+    setIf("addressLine1", "addr1");
+    setIf("addressLine2", "addr2");
+    setIf("certBody", "body");
+
+    function resolveAuthorityTitle({ officeType = "", incumbentType = "", overrideTitle = "" }) {
+      if (overrideTitle && overrideTitle.trim()) return overrideTitle.trim();
+      const type = String(officeType || "").toUpperCase();
+      const incumbent = String(incumbentType || "").toLowerCase();
+      if (incumbent === "administrator" || incumbent === "admin") return "প্রশাসক";
+      if (type === "UNION" || type === "UNI") return "চেয়ারম্যান";
+      if (type === "MUNICIPALITY" || type === "MUN" || type === "CITY_CORPORATION" || type === "CITY") return "মেয়র";
+      return "প্রশাসক";
     }
 
-    document.getElementById("verifyLink").href = verifyUrl;
+    const authorityName = (q.get("aName") || "").trim();
+    if (authorityName) document.getElementById("authorityName").textContent = authorityName;
+
+    const resolvedTitle = resolveAuthorityTitle({
+      officeType: q.get("officeType") || "UNION",
+      incumbentType: q.get("incumbent") || "administrator",
+      overrideTitle: q.get("aTitle") || ""
+    });
+    document.getElementById("authorityTitle").textContent = resolvedTitle;
+
+    const authorityOffice = (q.get("aOffice") || "").trim();
+    if (authorityOffice) {
+      document.getElementById("authorityOffice").textContent = authorityOffice;
+    } else {
+      const oName = document.getElementById("officeName").textContent.trim();
+      const oAddr = document.getElementById("officeAddress").textContent.trim();
+      document.getElementById("authorityOffice").innerHTML = `${oName}<br />${oAddr}।`;
+    }
+
+    const logoParam = (q.get("logo") || "").trim();
+    if (logoParam) {
+      document.getElementById("officeLogo").src = logoParam;
+    }
+
+    // QR কোড তৈরি (সিরিয়াল ছাড়া)
+    const code = document.getElementById("sonodNo").textContent.trim();
+    const title = document.getElementById("certTitle").textContent.trim();
+    const name = document.getElementById("holderName").textContent.trim();
+    const office = document.getElementById("officeName").textContent.trim();
+    const type = (q.get("type") || "").trim();
+
+    const verifyUrl = new URL("verify-card.html", window.location.href);
+    verifyUrl.searchParams.set("code", code);
+    if (type) verifyUrl.searchParams.set("type", type);
+    if (title) verifyUrl.searchParams.set("title", title);
+    if (name) verifyUrl.searchParams.set("name", name);
+    if (office) verifyUrl.searchParams.set("office", office);
+    verifyUrl.searchParams.set("verified", "1");
+
+    document.getElementById("verifyBtn").href = verifyUrl.toString();
+
+    const holder = document.getElementById("qrHolder");
+    holder.innerHTML = "";
+    if (typeof QRCode === "function") {
+      new QRCode(holder, {
+        text: verifyUrl.toString(),
+        width: 74,
+        height: 74,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
   </script>
 </body>
 </html>
