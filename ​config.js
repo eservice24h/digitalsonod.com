@@ -66,11 +66,3 @@ function applyUnionProfile({ officeCode = "", officeName = "", nameElId, regionE
     logoEl.src = finalLogo;
   }
 }
-```[span_0](start_span)[span_0](end_span)
-
-### ব্যবহারের নিয়ম
-* প্রতিটি HTML ফাইলের পেজ-স্ক্রিপ্টের আগে `<script src="config.js"></script>` যুক্ত করুন[span_1](start_span)[span_1](end_span)।
-* ভবিষ্যতে নতুন ইউনিয়ন যুক্ত করলে শুধু `UNION_PROFILES`-এ নতুন কোড (যেমন `AB: { name, region, logo }`) বসিয়ে দিলেই হবে[span_2](start_span)[span_2](end_span)।
-* কোনো সিক্রেট টোকেন বা পাসওয়ার্ড এই ফাইলে রাখবেন না[span_3](start_span)[span_3](end_span)।
-
-এর পরের ভিত্তি ফাইল হিসেবে **`auth.js`** কি এখন দিয়ে দেব?
