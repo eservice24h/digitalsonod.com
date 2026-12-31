@@ -1,840 +1,657 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>সকল সনদের জন্য আবেদন করুন — ডিজিটাল সনদ</title>
-  <link rel="stylesheet" href="common-layout.css" />
-  <link rel="stylesheet" href="portal-sections.css" />
-  <style>
-    :root {
-      --navy: #0a355c;
-      --dark: #061c33;
-      --blue: #1d6fa5;
-      --bg: #f1f5f9;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --surface: #ffffff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body.page-shell {
-      font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-    header.navbar {
-      height: 58px;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 16px; }
-    .brand img { height: 34px; width: auto; object-fit: contain; background: #fff; padding: 2px 5px; border-radius: 6px; }
-    .brand-fallback { display: none; align-items: center; padding: 4px 10px; border-radius: 8px; background: #e6f0f8; border: 1px solid #bfdbfe; color: var(--navy); font-size: 13px; font-weight: 800; }
-    .nav-actions { display: inline-flex; align-items: center; gap: 14px; }
-    .nav-menu-3 { display: inline-flex; align-items: center; gap: 16px; font-size: 13.5px; font-weight: 700; }
-    .nav-menu-3 a { text-decoration: none; color: #1e293b; }
-    .nav-menu-3 a:hover, .nav-menu-3 a.active { color: var(--blue); }
-    .menu-trigger-btn { width: 40px; height: 38px; display: inline-flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; color: var(--ink); cursor: pointer; }
-    .site-drawer { display: none; position: fixed; inset: 58px 0 0 0; background: rgba(15, 23, 42, 0.48); z-index: 120; }
-    .site-drawer.open { display: block; }
-    .site-drawer-card { max-width: 380px; margin-left: auto; background: var(--surface); border-bottom-left-radius: 14px; border-bottom: 1px solid var(--border); padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 7px; box-shadow: 0 18px 36px rgba(15, 23, 42, 0.18); }
-    .drawer-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--muted); padding-bottom: 4px; }
-    .drawer-close { border: 1px solid var(--border); background: #f8fafc; color: var(--ink); border-radius: 7px; padding: 3px 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .site-drawer-card a { padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 700; text-decoration: none; color: var(--ink); background: #f8fafc; border: 1px solid #e2e8f0; }
-    .site-drawer-card a.drawer-admin { margin-top: 4px; background: var(--navy); color: #ffffff; border-color: var(--dark); text-align: center; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অনলাইন সনদ আবেদন ফর্ম — ডিজিটাল সনদ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gov-green: #006a4e;
+            --gov-green-dark: #004d38;
+            --gov-navy: #0b2e59;
+            --bg-light: #f8fafc;
+            --border: #cbd5e1;
+        }
 
-    main.page-main { flex: 1; width: 100%; padding: 18px 14px 48px; }
-    .apply-wrap { max-width: 880px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05); }
-    h1 { color: var(--navy); font-size: 22px; font-weight: 900; margin-bottom: 4px; }
-    .sub { color: var(--muted); font-size: 13.5px; }
-    .strip { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 13px; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
 
-    .scan-box { border: 1px dashed #93c5fd; background: #f8fafc; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
-    .scan-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .scan-head h2 { font-size: 15px; color: var(--navy); font-weight: 800; }
-    .badge { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #dbeafe; color: var(--navy); }
-    .scan-note { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
-    .video-wrap { display: none; margin-top: 10px; background: #0f172a; border-radius: 12px; overflow: hidden; text-align: center; padding: 8px; }
-    .video-wrap video { width: 100%; max-height: 260px; border-radius: 8px; object-fit: cover; }
+        body {
+            background-color: #ffffff;
+            color: #1f2937;
+            line-height: 1.5;
+        }
 
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .full { grid-column: 1 / -1; }
-    .sec { grid-column: 1 / -1; font-size: 14px; font-weight: 800; color: var(--navy); border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-top: 6px; }
-    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; background: #fff; color: var(--ink); outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29, 111, 165, 0.14); }
-    select:disabled { background: #e2e8f0; color: #64748b; cursor: not-allowed; }
-    .dob { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .apply-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 18px 50px;
+        }
 
-    .geo-status { font-size: 12.5px; font-weight: 600; color: var(--blue); margin-bottom: 8px; }
-    .summary-box { padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 13px; color: #334155; }
+        /* পেজ শিরোনাম */
+        .page-head {
+            text-align: center;
+            margin-bottom: 26px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e2e8f0;
+        }
 
-    .pay-box {
-      grid-column: 1 / -1;
-      background: #eff6ff;
-      border: 1px solid #93c5fd;
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-    }
-    .pay-acc-num { font-size: 15px; font-weight: 900; color: var(--navy); }
-    .pay-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+        .page-head h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gov-green);
+            margin-bottom: 4px;
+        }
 
-    .row-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    .btn { padding: 12px 22px; border: 0; border-radius: 10px; background: linear-gradient(180deg, var(--blue), var(--navy)); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-sec { padding: 9px 14px; border-radius: 10px; border: 1px solid #93c5fd; background: #eff6ff; color: var(--navy); font-weight: 700; font-size: 13px; cursor: pointer; }
-    .consent-box { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); font-size: 12.5px; color: #334155; display: flex; gap: 10px; align-items: flex-start; }
-    .consent-box input { width: auto; margin-top: 2px; }
-    .msg { margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--navy); }
-    .receipt { display: none; margin-top: 12px; padding: 14px; border-radius: 12px; background: #eff6ff; border: 1px solid #60a5fa; line-height: 1.7; font-size: 13.5px; }
-    .receipt a { color: var(--navy); font-weight: 800; text-decoration: none; }
+        .page-head p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
 
-    footer.footer-minimal { width: 100%; background: #0b1120; color: #e2e8f0; border-top: 3px solid var(--navy); padding: 15px 16px; margin-top: auto; text-align: center; font-size: 12.5px; }
-    @media (max-width: 767px) { .nav-menu-3 { display: none; } .site-drawer-card { max-width: 100%; border-radius: 0; } .grid { grid-template-columns: 1fr; } }
-  </style>
+        /* ফর্ম কার্ড */
+        .form-section {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gov-navy);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title span {
+            background: var(--gov-green);
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13.5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+
+        .form-group label .req {
+            color: #dc2626;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14.5px;
+            color: #111827;
+            background-color: #fff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--gov-green);
+            box-shadow: 0 0 0 3px rgba(0, 106, 78, 0.12);
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 3px;
+            display: block;
+        }
+
+        /* NID / BRN রেডিও বাটন বক্স */
+        .id-choice-wrap {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .id-radio-card {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--bg-light);
+            font-weight: 600;
+            font-size: 14.5px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .id-radio-card.active {
+            border-color: var(--gov-green);
+            background: #eefaf3;
+            color: var(--gov-green-dark);
+        }
+
+        .id-radio-card input {
+            accent-color: var(--gov-green);
+            width: 17px;
+            height: 17px;
+        }
+
+        /* ঘোষণাপত্র ও সাবমিট বাটন */
+        .declaration-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #166534;
+        }
+
+        .declaration-box input {
+            margin-top: 4px;
+            width: 17px;
+            height: 17px;
+            accent-color: var(--gov-green);
+        }
+
+        .submit-area {
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: var(--gov-green);
+            color: #ffffff;
+            border: none;
+            padding: 13px 40px;
+            font-size: 17px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 106, 78, 0.22);
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-submit:hover {
+            background: var(--gov-green-dark);
+            transform: translateY(-1px);
+        }
+
+        /* সফল সাবমিশন বক্স */
+        .success-modal {
+            display: none;
+            background: #eefaf3;
+            border: 2px solid var(--gov-green);
+            border-radius: 12px;
+            padding: 28px 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .success-modal h2 {
+            color: var(--gov-green);
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .tracking-code {
+            display: inline-block;
+            background: #fff;
+            border: 2px dashed var(--gov-navy);
+            color: var(--gov-navy);
+            font-size: 22px;
+            font-weight: 700;
+            padding: 8px 22px;
+            border-radius: 8px;
+            margin: 12px 0;
+            letter-spacing: 1px;
+        }
+
+        .success-actions {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline {
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14.5px;
+            border: 1px solid var(--gov-navy);
+            color: var(--gov-navy);
+            background: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+            .page-head h1 { font-size: 23px; }
+        }
+    </style>
 </head>
-<body class="page-shell">
-  <header class="navbar">
-    <a href="index.html" class="brand">
-      <img id="brandLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
-      <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
-      <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
-    </a>
+<body>
 
-    <div class="nav-actions">
-      <nav class="nav-menu-3" aria-label="প্রধান মেনু">
-        <a href="index.html">হোম</a>
-        <a href="track.html">আবেদন ট্র্যাকিং</a>
-        <a href="verify.html">সনদ যাচাই</a>
-      </nav>
-      <button type="button" id="menuTriggerBtn" class="menu-trigger-btn" aria-label="সব অপশন খুলুন" aria-expanded="false" onclick="toggleSiteDrawer()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-  </header>
+    <div id="site-header"></div>
 
-  <div class="site-drawer" id="siteDrawer" onclick="if(event.target.id==='siteDrawer')toggleSiteDrawer()">
-    <div class="site-drawer-card">
-      <div class="drawer-head">
-        <span>সকল অপশন</span>
-        <button type="button" class="drawer-close" onclick="toggleSiteDrawer()">✕ বন্ধ</button>
-      </div>
-      <a href="index.html">হোম</a>
-      <a href="services.html">সেবাসমূহ</a>
-      <a href="apply.html">আবেদন করুন</a>
-      <a href="track.html">আবেদন ট্র্যাকিং</a>
-      <a href="verify.html">সনদ যাচাই</a>
-      <a href="about.html">আমাদের সম্পর্কে</a>
-      <a href="contact.html">যোগাযোগ</a>
-      <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
-    </div>
-  </div>
-
-  <main class="page-main">
-    <div class="apply-wrap">
-      <section class="card">
-        <h1>সকল সনদের জন্য আবেদন করুন</h1>
-        <p class="sub">কোনো অ্যাকাউন্ট বা ডকুমেন্ট আপলোড ছাড়াই আবেদন করুন। নথি আপলোড করবে প্রতিষ্ঠানের লোক এবং পেমেন্ট যাচাই করবে অফিস।</p>
-        <div class="strip">
-          <div><strong>নির্বাচিত সনদ:</strong> <span id="serviceLabel">সব সনদ থেকে নির্বাচনযোগ্য</span></div>
-          <div><strong>প্রতিষ্ঠান:</strong> <span id="officeLabel">এলাকা নির্বাচন করুন</span></div>
+    <main class="apply-container">
+        <div class="page-head">
+            <h1>অনলাইন সনদ ও প্রত্যয়নপত্র আবেদন ফর্ম</h1>
+            <p>সঠিক ও নির্ভুল তথ্য দিয়ে নিচের ফর্মটি পূরণ করুন। লাল তারকা (*) চিহ্নিত ঘরগুলো পূরণ করা বাধ্যতামূলক।</p>
         </div>
-      </section>
 
-      <form class="card" id="applyForm" onsubmit="submitApply(event)">
-        <section class="scan-box" aria-label="NID লাইভ স্ক্যান">
-          <div class="scan-head">
-            <h2>NID লাইভ স্ক্যান (আপলোড ছাড়াই)</h2>
-            <span class="badge" id="scanBadge">ঐচ্ছিক</span>
-          </div>
-          <p class="scan-note">ছবি ফাইল আপলোডের প্রয়োজন নেই। চাইলে ক্যামেরা চালু করে NID স্ক্যান করে তথ্য অটো-ফিল করুন অথবা সরাসরি নিচে লিখুন।</p>
-          <div class="row-btns" style="margin-top:0;">
-            <button type="button" class="btn-sec" onclick="startNidCamera('front')">সামনের সাইড স্ক্যান</button>
-            <button type="button" class="btn-sec" onclick="startNidCamera('back')">পিছনের সাইড স্ক্যান</button>
-            <button type="button" class="btn-sec" id="captureBtn" style="display:none;" onclick="captureAndScan()">ক্যাপচার ও অটো-ফিল</button>
-            <button type="button" class="btn-sec" id="stopCamBtn" style="display:none;" onclick="stopNidCamera()">ক্যামেরা বন্ধ</button>
-          </div>
-          <div class="video-wrap" id="videoWrap"><video id="nidVideo" autoplay playsinline></video></div>
-          <canvas id="nidCanvas" style="display:none;"></canvas>
-          <div class="msg" id="scanMsg" style="margin-top:8px;"></div>
-        </section>
+        <form id="sonodApplyForm">
+            <!-- ১. সনদের ধরন ও পরিচয়পত্র -->
+            <div class="form-section">
+                <h2 class="section-title"><span>১</span> সনদের ধরন ও পরিচয়পত্র নির্বাচন</h2>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="sonodType">সনদের ধরন নির্বাচন করুন <span class="req">*</span></label>
+                        <select id="sonodType" name="sonodType" class="form-control" required>
+                            <option value="">-- যেকোনো একটি সনদ নির্বাচন করুন --</option>
+                            <option value="trade-license">ট্রেড লাইসেন্স</option>
+                            <option value="family">পারিবারিক সনদ</option>
+                            <option value="warish">ওয়ারিশ সনদ</option>
+                            <option value="death">মৃত্যু সনদ</option>
+                            <option value="nationality">জাতীয়তা সনদ</option>
+                            <option value="citizenship">নাগরিকত্ব সনদ</option>
+                            <option value="new-voter">নতুন ভোটার প্রত্যয়ন</option>
+                            <option value="remarriage">পুনঃবিবাহ সনদ</option>
+                            <option value="agriculture">কৃষি প্রত্যয়ন</option>
+                            <option value="annual-income">বার্ষিক আয়ের সনদ</option>
+                            <option value="monthly-income">মাসিক আয়ের সনদ</option>
+                            <option value="character">চারিত্রিক সনদ</option>
+                            <option value="voter-transfer">ভোটার এলাকা স্থানান্তর প্রত্যয়ন</option>
+                            <option value="nid-correction">জাতীয় পরিচয় তথ্য সংশোধন সনদ</option>
+                            <option value="same-person">একই ব্যক্তির প্রত্যয়ন</option>
+                            <option value="unmarried">অবিবাহিত সনদ</option>
+                            <option value="landless">ভূমিহীন সনদ</option>
+                            <option value="widow">বিধবা প্রত্যয়ন</option>
+                            <option value="disability">প্রতিবন্ধী সনদ</option>
+                            <option value="guardian-consent">অভিভাবক সম্মতিপত্র</option>
+                            <option value="passport">পাসপোর্ট প্রত্যয়ন</option>
+                            <option value="alive">জীবিত থাকার প্রত্যয়ন</option>
+                            <option value="permanent-resident">স্থায়ী বাসিন্দা সনদ</option>
+                            <option value="dual-name">দ্বৈত নামের প্রত্যয়ন</option>
+                            <option value="other">অন্যান্য সনদ</option>
+                        </select>
+                    </div>
 
-        <div class="grid">
-          <div class="sec">সনদ ও ক্যাটাগরি</div>
-          <div>
-            <label for="categorySel">ক্যাটাগরি (ঐচ্ছিক ফিল্টার)</label>
-            <select id="categorySel" onchange="populateServices()">
-              <option value="">সব ক্যাটাগরি</option>
-              <option value="নাগরিক">নাগরিক</option>
-              <option value="পারিবারিক">পারিবারিক</option>
-              <option value="ব্যবসা">ব্যবসা</option>
-              <option value="ভোটার">ভোটার</option>
-              <option value="আয়">আয়</option>
-              <option value="ভূমি ও কর">ভূমি ও কর</option>
-              <option value="ধর্ম ও সম্প্রদায়">ধর্ম ও সম্প্রদায়</option>
-              <option value="শিক্ষা">শিক্ষা</option>
-              <option value="অন্যান্য">অন্যান্য</option>
-            </select>
-          </div>
-          <div>
-            <label for="serviceSel">সনদ / সেবার ধরন *</label>
-            <select id="serviceSel" required onchange="syncServiceLabel()"></select>
-          </div>
+                    <div class="form-group full-width">
+                        <label>পরিচয়পত্রের ধরন <span class="req">*</span> (যেকোনো একটি বেছে নিন)</label>
+                        <div class="id-choice-wrap">
+                            <label class="id-radio-card active" id="cardBrn">
+                                <input type="radio" name="idType" value="brn" checked>
+                                জন্ম সনদ নম্বর (১৭ ডিজিট)
+                            </label>
+                            <label class="id-radio-card" id="cardNid">
+                                <input type="radio" name="idType" value="nid">
+                                জাতীয় পরিচয়পত্র / NID (১০ বা ১৭ ডিজিট)
+                            </label>
+                        </div>
 
-          <div class="sec">এলাকা ও প্রতিষ্ঠান নির্বাচন</div>
-          <div class="full">
-            <div class="geo-status" id="loadingText">ডেটা লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</div>
-            <button type="button" class="btn-sec" id="retryBtn" style="display:none;" onclick="loadAllGeoData()">আবার চেষ্টা করুন</button>
-          </div>
-          <div>
-            <label for="division">১. বিভাগ *</label>
-            <select id="division" required disabled><option value="">-- বিভাগ নির্বাচন করুন --</option></select>
-          </div>
-          <div>
-            <label for="district">২. জেলা *</label>
-            <select id="district" required disabled><option value="">-- জেলা নির্বাচন করুন --</option></select>
-          </div>
-          <div>
-            <label for="upazila">৩. উপজেলা / থানা *</label>
-            <select id="upazila" required disabled><option value="">-- উপজেলা নির্বাচন করুন --</option></select>
-          </div>
-          <div>
-            <label for="union">৪. পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন *</label>
-            <select id="union" required disabled><option value="">-- পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন নির্বাচন করুন --</option></select>
-          </div>
-          <div>
-            <label for="postOffice">৫. পোস্ট অফিস (ডাকঘর)</label>
-            <select id="postOffice" disabled><option value="">-- পোস্ট অফিস নির্বাচন করুন --</option></select>
-          </div>
-          <div>
-            <label for="postcode">পোস্ট কোড</label>
-            <input id="postcode" type="text" inputmode="numeric" maxlength="4" placeholder="যেমন: 1610" oninput="onPostInput()" />
-          </div>
-          <div class="full summary-box" id="addressSummary">নির্বাচিত ঠিকানা: এখনো সম্পূর্ণ নির্বাচন করা হয়নি।</div>
-
-          <div class="sec">আবেদনকারীর তথ্য</div>
-          <div><label for="nidNo">এনআইডি / জন্মনিবন্ধন নম্বর *</label><input id="nidNo" type="text" required autocomplete="off" /></div>
-          <div><label for="nameBn">নাম (বাংলায়) *</label><input id="nameBn" type="text" required autocomplete="off" /></div>
-          <div><label for="nameEn">নাম (ইংরেজিতে) *</label><input id="nameEn" type="text" required autocomplete="off" /></div>
-          <div><label for="fatherName">বাবার নাম *</label><input id="fatherName" type="text" required autocomplete="off" /></div>
-          <div><label for="motherName">মায়ের নাম</label><input id="motherName" type="text" autocomplete="off" /></div>
-          <div>
-            <label for="bloodGroup">রক্তের গ্রুপ</label>
-            <select id="bloodGroup">
-              <option value="">নির্বাচন করুন</option>
-              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
-            </select>
-          </div>
-          <div class="full">
-            <label>জন্ম তারিখ (দিন / মাস / সাল) *</label>
-            <div class="dob">
-              <select id="dobDay" required><option value="">দিন</option></select>
-              <select id="dobMonth" required><option value="">মাস</option></select>
-              <select id="dobYear" required><option value="">সাল</option></select>
+                        <input type="text" id="idNumber" name="idNumber" class="form-control" inputmode="numeric" maxlength="17" minlength="17" placeholder="১৭ ডিজিটের জন্ম সনদ নম্বর লিখুন (ইংরেজি সংখ্যায়)" required>
+                        <span class="hint" id="idHint">উদাহরণ: 20016816354123456 (ঠিক ১৭ ডিজিট)</span>
+                    </div>
+                </div>
             </div>
-          </div>
-          <div><label for="birthPlace">জন্মস্থান</label><input id="birthPlace" type="text" autocomplete="off" /></div>
-          <div><label for="mobileNo">মোবাইল নম্বর *</label><input id="mobileNo" type="tel" required placeholder="01XXXXXXXXX" autocomplete="off" /></div>
-          <div class="full"><label for="addressFull">বিস্তারিত ঠিকানা (গ্রাম/মহল্লা, ওয়ার্ড) *</label><textarea id="addressFull" rows="2" required></textarea></div>
 
-          <div class="sec">পেমেন্ট তথ্য (অফিস কর্তৃক যাচাইযোগ্য)</div>
-          <div>
-            <label for="paymentMethod">পেমেন্ট মাধ্যম *</label>
-            <select id="paymentMethod" required onchange="syncPaymentAccount()">
-              <option value="">নির্বাচন করুন</option>
-              <option value="bKash">বিকাশ (bKash)</option>
-              <option value="Nagad">নগদ (Nagad)</option>
-              <option value="Rocket">রকেট (Rocket)</option>
-              <option value="Upay">উপায় (Upay)</option>
-              <option value="Bank">ব্যাংক অ্যাকাউন্ট (Bank)</option>
-              <option value="Other">অন্যান্য</option>
-            </select>
-          </div>
-          <div>
-            <label for="senderMobile">প্রেরকের মোবাইল / অ্যাকাউন্ট নম্বর *</label>
-            <input id="senderMobile" type="text" required placeholder="যে নম্বর/অ্যাকাউন্ট থেকে পাঠিয়েছেন" autocomplete="off" />
-          </div>
+            <!-- ২. আবেদনকারীর ব্যক্তিগত তথ্য (বাংলা ও ইংরেজি) -->
+            <div class="form-section">
+                <h2 class="section-title"><span>২</span> আবেদনকারীর ব্যক্তিগত তথ্য</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nameBn">আবেদনকারীর নাম (বাংলায়) <span class="req">*</span></label>
+                        <input type="text" id="nameBn" class="form-control" placeholder="যেমন: মোঃ করিম মিয়া" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nameEn">Applicant Name (In English) <span class="req">*</span></label>
+                        <input type="text" id="nameEn" class="form-control" placeholder="e.g. Md Karim Mia" required>
+                    </div>
 
-          <div class="pay-box">
-            <div>
-              <div id="payMethodTitle"><strong>অফিসের নির্ধারিত পেমেন্ট নম্বর / অ্যাকাউন্ট:</strong> মাধ্যম নির্বাচন করুন</div>
-              <div class="pay-acc-num" id="payAccountNumber">—</div>
-              <div class="pay-note" id="payAccountNote">প্রতিষ্ঠান রেজিস্ট্রেশন / অফিস প্যানেল থেকে সেট করা নম্বর এখানে দেখাবে। পেমেন্ট যাচাই করবে অফিস।</div>
+                    <div class="form-group">
+                        <label for="fatherBn">পিতা / স্বামীর নাম (বাংলায়) <span class="req">*</span></label>
+                        <input type="text" id="fatherBn" class="form-control" placeholder="পিতা বা স্বামীর নাম" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fatherEn">Father's / Husband's Name (English) <span class="req">*</span></label>
+                        <input type="text" id="fatherEn" class="form-control" placeholder="Father's or Husband's Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motherBn">মাতার নাম (বাংলায়) <span class="req">*</span></label>
+                        <input type="text" id="motherBn" class="form-control" placeholder="মাতার নাম" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="motherEn">Mother's Name (English) <span class="req">*</span></label>
+                        <input type="text" id="motherEn" class="form-control" placeholder="Mother's Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">জন্ম তারিখ <span class="req">*</span></label>
+                        <input type="date" id="dob" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">লিঙ্গ <span class="req">*</span></label>
+                        <select id="gender" class="form-control" required>
+                            <option value="">-- নির্বাচন করুন --</option>
+                            <option value="পুরুষ">পুরুষ (Male)</option>
+                            <option value="মহিলা">মহিলা (Female)</option>
+                            <option value="অন্যান্য">অন্যান্য (Other)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">মোবাইল নম্বর <span class="req">*</span></label>
+                        <input type="tel" id="phone" class="form-control" placeholder="017XXXXXXXX" pattern="01[3-9][0-9]{8}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">ইমেইল (ঐচ্ছিক)</label>
+                        <input type="email" id="email" class="form-control" placeholder="example@gmail.com">
+                    </div>
+
+                    <!-- শুধুমাত্র ট্রেড লাইসেন্সের জন্য বাড়তি ঘর -->
+                    <div class="form-group full-width" id="tradeFields" style="display:none; background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #e2e8f0;">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="businessNameBn">ব্যবসা প্রতিষ্ঠানের নাম (বাংলায়) <span class="req">*</span></label>
+                                <input type="text" id="businessNameBn" class="form-control" placeholder="যেমন: মেসার্স ... এন্টারপ্রাইজ">
+                            </div>
+                            <div class="form-group">
+                                <label for="businessType">ব্যবসার ধরন <span class="req">*</span></label>
+                                <input type="text" id="businessType" class="form-control" placeholder="যেমন: সাধারণ ট্রেডার্স / মুদি দোকান">
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <button type="button" class="btn-sec" onclick="copyPaymentAccount()">নম্বর কপি করুন</button>
-          </div>
 
-          <div>
-            <label for="trxId">পেমেন্ট TrxID / রেফারেন্স নম্বর *</label>
-            <input id="trxId" type="text" required placeholder="যেমন: TXN98472615" autocomplete="off" />
-          </div>
-          <div>
-            <label for="paymentDate">পেমেন্টের তারিখ *</label>
-            <input id="paymentDate" type="date" required />
-          </div>
+            <!-- ৩. স্থায়ী ঠিকানা (বিভাগ -> ৬৪ জেলা -> উপজেলা -> পৌরসভা/ইউনিয়ন) -->
+            <div class="form-section">
+                <h2 class="section-title"><span>৩</span> ঠিকানা ও স্থানীয় সরকার নির্বাচন</h2>
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label for="division">বিভাগ (৮টি) <span class="req">*</span></label>
+                        <select id="division" class="form-control" required>
+                            <option value="">-- বিভাগ নির্বাচন করুন --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="district">জেলা (৬৪টি) <span class="req">*</span></label>
+                        <select id="district" class="form-control" required disabled>
+                            <option value="">-- আগে বিভাগ নির্বাচন করুন --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="upazila">উপজেলা <span class="req">*</span></label>
+                        <select id="upazila" class="form-control" required disabled>
+                            <option value="">-- আগে জেলা নির্বাচন করুন --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="localType">এলাকার ধরন <span class="req">*</span></label>
+                        <select id="localType" class="form-control" required>
+                            <option value="union">ইউনিয়ন পরিষদ</option>
+                            <option value="pourashava">পৌরসভা</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="unionOrPoura">ইউনিয়ন / পৌরসভা <span class="req">*</span></label>
+                        <select id="unionOrPoura" class="form-control" required disabled>
+                            <option value="">-- আগে উপজেলা নির্বাচন করুন --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="wardNo">ওয়ার্ড নং <span class="req">*</span></label>
+                        <select id="wardNo" class="form-control" required>
+                            <option value="">-- ওয়ার্ড নং --</option>
+                            <option value="01">ওয়ার্ড নং ০১</option>
+                            <option value="02">ওয়ার্ড নং ০২</option>
+                            <option value="03">ওয়ার্ড নং ০৩</option>
+                            <option value="04">ওয়ার্ড নং ০৪</option>
+                            <option value="05">ওয়ার্ড নং ০৫</option>
+                            <option value="06">ওয়ার্ড নং ০৬</option>
+                            <option value="07">ওয়ার্ড নং ০৭</option>
+                            <option value="08">ওয়ার্ড নং ০৮</option>
+                            <option value="09">ওয়ার্ড নং ০৯</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="village">গ্রাম / মহল্লা / রোড <span class="req">*</span></label>
+                        <input type="text" id="village" class="form-control" placeholder="গ্রাম বা মহল্লার নাম" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postOffice">ডাকঘর <span class="req">*</span></label>
+                        <input type="text" id="postOffice" class="form-control" placeholder="ডাকঘরের নাম" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="postCode">পোস্ট কোড <span class="req">*</span></label>
+                        <input type="text" id="postCode" class="form-control" placeholder="যেমন: ১৬১০" inputmode="numeric" maxlength="4" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ঘোষণাপত্র -->
+            <label class="declaration-box">
+                <input type="checkbox" id="agreeCheck" required>
+                <span>আমি এই মর্মে অঙ্গীকার করছি যে, উপরে প্রদত্ত সকল তথ্য আমার জ্ঞান ও বিশ্বাসমতে সম্পূর্ণ সত্য ও সঠিক। কোনো মিথ্যা তথ্য প্রমাণিত হলে কর্তৃপক্ষ আইনানুগ ব্যবস্থা গ্রহণ করতে পারবে।</span>
+            </label>
+
+            <div class="submit-area">
+                <button type="submit" class="btn-submit">আবেদন জমা দিন →</button>
+            </div>
+        </form>
+
+        <!-- সফল সাবমিশন বার্তা -->
+        <div class="success-modal" id="successBox">
+            <h2>✅ আপনার আবেদন সফলভাবে জমা হয়েছে!</h2>
+            <p>আপনার আবেদনের সর্বশেষ অবস্থা জানতে নিচের ট্র্যাকিং নম্বরটি সংরক্ষণ করুন:</p>
+            <div class="tracking-code" id="generatedTrackingNo">DS-2026-000001</div>
+            <div class="success-actions">
+                <a href="/tracking" class="btn-outline">আবেদন ট্র্যাক করুন</a>
+                <a href="/apply" class="btn-outline">নতুন আবেদন করুন</a>
+            </div>
         </div>
+    </main>
 
-        <label class="consent-box">
-          <input type="checkbox" id="reviewConsent" required />
-          <span>প্রদত্ত তথ্য ও পেমেন্ট রেফারেন্স সঠিক। প্রয়োজনীয় নথি আপলোড ও পেমেন্ট যাচাই প্রতিষ্ঠানের সংশ্লিষ্ট কর্মকর্তা সম্পন্ন করবেন।</span>
-        </label>
+    <div id="site-footer"></div>
+    <script src="/layout.js"></script>
 
-        <div class="row-btns">
-          <button class="btn" id="submitBtn" type="submit">আবেদন জমা দিন →</button>
-        </div>
-        <div class="msg" id="msg"></div>
-        <div class="receipt" id="receipt"></div>
-      </form>
-    </div>
-  </main>
+    <script>
+        // ১. URL থেকে ?type= থাকলে অটোমেটিক সনদ সিলেক্ট করা
+        const params = new URLSearchParams(window.location.search);
+        const typeParam = params.get("type");
+        const sonodSelect = document.getElementById("sonodType");
+        const tradeFields = document.getElementById("tradeFields");
 
-  <footer class="footer-minimal">
-    <span>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
-  </footer>
+        function toggleTradeFields() {
+            const isTrade = sonodSelect.value === "trade-license";
+            tradeFields.style.display = isTrade ? "block" : "none";
+            document.getElementById("businessNameBn").required = isTrade;
+            document.getElementById("businessType").required = isTrade;
+        }
 
-  <script src="config.js"></script>
-  <script>
-    const SERVICES = [
-      ["CIT","নাগরিক","নাগরিকত্ব সনদপত্র"], ["NAT","নাগরিক","জাতীয়তা সনদপত্র"],
-      ["PRM","নাগরিক","স্থায়ী বাসিন্দা সনদপত্র"], ["TMP","নাগরিক","অস্থায়ী বাসিন্দা সনদপত্র"],
-      ["NON_CIT","নাগরিক","ভিন্ন দেশের নাগরিক নয় মর্মে প্রত্যয়ন পত্র"], ["NON_R","নাগরিক","রোহিঙ্গা নয় মর্মে প্রত্যয়ন পত্র"],
-      ["CHR","নাগরিক","চারিত্রিক সনদপত্র"], ["NOC","নাগরিক","অনাপত্তি পত্র"],
-      ["PAS","নাগরিক","পাসপোর্ট সংক্রান্ত প্রত্যয়ন পত্র"], ["PAS_PRM","নাগরিক","পাসপোর্ট উত্তোলনের অনুমতি"],
-      ["PAS_CRD","নাগরিক","পাসপোর্ট সংশোধন অঙ্গীকারনামা"], ["DOB","নাগরিক","জন্ম তারিখ প্রত্যয়নপত্র"],
-      ["BRS","নাগরিক","জন্ম নিবন্ধন সংক্রান্ত প্রত্যয়নপত্র"], ["BRC","নাগরিক","জন্ম নিবন্ধন সংশোধন প্রত্যয়নপত্র"],
-      ["ALV","নাগরিক","জীবিত থাকার প্রত্যয়নপত্র"], ["DTH","নাগরিক","মৃত্যু সনদ"],
-      ["UDT","নাগরিক","অবিবাহিত অবস্থায় মৃত্যু সনদ"], ["DIS","নাগরিক","প্রতিবন্ধী প্রত্যয়নপত্র"],
-      ["WAR","পারিবারিক","ওয়ারিশ সনদ"], ["SWR","পারিবারিক","ওয়ারিশ ও সাব-ওয়ারিশ সনদ"],
-      ["SUC","পারিবারিক","উত্তরাধিকারী সনদ"], ["FAM","পারিবারিক","পারিবারিক সনদ"],
-      ["FCE","পারিবারিক","ফ্যামিলি সার্টিফিকেট"], ["UNM","পারিবারিক","অবিবাহিত সনদ"],
-      ["MRD","পারিবারিক","বিবাহিত সনদ পত্র"], ["RMD","পারিবারিক","পুনঃ বিবাহ না হওয়ার সনদ"],
-      ["WID","পারিবারিক","বিধবা প্রত্যয়ন"], ["ABD","পারিবারিক","স্বামী পরিত্যক্তা প্রত্যয়ন পত্র"],
-      ["NDR","পারিবারিক","যৌতুক বিহীন প্রত্যয়ন"], ["MSN","পারিবারিক","নিরুদ্দেশ সংক্রান্ত প্রত্যয়নপত্র"],
-      ["CHL","পারিবারিক","নিঃসন্তান প্রত্যয়ন"], ["ORP","পারিবারিক","এতিম প্রত্যয়ন"],
-      ["TRD","ব্যবসা","ট্রেড লাইসেন্স"], ["PRL","ব্যবসা","প্রিমিসেস লাইসেন্স"],
-      ["NID","ভোটার","জাতীয় পরিচয়পত্র সংশোধন প্রত্যয়নপত্র"], ["SIG","ভোটার","স্বাক্ষর পরিবর্তন করার প্রত্যয়ন"],
-      ["VRC","ভোটার","ভোটার হালনাগাদ যাচাই-বাছাই রিপোর্ট"], ["VTR","ভোটার","ভোটার এলাকা স্থানান্তর প্রত্যয়ন"],
-      ["V13","ভোটার","ভোটার এলাকা স্থানান্তর ১৩ ফরম"], ["VND","ভোটার","ভোটার নিবন্ধন সংক্রান্ত অঙ্গীকারনামা"],
-      ["VLT","ভোটার","বিলম্বে ভোটার সংক্রান্ত প্রত্যয়ন"], ["VOT_INC","ভোটার","ভোটার তালিকা বাদ পড়ায় অন্তর্ভুক্তির প্রত্যয়ন"],
-      ["LOC","অন্যান্য","অবস্থান সনদ"], ["SAM","অন্যান্য","একই নামের প্রত্যয়ন"],
-      ["SAT","অন্যান্য","সন্তুষ্টি সনদ"], ["CST","অন্যান্য","বিবিধ সনদ"],
-      ["INC","আয়","আয়ের সনদ / আর্থিক সচ্ছলতা সনদ"], ["HLD","ভূমি ও কর","হোল্ডিং ট্যাক্স প্রত্যয়নপত্র"],
-      ["RELG","ধর্ম ও সম্প্রদায়","ধর্মীয় পরিচয় প্রত্যয়ন"], ["EDU","শিক্ষা","শিক্ষাগত / শিক্ষার্থী প্রত্যয়ন"]
-    ];
+        if (typeParam) {
+            sonodSelect.value = typeParam;
+            toggleTradeFields();
+        }
+        sonodSelect.addEventListener("change", toggleTradeFields);
 
-    // প্রকৃত/নিবন্ধিত পৌরসভা ও সিটি কর্পোরেশন (API/Sheets থেকে এলে সেটাও যুক্ত হবে; অনুমানভিত্তিক নাম তৈরি হবে না)
-    const KNOWN_POURASHAVAS = Object.freeze({
-      "পলাশ": ["ঘোড়াশাল"],
-      "নরসিংদী সদর": ["নরসিংদী", "মাধবদী"],
-      "সাভার": ["সাভার"],
-      "রাউজান": ["রাউজান"],
-      "পবা": ["নওহাটা"]
-    });
+        // ২. জন্ম সনদ (১৭ ডিজিট) বনাম এনআইডি (১০ বা ১৭ ডিজিট) টগল
+        const idNumber = document.getElementById("idNumber");
+        const idHint = document.getElementById("idHint");
+        const cardBrn = document.getElementById("cardBrn");
+        const cardNid = document.getElementById("cardNid");
 
-    const KNOWN_CITY_CORPS = Object.freeze({
-      "ঢাকা": ["ঢাকা উত্তর সিটি কর্পোরেশন", "ঢাকা দক্ষিণ সিটি কর্পোরেশন"],
-      "চট্টগ্রাম": ["চট্টগ্রাম সিটি কর্পোরেশন"],
-      "রাজশাহী": ["রাজশাহী সিটি কর্পোরেশন"],
-      "খুলনা": ["খুলনা সিটি কর্পোরেশন"],
-      "সিলেট": ["সিলেট সিটি কর্পোরেশন"],
-      "রংপুর": ["রংপুর সিটি কর্পোরেশন"],
-      "ময়মনসিংহ": ["ময়মনসিংহ সিটি কর্পোরেশন"],
-      "বরিশাল": ["বরিশাল সিটি কর্পোরেশন"]
-    });
-
-    const BASE_RAW = "https://raw.githubusercontent.com/nuhil/bangladesh-geocode/master";
-    const URLS = {
-      divisions: `${BASE_RAW}/divisions/divisions.json`,
-      districts: `${BASE_RAW}/districts/districts.json`,
-      upazilas: `${BASE_RAW}/upazilas/upazilas.json`,
-      unions: `${BASE_RAW}/unions/unions.json`,
-      postcodes: `${BASE_RAW}/postcodes/postcodes.json`
-    };
-    const allData = { divisions: [], districts: [], upazilas: [], unions: [], postcodes: [] };
-
-    const divisionSelect = document.getElementById("division");
-    const districtSelect = document.getElementById("district");
-    const upazilaSelect = document.getElementById("upazila");
-    const unionSelect = document.getElementById("union");
-    const postOfficeSelect = document.getElementById("postOffice");
-    const postcodeInput = document.getElementById("postcode");
-    const loadingText = document.getElementById("loadingText");
-    const retryBtn = document.getElementById("retryBtn");
-    const addressSummary = document.getElementById("addressSummary");
-
-    const params = new URLSearchParams(location.search);
-    const officeCode = (params.get("office") || params.get("org") || "").trim().toUpperCase();
-    const qService = (params.get("service") || "").trim().toUpperCase();
-
-    let camStream = null;
-    let activeScanSide = "front";
-    let dynamicPaymentAccounts = {};
-    let registeredOfficeName = "";
-    let apiOfficeDirectory = { cities: [], pourashavas: [] };
-
-    function getApiUrl() {
-      if (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) return DS_CONFIG.API_URL;
-      return typeof API_URL !== "undefined" ? API_URL : "";
-    }
-    function handleLogoError(img) {
-      if (!img.dataset.retried) { img.dataset.retried = "1"; img.src = "digital-sonod-logo.png"; return; }
-      img.style.display = "none";
-      document.getElementById("brandTitle").style.display = "none";
-      document.getElementById("brandFallback").style.display = "inline-flex";
-    }
-    function toggleSiteDrawer() {
-      const open = document.getElementById("siteDrawer").classList.toggle("open");
-      document.getElementById("menuTriggerBtn").setAttribute("aria-expanded", String(open));
-    }
-    function normalizeDigits(raw) {
-      const m = { "০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9" };
-      return String(raw || "").replace(/[০-৯]/g, d => m[d]).replace(/\D/g, "").slice(0, 4);
-    }
-    function onPostInput() {
-      postcodeInput.value = normalizeDigits(postcodeInput.value);
-      updateSummary();
-    }
-    function toEnDigits(s) {
-      const m = { "০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9" };
-      return String(s || "").replace(/[০-৯]/g, d => m[d]);
-    }
-    function toBnDigits(s) {
-      const m = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
-      return String(s || "").replace(/\d/g, d => m[Number(d)]);
-    }
-    function cleanOfficeBaseName(rawName, suffixRegex) {
-      return String(rawName || "").replace(suffixRegex, "").replace(/\s+/g, " ").trim();
-    }
-
-    function initDob() {
-      const d = document.getElementById("dobDay"), m = document.getElementById("dobMonth"), y = document.getElementById("dobYear");
-      for (let i = 1; i <= 31; i++) d.add(new Option(String(i).padStart(2, "0"), String(i).padStart(2, "0")));
-      for (let i = 1; i <= 12; i++) m.add(new Option(String(i).padStart(2, "0"), String(i).padStart(2, "0")));
-      for (let i = new Date().getFullYear(); i >= 1925; i--) y.add(new Option(String(i), String(i)));
-      document.getElementById("paymentDate").valueAsDate = new Date();
-    }
-
-    function populateServices() {
-      const cat = document.getElementById("categorySel").value;
-      const sel = document.getElementById("serviceSel");
-      const prev = sel.value || qService;
-      const list = cat ? SERVICES.filter(s => s[1] === cat) : SERVICES;
-      sel.innerHTML = `<option value="">সব সনদ থেকে নির্বাচন করুন</option>` +
-        list.map(([c, k, n]) => `<option value="${c}">${n} (${k})</option>`).join("");
-      if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
-      syncServiceLabel();
-    }
-    function syncServiceLabel() {
-      const found = SERVICES.find(s => s[0] === document.getElementById("serviceSel").value);
-      document.getElementById("serviceLabel").textContent = found ? found[2] : "সব সনদ থেকে নির্বাচনযোগ্য";
-    }
-
-    function resolveRegisteredOfficeName(fallbackUnit = "") {
-      const profile = (typeof UNION_PROFILES !== "undefined" && UNION_PROFILES[officeCode]) ? UNION_PROFILES[officeCode] : null;
-      return (registeredOfficeName && registeredOfficeName.trim())
-        || (profile && profile.name)
-        || (fallbackUnit && fallbackUnit.trim())
-        || (typeof DS_CONFIG !== "undefined" && DS_CONFIG.brandName)
-        || "এলাকা নির্বাচন করুন";
-    }
-
-    function extractTableData(jsonResponse) {
-      if (Array.isArray(jsonResponse)) {
-        const tableObj = jsonResponse.find(item => item && item.type === "table" && Array.isArray(item.data));
-        return tableObj ? tableObj.data : jsonResponse;
-      }
-      if (jsonResponse && Array.isArray(jsonResponse.data)) return jsonResponse.data;
-      return [];
-    }
-    async function fetchJsonSafe(url) {
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    }
-    function resetDropdown(el, text) { el.innerHTML = `<option value="">${text}</option>`; el.disabled = true; }
-    function updateSummary() {
-      const unitOpt = unionSelect.selectedOptions[0];
-      const parts = [
-        divisionSelect.selectedOptions[0]?.dataset?.name || "",
-        districtSelect.selectedOptions[0]?.dataset?.name || "",
-        upazilaSelect.selectedOptions[0]?.dataset?.name || "",
-        unitOpt?.dataset?.name || "",
-        postOfficeSelect.selectedOptions[0]?.dataset?.officeName || ""
-      ].filter(Boolean);
-      const code = postcodeInput.value;
-      addressSummary.textContent = parts.length
-        ? `নির্বাচিত ঠিকানা: ${parts.join(", ")}${code ? ` — পোস্টকোড: ${code} (${toBnDigits(code)})` : ""}`
-        : "নির্বাচিত ঠিকানা: এখনো সম্পূর্ণ নির্বাচন করা হয়নি।";
-      document.getElementById("officeLabel").textContent = resolveRegisteredOfficeName(unitOpt?.dataset?.name || "");
-    }
-
-    function buildCombinedOfficeOptions(upazilaId, upazilaName, districtName) {
-      const cleanUpz = cleanOfficeBaseName(upazilaName, /\s*(উপজেলা|থানা)$/g);
-      const cleanDist = cleanOfficeBaseName(districtName, /\s*জেলা$/g);
-
-      const cityList = Array.from(new Set([
-        ...(apiOfficeDirectory.cities || []),
-        ...(KNOWN_CITY_CORPS[cleanDist] || []),
-        ...(KNOWN_CITY_CORPS[districtName] || [])
-      ]));
-
-      const pourashavaList = Array.from(new Set([
-        ...(apiOfficeDirectory.pourashavas || []),
-        ...(KNOWN_POURASHAVAS[cleanUpz] || []),
-        ...(KNOWN_POURASHAVAS[upazilaName] || [])
-      ]));
-
-      const unions = allData.unions.filter(
-        (un) => String(un.upazilla_id ?? un.upazila_id) === String(upazilaId)
-      );
-
-      const combined = [];
-
-      cityList.forEach((city) => {
-        const base = cleanOfficeBaseName(city, /\s*সিটি কর্পোরেশন$/g);
-        combined.push({
-          value: `CITY:${base}`,
-          type: "CITY_CORPORATION",
-          name: `${base} সিটি কর্পোরেশন`,
-          label: `${base} — সিটি কর্পোরেশন`
+        document.querySelectorAll('input[name="idType"]').forEach(radio => {
+            radio.addEventListener("change", function () {
+                idNumber.value = "";
+                if (this.value === "brn") {
+                    cardBrn.classList.add("active");
+                    cardNid.classList.remove("active");
+                    idNumber.placeholder = "১৭ ডিজিটের জন্ম সনদ নম্বর লিখুন (ইংরেজি সংখ্যায়)";
+                    idNumber.minLength = 17;
+                    idNumber.maxLength = 17;
+                    idHint.textContent = "উদাহরণ: 20016816354123456 (ঠিক ১৭ ডিজিট)";
+                } else {
+                    cardNid.classList.add("active");
+                    cardBrn.classList.remove("active");
+                    idNumber.placeholder = "১০ বা ১৭ ডিজিটের এনআইডি নম্বর লিখুন (ইংরেজি সংখ্যায়)";
+                    idNumber.minLength = 10;
+                    idNumber.maxLength = 17;
+                    idHint.textContent = "উদাহরণ: 4660311129 (১০ ডিজিট) অথবা ১৭ ডিজিটের স্মার্ট/পুরাতন NID";
+                }
+            });
         });
-      });
 
-      pourashavaList.forEach((p) => {
-        const base = cleanOfficeBaseName(p, /\s*(পৌরসভা|পৌর)$/g);
-        combined.push({
-          value: `MUN:${base}`,
-          type: "MUNICIPALITY",
-          name: `${base} পৌরসভা`,
-          label: `${base} — পৌরসভা`
+        // শুধু ইংরেজি সংখ্যা ইনপুট নেওয়া
+        idNumber.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "");
         });
-      });
 
-      unions.forEach((u) => {
-        const raw = u.bn_name || u.name || "";
-        const base = cleanOfficeBaseName(raw, /\s*(ইউনিয়ন পরিষদ|ইউনিয়ন)$/g);
-        combined.push({
-          value: `UNI:${u.id}`,
-          type: "UNION",
-          name: `${base} ইউনিয়ন পরিষদ`,
-          label: `${base} — ইউনিয়ন পরিষদ`
-        });
-      });
+        // ৩. বাংলাদেশের ৮টি বিভাগ ও ৬৪টি জেলা
+        const bdDivisions = {
+            "ঢাকা": ["ঢাকা", "গাজীপুর", "কিশোরগঞ্জ", "মানিকগঞ্জ", "মুন্সীগঞ্জ", "নারায়ণগঞ্জ", "নরসিংদী", "টাঙ্গাইল", "ফরিদপুর", "গোপালগঞ্জ", "মাদারীপুর", "রাজবাড়ী", "শরীয়তপুর"],
+            "চট্টগ্রাম": ["চট্টগ্রাম", "কক্সবাজার", "কুমিল্লা", "ব্রাহ্মণবাড়িয়া", "চাঁদপুর", "ফেনী", "লক্ষ্মীপুর", "নোয়াখালী", "বান্দরবান", "রাঙ্গামাটি", "খাগড়াছড়ি"],
+            "রাজশাহী": ["রাজশাহী", "বগুড়া", "জয়পুরহাট", "নওগাঁ", "নাটোর", "চাঁপাইনবাবগঞ্জ", "পাবনা", "সিরাজগঞ্জ"],
+            "খুলনা": ["খুলনা", "বাগেরহাট", "চুয়াডাঙ্গা", "যশোর", "ঝিনাইদহ", "কুষ্টিয়া", "মাগুরা", "মেহেরপুর", "নড়াইল", "সাতক্ষীরা"],
+            "বরিশাল": ["বরিশাল", "বরগুনা", "ভোলা", "ঝালকাঠি", "পটুয়াখালী", "পিরোজপুর"],
+            "সিলেট": ["সিলেট", "হবিগঞ্জ", "মৌলভীবাজার", "সুনামগঞ্জ"],
+            "রংপুর": ["রংপুর", "দিনাজপুর", "গাইবান্ধা", "কুড়িগ্রাম", "লালমনিরহাট", "নীলফামারী", "পঞ্চগড়", "ঠাকুরগাঁও"],
+            "ময়মনসিংহ": ["ময়মনসিংহ", "জামালপুর", "নেত্রকোনা", "শেরপুর"]
+        };
 
-      return combined;
-    }
+        // নমুনা উপজেলা ও ইউনিয়ন/পৌরসভা (নরসিংদী সম্পূর্ণসহ)
+        const bdUpazilas = {
+            "নরসিংদী": ["পলাশ", "নরসিংদী সদর", "বেলাবো", "মনোহরদী", "রায়পুরা", "শিবপুর"],
+            "ঢাকা": ["সাভার", "ধামরাই", "কেরানীগঞ্জ", "নবাবগঞ্জ", "দোহার"],
+            "গাজীপুর": ["গাজীপুর সদর", "কালিয়াকৈর", "কালীগঞ্জ", "কাপাসিয়া", "শ্রীপুর"]
+        };
 
-    function populateCombinedOfficeSelect(items) {
-      unionSelect.innerHTML = `<option value="">-- পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন নির্বাচন করুন --</option>`;
-      items.forEach((item) => {
-        const opt = new Option(item.label, item.value);
-        opt.dataset.name = item.name;
-        opt.dataset.type = item.type;
-        unionSelect.add(opt);
-      });
-      unionSelect.disabled = items.length === 0;
-    }
-
-    async function loadAllGeoData() {
-      retryBtn.style.display = "none";
-      loadingText.style.display = "block";
-      loadingText.style.color = "#1d6fa5";
-      loadingText.textContent = "ডেটা লোড হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...";
-      try {
-        const [divRes, distRes, upzRes, uniRes] = await Promise.all([
-          fetchJsonSafe(URLS.divisions), fetchJsonSafe(URLS.districts),
-          fetchJsonSafe(URLS.upazilas), fetchJsonSafe(URLS.unions)
-        ]);
-        let postRes = [];
-        try { postRes = await fetchJsonSafe(URLS.postcodes); } catch {}
-        allData.divisions = extractTableData(divRes);
-        allData.districts = extractTableData(distRes);
-        allData.upazilas = extractTableData(upzRes);
-        allData.unions = extractTableData(uniRes);
-        allData.postcodes = extractTableData(postRes);
-
-        divisionSelect.innerHTML = `<option value="">-- বিভাগ নির্বাচন করুন --</option>`;
-        allData.divisions.forEach(div => {
-          const label = div.bn_name || div.name;
-          const opt = new Option(label, String(div.id));
-          opt.dataset.name = label;
-          divisionSelect.add(opt);
-        });
-        divisionSelect.disabled = false;
-        loadingText.style.display = "none";
-      } catch {
-        loadingText.textContent = "ডেটা লোড করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
-        loadingText.style.color = "#b91c1c";
-        retryBtn.style.display = "inline-block";
-      }
-    }
-
-    divisionSelect.addEventListener("change", function() {
-      resetDropdown(districtSelect, "-- জেলা নির্বাচন করুন --");
-      resetDropdown(upazilaSelect, "-- উপজেলা নির্বাচন করুন --");
-      resetDropdown(unionSelect, "-- পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন নির্বাচন করুন --");
-      resetDropdown(postOfficeSelect, "-- পোস্ট অফিস নির্বাচন করুন --");
-      postcodeInput.value = "";
-      if (this.value) {
-        allData.districts.filter(d => String(d.division_id) === this.value).forEach(dist => {
-          const label = dist.bn_name || dist.name;
-          const opt = new Option(label, String(dist.id));
-          opt.dataset.name = label;
-          districtSelect.add(opt);
-        });
-        districtSelect.disabled = false;
-      }
-      updateSummary();
-    });
-
-    districtSelect.addEventListener("change", function() {
-      resetDropdown(upazilaSelect, "-- উপজেলা নির্বাচন করুন --");
-      resetDropdown(unionSelect, "-- পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন নির্বাচন করুন --");
-      resetDropdown(postOfficeSelect, "-- পোস্ট অফিস নির্বাচন করুন --");
-      postcodeInput.value = "";
-      if (this.value) {
-        allData.upazilas.filter(u => String(u.district_id) === this.value).forEach(upz => {
-          const label = upz.bn_name || upz.name;
-          const opt = new Option(label, String(upz.id));
-          opt.dataset.name = label;
-          upazilaSelect.add(opt);
-        });
-        upazilaSelect.disabled = false;
-      }
-      updateSummary();
-    });
-
-    upazilaSelect.addEventListener("change", function() {
-      resetDropdown(unionSelect, "-- পৌরসভা / ইউনিয়ন / সিটি কর্পোরেশন নির্বাচন করুন --");
-      resetDropdown(postOfficeSelect, "-- পোস্ট অফিস নির্বাচন করুন --");
-      postcodeInput.value = "";
-      if (this.value) {
-        const upzName = upazilaSelect.selectedOptions[0]?.dataset?.name || "";
-        const distName = districtSelect.selectedOptions[0]?.dataset?.name || "";
-        populateCombinedOfficeSelect(buildCombinedOfficeOptions(this.value, upzName, distName));
-
-        let filteredPostcodes = allData.postcodes.filter(p => String(p.upazila_id ?? p.upazilla_id ?? "") === this.value);
-        if (!filteredPostcodes.length) filteredPostcodes = allData.postcodes.filter(p => String(p.district_id) === districtSelect.value);
-
-        filteredPostcodes.forEach((post, idx) => {
-          const officeName = post.post_office || post.postOffice || post.thana || "পোস্ট অফিস";
-          const code = String(post.postcode || post.postCode || "").trim();
-          if (code) {
-            const opt = new Option(`${officeName} (${code})`, `${code}__${idx}`);
-            opt.dataset.code = code;
-            opt.dataset.officeName = officeName;
-            postOfficeSelect.add(opt);
-          }
-        });
-        if (postOfficeSelect.options.length > 1) postOfficeSelect.disabled = false;
-      }
-      updateSummary();
-    });
-
-    unionSelect.addEventListener("change", updateSummary);
-    postOfficeSelect.addEventListener("change", function() {
-      postcodeInput.value = normalizeDigits(this.selectedOptions[0]?.dataset?.code || "");
-      updateSummary();
-    });
-
-    async function loadOfficeMeta() {
-      const cfgMap = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.paymentAccounts) ? DS_CONFIG.paymentAccounts : {};
-      dynamicPaymentAccounts = { ...cfgMap };
-      updateSummary();
-      const apiUrl = getApiUrl();
-      if (!apiUrl || !officeCode) return;
-      try {
-        const res = await fetch(`${apiUrl}?action=getOrganization&org_code=${encodeURIComponent(officeCode)}`);
-        const data = await res.json();
-        if (data?.success) {
-          if (data.org_name || data.office_name) registeredOfficeName = data.org_name || data.office_name;
-          if (data.payment_accounts) dynamicPaymentAccounts = { ...dynamicPaymentAccounts, ...data.payment_accounts };
-          if (Array.isArray(data.cities) || Array.isArray(data.pourashavas)) {
-            apiOfficeDirectory = {
-              cities: Array.isArray(data.cities) ? data.cities : [],
-              pourashavas: Array.isArray(data.pourashavas) ? data.pourashavas : []
-            };
-            if (upazilaSelect.value) {
-              populateCombinedOfficeSelect(
-                buildCombinedOfficeOptions(
-                  upazilaSelect.value,
-                  upazilaSelect.selectedOptions[0]?.dataset?.name || "",
-                  districtSelect.selectedOptions[0]?.dataset?.name || ""
-                )
-              );
+        const bdLocalBodies = {
+            "পলাশ": {
+                pourashava: ["ঘোড়াশাল পৌরসভা"],
+                union: ["চরসিন্দুর ইউনিয়ন পরিষদ", "জিনারদী ইউনিয়ন পরিষদ", "গজারিয়া ইউনিয়ন পরিষদ", "ডাঙ্গা ইউনিয়ন পরিষদ"]
             }
-          }
-          updateSummary();
-          syncPaymentAccount();
-        }
-      } catch {}
-    }
-    function syncPaymentAccount() {
-      const method = document.getElementById("paymentMethod").value;
-      const titleEl = document.getElementById("payMethodTitle");
-      const numEl = document.getElementById("payAccountNumber");
-      const noteEl = document.getElementById("payAccountNote");
-      if (!method) {
-        titleEl.innerHTML = "<strong>অফিসের নির্ধারিত পেমেন্ট নম্বর / অ্যাকাউন্ট:</strong> মাধ্যম নির্বাচন করুন";
-        numEl.textContent = "—";
-        return;
-      }
-      const acc = dynamicPaymentAccounts[method];
-      titleEl.innerHTML = `<strong>${method} — অফিসের নির্ধারিত নম্বর / অ্যাকাউন্ট:</strong>`;
-      if (acc && (acc.account_no || acc.number)) {
-        numEl.textContent = acc.account_no || acc.number;
-        noteEl.textContent = acc.note || "এই নম্বরে ফি পাঠিয়ে TrxID ও তারিখ দিন। যাচাই করবে অফিস।";
-      } else {
-        numEl.textContent = "অফিস রেজিস্ট্রেশন / প্যানেল থেকে সেট করা হবে";
-        noteEl.textContent = "এই মাধ্যমের নম্বর এখনো সেট না থাকলে TrxID দিয়ে জমা দিন; অফিস যাচাই করবে।";
-      }
-    }
-    function copyPaymentAccount() {
-      const txt = document.getElementById("payAccountNumber").textContent.trim();
-      if (!txt || txt === "—" || txt.includes("সেট করা হবে")) return;
-      navigator.clipboard?.writeText(txt);
-      document.getElementById("msg").textContent = "পেমেন্ট নম্বর/অ্যাকাউন্ট কপি হয়েছে।";
-    }
+        };
 
-    async function startNidCamera(side) {
-      activeScanSide = side;
-      const msg = document.getElementById("scanMsg");
-      if (!navigator.mediaDevices?.getUserMedia) { msg.textContent = "ক্যামেরা সাপোর্ট নেই; নিচে ম্যানুয়ালি লিখুন।"; return; }
-      try {
-        stopNidCamera();
-        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-        document.getElementById("nidVideo").srcObject = camStream;
-        document.getElementById("videoWrap").style.display = "block";
-        document.getElementById("captureBtn").style.display = "inline-block";
-        document.getElementById("stopCamBtn").style.display = "inline-block";
-        document.getElementById("scanBadge").textContent = side === "front" ? "সামনের সাইড চালু" : "পিছনের সাইড চালু";
-      } catch { msg.textContent = "ক্যামেরা চালু করা যায়নি।"; }
-    }
-    function stopNidCamera() {
-      if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-      document.getElementById("videoWrap").style.display = "none";
-      document.getElementById("captureBtn").style.display = "none";
-      document.getElementById("stopCamBtn").style.display = "none";
-    }
-    function fillIf(id, val) { const el = document.getElementById(id); if (el && val) el.value = String(val).trim(); }
-    async function captureAndScan() {
-      const apiUrl = getApiUrl(), msg = document.getElementById("scanMsg");
-      const video = document.getElementById("nidVideo"), canvas = document.getElementById("nidCanvas");
-      if (!video.videoWidth) return;
-      canvas.width = Math.min(video.videoWidth, 1280);
-      canvas.height = Math.round(video.videoHeight * (canvas.width / video.videoWidth));
-      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-      const b64 = (canvas.toDataURL("image/jpeg", 0.82).split(",")[1]) || "";
-      stopNidCamera();
-      if (!apiUrl) { document.getElementById("scanBadge").textContent = "ম্যানুয়াল মোড"; msg.textContent = "API_URL সেট নেই; নিজে পূরণ করুন।"; return; }
-      try {
-        const res = await fetch(apiUrl, {
-          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "scanNid", side: activeScanSide, office_code: officeCode, front_base64: activeScanSide === "front" ? b64 : "", back_base64: activeScanSide === "back" ? b64 : "" })
+        const divEl = document.getElementById("division");
+        const distEl = document.getElementById("district");
+        const upaEl = document.getElementById("upazila");
+        const localTypeEl = document.getElementById("localType");
+        const unionEl = document.getElementById("unionOrPoura");
+
+        // বিভাগ লোড
+        Object.keys(bdDivisions).forEach(div => {
+            divEl.innerHTML += `<option value="${div}">${div}</option>`;
         });
-        const data = await res.json();
-        if (!data?.success || !data?.fields) throw new Error(data?.message || "স্ক্যান ব্যর্থ");
-        const f = data.fields;
-        fillIf("nidNo", f.nid_no); fillIf("nameBn", f.name_bn); fillIf("nameEn", f.name_en);
-        fillIf("fatherName", f.father_name); fillIf("motherName", f.mother_name);
-        fillIf("bloodGroup", f.blood_group ? String(f.blood_group).toUpperCase() : "");
-        fillIf("birthPlace", f.birth_place); fillIf("addressFull", f.address_full);
-        if (f.dob_day) fillIf("dobDay", String(f.dob_day).padStart(2, "0"));
-        if (f.dob_month) fillIf("dobMonth", String(f.dob_month).padStart(2, "0"));
-        if (f.dob_year) fillIf("dobYear", String(f.dob_year));
-        document.getElementById("scanBadge").textContent = "অটো-ফিল সম্পন্ন";
-      } catch (err) { msg.textContent = err.message || "স্ক্যান ব্যর্থ।"; }
-    }
 
-    async function submitApply(e) {
-      e.preventDefault();
-      const btn = document.getElementById("submitBtn"), msgEl = document.getElementById("msg");
-      const mobile = toEnDigits(document.getElementById("mobileNo").value).replace(/\D/g, "");
-      if (!/^01\d{9}$/.test(mobile)) { msgEl.textContent = "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।"; return; }
-      const unitOpt = unionSelect.selectedOptions[0];
-      const payload = {
-        action: "submitApplication",
-        office_code: officeCode,
-        office_name: resolveRegisteredOfficeName(unitOpt?.dataset?.name || ""),
-        service_category: document.getElementById("categorySel").value,
-        service_code: document.getElementById("serviceSel").value,
-        division: divisionSelect.selectedOptions[0]?.dataset?.name || "",
-        district: districtSelect.selectedOptions[0]?.dataset?.name || "",
-        upazila: upazilaSelect.selectedOptions[0]?.dataset?.name || "",
-        office_type: unitOpt?.dataset?.type || "",
-        office_unit_name: unitOpt?.dataset?.name || "",
-        post_office: postOfficeSelect.selectedOptions[0]?.dataset?.officeName || "",
-        post_code: postcodeInput.value.trim(),
-        nid_or_brn: document.getElementById("nidNo").value.trim(),
-        applicant_name: document.getElementById("nameBn").value.trim(),
-        name_en: document.getElementById("nameEn").value.trim(),
-        father_name: document.getElementById("fatherName").value.trim(),
-        mother_name: document.getElementById("motherName").value.trim(),
-        blood_group: document.getElementById("bloodGroup").value,
-        dob_day: document.getElementById("dobDay").value,
-        dob_month: document.getElementById("dobMonth").value,
-        dob_year: document.getElementById("dobYear").value,
-        birth_place: document.getElementById("birthPlace").value.trim(),
-        address: document.getElementById("addressFull").value.trim(),
-        mobile_no: mobile,
-        payment_method: document.getElementById("paymentMethod").value,
-        sender_mobile: document.getElementById("senderMobile").value.trim(),
-        trx_id: document.getElementById("trxId").value.trim().toUpperCase(),
-        payment_date: document.getElementById("paymentDate").value,
-        payment_status: "PENDING_OFFICE_VERIFICATION"
-      };
-      const apiUrl = getApiUrl();
-      let trackingId = `DS-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
-      btn.disabled = true;
-      msgEl.textContent = "আবেদন জমা হচ্ছে...";
-      try {
-        if (apiUrl) {
-          const res = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-          const data = await res.json();
-          if (!data?.success) throw new Error(data?.message || "আবেদন জমা করা যায়নি।");
-          trackingId = data.tracking_id || data.app_id || trackingId;
+        divEl.addEventListener("change", function () {
+            const list = bdDivisions[this.value] || [];
+            distEl.innerHTML = `<option value="">-- জেলা নির্বাচন করুন --</option>` + list.map(d => `<option value="${d}">${d}</option>`).join("");
+            distEl.disabled = list.length === 0;
+            upaEl.innerHTML = `<option value="">-- আগে জেলা নির্বাচন করুন --</option>`;
+            upaEl.disabled = true;
+            unionEl.innerHTML = `<option value="">-- আগে উপজেলা নির্বাচন করুন --</option>`;
+            unionEl.disabled = true;
+        });
+
+        distEl.addEventListener("change", function () {
+            const list = bdUpazilas[this.value] || [this.value + " সদর"];
+            upaEl.innerHTML = `<option value="">-- উপজেলা নির্বাচন করুন --</option>` + list.map(u => `<option value="${u}">${u}</option>`).join("");
+            upaEl.disabled = false;
+            unionEl.innerHTML = `<option value="">-- আগে উপজেলা নির্বাচন করুন --</option>`;
+            unionEl.disabled = true;
+        });
+
+        function populateLocalBodies() {
+            const upa = upaEl.value;
+            const lType = localTypeEl.value;
+            if (!upa) return;
+
+            const data = bdLocalBodies[upa];
+            let list = [];
+            if (data && data[lType]) {
+                list = data[lType];
+            } else {
+                list = lType === "pourashava" ? [upa + " পৌরসভা"] : [upa + " ইউনিয়ন পরিষদ"];
+            }
+            unionEl.innerHTML = `<option value="">-- নির্বাচন করুন --</option>` + list.map(x => `<option value="${x}">${x}</option>`).join("");
+            unionEl.disabled = false;
         }
-        msgEl.textContent = "আবেদন সফলভাবে জমা হয়েছে (পেমেন্ট যাচাইাধীন)।";
-        const box = document.getElementById("receipt");
-        box.style.display = "block";
-        box.innerHTML = `<strong>ট্র্যাকিং আইডি:</strong> ${trackingId}<br><strong>পেমেন্ট:</strong> ${payload.payment_method} — ${payload.trx_id}<br><a href="track.html?code=${encodeURIComponent(trackingId)}">আবেদন ট্র্যাক করুন →</a>`;
-      } catch (err) { msgEl.textContent = err.message || "সার্ভারে সংযোগ করা যায়নি।"; }
-      finally { btn.disabled = false; }
-    }
 
-    initDob();
-    populateServices();
-    if (qService) {
-      const f = SERVICES.find(s => s[0] === qService);
-      if (f) { document.getElementById("categorySel").value = f[1]; populateServices(); }
-      document.getElementById("serviceSel").value = qService;
-      syncServiceLabel();
-    }
-    loadAllGeoData();
-    loadOfficeMeta();
-  </script>
+        upaEl.addEventListener("change", populateLocalBodies);
+        localTypeEl.addEventListener("change", populateLocalBodies);
+
+        // ৪. ফর্ম সাবমিট ও ট্র্যাকিং নম্বর তৈরি
+        document.getElementById("sonodApplyForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const idType = document.querySelector('input[name="idType"]:checked').value;
+            const val = idNumber.value.trim();
+
+            if (idType === "brn" && val.length !== 17) {
+                alert("জন্ম সনদ নম্বর অবশ্যই ঠিক ১৭ ডিজিটের হতে হবে!");
+                idNumber.focus();
+                return;
+            }
+            if (idType === "nid" && val.length !== 10 && val.length !== 17) {
+                alert("এনআইডি (NID) নম্বর অবশ্যই ১০ বা ১৭ ডিজিটের হতে হবে!");
+                idNumber.focus();
+                return;
+            }
+
+            const rand = Math.floor(100000 + Math.random() * 900000);
+            const trackingNo = `DS-2026-${rand}`;
+            document.getElementById("generatedTrackingNo").textContent = trackingNo;
+            this.style.display = "none";
+            document.getElementById("successBox").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
 </body>
 </html>
