@@ -218,7 +218,7 @@
             transform: translateY(-1px);
         }
 
-        /* সফল সাবমিশন বক্স */
+        /* সফল সাবমিশন বক্স (পেমেন্টের আগে অফ থাকবে) */
         .success-modal {
             display: none;
             background: #eefaf3;
@@ -487,8 +487,8 @@
             </div>
         </form>
 
-        <!-- সফল সাবমিশন বার্তা -->
-        <div class="success-modal" id="successBox">
+        <!-- সফল সাবমিশন বার্তা (এখন অফ রাখা হয়েছে; পেমেন্ট কনফার্মের পর শো করবে) -->
+        <div class="success-modal" id="successBox" style="display: none;">
             <h2>✅ আপনার আবেদন সফলভাবে জমা হয়েছে!</h2>
             <p>আপনার আবেদনের সর্বশেষ অবস্থা জানতে নিচের ট্র্যাকিং নম্বরটি সংরক্ষণ করুন:</p>
             <div class="tracking-code" id="generatedTrackingNo">DS-2026-000001</div>
@@ -628,7 +628,7 @@
         upaEl.addEventListener("change", populateLocalBodies);
         localTypeEl.addEventListener("change", populateLocalBodies);
 
-        // ৪. ফর্ম সাবমিট ও ট্র্যাকিং নম্বর তৈরি
+        // ৪. ফর্ম সাবমিট -> ট্র্যাকিং নম্বর অফ রেখে মাঝখানের পেমেন্ট পেজে (/payment) পাঠানো
         document.getElementById("sonodApplyForm").addEventListener("submit", function (e) {
             e.preventDefault();
             const idType = document.querySelector('input[name="idType"]:checked').value;
@@ -645,12 +645,47 @@
                 return;
             }
 
-            const rand = Math.floor(100000 + Math.random() * 900000);
-            const trackingNo = `DS-2026-${rand}`;
-            document.getElementById("generatedTrackingNo").textContent = trackingNo;
-            this.style.display = "none";
-            document.getElementById("successBox").style.display = "block";
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            // নির্ধারিত সার্ভার ফি হিসাব (নাগরিক সনদ ১৩.৫০, প্রত্যয়নপত্র ১৩.৭৫, ট্রেড লাইসেন্স ২৫.০০)
+            const sonodType = sonodSelect.value;
+            const sonodLabel = sonodSelect.options[sonodSelect.selectedIndex].text;
+            const prottyoyonList = ["new-voter", "agriculture", "voter-transfer", "same-person", "widow", "alive", "dual-name"];
+            let fee = 13.50;
+            if (sonodType === "trade-license") fee = 25.00;
+            else if (prottyoyonList.includes(sonodType)) fee = 13.75;
+
+            // ফর্মের তথ্যগুলো পেমেন্ট পেজে নিয়ে যাওয়ার জন্য সাময়িকভাবে সেভ
+            const pendingApp = {
+                sonodType: sonodType,
+                sonodLabel: sonodLabel,
+                fee: fee,
+                idType: idType,
+                idNumber: val,
+                nameBn: document.getElementById("nameBn").value.trim(),
+                nameEn: document.getElementById("nameEn").value.trim(),
+                fatherBn: document.getElementById("fatherBn").value.trim(),
+                fatherEn: document.getElementById("fatherEn").value.trim(),
+                motherBn: document.getElementById("motherBn").value.trim(),
+                motherEn: document.getElementById("motherEn").value.trim(),
+                dob: document.getElementById("dob").value,
+                gender: document.getElementById("gender").value,
+                phone: document.getElementById("phone").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                businessNameBn: document.getElementById("businessNameBn")?.value.trim() || "",
+                businessType: document.getElementById("businessType")?.value.trim() || "",
+                division: document.getElementById("division").value,
+                district: document.getElementById("district").value,
+                upazila: document.getElementById("upazila").value,
+                localType: document.getElementById("localType").value,
+                unionOrPoura: document.getElementById("unionOrPoura").value,
+                wardNo: document.getElementById("wardNo").value,
+                village: document.getElementById("village").value.trim(),
+                postOffice: document.getElementById("postOffice").value.trim(),
+                postCode: document.getElementById("postCode").value.trim()
+            };
+
+            sessionStorage.setItem("ds_pending_application", JSON.stringify(pendingApp));
+            // কোনো ট্র্যাকিং নম্বর তৈরি না করে সরাসরি আলাদা পেমেন্ট সেকশনে (/payment) রিডাইরেক্ট
+            window.location.href = "/payment";
         });
     </script>
 </body>
