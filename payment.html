@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নির্ধারিত ফি পরিশোধ — ডিজিটাল সনদ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- QR কোড তৈরির লাইব্রেরি -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --gov-green: #006a4e;
+            --gov-green-dark: #004d38;
+            --gov-navy: #0b2e59;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1f2937;
+            line-height: 1.5;
+        }
+
+        .pay-container {
+            max-width: 780px;
+            margin: 34px auto 50px;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #d1e2dd;
+            border-top: 5px solid var(--gov-green);
+            border-radius: 12px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+        }
+
+        .pay-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .pay-header h1 {
+            font-size: 26px;
+            color: var(--gov-green);
+            margin-bottom: 4px;
+        }
+
+        .pay-header p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+
+        .summary-box {
+            background: #f4f7f6;
+            border: 1px solid #d1e2dd;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gov-green);
+            padding-top: 8px;
+        }
+
+        /* পেমেন্ট মাধ্যম গ্রিড (লোগোসহ) */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .method-tile {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px 6px;
+            text-align: center;
+            cursor: pointer;
+            background: #ffffff;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .method-tile:hover {
+            border-color: var(--gov-green);
+        }
+
+        .method-tile.active {
+            border-color: var(--gov-green);
+            background: #eefaf3;
+            box-shadow: 0 0 0 2px rgba(0, 106, 78, 0.15);
+        }
+
+        .method-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .method-tile span.name {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .req { color: #dc2626; }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            border-color: var(--gov-green);
+            box-shadow: 0 0 0 3px rgba(0, 106, 78, 0.12);
+        }
+
+        .account-display {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .account-display .acc-num {
+            font-size: 21px;
+            font-weight: 700;
+            color: #0b2e59;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .pay-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-back {
+            background: #e2e8f0;
+            color: #1f2937;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-submit {
+            flex: 1;
+            background: var(--gov-green);
+            color: #ffffff;
+            border: none;
+            padding: 13px 24px;
+            font-size: 16.5px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 106, 78, 0.22);
+        }
+
+        .btn-submit:hover {
+            background: var(--gov-green-dark);
+        }
+
+        /* সফল সাবমিশন কার্ড (পেমেন্ট কনফার্মের পরেই শো করবে) */
+        .success-box {
+            display: none;
+            background: #eefaf3;
+            border: 2px solid var(--gov-green);
+            border-radius: 12px;
+            padding: 30px 22px;
+            text-align: center;
+        }
+
+        .success-box h2 {
+            color: var(--gov-green);
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .tracking-code {
+            display: inline-block;
+            background: #ffffff;
+            border: 2px dashed var(--gov-navy);
+            color: var(--gov-navy);
+            font-size: 23px;
+            font-weight: 700;
+            padding: 9px 24px;
+            border-radius: 8px;
+            margin: 12px 0;
+            letter-spacing: 1px;
+        }
+
+        .qr-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 16px 0;
+        }
+
+        #appQrCode {
+            background: #ffffff;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .meta-info {
+            font-size: 14px;
+            color: #374151;
+            margin-top: 8px;
+            background: #ffffff;
+            border: 1px solid #d1e2dd;
+            padding: 10px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            text-align: left;
+        }
+
+        .success-actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline {
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14.5px;
+            border: 1px solid var(--gov-navy);
+            color: var(--gov-navy);
+            background: #ffffff;
+            cursor: pointer;
+        }
+
+        @media (max-width: 640px) {
+            .method-grid { grid-template-columns: repeat(2, 1fr); }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="pay-container">
+        <!-- ধাপ ২: পেমেন্ট ফর্ম -->
+        <section class="card" id="paymentSection">
+            <div class="pay-header">
+                <h1>নির্ধারিত ফি পরিশোধ করুন</h1>
+                <p>পেমেন্ট সম্পন্ন করে ট্রানজেকশন নম্বর সাবমিট করলেই আপনার আবেদন ট্র্যাকিং নম্বরটি তৈরি হবে।</p>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-row">
+                    <span>আবেদনকারীর নাম:</span>
+                    <strong id="payName">-</strong>
+                </div>
+                <div class="summary-row">
+                    <span>সনদের ধরন:</span>
+                    <strong id="paySonod">-</strong>
+                </div>
+                <div class="summary-row">
+                    <span>নির্ধারিত সার্ভার ফি:</span>
+                    <strong id="payAmount">৳ ১৩.৫০ টাকা</strong>
+                </div>
+            </div>
+
+            <form id="confirmPaymentForm">
+                <label style="display:block; font-size:14px; font-weight:600; color:#374151; margin-bottom:8px;">
+                    পেমেন্ট মাধ্যম নির্বাচন করুন <span class="req">*</span>
+                </label>
+                <div class="method-grid" id="methodGrid"></div>
+
+                <div class="form-group">
+                    <label for="payMethod">নির্বাচিত মাধ্যম (ড্রপডাউন)</label>
+                    <select id="payMethod" class="form-control" required></select>
+                </div>
+
+                <div class="account-display" id="accountDisplay">
+                    <div id="accInstruction">পেমেন্ট মাধ্যম সিলেক্ট করুন</div>
+                    <div class="acc-num" id="accNumber">-</div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="senderNumber">যে নম্বর থেকে টাকা পাঠিয়েছেন <span class="req">*</span></label>
+                        <input type="tel" id="senderNumber" class="form-control" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="trxId">Transaction ID (TrxID) <span class="req">*</span></label>
+                        <input type="text" id="trxId" class="form-control" placeholder="যেমন: BL54ABCD90" required>
+                    </div>
+                </div>
+
+                <div class="pay-actions">
+                    <a href="/apply" class="btn-back">← পূর্বের ধাপ</a>
+                    <button type="submit" class="btn-submit">পেমেন্ট নিশ্চিত করুন ও আবেদন জমা দিন</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ধাপ ৩: পেমেন্ট কনফার্মের পরে ট্র্যাকিং নম্বর ও QR কোড -->
+        <section class="success-box" id="successSection">
+            <h2>✅ আপনার আবেদন সফলভাবে জমা হয়েছে!</h2>
+            <p>আপনার আবেদনের সর্বশেষ অবস্থা জানতে নিচের ট্র্যাকিং নম্বরটি সংরক্ষণ করুন:</p>
+            <div class="tracking-code" id="finalTrackingNo">DS-2026-000000</div>
+
+            <div class="qr-wrap">
+                <div id="appQrCode"></div>
+                <small style="color:#4b5563; margin-top:6px;">ট্র্যাক করতে এই QR কোডটি স্ক্যান করুন</small>
+            </div>
+
+            <div class="meta-info" id="paymentMetaInfo"></div>
+
+            <div class="success-actions">
+                <a href="/tracking" id="trackLinkBtn" class="btn-outline">আবেদন ট্র্যাক করুন</a>
+                <button type="button" onclick="window.print()" class="btn-outline">প্রিন্ট করুন</button>
+                <a href="/apply" class="btn-outline">নতুন আবেদন করুন</a>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="/layout.js"></script>
+
+    <script>
+        // ডিফল্ট পেমেন্ট মাধ্যম ও নম্বরসমূহ (চিফ অ্যাডমিনিস্ট্রেটর প্যানেল থেকে ON/OFF ও এডিট করা যাবে)
+        const defaultMethods = [
+            { id: "bKash",       title: "বিকাশ (bKash)",          short: "bK", color: "#e2136e", type: "Send Money",       number: "017XXXXXXXX",         enabled: true },
+            { id: "Nagad",       title: "নগদ (Nagad)",            short: "Ng", color: "#f6921e", type: "Send Money",       number: "017XXXXXXXX",         enabled: true },
+            { id: "Rocket",      title: "রকেট (Rocket)",          short: "Rk", color: "#8c3494", type: "Send Money",       number: "017XXXXXXXX",         enabled: true },
+            { id: "Upay",        title: "উপায় (Upay)",            short: "Up", color: "#0072bc", type: "Send Money",       number: "017XXXXXXXX",         enabled: true },
+            { id: "City Bank",   title: "সিটি ব্যাংক (City Bank)", short: "CB", color: "#c4161c", type: "Account Transfer", number: "A/C: 000000000000",   enabled: true },
+            { id: "EBL",         title: "ইস্টার্ন ব্যাংক (EBL)",    short: "EB", color: "#0b2e59", type: "Account Transfer", number: "A/C: 000000000000",   enabled: true },
+            { id: "Islami Bank", title: "ইসলামী ব্যাংক (IBBL)",   short: "IB", color: "#006a4e", type: "Account Transfer", number: "A/C: 000000000000",   enabled: true },
+            { id: "NRBC Bank",   title: "এনআরবিসি ব্যাংক (NRBC)",  short: "NR", color: "#1d4ed8", type: "Account Transfer", number: "A/C: 000000000000",   enabled: true }
+        ];
+
+        const storedMethods = JSON.parse(localStorage.getItem("ds_payment_methods") || "null");
+        const activeMethods = (storedMethods || defaultMethods).filter(m => m.enabled !== false);
+
+        const methodGrid = document.getElementById("methodGrid");
+        const payMethodEl = document.getElementById("payMethod");
+
+        // টাইলস ও ড্রপডাউন লোড
+        function renderMethods() {
+            methodGrid.innerHTML = activeMethods.map((m, idx) => `
+                <div class="method-tile ${idx === 0 ? 'active' : ''}" data-id="${m.id}">
+                    <div class="method-badge" style="background:${m.color};">${m.short}</div>
+                    <span class="name">${m.id}</span>
+                </div>
+            `).join("");
+
+            payMethodEl.innerHTML = activeMethods.map(m =>
+                `<option value="${m.id}">${m.title}</option>`
+            ).join("");
+
+            document.querySelectorAll(".method-tile").forEach(tile => {
+                tile.addEventListener("click", function () {
+                    payMethodEl.value = this.dataset.id;
+                    updateAccountUI();
+                });
+            });
+            updateAccountUI();
+        }
+
+        function updateAccountUI() {
+            const selectedId = payMethodEl.value;
+            const acc = activeMethods.find(m => m.id === selectedId);
+            if (!acc) return;
+
+            document.querySelectorAll(".method-tile").forEach(t => {
+                t.classList.toggle("active", t.dataset.id === selectedId);
+            });
+
+            document.getElementById("accInstruction").innerHTML =
+                `আপনার <strong>${acc.title}</strong> থেকে নিচের নম্বরে <strong>${acc.type}</strong> করুন:`;
+            document.getElementById("accNumber").textContent = acc.number;
+        }
+
+        payMethodEl.addEventListener("change", updateAccountUI);
+        renderMethods();
+
+        // apply.html থেকে পাঠানো আবেদন তথ্য লোড
+        const savedRaw = sessionStorage.getItem("ds_pending_application");
+        let appData = savedRaw ? JSON.parse(savedRaw) : null;
+
+        if (appData) {
+            document.getElementById("payName").textContent = appData.nameBn || "-";
+            document.getElementById("paySonod").textContent = appData.sonodLabel || "-";
+            document.getElementById("payAmount").textContent = `৳ ${Number(appData.fee).toFixed(2)} টাকা`;
+        } else {
+            document.getElementById("payName").textContent = "আবেদন তথ্য পাওয়া যায়নি";
+            document.getElementById("paySonod").textContent = "প্রথমে /apply পেজ থেকে ফর্ম পূরণ করুন";
+        }
+
+        // পেমেন্ট নিশ্চিত করলেই কেবল ট্র্যাকিং নম্বর তৈরি ও QR কোড দেখানো
+        document.getElementById("confirmPaymentForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!appData) {
+                alert("অনুগ্রহ করে প্রথমে আবেদন ফর্মটি পূরণ করে আসুন!");
+                window.location.href = "/apply";
+                return;
+            }
+
+            const method = payMethodEl.value;
+            const sender = document.getElementById("senderNumber").value.trim();
+            const trxId = document.getElementById("trxId").value.trim().toUpperCase();
+
+            const rand = Math.floor(100000 + Math.random() * 900000);
+            const trackingNo = `DS-2026-${rand}`;
+
+            const fullRecord = {
+                ...appData,
+                trackingNo: trackingNo,
+                paymentMethod: method,
+                senderNumber: sender,
+                trxId: trxId,
+                status: "Pending Verification",
+                rejectReason: "",
+                submittedAt: new Date().toLocaleString("bn-BD")
+            };
+
+            const existing = JSON.parse(localStorage.getItem("ds_applications") || "[]");
+            existing.unshift(fullRecord);
+            localStorage.setItem("ds_applications", JSON.stringify(existing));
+            sessionStorage.removeItem("ds_pending_application");
+
+            document.getElementById("finalTrackingNo").textContent = trackingNo;
+            document.getElementById("trackLinkBtn").href = `/tracking?no=${trackingNo}`;
+            document.getElementById("paymentMetaInfo").innerHTML = `
+                <strong>পেমেন্ট মাধ্যম:</strong> ${method}<br>
+                <strong>প্রেরকের নম্বর:</strong> ${sender}<br>
+                <strong>TrxID:</strong> ${trxId}<br>
+                <strong>অবস্থা:</strong> পেমেন্ট যাচাইয়ের অপেক্ষায় (Pending)
+            `;
+
+            const qrContainer = document.getElementById("appQrCode");
+            qrContainer.innerHTML = "";
+            new QRCode(qrContainer, {
+                text: `https://digitalsonod.site/tracking?no=${trackingNo}`,
+                width: 120,
+                height: 120
+            });
+
+            document.getElementById("paymentSection").style.display = "none";
+            document.getElementById("successSection").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+</body>
+</html>
