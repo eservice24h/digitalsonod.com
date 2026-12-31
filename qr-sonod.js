@@ -1,44 +1,53 @@
-// qr-sonod.js — সব সনদে অভিন্ন QR URL ও রেন্ডারার
-const DS_SERVICE_TITLES = {
-  CIT: "নাগরিকত্ব সনদপত্র",
-  NAT: "জাতীয়তা সনদপত্র",
-  PRM: "স্থায়ী বাসিন্দা সনদপত্র",
-  CHR: "চারিত্রিক সনদপত্র",
-  WAR: "ওয়ারিশ সনদপত্র",
-  SUC: "উত্তরাধিকারী সনদপত্র",
-  TRD: "ট্রেড লাইসেন্স",
-  INC: "আয়ের সনদপত্র"
-};
+/**
+ * ডিজিটাল সনদ (digitalsonod.site) — অটোমেটিক ডুয়াল QR কোড জেনারেটর
+ * ১. আবেদন কপিতে: ট্র্যাকিং QR কোড (প্রতি ব্যক্তির ইউনিক Tracking No দিয়ে)
+ * ২. চূড়ান্ত সনদে: ভেরিফিকেশন QR কোড (প্রতি ব্যক্তির ইউনিক Certificate No দিয়ে)
+ */
 
-function buildSonodVerifyUrl({ code, type = "", office = "", name = "", serial = "", view = "card" }) {
-  const target = view === "page" ? "verify.html" : "verify-card.html";
-  const url = new URL(target, window.location.href);
-  if (code) url.searchParams.set("code", String(code).trim().toUpperCase());
-  if (type) url.searchParams.set("type", String(type).trim().toUpperCase());
-  if (office) url.searchParams.set("office", String(office).trim());
-  if (name) url.searchParams.set("name", String(name).trim());
-  if (serial) url.searchParams.set("serial", String(serial).trim());
-  url.searchParams.set("verified", "1");
-  return url.toString();
-}
+(function () {
+    const BASE_URL = "https://digitalsonod.site";
 
-function renderSonodQr(containerId, opts = {}, size = 88) {
-  const holder = document.getElementById(containerId);
-  if (!holder) return "";
-  const verifyUrl = buildSonodVerifyUrl(opts);
-  holder.innerHTML = "";
+    // QRCode লাইব্রেরি লোড করা না থাকলে অটোমেটিক CDN থেকে লোড করবে
+    function ensureQrLib(callback) {
+        if (typeof QRCode !== "undefined") {
+            callback();
+            return;
+        }
+        const script = document.createElement("script");
+        script.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+        script.onload = callback;
+        document.head.appendChild(script);
+    }
 
-  if (typeof QRCode === "function") {
-    new QRCode(holder, {
-      text: verifyUrl,
-      width: size,
-      height: size,
-      colorDark: "#0a355c",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.M
-    });
-  } else {
-    holder.innerHTML = `<a href="${verifyUrl}" style="font-size:10px;color:#0a355c;font-weight:700;word-break:break-all;">QR যাচাই লিংক</a>`;
-  }
-  return verifyUrl;
-}
+    // কমন রেন্ডার ফাংশন
+    function renderQR(elementId, url, size = 120) {
+        ensureQrLib(function () {
+            const container = document.getElementById(elementId);
+            if (!container) return;
+            container.innerHTML = "";
+            new QRCode(container, {
+                text: url,
+                width: size,
+                height: size,
+                colorDark: "#0b2e59",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        });
+    }
+
+    // ১. আবেদন কপির জন্য ইউনিক ট্র্যাকিং QR কোড (payment.html / tracking.html-এ ব্যবহৃত হবে)
+    window.generateApplicationQR = function (elementId, trackingNo, size = 120) {
+        const cleanNo = encodeURIComponent(String(trackingNo).trim());
+        const trackingUrl = `${BASE_URL}/tracking?no=${cleanNo}`;
+        renderQR(elementId, trackingUrl, size);
+    };
+
+    // ২. চূড়ান্ত সনদের জন্য ইউনিক ভেরিফিকেশন QR কোড (trade-license.html, citizenship.html ইত্যাদি সনদে ব্যবহৃত হবে)
+    window.generateCertificateQR = function (elementId, certNo, size = 110) {
+        const cleanNo = encodeURIComponent(String(certNo).trim());
+        // স্ক্যান করলে হেডার-ফুটার হাইড হয়ে সরাসরি ৪-কলামের যাচাই কপি ওপেন হবে
+        const verifyUrl = `${BASE_URL}/verify?certificate_no=${cleanNo}&qr=1`;
+        renderQR(elementId, verifyUrl, size);
+    };
+})();
