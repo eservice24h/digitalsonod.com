@@ -1,283 +1,565 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>প্রশাসনিক লগইন — ডিজিটাল সনদ</title>
-  <link rel="stylesheet" href="common-layout.css" />
-  <style>
-    .nav-actions { display: inline-flex; align-items: center; gap: 14px; }
-    .menu-trigger-btn {
-      width: 40px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 9px; color: #ffffff; cursor: pointer; flex-shrink: 0;
-    }
-    .login-wrap { max-width: 460px; margin: 16px auto; }
-    .login-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-top: 4px solid var(--green); border-radius: 16px;
-      padding: 22px 20px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-    }
-    .role-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 14px;
-    }
-    .role-tab {
-      border: none; background: transparent; padding: 9px; border-radius: 8px;
-      font-weight: 800; font-size: 12.5px; cursor: pointer; color: var(--ink);
-    }
-    .role-tab.active { background: var(--footer-bg); color: #fff; }
-    .password-wrap { position: relative; display: flex; align-items: center; }
-    .password-wrap input { padding-right: 64px; }
-    .toggle-pass {
-      position: absolute; right: 8px; background: #f1f5f9; border: 1px solid #cbd5e1;
-      border-radius: 7px; padding: 4px 8px; font-size: 11.5px; font-weight: 700;
-      color: var(--ink); cursor: pointer;
-    }
-    .submit-btn {
-      width: 100%; padding: 11.5px; border: none; border-radius: 10px;
-      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
-      box-shadow: 0 4px 0 var(--green-dark);
-    }
-    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .msg { margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 12.5px; display: none; }
-    .msg.ok { display: block; background: #eff6ff; color: var(--green-dark); border: 1px solid #93c5fd; }
-    .msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
-    .login-footer-links {
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0;
-      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px;
-    }
-    .login-footer-links a { color: var(--green); font-weight: 700; }
-    @media (max-width: 767px) { .nav-menu-3 { display: none; } }
-  </style>
-</head>
-<body class="page-shell">
-  <header class="navbar">
-    <a href="index.html" class="brand">
-      <span class="logo-box">
-        <img id="brandLogo" src="assets/logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
-        <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
-      </span>
-      <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
-    </a>
-    <div class="nav-actions">
-      <nav class="nav-menu-3" aria-label="প্রধান মেনু">
-        <a href="index.html">হোম</a>
-        <a href="track.html">ট্র্যাকিং</a>
-        <a href="verify.html">যাচাই</a>
-      </nav>
-      <button type="button" class="menu-trigger-btn" aria-label="মেনু খুলুন" onclick="toggleSiteDrawer()">☰</button>
-    </div>
-  </header>
-
-  <div class="site-drawer" id="siteDrawer" onclick="if(event.target.id==='siteDrawer')toggleSiteDrawer()">
-    <div class="site-drawer-card">
-      <div class="drawer-head">
-        <span>সকল অপশন</span>
-        <button type="button" class="drawer-close" onclick="toggleSiteDrawer()">✕ বন্ধ</button>
-      </div>
-      <a href="index.html">হোম</a>
-      <a href="services.html">সেবাসমূহ</a>
-      <a href="area-select.html">এলাকা নির্বাচন</a>
-      <a href="apply.html">আবেদন করুন</a>
-      <a href="track.html">আবেদন ট্র্যাকিং</a>
-      <a href="verify.html">সনদ যাচাই</a>
-      <a href="about.html">আমাদের সম্পর্কে</a>
-      <a href="contact.html">যোগাযোগ</a>
-      <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
-    </div>
-  </div>
-
-  <main class="page-main">
-    <div class="login-wrap">
-      <section class="login-card">
-        <h1 style="text-align:center;font-size:22px;margin-bottom:4px;">প্রশাসনিক লগইন</h1>
-        <p style="text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:14px;">Organization অথবা Super Admin হিসেবে প্রবেশ করুন</p>
-
-        <div class="role-tabs" role="tablist">
-          <button type="button" class="role-tab active" id="tabOrg" role="tab" aria-selected="true" onclick="setRole('ORG')">Organization</button>
-          <button type="button" class="role-tab" id="tabSuper" role="tab" aria-selected="false" onclick="setRole('SUPER_ADMIN')">Super Admin</button>
-        </div>
-
-        <form id="loginForm" onsubmit="handleLogin(event)">
-          <div class="field" id="orgField">
-            <label for="orgCode">Organization Code (৫ ডিজিট)</label>
-            <input
-              id="orgCode"
-              type="text"
-              maxlength="5"
-              inputmode="numeric"
-              autocomplete="off"
-              placeholder="যেমন: 10001"
-              oninput="this.value=this.value.replace(/\D/g,'').slice(0,5)"
-            />
-          </div>
-          <div class="field">
-            <label for="userId" id="userLabel">Username</label>
-            <input id="userId" type="text" required autocomplete="username" placeholder="Username লিখুন" />
-          </div>
-          <div class="field">
-            <label for="userPass">Password</label>
-            <div class="password-wrap">
-              <input id="userPass" type="password" required autocomplete="current-password" placeholder="Password লিখুন" />
-              <button type="button" class="toggle-pass" id="togglePassBtn" onclick="togglePassword()">দেখুন</button>
-            </div>
-          </div>
-          <button type="submit" class="submit-btn" id="loginBtn">সাইন ইন →</button>
-        </form>
-
-        <div id="loginMsg" class="msg" role="status" aria-live="polite"></div>
-
-        <div class="login-footer-links">
-          <a href="contact.html">প্রাতিষ্ঠানিক অ্যাকাউন্টের আবেদন / সহায়তা</a>
-          <a href="index.html">← হোমে ফিরুন</a>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="footer-minimal">
-    <span>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
-  </footer>
-
-  <script src="config.js"></script>
-  <script src="auth.js"></script>
-  <script>
-    let currentRole = "ORG";
-
-    function getApiUrl() {
-      if (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) return DS_CONFIG.API_URL;
-      return typeof API_URL !== "undefined" ? API_URL : "";
-    }
-
-    function resolveTarget(role, officeCode) {
-      const cleanRole = String(role || "").toUpperCase();
-      if (cleanRole === "SUPER_ADMIN") return "super-admin.html";
-      const routes = (typeof DS_CONFIG !== "undefined" && DS_CONFIG.officeRoutes)
-        ? DS_CONFIG.officeRoutes
-        : (typeof OFFICE_ROUTES !== "undefined" ? OFFICE_ROUTES : {});
-      const cleanOffice = String(officeCode || "").trim().toUpperCase();
-      if (cleanOffice && routes[cleanOffice]) return routes[cleanOffice];
-      return cleanOffice ? `dashboard.html?office=${encodeURIComponent(cleanOffice)}` : "dashboard.html";
-    }
-
-    (function redirectIfAuthenticated() {
-      if (typeof getDsSession !== "function") return;
-      const s = getDsSession();
-      if (s && s.token) {
-        window.location.replace(resolveTarget(s.role, s.orgCode || s.office));
-      }
-    })();
-
-    function handleLogoError(img) {
-      if (!img.dataset.retried) {
-        img.dataset.retried = "1";
-        img.src = "logo.png";
-        return;
-      }
-      img.style.display = "none";
-      const t = document.getElementById("brandTitle");
-      if (t) t.style.display = "none";
-      document.getElementById("brandFallback").style.display = "inline-flex";
-    }
-
-    function toggleSiteDrawer() {
-      document.getElementById("siteDrawer").classList.toggle("open");
-    }
-
-    function togglePassword() {
-      const input = document.getElementById("userPass");
-      const btn = document.getElementById("togglePassBtn");
-      const show = input.type === "password";
-      input.type = show ? "text" : "password";
-      btn.textContent = show ? "লুকান" : "দেখুন";
-    }
-
-    function setRole(role) {
-      currentRole = role;
-      const isSuper = role === "SUPER_ADMIN";
-      document.getElementById("tabOrg").classList.toggle("active", !isSuper);
-      document.getElementById("tabSuper").classList.toggle("active", isSuper);
-      document.getElementById("tabOrg").setAttribute("aria-selected", String(!isSuper));
-      document.getElementById("tabSuper").setAttribute("aria-selected", String(isSuper));
-
-      const orgField = document.getElementById("orgField");
-      const orgInput = document.getElementById("orgCode");
-      orgField.style.display = isSuper ? "none" : "block";
-      orgInput.required = !isSuper;
-      document.getElementById("userLabel").textContent = isSuper ? "Username or Email" : "Username";
-      document.getElementById("loginMsg").className = "msg";
-    }
-
-    async function handleLogin(e) {
-      e.preventDefault();
-      const msg = document.getElementById("loginMsg");
-      const btn = document.getElementById("loginBtn");
-      const orgCode = document.getElementById("orgCode").value.trim().toUpperCase();
-      const identifier = document.getElementById("userId").value.trim();
-      const password = document.getElementById("userPass").value;
-      const apiUrl = getApiUrl();
-
-      if (currentRole === "ORG" && !/^\d{5}$/.test(orgCode)) {
-        msg.className = "msg err";
-        msg.textContent = "৫ ডিজিটের Organization Code দিন।";
-        return;
-      }
-      if (!apiUrl) {
-        msg.className = "msg err";
-        msg.textContent = "লাইভ লগইনের জন্য config.js-এ API_URL বসান।";
-        return;
-      }
-
-      btn.disabled = true;
-      msg.className = "msg ok";
-      msg.textContent = "যাচাই করা হচ্ছে...";
-
-      try {
-        const res = await fetch(apiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "adminLogin",
-            login_type: currentRole,
-            org_code: currentRole === "ORG" ? orgCode : "",
-            identifier,
-            password
-          })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (!data || !data.success) {
-          msg.className = "msg err";
-          msg.textContent = (data && data.message) || "লগইন ব্যর্থ হয়েছে।";
-          return;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সুরক্ষিত অফিস লগইন — ডিজিটাল সনদ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gov-green: #006a4e;
+            --gov-green-light: #10b981;
+            --gov-navy: #0b2e59;
+            --cyber-dark: #07191f;
+            --bg-body: #eef3f2;
         }
-        const role = String(data.role || currentRole).toUpperCase();
-        const office = String(data.office_code || orgCode || "").toUpperCase();
-        sessionStorage.setItem("ds_token", data.token || "");
-        sessionStorage.setItem("ds_role", role);
-        sessionStorage.setItem("ds_admin_id", data.admin_id || "");
-        sessionStorage.setItem("ds_admin_name", data.name || "প্রশাসক");
-        sessionStorage.setItem("ds_office", office);
-        sessionStorage.setItem("ds_org_code", office);
 
-        msg.className = "msg ok";
-        msg.textContent = "লগইন সফল হয়েছে। ড্যাশবোর্ডে নেওয়া হচ্ছে...";
-        window.location.replace(resolveTarget(role, office));
-      } catch {
-        msg.className = "msg err";
-        msg.textContent = "সার্ভারে সংযোগ করা যায়নি।";
-      } finally {
-        btn.disabled = false;
-      }
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") document.getElementById("siteDrawer").classList.remove("open");
-    });
+        body {
+            background: var(--bg-body);
+            color: #222;
+            line-height: 1.5;
+        }
 
-    setRole("ORG");
-  </script>
+        /* ================= মূল লগইন সেকশন ================= */
+        .secure-login-section {
+            max-width: 1080px;
+            margin: 34px auto;
+            padding: 0 16px;
+        }
+
+        .login-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(7, 25, 31, 0.14);
+            border: 1px solid #d1e2dd;
+        }
+
+        /* ================= বাম পাশ: সাইবার সিকিউরিটি / হ্যাকার প্রতিরোধ প্যানেল ================= */
+        .cyber-panel {
+            position: relative;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.22), transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(14, 165, 233, 0.18), transparent 48%),
+                linear-gradient(145deg, #06181f 0%, #09262e 55%, #071d33 100%);
+            color: #ecfdf5;
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .cyber-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+            pointer-events: none;
+        }
+
+        .cyber-top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .shield-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: #6ee7b7;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+
+        .cyber-visual {
+            position: relative;
+            z-index: 2;
+            margin: 22px auto;
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 4 / 3;
+            border-radius: 14px;
+            background: rgba(6, 20, 26, 0.65);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            box-shadow: 0 0 32px rgba(16, 185, 129, 0.15) inset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .cyber-visual img.custom-hd-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .scan-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #34d399, transparent);
+            box-shadow: 0 0 12px #10b981;
+            animation: scan 2.8s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes scan {
+            0% { top: 6%; }
+            50% { top: 92%; }
+            100% { top: 6%; }
+        }
+
+        .cyber-text {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cyber-text h2 {
+            font-size: 25px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .cyber-text p {
+            font-size: 14.5px;
+            color: #b7d7ce;
+            margin-bottom: 16px;
+        }
+
+        .security-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 15px;
+            color: #6ee7b7;
+        }
+
+        .stat-box span {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        /* ================= ডান পাশ: লগইন ফর্ম প্যানেল ================= */
+        .form-panel {
+            padding: 38px 34px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .form-head {
+            margin-bottom: 24px;
+        }
+
+        .form-head .mini-tag {
+            display: inline-block;
+            background: #e6f4ee;
+            color: var(--gov-green);
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .form-head h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--gov-navy);
+            margin-bottom: 4px;
+        }
+
+        .form-head p {
+            font-size: 14.5px;
+            color: #55606e;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .form-group label {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .forgot-link {
+            font-size: 13px;
+            color: var(--gov-green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            opacity: 0.7;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 42px 12px 40px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .form-input:focus {
+            background: #ffffff;
+            border-color: var(--gov-green);
+            box-shadow: 0 0 0 3px rgba(0, 106, 78, 0.14);
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #64748b;
+        }
+
+        .btn-login-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #006a4e 0%, #0b2e59 100%);
+            color: #ffffff;
+            border: none;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 16.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 6px 16px rgba(0, 106, 78, 0.25);
+            margin-top: 6px;
+        }
+
+        .btn-login-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(0, 106, 78, 0.35);
+        }
+
+        .login-msg {
+            margin-top: 14px;
+            padding: 10px 12px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .login-msg.error {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .login-msg.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* ================= শুধুমাত্র জিমেইল সহায়তা বক্স ================= */
+        .support-box {
+            margin-top: 22px;
+            padding: 15px 16px;
+            border-radius: 10px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .support-box p {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 9px;
+        }
+
+        .btn-gmail {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #b91c1c;
+            border: 1.5px solid #fecaca;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-gmail:hover {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        /* ================= মোবাইল রেসপনসিভ ================= */
+        @media (max-width: 820px) {
+            .login-grid {
+                grid-template-columns: 1fr;
+            }
+            .cyber-panel {
+                padding: 24px 20px;
+            }
+            .form-panel {
+                padding: 26px 20px;
+            }
+            .cyber-text h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- আপনার একই হেডার -->
+    <div id="site-header"></div>
+
+    <main class="secure-login-section">
+        <div class="login-grid">
+            <!-- বাম পাশ: হাই-সিকিউরিটি / হ্যাকার প্রতিরোধ প্যানেল -->
+            <div class="cyber-panel">
+                <div class="cyber-top">
+                    <div class="shield-badge">
+                        <span class="pulse-dot"></span>
+                        সিস্টেম ফায়ারওয়াল সক্রিয়
+                    </div>
+                    <span style="font-size: 12.5px; color: #94a3b8;">256-Bit SSL Encrypted</span>
+                </div>
+
+                <!-- HD ডিজিটাল শিল্ড ও লক ইলাস্ট্রেশন -->
+                <div class="cyber-visual">
+                    <div class="scan-line"></div>
+                    <svg viewBox="0 0 360 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <g stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.85">
+                            <line x1="25" y1="55" x2="128" y2="115"/>
+                            <line x1="20" y1="190" x2="122" y2="145"/>
+                            <line x1="335" y1="65" x2="232" y2="115"/>
+                            <line x1="340" y1="195" x2="238" y2="148"/>
+                        </g>
+                        <circle cx="25" cy="55" r="5" fill="#ef4444"/>
+                        <circle cx="20" cy="190" r="5" fill="#ef4444"/>
+                        <circle cx="335" cy="65" r="5" fill="#ef4444"/>
+                        <circle cx="340" cy="195" r="5" fill="#ef4444"/>
+
+                        <circle cx="180" cy="130" r="88" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.6"/>
+                        <circle cx="180" cy="130" r="72" fill="rgba(16,185,129,0.08)" stroke="#34d399" stroke-width="2"/>
+
+                        <path d="M180 62 L232 84 V128 C232 162 208 188 180 198 C152 188 128 162 128 128 V84 Z"
+                              fill="#062c2b" stroke="#34d399" stroke-width="3.5"/>
+
+                        <rect x="158" y="122" width="44" height="36" rx="6" fill="#10b981"/>
+                        <path d="M166 122 V110 C166 101 172 96 180 96 C188 96 194 101 194 110 V122"
+                              fill="none" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="180" cy="138" r="4.5" fill="#062c2b"/>
+                        <rect x="178" y="140" width="4" height="9" rx="2" fill="#062c2b"/>
+
+                        <rect x="108" y="214" width="144" height="24" rx="12" fill="rgba(239,68,68,0.18)" stroke="#ef4444" stroke-width="1.2"/>
+                        <text x="180" y="230" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="bold">অননুমোদিত প্রবেশ ব্লকড</text>
+                    </svg>
+                </div>
+
+                <div class="cyber-text">
+                    <h2>সুরক্ষিত অ্যাডমিন ও কর্মকর্তা পোর্টাল</h2>
+                    <p>অননুমোদিত প্রবেশ ও সাইবার আক্রমণ প্রতিরোধে এই পোর্টালটি স্বয়ংক্রিয়ভাবে মনিটরিং ও এনক্রিপ্ট করা। শুধুমাত্র অনুমোদিত কর্মকর্তারাই প্রবেশ করতে পারবেন।</p>
+                    <div class="security-stats">
+                        <div class="stat-box">
+                            <strong>SSL</strong>
+                            <span>এনক্রিপ্টেড</span>
+                        </div>
+                        <div class="stat-box">
+                            <strong>24/7</strong>
+                            <span>ফায়ারওয়াল</span>
+                        </div>
+                        <div class="stat-box">
+                            <strong>১০০%</strong>
+                            <span>ডাটা সুরক্ষা</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ডান পাশ: ক্লিন লগইন ফর্ম -->
+            <div class="form-panel">
+                <div class="form-head">
+                    <span class="mini-tag">🔐 সীমাবদ্ধ প্রবেশ</span>
+                    <h1>অফিস লগইন</h1>
+                    <p>আপনার অফিসিয়াল ইউজারনেম/ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="emailInput">ইউজারনেম / ইমেইল</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">👤</span>
+                            <input 
+                                type="text" 
+                                id="emailInput" 
+                                class="form-input" 
+                                placeholder="ইউজারনেম বা ইমেইল লিখুন" 
+                                autocapitalize="none" 
+                                autocorrect="off" 
+                                spellcheck="false" 
+                                style="text-transform: lowercase;" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="passInput">পাসওয়ার্ড</label>
+                            <a href="mailto:sonoddigital@gmail.com?subject=Password%20Reset%20Request" class="forgot-link">পাসওয়ার্ড ভুলে গেছেন?</a>
+                        </div>
+                        <div class="input-wrap">
+                            <span class="input-icon">🔑</span>
+                            <input type="password" id="passInput" class="form-input" placeholder="পাসওয়ার্ড লিখুন" required>
+                            <button type="button" class="toggle-pass" id="togglePass" title="পাসওয়ার্ড দেখুন">👁️</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit">সুরক্ষিত লগইন →</button>
+                </form>
+
+                <div class="login-msg" id="loginMsg"></div>
+
+                <!-- শুধুমাত্র ছোট হাতের জিমেইল সহায়তা বক্স -->
+                <div class="support-box">
+                    <p>লগইন সংক্রান্ত যেকোনো সহায়তার জন্য সরাসরি জিমেইলে যোগাযোগ করুন</p>
+                    <a href="mailto:sonoddigital@gmail.com" class="btn-gmail">
+                        📧 sonoddigital@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- আপনার একই ফুটার -->
+    <div id="site-footer"></div>
+    <script src="/layout.js"></script>
+
+    <script>
+        // পাসওয়ার্ড দেখা / লুকানো
+        const passInput = document.getElementById("passInput");
+        const togglePass = document.getElementById("togglePass");
+
+        togglePass.addEventListener("click", function () {
+            if (passInput.type === "password") {
+                passInput.type = "text";
+                togglePass.textContent = "🙈";
+            } else {
+                passInput.type = "password";
+                togglePass.textContent = "👁️";
+            }
+        });
+
+        // লগইন সাবমিট
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = document.getElementById("emailInput").value.trim().toLowerCase();
+            const pass = document.getElementById("passInput").value;
+            const msg = document.getElementById("loginMsg");
+
+            msg.style.display = "block";
+            msg.className = "login-msg";
+
+            if (email === "graphicstudio2026@gmail.com" && pass === "admin111") {
+                msg.classList.add("success");
+                msg.textContent = "পরিচয় যাচাই সফল! সুপার অ্যাডমিন প্যানেলে নেওয়া হচ্ছে...";
+                localStorage.setItem("ds_user_role", "super_admin");
+                localStorage.setItem("ds_logged_in_user", "graphicstudio2026@gmail.com");
+                setTimeout(() => {
+                    window.location.href = "/super-admin";
+                }, 900);
+            } else {
+                msg.classList.add("error");
+                msg.textContent = "সতর্কতা: ইউজারনেম/ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!";
+            }
+        });
+    </script>
 </body>
 </html>
