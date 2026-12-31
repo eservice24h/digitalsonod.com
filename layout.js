@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .ds-contact-info {
             font-size: 13px;
             color: #444;
-            line-height: 1.8;
+            line-height: 1.9;
         }
 
         .ds-contact-info a {
@@ -288,15 +288,14 @@ document.addEventListener("DOMContentLoaded", function () {
             padding-bottom: 8px;
             margin-bottom: 8px;
             border-bottom: 1px solid #e5e5e5;
-            flex-wrap: nowrap;
-            overflow-x: auto;
+            flex-wrap: wrap;
         }
 
         .ds-partner-logos a {
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2px 6px;
+            padding: 2px 5px;
             border-right: 1px solid #d8d8d8;
             flex-shrink: 0;
             transition: transform 0.2s, opacity 0.2s;
@@ -307,16 +306,16 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         .ds-partner-logos a:hover {
-            transform: scale(1.1);
+            transform: scale(1.08);
             opacity: 0.9;
         }
 
         .ds-partner-logos img {
             height: 24px;
-            width: 24px;
+            width: auto;
+            max-width: 58px;
             object-fit: contain;
             display: block;
-            border-radius: 3px;
         }
 
         .ds-mini-banner {
@@ -390,7 +389,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         @media (max-width: 820px) {
             .ds-footer-right { flex: 1 1 100%; }
-            .ds-partner-logos { flex-wrap: wrap; justify-content: center; }
+            .ds-partner-logos { justify-content: center; }
             .ds-partner-logos a { border-right: none; }
         }
     `;
@@ -491,33 +490,37 @@ document.addEventListener("DOMContentLoaded", function () {
                             </div>
                             <div class="ds-contact-info">
                                 <div><strong>ঠিকানা:</strong> ডিজিটাল সনদ, ঢাকা, বাংলাদেশ</div>
-                                <div><strong>টেলিফোন:</strong> <a href="tel:+8809638457046">+880 9638-457046</a> | <strong>ইমেইল:</strong> <a href="mailto:Sonoddigital@gmail.com">Sonoddigital@gmail.com</a></div>
+                                <div><strong>টেলিফোন:</strong> <a href="tel:+8809638457046">+880 9638-457046</a></div>
+                                <div><strong>ইমেইল:</strong> <a href="mailto:Sonoddigital@gmail.com">Sonoddigital@gmail.com</a></div>
                                 <div><strong>Digital Business License:</strong> 000000</div>
                             </div>
                         </div>
 
                         <div class="ds-footer-right">
                             <div class="ds-partner-logos">
-                                <a href="https://a2i.gov.bd" target="_blank" rel="noopener" title="a2i">
-                                    <img src="https://www.google.com/s2/favicons?domain=a2i.gov.bd&sz=64" alt="a2i">
+                                <a href="https://lgd.gov.bd/" target="_blank" rel="noopener" title="স্থানীয় সরকার বিভাগ">
+                                    <img src="/images/lgd.png" alt="LGD">
                                 </a>
-                                <a href="https://ecs.gov.bd" target="_blank" rel="noopener" title="বাংলাদেশ নির্বাচন কমিশন">
-                                    <img src="https://www.google.com/s2/favicons?domain=ecs.gov.bd&sz=64" alt="নির্বাচন কমিশন">
+                                <a href="https://www.mygov.bd/" target="_blank" rel="noopener" title="myGov">
+                                    <img src="/images/mygov.png" alt="myGov">
                                 </a>
-                                <a href="https://bangladesh.gov.bd" target="_blank" rel="noopener" title="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার">
-                                    <img src="https://www.google.com/s2/favicons?domain=bangladesh.gov.bd&sz=64" alt="বাংলাদেশ সরকার">
+                                <a href="https://a2i.gov.bd/" target="_blank" rel="noopener" title="a2i">
+                                    <img src="/images/a2i.png" alt="a2i">
                                 </a>
-                                <a href="https://ictd.gov.bd" target="_blank" rel="noopener" title="ICT Division">
-                                    <img src="https://www.google.com/s2/favicons?domain=ictd.gov.bd&sz=64" alt="ICT Division">
+                                <a href="https://ictd.gov.bd/" target="_blank" rel="noopener" title="ICT Division">
+                                    <img src="/images/ictd.png" alt="ICT Division">
                                 </a>
-                                <a href="https://mygov.bd" target="_blank" rel="noopener" title="myGov">
-                                    <img src="https://www.google.com/s2/favicons?domain=mygov.bd&sz=64" alt="myGov">
+                                <a href="https://bcc.gov.bd/" target="_blank" rel="noopener" title="বাংলাদেশ কম্পিউটার কাউন্সিল">
+                                    <img src="/images/bcc.png" alt="BCC">
                                 </a>
-                                <a href="https://bcc.gov.bd" target="_blank" rel="noopener" title="BCC">
-                                    <img src="https://www.google.com/s2/favicons?domain=bcc.gov.bd&sz=64" alt="BCC">
+                                <a href="https://dbid.gov.bd/" target="_blank" rel="noopener" title="DBID">
+                                    <img src="/images/dbid.png" alt="DBID">
                                 </a>
-                                <a href="https://lgd.gov.bd" target="_blank" rel="noopener" title="স্থানীয় সরকার মন্ত্রণালয়">
-                                    <img src="https://www.google.com/s2/favicons?domain=lgd.gov.bd&sz=64" alt="LGD">
+                                <a href="https://cabinet.gov.bd/" target="_blank" rel="noopener" title="মন্ত্রিপরিষদ বিভাগ">
+                                    <img src="/images/cabinet.png" alt="Cabinet Division">
+                                </a>
+                                <a href="https://www.nagoriksheba.gov.bd/" target="_blank" rel="noopener" title="নাগরিক সেবা">
+                                    <img src="/images/nagoriksheba.png" alt="নাগরিক সেবা">
                                 </a>
                             </div>
 
