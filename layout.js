@@ -270,7 +270,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         /* ডান পাশের কোণা: সরকারি সাইটের মতো ছোট ক্লিকেবল লোগো ও ডিজিটাল সনদ ব্যানার */
         .ds-footer-right {
-            flex: 0 1 440px;
+            flex: 0 1 460px;
             background: #ffffff;
             border: 1px solid #dcdcdc;
             border-radius: 6px;
@@ -296,7 +296,7 @@ document.addEventListener("DOMContentLoaded", function () {
             align-items: center;
             justify-content: center;
             padding: 2px 5px;
-            border-right: 1px solid #d8d8d8;
+            border-right: 1px solid #e0e0e0;
             flex-shrink: 0;
             transition: transform 0.2s, opacity 0.2s;
         }
@@ -310,10 +310,11 @@ document.addEventListener("DOMContentLoaded", function () {
             opacity: 0.9;
         }
 
+        /* সব লোগোর আসল শেপ ঠিক রেখে সমান ছোট উচ্চতা */
         .ds-partner-logos img {
             height: 24px;
             width: auto;
-            max-width: 58px;
+            max-width: 65px;
             object-fit: contain;
             display: block;
         }
@@ -389,7 +390,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         @media (max-width: 820px) {
             .ds-footer-right { flex: 1 1 100%; }
-            .ds-partner-logos { justify-content: center; }
+            .ds-partner-logos { justify-content: center; gap: 10px 8px; }
             .ds-partner-logos a { border-right: none; }
         }
     `;
