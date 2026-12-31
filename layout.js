@@ -268,9 +268,9 @@ document.addEventListener("DOMContentLoaded", function () {
             color: var(--gov-green);
         }
 
-        /* ডান পাশের কোণা: সরকারি সাইটের মতো ছোট ক্লিকেবল লোগো ও ডিজিটাল সনদ ব্যানার */
+        /* ডান পাশের কোণা: ৯টি ছোট ক্লিকেবল লোগো ও ডিজিটাল সনদ ব্যানার */
         .ds-footer-right {
-            flex: 0 1 460px;
+            flex: 0 1 510px;
             background: #ffffff;
             border: 1px solid #dcdcdc;
             border-radius: 6px;
@@ -312,9 +312,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         /* সব লোগোর আসল শেপ ঠিক রেখে সমান ছোট উচ্চতা */
         .ds-partner-logos img {
-            height: 24px;
+            height: 22px;
             width: auto;
-            max-width: 65px;
+            max-width: 60px;
             object-fit: contain;
             display: block;
         }
@@ -473,7 +473,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 <div class="ds-disclaimer-bar">
                     <div class="ds-disclaimer-inner">
-                        এই ওয়েবসাইটে প্রকাশিত সকল তথ্য সংশ্লিষ্ট দপ্তর কর্তৃক নিয়মিত হালনাগাদ করা হয়। তথ্যের যথার্থতা, নির্ভুলতা ও নির্ভরযোগ্যতা নিশ্চিত করতে সংশ্লিষ্ট দপ্তর সর্বদা সচেষ্ট।
+                        ওয়েবসাইটটি সম্পূর্ণ বেসরকারি উদ্যোগে পরিচালিত। তবে সেবার মান ও কার্যক্রমে সংশ্লিষ্ট সরকারি নীতিমালা, নির্দেশনা ও বিধিবিধান অনুসরণ করা হয়।
                     </div>
                     <a href="#" class="ds-access-btn" title="অ্যাক্সেসিবিলিটি">♿</a>
                 </div>
@@ -522,6 +522,9 @@ document.addEventListener("DOMContentLoaded", function () {
                                 </a>
                                 <a href="https://www.nagoriksheba.gov.bd/" target="_blank" rel="noopener" title="নাগরিক সেবা">
                                     <img src="/images/nagoriksheba.png" alt="নাগরিক সেবা">
+                                </a>
+                                <a href="https://prottoyon.gov.bd/" target="_blank" rel="noopener" title="প্রত্যয়ন (Prottoyon)">
+                                    <img src="/images/prottoyon.png" alt="Prottoyon">
                                 </a>
                             </div>
 
