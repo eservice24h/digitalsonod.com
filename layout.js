@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
             .ds-hamburger { display: block; }
         }
 
-        /* ================= ফুটার স্টাইল (সরকারি পোর্টালের হুবহু ডিজাইন) ================= */
+        /* ================= ফুটার স্টাইল ================= */
         .ds-footer {
             margin-top: 50px;
             background: #ffffff;
@@ -280,15 +280,18 @@ document.addEventListener("DOMContentLoaded", function () {
             overflow: hidden;
         }
 
+        /* সব ৯টি লোগো এক লাইনে (মোবাইলে প্রয়োজনে স্ক্রল হবে) */
         .ds-partner-logos {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 4px;
             padding-bottom: 8px;
             margin-bottom: 8px;
             border-bottom: 1px solid #e5e5e5;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .ds-partner-logos a {
@@ -390,8 +393,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         @media (max-width: 820px) {
             .ds-footer-right { flex: 1 1 100%; }
-            .ds-partner-logos { justify-content: center; gap: 10px 8px; }
-            .ds-partner-logos a { border-right: none; }
+            .ds-partner-logos a { border-right: none; padding: 2px 4px; }
         }
     `;
     document.head.appendChild(style);
@@ -473,7 +475,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 <div class="ds-disclaimer-bar">
                     <div class="ds-disclaimer-inner">
-                        ওয়েবসাইটটি সম্পূর্ণ বেসরকারি উদ্যোগে পরিচালিত। তবে সেবার মান ও কার্যক্রমে সংশ্লিষ্ট সরকারি নীতিমালা, নির্দেশনা ও বিধিবিধান অনুসরণ করা হয়।
+                        ওয়েবসাইটটি সম্পূর্ণ বেসরকারি উদ্যোগে পরিচালিত। তবে সেবার মান ও কার্যক্রমে সংশ্লিষ্ট সরকারি নীতিমালা, নির্দেশনা ও বিধিবিধান অনুসরণ করা হয়।
                     </div>
                     <a href="#" class="ds-access-btn" title="অ্যাক্সেসিবিলিটি">♿</a>
                 </div>
