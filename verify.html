@@ -1,327 +1,447 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>সনদ যাচাই — ডিজিটাল সনদ</title>
-  <link rel="stylesheet" href="common-layout.css" />
-  <style>
-    .nav-actions { display: inline-flex; align-items: center; gap: 14px; }
-    .menu-trigger-btn {
-      width: 40px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 9px; color: #ffffff; cursor: pointer; flex-shrink: 0;
-    }
-    .verify-wrap { max-width: 720px; margin: 0 auto; }
-    .verify-form { display: flex; gap: 10px; margin-top: 14px; }
-    .verify-form input {
-      flex: 1; padding: 11px 13px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 14px; text-transform: uppercase;
-    }
-    .verify-btn {
-      padding: 11px 20px; border: none; border-radius: 10px;
-      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green) 100%);
-      color: #fff; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-    .sub-actions { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .ghost-btn {
-      padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border);
-      background: #f8fafc; color: var(--ink); font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .qr-card {
-      margin-top: 16px; border: 1px solid #93c5fd; background: #eff6ff;
-      border-radius: 14px; padding: 18px; text-align: center;
-    }
-    .qr-card.invalid { border-color: #fca5a5; background: #fef2f2; }
-    .qr-badge {
-      display: inline-block; background: var(--green-dark); color: #fff;
-      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .qr-card.invalid .qr-badge { background: #991b1b; }
-    .qr-kind-box {
-      margin: 8px auto 14px; padding: 12px 16px; border-radius: 12px;
-      background: #ffffff; border: 1.5px solid var(--green);
-      font-size: clamp(19px, 3vw, 26px); font-weight: 900; color: var(--green-dark);
-    }
-    .qr-row {
-      display: flex; justify-content: space-between; gap: 12px;
-      padding: 7px 0; border-bottom: 1px dashed #cbd5e1; font-size: 13.5px; text-align: left;
-    }
-    .qr-row:last-child { border-bottom: none; }
-    .card-link-btn {
-      display: inline-flex; margin-top: 14px; padding: 9px 15px; border-radius: 9px;
-      background: var(--green); color: #fff; font-size: 13px; font-weight: 700;
-    }
-    .qr-modal {
-      position: fixed; inset: 0; background: rgba(11, 17, 32, 0.72);
-      display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 999;
-    }
-    .qr-modal[hidden] { display: none; }
-    .qr-modal-card {
-      width: 100%; max-width: 420px; background: #fff; border-radius: 16px; padding: 14px;
-    }
-    .qr-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    #qrVideo { width: 100%; max-height: 300px; border-radius: 12px; background: #0b1120; object-fit: cover; }
-    @media (max-width: 767px) { .nav-menu-3 { display: none; } .verify-form { flex-direction: column; } }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অনলাইন সনদ যাচাই — ডিজিটাল সনদ</title>
+    <!-- বাংলা ফন্ট (Hind Siliguri) -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gov-green: #006a4e;
+            --gov-green-dark: #004d38;
+            --gov-navy: #0b2e59;
+            --bg-body: #f4f7f6;
+            --border-color: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: #222;
+            line-height: 1.5;
+        }
+
+        .verify-container {
+            max-width: 920px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        /* ================= QR মোড (শুধু যাচাই কপি দেখাবে, হেডার-ফুটার ও সার্চ বক্স হাইড) ================= */
+        body.qr-mode #site-header,
+        body.qr-mode #site-footer,
+        body.qr-mode .search-card {
+            display: none !important;
+        }
+
+        body.qr-mode .verify-container {
+            margin: 18px auto;
+        }
+
+        /* ================= সার্চ বক্স (ইনলাইন — index ও layout.js এর সাথে ম্যাচ করা) ================= */
+        .search-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--gov-green);
+        }
+
+        .search-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--gov-navy);
+            margin-bottom: 12px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15.5px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--gov-green);
+        }
+
+        .btn-verify {
+            background-color: var(--gov-green);
+            color: #ffffff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 7px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .btn-verify:hover {
+            background-color: var(--gov-green-dark);
+        }
+
+        /* ================= যাচাই কপি কার্ড (৪-কলামের দ্বিভাষিক) ================= */
+        .result-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 30px 26px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+            display: none; /* সার্চ বা QR স্ক্যানের পর দেখাবে */
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--gov-navy);
+        }
+
+        .result-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gov-green);
+            margin-bottom: 2px;
+        }
+
+        .result-header p {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .verify-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .verify-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14.5px;
+        }
+
+        .verify-table th,
+        .verify-table td {
+            border: 1px solid #888;
+            padding: 9px 11px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .verify-table th {
+            background-color: #f4f7f6;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .col-label-bn { width: 20%; }
+        .col-val-bn   { width: 30%; }
+        .col-label-en { width: 20%; }
+        .col-val-en   { width: 30%; }
+
+        /* প্রিন্ট বাটন */
+        .print-area {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .btn-print {
+            background-color: #111111;
+            color: #ffffff;
+            border: none;
+            padding: 11px 32px;
+            font-size: 15.5px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-print:hover {
+            background-color: #333333;
+        }
+
+        /* ================= না পাওয়া গেলে মেসেজ ================= */
+        .not-found {
+            text-align: center;
+            padding: 35px 15px;
+            color: #b91c1c;
+            font-size: 16px;
+            font-weight: 600;
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #fecaca;
+            display: none;
+        }
+
+        /* ================= মোবাইল রেসপনসিভ ================= */
+        @media (max-width: 680px) {
+            .verify-container {
+                margin: 16px auto;
+                padding: 0 10px;
+            }
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-verify {
+                width: 100%;
+            }
+            .result-card {
+                padding: 18px 12px;
+            }
+            .verify-table {
+                font-size: 13px;
+                min-width: 560px;
+            }
+        }
+
+        /* ================= প্রিন্ট সেটিংস ================= */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            #site-header,
+            #site-footer,
+            .search-card,
+            .print-area {
+                display: none !important;
+            }
+            .verify-container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .result-card {
+                box-shadow: none;
+                border: none;
+                padding: 10px 0;
+                display: block !important;
+            }
+            .verify-table th {
+                background-color: #f1f5f9 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
 </head>
-<body class="page-shell">
-  <header class="navbar">
-    <a href="index.html" class="brand">
-      <span class="logo-box">
-        <img id="brandLogo" src="logo.png" alt="ডিজিটাল সনদ" onerror="handleLogoError(this)" />
-        <span id="brandFallback" class="brand-fallback">ডিজিটাল সনদ</span>
-      </span>
-      <span class="brand-title" id="brandTitle">ডিজিটাল সনদ</span>
-    </a>
-    <div class="nav-actions">
-      <nav class="nav-menu-3" aria-label="প্রধান মেনু">
-        <a href="index.html">হোম</a>
-        <a href="track.html">আবেদন ট্র্যাকিং</a>
-        <a href="verify.html" class="active">সনদ যাচাই</a>
-      </nav>
-      <button type="button" class="menu-trigger-btn" aria-label="মেনু খুলুন" onclick="toggleSiteDrawer()">☰</button>
-    </div>
-  </header>
+<body>
 
-  <div class="site-drawer" id="siteDrawer" onclick="if(event.target.id==='siteDrawer')toggleSiteDrawer()">
-    <div class="site-drawer-card">
-      <div class="drawer-head">
-        <span>সকল অপশন</span>
-        <button type="button" class="drawer-close" onclick="toggleSiteDrawer()">✕ বন্ধ</button>
-      </div>
-      <a href="index.html">হোম</a>
-      <a href="services.html">সেবাসমূহ</a>
-      <a href="area-select.html">এলাকা নির্বাচন</a>
-      <a href="apply.html">আবেদন করুন</a>
-      <a href="track.html">আবেদন ট্র্যাকিং</a>
-      <a href="verify.html">সনদ যাচাই</a>
-      <a href="contact.html">যোগাযোগ</a>
-      <a href="login.html" class="drawer-admin">প্রশাসনিক লগইন</a>
-    </div>
-  </div>
+    <!-- স্বয়ংক্রিয় হেডার (QR স্ক্যানে হাইড হবে) -->
+    <div id="site-header"></div>
 
-  <main class="page-main">
-    <div class="verify-wrap">
-      <section class="card">
-        <h1>সনদ সত্যতা যাচাই</h1>
-        <p style="font-size:13px;color:var(--muted);margin-top:4px;">সনদ নম্বর লিখুন অথবা QR কোড স্ক্যান করে তাৎক্ষণিক তথ্য যাচাই করুন।</p>
-
-        <form class="verify-form" id="verifyForm" onsubmit="handleVerify(event)">
-          <input id="verifyInput" type="text" required placeholder="যেমন: CIT-2026-000001" />
-          <button type="submit" class="verify-btn">যাচাই করুন</button>
-        </form>
-
-        <div class="sub-actions">
-          <button type="button" class="ghost-btn" onclick="openQrScanner()">QR কোড স্ক্যান করুন</button>
-          <span id="verifyMsg" style="font-size:12.5px;font-weight:700;color:var(--green-dark);"></span>
+    <main class="verify-container">
+        <!-- সার্চ বক্স (QR স্ক্যান ও প্রিন্টের সময় লুকানো থাকবে) -->
+        <div class="search-card">
+            <div class="search-title">সনদ নম্বর দিয়ে অনলাইনে যাচাই করুন</div>
+            <form class="search-form" id="verifyForm">
+                <input 
+                    type="text" 
+                    id="certInput" 
+                    class="search-input" 
+                    placeholder="সনদ নম্বর লিখুন (যেমন: 20260216064033)" 
+                    required
+                >
+                <button type="submit" class="btn-verify">যাচাই করুন</button>
+            </form>
         </div>
 
-        <div class="qr-card" id="qrResultCard" hidden>
-          <div class="qr-badge" id="vrStatus">১০০% যাচাইকৃত</div>
-          <div class="qr-kind-box" id="vrKind">ডিজিটাল সনদপত্র</div>
-          <div class="qr-row"><span>সনদ নম্বর</span><strong id="vrCode">—</strong></div>
-          <div class="qr-row"><span>নাম</span><strong id="vrName">—</strong></div>
-          <div class="qr-row"><span>সিরিয়াল নম্বর</span><strong id="vrSerial">—</strong></div>
-          <div class="qr-row"><span>কার্যালয়</span><strong id="vrOffice">—</strong></div>
-          <a class="card-link-btn" id="openCardBtn" href="verify-card.html">কার্ড ভিউ খুলুন →</a>
+        <!-- ফলাফল / ৪-কলামের অনলাইন যাচাই কপি -->
+        <div class="result-card" id="resultCard">
+            <div class="result-header">
+                <h2 id="officeTitle">ঘোড়াশাল পৌরসভা :</h2>
+                <p>অনলাইন যাচাই কপি (Online Verification Copy)</p>
+            </div>
+
+            <div class="verify-table-wrap">
+                <table class="verify-table">
+                    <tbody>
+                        <tr>
+                            <th class="col-label-bn">সনদ নং:</th>
+                            <td class="col-val-bn" id="bn_no"></td>
+                            <th class="col-label-en">Certificate No:</th>
+                            <td class="col-val-en" id="en_no"></td>
+                        </tr>
+                        <tr>
+                            <th>ইস্যুর তারিখ:</th>
+                            <td id="bn_issue"></td>
+                            <th>Issue Date:</th>
+                            <td id="en_issue"></td>
+                        </tr>
+                        <tr>
+                            <th>অর্থবছর:</th>
+                            <td id="bn_fy"></td>
+                            <th>Fiscal Year:</th>
+                            <td id="en_fy"></td>
+                        </tr>
+                        <tr>
+                            <th>মেয়াদ উত্তীর্ণ তারিখ:</th>
+                            <td id="bn_exp"></td>
+                            <th>Expiry Date:</th>
+                            <td id="en_exp"></td>
+                        </tr>
+                        <tr>
+                            <th>সনদের ধরন:</th>
+                            <td id="bn_type"></td>
+                            <th>Certificate Type:</th>
+                            <td id="en_type"></td>
+                        </tr>
+                        <tr>
+                            <th>ব্যবসা প্রতিষ্ঠানের নাম:</th>
+                            <td id="bn_biz"></td>
+                            <th>Business Name:</th>
+                            <td id="en_biz"></td>
+                        </tr>
+                        <tr>
+                            <th>নাম:</th>
+                            <td id="bn_name"></td>
+                            <th>Name:</th>
+                            <td id="en_name"></td>
+                        </tr>
+                        <tr>
+                            <th>এনআইডি / জন্মনিবন্ধন নম্বর:</th>
+                            <td id="bn_nid"></td>
+                            <th>NID / Birth Reg No:</th>
+                            <td id="en_nid"></td>
+                        </tr>
+                        <tr>
+                            <th>পিতা / স্বামীর নাম:</th>
+                            <td id="bn_father"></td>
+                            <th>Father / Husband Name:</th>
+                            <td id="en_father"></td>
+                        </tr>
+                        <tr>
+                            <th>মাতার নাম:</th>
+                            <td id="bn_mother"></td>
+                            <th>Mother Name:</th>
+                            <td id="en_mother"></td>
+                        </tr>
+                        <tr>
+                            <th>স্থায়ী ঠিকানা:</th>
+                            <td id="bn_addr"></td>
+                            <th>Permanent Address:</th>
+                            <td id="en_addr"></td>
+                        </tr>
+                        <tr>
+                            <th>সনদ ইস্যুকরণ অফিস:</th>
+                            <td id="bn_office"></td>
+                            <th>Issuing Office:</th>
+                            <td id="en_office"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="print-area">
+                <button type="button" class="btn-print" onclick="window.print()">প্রিন্ট করুন</button>
+            </div>
         </div>
-      </section>
-    </div>
-  </main>
 
-  <div class="qr-modal" id="qrModal" hidden>
-    <div class="qr-modal-card">
-      <div class="qr-modal-head">
-        <strong>সনদের QR কোড স্ক্যান</strong>
-        <button type="button" class="ghost-btn" onclick="closeQrScanner()">✕ বন্ধ</button>
-      </div>
-      <video id="qrVideo" playsinline muted autoplay></video>
-      <canvas id="qrCanvas" hidden></canvas>
-    </div>
-  </div>
+        <!-- সনদ না পাওয়া গেলে -->
+        <div class="not-found" id="notFoundCard">
+            দুঃখিত! এই সনদ নম্বরটি ডাটাবেজে পাওয়া যায়নি। অনুগ্রহ করে সঠিক সনদ নম্বর দিয়ে পুনরায় চেষ্টা করুন।
+        </div>
+    </main>
 
-  <footer class="footer-minimal">
-    <span>© ২০২৬ ডিজিটাল সনদ - স্মার্ট ইউনিয়ন ও পৌরসভা সনদ ব্যবস্থাপনা</span>
-  </footer>
+    <!-- স্বয়ংক্রিয় ফুটার (QR স্ক্যানে হাইড হবে) -->
+    <div id="site-footer"></div>
+    <script src="/layout.js"></script>
 
-  <script src="config.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
-  <script>
-    const SERVICE_TITLES = {
-      CIT: "নাগরিকত্ব সনদপত্র",
-      NAT: "জাতীয়তা সনদপত্র",
-      PRM: "স্থায়ী বাসিন্দা সনদপত্র",
-      CHR: "চারিত্রিক সনদপত্র",
-      WAR: "ওয়ারিশ সনদপত্র",
-      SUC: "উত্তরাধিকার সনদপত্র",
-      TRD: "ট্রেড লাইসেন্স",
-      INC: "আয়ের সনদপত্র"
-    };
+    <script>
+        // আপাতত টেস্ট করার জন্য ডেমো ডাটা (পরবর্তীতে Google Sheets API যুক্ত হবে)
+        const demoCertificates = {
+            "20260216064033": {
+                officeTitle: "ঘোড়াশাল পৌরসভা :",
+                bn_no: "২০২৬০২১৬০৬৪০৩৩", en_no: "20260216064033",
+                bn_issue: "১৬/০২/২০২৬", en_issue: "16/02/2026",
+                bn_fy: "২০২৫-২০২৬", en_fy: "2025-2026",
+                bn_exp: "অত্র ট্রেড লাইসেন্স এর মেয়াদ ১লা জুলাই ২০২৫ ইং হইতে ৩০শে জুন ২০২৬ ইং তারিখ পর্যন্ত।",
+                en_exp: "Valid from 1st July 2025 to 30th June 2026.",
+                bn_type: "ট্রেড লাইসেন্স", en_type: "Trade License",
+                bn_biz: "মেসার্স উদাহরণ এন্টারপ্রাইজ", en_biz: "M/S Example Enterprise",
+                bn_name: "মোঃ করিম মিয়া", en_name: "Md. Karim Mia",
+                bn_nid: "১৯৮৫৬৮১৯৪৭৮৫২৩", en_nid: "19856819478523",
+                bn_father: "মোঃ রহিম মিয়া", en_father: "Md. Rahim Mia",
+                bn_mother: "মোছাঃ আমেনা বেগম", en_mother: "Mst. Amena Begum",
+                bn_addr: "ঘোড়াশাল, পলাশ, নরসিংদী।", en_addr: "Ghorashal, Palash, Narsingdi.",
+                bn_office: "ঘোড়াশাল পৌরসভা", en_office: "Ghorashal Pourashava"
+            }
+        };
 
-    let qrStream = null, qrRafId = null, qrDetector = null;
-
-    function getApiUrl() {
-      if (typeof DS_CONFIG !== "undefined" && DS_CONFIG.API_URL) return DS_CONFIG.API_URL;
-      return typeof API_URL !== "undefined" ? API_URL : "";
-    }
-    function handleLogoError(img) {
-      img.style.display = "none";
-      const t = document.getElementById("brandTitle");
-      if (t) t.style.display = "none";
-      const fb = document.getElementById("brandFallback");
-      if (fb) fb.style.display = "inline-flex";
-    }
-    function toggleSiteDrawer() {
-      document.getElementById("siteDrawer").classList.toggle("open");
-    }
-    function syncCardLink(code, kind, name, office, serial) {
-      const u = new URL("verify-card.html", window.location.href);
-      if (code) u.searchParams.set("code", code);
-      if (kind) u.searchParams.set("type", kind);
-      if (name) u.searchParams.set("name", name);
-      if (office) u.searchParams.set("office", office);
-      if (serial) u.searchParams.set("serial", serial);
-      u.searchParams.set("verified", "1");
-      document.getElementById("openCardBtn").href = u.toString();
-    }
-
-    async function verifyCode(code, preset = {}) {
-      const clean = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
-      const card = document.getElementById("qrResultCard");
-      const msg = document.getElementById("verifyMsg");
-      const type = String(preset.type || "").toUpperCase();
-      const kind = preset.title || SERVICE_TITLES[type] || "ডিজিটাল সনদপত্র";
-      const name = preset.name || "রেকর্ড থেকে লোড হবে";
-      const office = preset.office || "স্থানীয় সরকার ডেস্ক";
-      const serial = preset.serial || "—";
-
-      card.classList.remove("invalid");
-      document.getElementById("vrStatus").textContent = preset.verified ? "১০০% যাচাইকৃত" : "যাচাই করা হচ্ছে";
-      document.getElementById("vrKind").textContent = kind;
-      document.getElementById("vrCode").textContent = clean || "—";
-      document.getElementById("vrName").textContent = name;
-      document.getElementById("vrSerial").textContent = serial;
-      document.getElementById("vrOffice").textContent = office;
-      syncCardLink(clean, kind, name, office, serial);
-      card.hidden = false;
-
-      const apiUrl = getApiUrl();
-      if (!apiUrl || !clean) {
-        msg.textContent = "ডেমো মোড: API_URL যুক্ত করলে লাইভ যাচাই হবে।";
-        return;
-      }
-
-      msg.textContent = "সার্ভার থেকে যাচাই হচ্ছে...";
-      try {
-        const res = await fetch(`${apiUrl}?action=verifySonod&code=${encodeURIComponent(clean)}`);
-        const data = await res.json();
-        if (data && data.success) {
-          const finalKind = data.title || data.service_name || kind;
-          const finalCode = data.sonod_no || data.code || clean;
-          const finalName = data.applicant_name || data.name || name;
-          const finalOffice = data.office_name || data.office_code || office;
-          const finalSerial = data.serial_no || data.serial || serial;
-          card.classList.remove("invalid");
-          document.getElementById("vrStatus").textContent = "১০০% যাচাইকৃত";
-          document.getElementById("vrKind").textContent = finalKind;
-          document.getElementById("vrCode").textContent = finalCode;
-          document.getElementById("vrName").textContent = finalName;
-          document.getElementById("vrSerial").textContent = finalSerial;
-          document.getElementById("vrOffice").textContent = finalOffice;
-          syncCardLink(finalCode, finalKind, finalName, finalOffice, finalSerial);
-          msg.textContent = "সার্ভার যাচাই সম্পন্ন।";
-        } else {
-          card.classList.add("invalid");
-          document.getElementById("vrStatus").textContent = "যাচাই করা যায়নি";
-          msg.textContent = (data && data.message) || "এই নম্বরে বৈধ সনদ পাওয়া যায়নি।";
+        // বাংলা সংখ্যাকে ইংরেজিতে রূপান্তর
+        function toEnNum(str) {
+            const bn = "০১২৩৪৫৬৭৮৯";
+            return String(str).replace(/[০-৯]/g, d => bn.indexOf(d));
         }
-      } catch {
-        msg.textContent = "সার্ভারে সংযোগ করা যায়নি।";
-      }
-    }
 
-    function handleVerify(e) {
-      e.preventDefault();
-      verifyCode(document.getElementById("verifyInput").value);
-    }
+        function showCertificate(rawNo) {
+            const certNo = toEnNum(rawNo.trim());
+            const data = demoCertificates[certNo];
+            const resultCard = document.getElementById("resultCard");
+            const notFoundCard = document.getElementById("notFoundCard");
 
-    function extractCode(raw) {
-      const txt = String(raw || "").trim();
-      try {
-        const u = new URL(txt);
-        return (u.searchParams.get("code") || txt).trim();
-      } catch {
-        return txt;
-      }
-    }
+            if (!data) {
+                resultCard.style.display = "none";
+                notFoundCard.style.display = "block";
+                return;
+            }
 
-    async function openQrScanner() {
-      const msg = document.getElementById("verifyMsg");
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        msg.textContent = "এই ব্রাউজারে ক্যামেরা স্ক্যান সমর্থিত নয়।";
-        return;
-      }
-      try {
-        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
-        const video = document.getElementById("qrVideo");
-        video.srcObject = qrStream;
-        document.getElementById("qrModal").hidden = false;
-        if ("BarcodeDetector" in window) qrDetector = new BarcodeDetector({ formats: ["qr_code"] });
-        scanFrame();
-      } catch {
-        msg.textContent = "ক্যামেরার অনুমতি পাওয়া যায়নি।";
-      }
-    }
+            notFoundCard.style.display = "none";
+            resultCard.style.display = "block";
 
-    async function scanFrame() {
-      const video = document.getElementById("qrVideo");
-      const canvas = document.getElementById("qrCanvas");
-      if (!qrStream) return;
-      if (video.readyState === video.HAVE_ENOUGH_DATA) {
-        let raw = "";
-        if (qrDetector) {
-          try { const list = await qrDetector.detect(video); if (list && list[0]) raw = list[0].rawValue || ""; } catch {}
-        } else if (typeof jsQR === "function") {
-          canvas.width = video.videoWidth; canvas.height = video.videoHeight;
-          const ctx = canvas.getContext("2d", { willReadFrequently: true });
-          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-          const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const hit = jsQR(img.data, canvas.width, canvas.height);
-          if (hit) raw = hit.data || "";
+            document.getElementById("officeTitle").textContent = data.officeTitle;
+            Object.keys(data).forEach(key => {
+                if (key !== "officeTitle") {
+                    const el = document.getElementById(key);
+                    if (el) el.textContent = data[key];
+                }
+            });
         }
-        if (raw) {
-          const code = extractCode(raw);
-          closeQrScanner();
-          document.getElementById("verifyInput").value = code;
-          verifyCode(code);
-          return;
+
+        // ফর্ম সাবমিট ইভেন্ট
+        document.getElementById("verifyForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const val = document.getElementById("certInput").value;
+            showCertificate(val);
+        });
+
+        // QR কোড স্ক্যান বা হোমপেজ থেকে সরাসরি লিংকে এলে (?q= বা ?certificate_no= বা ?qr=1)
+        const params = new URLSearchParams(window.location.search);
+        const queryNo = params.get("q") || params.get("certificate_no");
+        const isQrScan = params.get("qr") === "1" || Boolean(queryNo);
+
+        if (isQrScan) {
+            // QR স্ক্যান করে এলে হেডার, ফুটার ও সার্চ বক্স হাইড করে শুধু যাচাই কপি দেখাবে
+            document.body.classList.add("qr-mode");
         }
-      }
-      qrRafId = requestAnimationFrame(scanFrame);
-    }
 
-    function closeQrScanner() {
-      if (qrRafId) { cancelAnimationFrame(qrRafId); qrRafId = null; }
-      if (qrStream) { qrStream.getTracks().forEach((t) => t.stop()); qrStream = null; }
-      document.getElementById("qrModal").hidden = true;
-    }
-
-    (function initQuery() {
-      const q = new URLSearchParams(window.location.search);
-      const code = (q.get("code") || "").trim();
-      if (!code) return;
-      document.getElementById("verifyInput").value = code;
-      verifyCode(code, {
-        name: (q.get("name") || "").trim(),
-        type: (q.get("type") || "").trim(),
-        title: (q.get("title") || "").trim(),
-        office: (q.get("office") || "").trim(),
-        serial: (q.get("serial") || "").trim(),
-        verified: q.get("verified") === "1"
-      });
-    })();
-  </script>
+        if (queryNo) {
+            document.getElementById("certInput").value = queryNo;
+            showCertificate(queryNo);
+        }
+    </script>
 </body>
 </html>
