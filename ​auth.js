@@ -1,15 +1,16 @@
 /**
- * auth.js — সুপার অ্যাডমিন ও ৫টি পরিষদের অ্যাকাউন্ট ও নিরাপত্তা নিয়ন্ত্রণ
+ * auth.js — চিফ অ্যাডমিনিস্ট্রেটর ও ৫টি পরিষদের অ্যাকাউন্ট, API সিঙ্ক ও নিরাপত্তা নিয়ন্ত্রণ
  * digitalsonod.site
  */
 
 window.DEFAULT_ACCOUNTS = {
-    // চিফ অ্যাডমিনিস্ট্রেটর / সুপার অ্যাডমিন
+    // চিফ অ্যাডমিনিস্ট্রেটর (সিস্টেম কন্ট্রোল)
     superAdmin: {
-        role: "super_admin",
-        email: "graphicstudio2026@gmail.com",
-        password: "admin111", // পরবর্তীতে Google Sheets API ও শক্তিশালী পাসওয়ার্ড যুক্ত হবে
-        nameBn: "সুপার অ্যাডমিন (চিফ অ্যাডমিনিস্ট্রেটর)",
+        role: "chief_admin",
+        username: "mahin8004",
+        email: "sonoddigital@gmail.com",
+        password: "", // প্রোডাকশনে কোডে পাসওয়ার্ড না রেখে Google Sheet (System_Accounts) থেকে যাচাই করুন
+        nameBn: "চিফ অ্যাডমিনিস্ট্রেটর",
         officeId: "all",
         active: true
     },
@@ -19,22 +20,25 @@ window.DEFAULT_ACCOUNTS = {
         {
             officeId: "ghorashal",
             officeNameBn: "ঘোড়াশাল পৌরসভা কার্যালয়",
+            username: "ghorashal_admin",
             email: "ghorashal@digitalsonod.site",
-            password: "ghorashal123",
+            password: "",
             role: "office_admin",
             active: true
         },
         {
             officeId: "charsindur",
             officeNameBn: "চরসিন্দুর ইউনিয়ন পরিষদ",
+            username: "charsindur_admin",
             email: "charsindur@digitalsonod.site",
-            password: "charsindur123",
+            password: "",
             role: "office_admin",
             active: true
         },
         {
             officeId: "union3",
             officeNameBn: "৩য় ইউনিয়ন পরিষদ",
+            username: "",
             email: "",
             password: "",
             role: "office_admin",
@@ -43,6 +47,7 @@ window.DEFAULT_ACCOUNTS = {
         {
             officeId: "union4",
             officeNameBn: "৪র্থ ইউনিয়ন পরিষদ",
+            username: "",
             email: "",
             password: "",
             role: "office_admin",
@@ -51,6 +56,7 @@ window.DEFAULT_ACCOUNTS = {
         {
             officeId: "union5",
             officeNameBn: "৫ম ইউনিয়ন পরিষদ",
+            username: "",
             email: "",
             password: "",
             role: "office_admin",
@@ -59,7 +65,6 @@ window.DEFAULT_ACCOUNTS = {
     ]
 };
 
-// সংরক্ষিত অ্যাকাউন্ট তালিকা লোড করা
 window.getAccounts = function () {
     try {
         const saved = localStorage.getItem("ds_accounts_data");
@@ -70,60 +75,168 @@ window.getAccounts = function () {
     return window.DEFAULT_ACCOUNTS;
 };
 
-// সুপার অ্যাডমিন কর্তৃক অ্যাকাউন্ট আপডেট/সংরক্ষণ করা
 window.saveAccounts = function (accountsObj) {
     localStorage.setItem("ds_accounts_data", JSON.stringify(accountsObj));
 };
 
-// লগইন যাচাই ফাংশন (সুপার অ্যাডমিন + ৫টি পরিষদ)
-window.authenticateUser = function (rawEmail, rawPass) {
-    const email = String(rawEmail || "").trim().toLowerCase();
-    const pass = String(rawPass || "");
-    const data = window.getAccounts();
+function saveSession_(payload) {
+    const role = payload.role || "office_admin";
+    const identifier = String(payload.email || payload.username || "").trim().toLowerCase();
+    const officeId = payload.officeId || (role === "chief_admin" || role === "super_admin" ? "all" : "");
 
-    // ১. সুপার অ্যাডমিন চেক
-    if (email === data.superAdmin.email.toLowerCase() && pass === data.superAdmin.password) {
-        localStorage.setItem("ds_user_role", "super_admin");
-        localStorage.setItem("ds_logged_in_user", data.superAdmin.email.toLowerCase());
-        localStorage.setItem("ds_office_id", "all");
-        localStorage.removeItem("ds_viewing_office_id");
-        return { ok: true, role: "super_admin", redirect: "/super-admin" };
+    localStorage.setItem("ds_user_role", role);
+    localStorage.setItem("ds_logged_in_user", identifier);
+    if (payload.username) localStorage.setItem("ds_logged_in_username", String(payload.username).trim().toLowerCase());
+    if (payload.name) localStorage.setItem("ds_logged_in_name", payload.name);
+    localStorage.setItem("ds_office_id", officeId);
+    localStorage.removeItem("ds_viewing_office_id");
+}
+
+// API-ভিত্তিক লগইন (Username OR Email) + localStorage fallback
+window.authenticateUserApi = async function (rawIdentifier, rawPass, options = {}) {
+    const identifier = String(rawIdentifier || "").trim().toLowerCase();
+    const pass = String(rawPass || "");
+    const mode = options.mode || "office"; // "system" | "office"
+    const requestedRole = options.role || "";
+
+    const apiUrl = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function")
+        ? window.APP_CONFIG.getApiUrl()
+        : String((window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL) || "").trim();
+
+    if (apiUrl) {
+        try {
+            const action = mode === "system" ? "system_login" : "office_login";
+            const res = await fetch(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                    action: action,
+                    username: identifier,
+                    email: identifier,
+                    password: pass,
+                    role: requestedRole
+                })
+            });
+            const data = await res.json();
+
+            if (data && data.ok) {
+                const normalizedRole = data.role || (mode === "system" ? "chief_admin" : "office_admin");
+                saveSession_({
+                    role: normalizedRole,
+                    username: data.username || identifier,
+                    email: data.email || identifier,
+                    name: data.name || "",
+                    officeId: data.officeId || (normalizedRole === "chief_admin" ? "all" : "")
+                });
+
+                const defaultRedirect = normalizedRole === "chief_admin"
+                    ? "/chief-admin"
+                    : (normalizedRole === "operator" ? "/operator-dashboard" : "/dashboard");
+
+                return {
+                    ok: true,
+                    role: normalizedRole,
+                    officeId: data.officeId || "all",
+                    username: data.username || "",
+                    email: data.email || "",
+                    name: data.name || "",
+                    redirect: data.redirect || defaultRedirect
+                };
+            }
+
+            return {
+                ok: false,
+                message: (data && data.message) || "ইউজারনেম/ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!"
+            };
+        } catch (err) {
+            const allowFallback = !window.APP_CONFIG || window.APP_CONFIG.USE_LOCAL_STORAGE_FALLBACK !== false;
+            if (!allowFallback) {
+                return { ok: false, message: "সার্ভারের সাথে সংযোগ করা যাচ্ছে না।" };
+            }
+            console.warn("Auth API fallback to local:", err);
+        }
     }
 
-    // ২. ৫টি পরিষদের কর্মকর্তা চেক
-    const matched = data.offices.find(
-        acc => acc.active && acc.email && acc.email.toLowerCase() === email && acc.password === pass
-    );
+    return window.authenticateUser(identifier, pass, options);
+};
 
-    if (matched) {
-        localStorage.setItem("ds_user_role", "office_admin");
-        localStorage.setItem("ds_logged_in_user", matched.email.toLowerCase());
-        localStorage.setItem("ds_office_id", matched.officeId);
-        localStorage.removeItem("ds_viewing_office_id");
-        return { ok: true, role: "office_admin", officeId: matched.officeId, redirect: "/dashboard" };
+// লোকাল ফলব্যাক লগইন যাচাই (Username OR Email)
+window.authenticateUser = function (rawIdentifier, rawPass, options = {}) {
+    const identifier = String(rawIdentifier || "").trim().toLowerCase();
+    const pass = String(rawPass || "");
+    const mode = options.mode || "office";
+    const data = window.getAccounts();
+
+    const chief = data.superAdmin || {};
+    const chiefMatch =
+        chief.active !== false &&
+        chief.password &&
+        (String(chief.username || "").trim().toLowerCase() === identifier ||
+            String(chief.email || "").trim().toLowerCase() === identifier) &&
+        pass === chief.password;
+
+    if (chiefMatch) {
+        saveSession_({
+            role: "chief_admin",
+            username: chief.username || "mahin8004",
+            email: chief.email || "sonoddigital@gmail.com",
+            name: chief.nameBn || "চিফ অ্যাডমিনিস্ট্রেটর",
+            officeId: "all"
+        });
+        return { ok: true, role: "chief_admin", officeId: "all", redirect: "/chief-admin" };
+    }
+
+    if (mode !== "system") {
+        const matched = (data.offices || []).find(acc =>
+            acc.active &&
+            acc.password &&
+            (String(acc.username || "").trim().toLowerCase() === identifier ||
+                String(acc.email || "").trim().toLowerCase() === identifier) &&
+            pass === acc.password
+        );
+
+        if (matched) {
+            const role = matched.role || "office_admin";
+            saveSession_({
+                role: role,
+                username: matched.username || "",
+                email: matched.email || identifier,
+                name: matched.officeNameBn || "",
+                officeId: matched.officeId
+            });
+            return {
+                ok: true,
+                role: role,
+                officeId: matched.officeId,
+                redirect: role === "operator" ? "/operator-dashboard" : "/dashboard"
+            };
+        }
     }
 
     return { ok: false, message: "সতর্কতা: ইউজারনেম/ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!" };
 };
 
-// বর্তমান লগইন করা ব্যবহারকারীর তথ্য পাওয়া
 window.getCurrentUser = function () {
     const role = localStorage.getItem("ds_user_role");
     const email = localStorage.getItem("ds_logged_in_user");
+    const username = localStorage.getItem("ds_logged_in_username") || "";
+    const name = localStorage.getItem("ds_logged_in_name") || "";
     const officeId = localStorage.getItem("ds_office_id");
     const viewingOfficeId = localStorage.getItem("ds_viewing_office_id");
 
     if (!role || !email) return null;
 
+    const isChief = role === "chief_admin" || role === "super_admin";
     return {
-        role: role, // "super_admin" অথবা "office_admin"
+        role: role,
         email: email,
+        username: username,
+        name: name,
         officeId: officeId,
-        activeOfficeId: role === "super_admin" ? (viewingOfficeId || "ghorashal") : officeId
+        activeOfficeId: isChief ? (viewingOfficeId || "ghorashal") : officeId
     };
 };
 
-// পেজ সুরক্ষা: যেকোনো লগইন করা ব্যবহারকারী (অ্যাডমিন বা কর্মকর্তা)
 window.requireAuth = function () {
     const user = window.getCurrentUser();
     if (!user) {
@@ -133,20 +246,20 @@ window.requireAuth = function () {
     return user;
 };
 
-// পেজ সুরক্ষা: শুধুমাত্র সুপার অ্যাডমিন
 window.requireSuperAdmin = function () {
     const user = window.getCurrentUser();
-    if (!user || user.role !== "super_admin") {
+    if (!user || (user.role !== "super_admin" && user.role !== "chief_admin")) {
         window.location.href = "/login";
         return null;
     }
     return user;
 };
 
-// লগআউট
 window.logoutUser = function () {
     localStorage.removeItem("ds_user_role");
     localStorage.removeItem("ds_logged_in_user");
+    localStorage.removeItem("ds_logged_in_username");
+    localStorage.removeItem("ds_logged_in_name");
     localStorage.removeItem("ds_office_id");
     localStorage.removeItem("ds_viewing_office_id");
     window.location.href = "/login";
