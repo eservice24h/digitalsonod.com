@@ -1,18 +1,17 @@
-const DS_CONFIG = Object.freeze({
-  brandName: "ডিজিটাল সনদ",
-  supportEmail: "sonoddigital@gmail.com",
-  officeRegion: "পলাশ, নরসিংদী — স্থানীয় সরকার ডিজিটাল ডেস্ক",
-  API_URL: "",
-  logoPrimary: "logo.png",
-  logoFallback: "digital-sonod-logo.png",
-  sessionKeys: [
-    "ds_token",
-    "ds_role",
-    "ds_admin_id",
-    "ds_admin_name",
-    "ds_office",
-    "ds_org_code"
-  ]
-});
+/**
+ * ডিজিটাল সনদ (digitalsonod.site) — কেন্দ্রীয় কনফিগারেশন ফাইল
+ * ভবিষ্যতে শুধু এখানে ১টি লিংক বসালেই পুরো ওয়েবসাইটের সব পেজ Google Sheet-এর সাথে কানেক্ট হয়ে যাবে।
+ */
+window.APP_CONFIG = {
+    // ১. আপনার Google Apps Script Web App URL (এখন ফাঁকা থাকবে; সব ফাইল রেডি হলে শুধু এখানে বসাবেন)
+    GOOGLE_SHEET_API_URL: "",
 
-const API_URL = DS_CONFIG.API_URL;
+    // ২. লিংক ফাঁকা থাকলে আপাতত ব্রাউজারের localStorage দিয়ে সব টেস্ট করতে পারবেন
+    USE_LOCAL_STORAGE_FALLBACK: true,
+
+    // ৩. সাইটের মূল ঠিকানা ও সাধারণ তথ্য
+    SITE_NAME: "ডিজিটাল সনদ",
+    BASE_URL: "https://digitalsonod.site",
+    PHONE: "+880 9638-457046",
+    EMAIL: "sonoddigital@gmail.com"
+};
