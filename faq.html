@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সচরাচর জিজ্ঞাসা (FAQ) — ডিজিটাল সনদ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gov-green: #006a4e;
+            --gov-navy: #0b2e59;
+            --bg-body: #f4f7f6;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        body {
+            background-color: var(--bg-body);
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        .faq-wrap {
+            max-width: 780px;
+            margin: 34px auto 54px;
+            padding: 0 16px;
+        }
+        .faq-head {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .faq-head h1 {
+            font-size: 26px;
+            color: var(--gov-green);
+            margin-bottom: 4px;
+        }
+        .faq-head p {
+            font-size: 14.5px;
+            color: #4b5563;
+        }
+        .faq-item {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .faq-q {
+            width: 100%;
+            background: #ffffff;
+            border: none;
+            padding: 15px 18px;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gov-navy);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .faq-q:hover {
+            background: #f8fafc;
+        }
+        .faq-q span.icon {
+            font-size: 18px;
+            color: var(--gov-green);
+            font-weight: 700;
+        }
+        .faq-a {
+            display: none;
+            padding: 0 18px 16px;
+            font-size: 14.5px;
+            color: #374151;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 12px;
+        }
+        .faq-item.active .faq-a {
+            display: block;
+        }
+        .faq-item.active .faq-q span.icon {
+            transform: rotate(45deg);
+        }
+        .faq-contact {
+            margin-top: 22px;
+            background: #eefaf3;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 14px 18px;
+            text-align: center;
+            font-size: 14.5px;
+            color: #166534;
+        }
+        .faq-contact a {
+            color: var(--gov-green);
+            font-weight: 700;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="faq-wrap">
+        <div class="faq-head">
+            <h1>সচরাচর জিজ্ঞাসা (FAQ)</h1>
+            <p>আবেদন, পেমেন্ট, ট্র্যাকিং ও সনদ যাচাই সংক্রান্ত সংক্ষিপ্ত উত্তর</p>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-q">১. আবেদন করতে কি অ্যাকাউন্ট বা লগইন লাগে? <span class="icon">+</span></button>
+            <div class="faq-a">না। সাধারণ নাগরিকরা কোনো অ্যাকাউন্ট ছাড়াই সরাসরি <a href="/apply">/apply</a> পেজে গিয়ে জন্ম সনদ (১৭ ডিজিট) বা এনআইডি (১০/১৭ ডিজিট) দিয়ে আবেদন করতে পারবেন।</div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-q">২. সনদের ফি কীভাবে পরিশোধ করব? <span class="icon">+</span></button>
+            <div class="faq-a">আবেদন জমা দেওয়ার পর বিকাশ, নগদ বা রকেটের মাধ্যমে নির্ধারিত ফি পরিশোধ করে সঠিক <strong>Transaction ID (TrxID)</strong> সাবমিট করতে হবে।</div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-q">৩. আবেদনের সর্বশেষ অবস্থা কীভাবে জানব? <span class="icon">+</span></button>
+            <div class="faq-a">আবেদন শেষে পাওয়া ট্র্যাকিং নম্বর (যেমন: DS-2026-XXXXXX) দিয়ে অথবা আবেদন কপির QR কোড স্ক্যান করে <a href="/tracking">/tracking</a> পেজ থেকে অবস্থা জানা যাবে।</div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-q">৪. সনদ আসল কি না তা কীভাবে যাচাই করব? <span class="icon">+</span></button>
+            <div class="faq-a"><a href="/verify">/verify</a> পেজে সনদ নম্বর দিয়ে সার্চ করে অথবা সনদের QR কোড স্ক্যান করে অনলাইনে ৪-কলামের দ্বিভাষিক যাচাই কপি দেখা ও প্রিন্ট করা যাবে।</div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-q">৫. নতুন ইউনিয়ন পরিষদ বা পৌরসভা কি নিজে নিবন্ধন করতে পারবে? <span class="icon">+</span></button>
+            <div class="faq-a">না। শুধুমাত্র চিফ অ্যাডমিনিস্ট্রেটর যেকোনো অনুমোদিত ইউনিয়ন পরিষদ বা পৌরসভা এবং তাদের কর্মকর্তাদের জন্য আইডি ও পাসওয়ার্ড তৈরি করে দেবেন।</div>
+        </div>
+
+        <div class="faq-contact">
+            আরও কোনো সহায়তার প্রয়োজন হলে যোগাযোগ করুন: <a href="mailto:sonoddigital@gmail.com">sonoddigital@gmail.com</a>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="/config.js"></script>
+    <script src="/layout.js"></script>
+
+    <script>
+        document.querySelectorAll(".faq-q").forEach(btn => {
+            btn.addEventListener("click", function () {
+                this.parentElement.classList.toggle("active");
+            });
+        });
+    </script>
+</body>
+</html>
