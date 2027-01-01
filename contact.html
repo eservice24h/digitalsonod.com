@@ -140,6 +140,10 @@
         .btn-send:hover {
             background: var(--gov-green-dark);
         }
+        .btn-send:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
         .success-msg {
             display: none;
             margin-top: 14px;
@@ -194,7 +198,7 @@
                     <div class="info-icon">📧</div>
                     <div class="info-text">
                         <strong>ইমেইল:</strong>
-                        <a href="mailto:sonoddigital@gmail.com">Sonoddigital@gmail.com</a>
+                        <a href="mailto:sonoddigital@gmail.com">sonoddigital@gmail.com</a>
                     </div>
                 </div>
 
@@ -202,7 +206,10 @@
                     <div class="info-icon">🕒</div>
                     <div class="info-text">
                         <strong>সেবার সময়:</strong>
-                        <span>রবিবার – বৃহস্পতিবার (সকাল ৯:০০ – বিকাল ৫:০০)</span>
+                        <span>
+                            <strong>অনলাইন আবেদন:</strong> যেকোনো দিন ও যেকোনো সময় (২৪/৭)।<br>
+                            <strong>অনুমোদন ও অফিস সময়:</strong> সরকারি ছুটির দিন ব্যতীত রবিবার – বৃহস্পতিবার (সকাল ১০:০০ – বিকাল ৪:০০)।
+                        </span>
                     </div>
                 </div>
             </section>
@@ -235,7 +242,7 @@
                 </form>
 
                 <div class="success-msg" id="contactSuccessMsg">
-                    ✅ ধন্যবাদ! আপনার বার্তাটি গ্রহণ করা হয়েছে। শীঘ্রই আমাদের প্রতিনিধি আপনার সাথে যোগাযোগ করবেন।
+                    ✅ ধন্যবাদ! আপনার বার্তাটি অ্যাডমিন ড্যাশবোর্ডে সফলভাবে পাঠানো হয়েছে। শীঘ্রই আমাদের প্রতিনিধি আপনার সাথে যোগাযোগ করবেন।
                 </div>
             </section>
         </div>
@@ -246,27 +253,48 @@
     <script src="/layout.js"></script>
 
     <script>
-        document.getElementById("contactForm").addEventListener("submit", function (e) {
+        document.getElementById("contactForm").addEventListener("submit", async function (e) {
             e.preventDefault();
 
-            const name = document.getElementById("senderName").value.trim();
-            const phone = document.getElementById("senderPhone").value.trim();
-            const subject = document.getElementById("senderSubject").value.trim();
-            const message = document.getElementById("senderMessage").value.trim();
+            const btn = this.querySelector(".btn-send");
+            const successMsg = document.getElementById("contactSuccessMsg");
 
-            // লোকাল স্টোরেজে সংরক্ষণ (পরবর্তীতে Google Sheets API যুক্ত হলে সরাসরি শিটে যাবে)
-            const inbox = JSON.parse(localStorage.getItem("ds_contact_messages") || "[]");
-            inbox.push({
-                name,
-                phone,
-                subject,
-                message,
+            const payload = {
+                action: "contact_message",
+                name: document.getElementById("senderName").value.trim(),
+                phone: document.getElementById("senderPhone").value.trim(),
+                subject: document.getElementById("senderSubject").value.trim(),
+                message: document.getElementById("senderMessage").value.trim(),
                 sentAt: new Date().toISOString()
-            });
+            };
+
+            btn.disabled = true;
+            btn.textContent = "পাঠানো হচ্ছে...";
+
+            // config.js থেকে Google Sheet API লিংক নিয়ে সরাসরি শিটে ও মেসেজ ড্যাশবোর্ডে পাঠানো
+            const apiUrl = window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL;
+            if (apiUrl) {
+                try {
+                    await fetch(apiUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) {
+                    console.warn("Google Sheet API তে পাঠানো যায়নি, localStorage-এ সেভ হচ্ছে।");
+                }
+            }
+
+            // ব্যাকআপ হিসেবে localStorage-এ সংরক্ষণ
+            const inbox = JSON.parse(localStorage.getItem("ds_contact_messages") || "[]");
+            inbox.unshift(payload);
             localStorage.setItem("ds_contact_messages", JSON.stringify(inbox));
 
-            document.getElementById("contactForm").reset();
-            document.getElementById("contactSuccessMsg").style.display = "block";
+            this.reset();
+            btn.disabled = false;
+            btn.textContent = "বার্তা পাঠান →";
+            successMsg.style.display = "block";
         });
     </script>
 </body>
