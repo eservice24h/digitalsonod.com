@@ -102,6 +102,11 @@
             background-color: var(--gov-green-dark);
         }
 
+        .btn-verify:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
         /* ================= QR কোড স্ক্যান অপশন (সার্চ বক্সের নিচে) ================= */
         .qr-divider {
             text-align: center;
@@ -363,7 +368,7 @@
                     placeholder="সনদ নম্বর লিখুন (যেমন: 20260216064033)" 
                     required
                 >
-                <button type="submit" class="btn-verify">যাচাই করুন</button>
+                <button type="submit" class="btn-verify" id="verifyBtn">যাচাই করুন</button>
             </form>
 
             <!-- সার্চ বক্সের নিচে QR কোড স্ক্যান অপশন -->
@@ -489,7 +494,7 @@
     <script src="/layout.js"></script>
 
     <script>
-        // ডেমো ডাটা (পরবর্তীতে Google Sheets API যুক্ত হবে)
+        // ডেমো ডাটা (API না পাওয়া গেলে বা অফলাইন টেস্টের জন্য ফলব্যাক)
         const demoCertificates = {
             "20260216064033": {
                 officeTitle: "ঘোড়াশাল পৌরসভা :",
@@ -514,7 +519,12 @@
             return String(str).replace(/[০-৯]/g, d => bn.indexOf(d));
         }
 
-        // QR কোডে যদি পুরো URL থাকে (যেমন: digitalsonod.site/ghorashal/trade-license/20260216064033) তবে তা থেকে সনদ নম্বর বের করা
+        function toBnNum(str) {
+            const bn = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+            return String(str || "").replace(/\d/g, d => bn[Number(d)]);
+        }
+
+        // QR কোডে যদি পুরো URL থাকে তবে তা থেকে সনদ নম্বর বের করা
         function extractCertNoFromQr(decodedText) {
             const text = String(decodedText || "").trim();
             try {
@@ -529,9 +539,46 @@
             return text;
         }
 
-        function showCertificate(rawNo) {
-            const certNo = toEnNum(String(rawNo).trim());
-            const data = demoCertificates[certNo];
+        // Google Sheet থেকে আসা রো-অবজেক্টকে টেবিলের ফরম্যাটে ম্যাপ করা
+        function normalizeApiCertificate(c) {
+            const certNo = String(c.Certificate_No || c.en_no || "").trim();
+            const officeId = String(c.Office_ID || "").trim();
+            const officeMap = {
+                ghorashal: { bn: "ঘোড়াশাল পৌরসভা", en: "Ghorashal Pourashava" },
+                charsindur: { bn: "চরসিন্দুর ইউনিয়ন পরিষদ", en: "Charsindur Union Parishad" }
+            };
+            const off = officeMap[officeId.toLowerCase()] || { bn: officeId || "ডিজিটাল সনদ", en: officeId || "Digital Sonod" };
+
+            return {
+                officeTitle: c.officeTitle || (off.bn + " :"),
+                bn_no: c.bn_no || toBnNum(certNo),
+                en_no: c.en_no || certNo,
+                bn_issue: c.bn_issue || toBnNum(c.Issue_Date || ""),
+                en_issue: c.en_issue || String(c.Issue_Date || ""),
+                bn_fy: c.bn_fy || toBnNum(c.Fiscal_Year || ""),
+                en_fy: c.en_fy || String(c.Fiscal_Year || ""),
+                bn_exp: c.bn_exp || toBnNum(c.Expiry_Date || ""),
+                en_exp: c.en_exp || String(c.Expiry_Date || ""),
+                bn_type: c.bn_type || String(c.Sonod_Type || ""),
+                en_type: c.en_type || String(c.Sonod_Type || ""),
+                bn_biz: c.bn_biz || String(c.Business_Or_Org_Name || "-"),
+                en_biz: c.en_biz || String(c.Business_Or_Org_Name || "-"),
+                bn_name: c.bn_name || String(c.Applicant_Name_BN || ""),
+                en_name: c.en_name || String(c.Applicant_Name_EN || c.Applicant_Name_BN || ""),
+                bn_nid: c.bn_nid || toBnNum(c.NID_or_BirthReg || ""),
+                en_nid: c.en_nid || String(c.NID_or_BirthReg || ""),
+                bn_father: c.bn_father || String(c.Father_Name || ""),
+                en_father: c.en_father || String(c.Father_Name || ""),
+                bn_mother: c.bn_mother || String(c.Mother_Name || ""),
+                en_mother: c.en_mother || String(c.Mother_Name || ""),
+                bn_addr: c.bn_addr || String(c.Address || ""),
+                en_addr: c.en_addr || String(c.Address || ""),
+                bn_office: c.bn_office || off.bn,
+                en_office: c.en_office || off.en
+            };
+        }
+
+        function renderCertificate(data) {
             const resultCard = document.getElementById("resultCard");
             const notFoundCard = document.getElementById("notFoundCard");
 
@@ -551,6 +598,57 @@
                     if (el) el.textContent = data[key];
                 }
             });
+        }
+
+        async function showCertificate(rawNo) {
+            const certNo = toEnNum(String(rawNo).trim());
+            const verifyBtn = document.getElementById("verifyBtn");
+            const resultCard = document.getElementById("resultCard");
+            const notFoundCard = document.getElementById("notFoundCard");
+
+            if (!certNo) {
+                renderCertificate(null);
+                return;
+            }
+
+            if (verifyBtn) {
+                verifyBtn.disabled = true;
+                verifyBtn.textContent = "যাচাই হচ্ছে...";
+            }
+
+            const apiUrl = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function")
+                ? window.APP_CONFIG.getApiUrl()
+                : String((window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL) || "").trim();
+
+            try {
+                if (apiUrl) {
+                    const url = `${apiUrl}?action=verify&certificate_no=${encodeURIComponent(certNo)}`;
+                    const res = await fetch(url);
+                    if (res.ok) {
+                        const json = await res.json();
+                        if (json && json.ok && json.certificate) {
+                            renderCertificate(normalizeApiCertificate(json.certificate));
+                            return;
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn("Verify API fallback:", err);
+            } finally {
+                if (verifyBtn) {
+                    verifyBtn.disabled = false;
+                    verifyBtn.textContent = "যাচাই করুন";
+                }
+            }
+
+            // ফলব্যাক: API-তে না পাওয়া গেলে বা অফলাইনে থাকলে ডেমো ডাটা চেক
+            const demoData = demoCertificates[certNo];
+            if (demoData) {
+                renderCertificate(demoData);
+            } else {
+                resultCard.style.display = "none";
+                notFoundCard.style.display = "block";
+            }
         }
 
         // ফর্ম সাবমিট
