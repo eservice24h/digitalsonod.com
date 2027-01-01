@@ -38,7 +38,7 @@ window.APP_CONFIG = {
         }
     },
 
-    // ৫. ১৮-ট্যাব ওয়ার্কবুকের মূল ট্যাবসমূহ
+    // ৫. ওয়ার্কবুকের মূল ট্যাবসমূহ
     SHEETS: {
         DASHBOARD: "System_Dashboard_Summary",
         SYSTEM_ACCOUNTS: "System_Accounts",
