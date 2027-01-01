@@ -14,7 +14,6 @@
             --text-muted: #6b7280;
             --border: #e5e7eb;
             --accent-orange: #ff5722;
-            --accent-orange-2: #ff7a18;
             --accent-grad: linear-gradient(135deg, #ff6b00 0%, #ff3d00 100%);
             --pill-dark: #0f1115;
             --green: #16a34a;
@@ -33,7 +32,7 @@
             padding: 14px;
         }
 
-        /* ================= মূল শেল (ছবির মতো রাউন্ডেড লেআউট) ================= */
+        /* ================= মূল শেল ================= */
         .app-shell {
             max-width: 1380px;
             margin: 0 auto;
@@ -97,10 +96,7 @@
             transition: all 0.2s;
             text-decoration: none;
         }
-        .rail-btn:hover {
-            background: #f3f4f6;
-            color: var(--text-dark);
-        }
+        .rail-btn:hover { background: #f3f4f6; color: var(--text-dark); }
         .rail-btn.active {
             background: var(--pill-dark);
             color: #fff;
@@ -285,11 +281,11 @@
         }
         .btn-pill-dark:hover { opacity: 0.92; }
 
-        /* ================= ট্যাব প্যানেল ================= */
+        /* ট্যাব প্যানেল */
         .tab-pane { display: none; }
         .tab-pane.active { display: block; }
 
-        /* ================= ৩-কলামের মূল গ্রিড (ছবির মতো) ================= */
+        /* ================= বেন্টো গ্রিড ================= */
         .bento-top {
             display: grid;
             grid-template-columns: 1fr 1.6fr 1fr;
@@ -316,6 +312,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
         .card-title-row span {
             font-size: 14px;
@@ -348,7 +346,7 @@
             margin-top: 12px;
         }
 
-        /* ছবির মতো অরেঞ্জ বার চার্ট (CSS দিয়ে) */
+        /* বার চার্ট */
         .bar-chart {
             display: flex;
             align-items: flex-end;
@@ -383,7 +381,7 @@
             font-weight: 600;
         }
 
-        /* ৩টি তুলনামূলক বার (ডান পাশের কার্ডে) */
+        /* তুলনামূলক বার */
         .compare-bars {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -399,23 +397,11 @@
             font-size: 12px;
             font-weight: 700;
         }
-        .cmp-hot {
-            background: var(--accent-grad);
-            color: #fff;
-            height: 98px;
-        }
-        .cmp-mid {
-            background: #e5e7eb;
-            color: #111;
-            height: 76px;
-        }
-        .cmp-low {
-            background: #f3f4f6;
-            color: #374151;
-            height: 54px;
-        }
+        .cmp-hot { background: var(--accent-grad); color: #fff; height: 98px; }
+        .cmp-mid { background: #e5e7eb; color: #111; height: 76px; }
+        .cmp-low { background: #f3f4f6; color: #374151; height: 54px; }
 
-        /* প্রোগ্রেস বার (Monthly Collection Limit) */
+        /* প্রোগ্রেস বার */
         .progress-track {
             width: 100%;
             height: 16px;
@@ -428,7 +414,7 @@
             height: 100%;
             border-radius: 999px;
             background: var(--accent-grad);
-            width: 38%;
+            width: 12%;
             transition: width 0.4s ease;
         }
         .progress-meta {
@@ -444,7 +430,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 720px;
+            min-width: 680px;
             font-size: 13.5px;
         }
         th, td {
@@ -576,11 +562,8 @@
             box-shadow: 0 10px 24px rgba(0,0,0,0.2);
         }
 
-        /* রেসপনসিভ */
         @media (max-width: 1060px) {
-            .bento-top { grid-template-columns: 1fr; }
-            .bento-bottom { grid-template-columns: 1fr; }
-            .form-grid { grid-template-columns: 1fr; }
+            .bento-top, .bento-bottom, .form-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 720px) {
             body { padding: 8px; }
@@ -590,10 +573,7 @@
                 justify-content: space-between;
                 position: static;
             }
-            .rail-group {
-                flex-direction: row;
-                padding: 4px;
-            }
+            .rail-group { flex-direction: row; padding: 4px; }
             .main-canvas { padding: 16px; border-radius: 20px; }
             .hero-row h1 { font-size: 22px; }
         }
@@ -608,7 +588,7 @@
 <body>
 
     <div class="app-shell">
-        <!-- বাম পাশের স্লিম ফ্লোটিং আইকন সাইডবার (ছবির মতো) -->
+        <!-- বাম পাশের স্লিম ফ্লোটিং আইকন সাইডবার -->
         <aside class="icon-rail">
             <div class="brand-orb" id="sideLogo" title="ডিজিটাল সনদ">ড</div>
 
@@ -621,7 +601,7 @@
             </div>
 
             <div class="rail-group">
-                <button class="rail-btn" title="প্রোফাইল ও ফি তালিকা" onclick="switchTab('settings', this)">⚙️</button>
+                <button class="rail-btn" title="সেটিংস ও পরিবর্তনের অনুরোধ" onclick="switchTab('settings', this)">⚙️</button>
                 <a href="/super-admin" class="rail-btn" id="navChiefIcon" title="চিফ অ্যাডমিনিস্ট্রেটর" style="display:none;">🛡️</a>
                 <button class="rail-btn" title="লগআউট" onclick="window.logoutUser()">↪</button>
             </div>
@@ -636,12 +616,13 @@
                     <button class="pill-btn" onclick="switchTab('applications', null, this)">আবেদনসমূহ</button>
                     <button class="pill-btn" onclick="switchTab('certificates', null, this)">সনদ তালিকা</button>
                     <button class="pill-btn" id="pillAccounts" onclick="switchTab('accounts', null, this)">নিজস্ব হিসাব</button>
+                    <button class="pill-btn" onclick="switchTab('settings', null, this)">সেটিংস</button>
                 </nav>
 
                 <div class="topbar-right">
                     <div class="search-pill">
                         <span>🔍</span>
-                        <input type="text" id="globalSearch" placeholder="ট্র্যাকিং বা নাম খুঁজুন..." oninput="handleGlobalSearch()">
+                        <input type="text" id="globalSearch" placeholder="ট্র্যাকিং বা নাম খুঁজুন..." oninput="renderApplications()">
                     </div>
                     <select id="officeSwitcher" class="office-select" style="display:none;"></select>
                     <div class="icon-pill-box">
@@ -658,7 +639,7 @@
                 </div>
             </header>
 
-            <!-- ১. ওভারভিউ ট্যাব (ছবির হুবহু বেন্টো লেআউট) -->
+            <!-- ১. ওভারভিউ ট্যাব -->
             <section class="tab-pane active" id="tab-overview">
                 <div class="hero-row">
                     <div>
@@ -672,7 +653,6 @@
                     </div>
                 </div>
 
-                <!-- উপরের ৩-কলাম কার্ড -->
                 <div class="bento-top">
                     <div class="card">
                         <div class="card-title-row">
@@ -715,7 +695,6 @@
                     </div>
                 </div>
 
-                <!-- নিচের ২-কলাম কার্ড -->
                 <div class="bento-bottom">
                     <div style="display:flex; flex-direction:column; gap:16px;">
                         <div class="card">
@@ -727,7 +706,7 @@
                                 <div class="progress-fill" id="incomeProgress"></div>
                             </div>
                             <div class="progress-meta">
-                                <span id="progCurrent">৳ ০.০০ আদায় হয়েছে</span>
+                                <span id="progCurrent">৳ ০ আদায় হয়েছে</span>
                                 <span>লক্ষ্যমাত্রা: ৳ ৫০,০০০</span>
                             </div>
                         </div>
@@ -922,22 +901,77 @@
                 </div>
             </section>
 
-            <!-- ৬. অফিস প্রোফাইল ও নির্ধারিত ফি তালিকা -->
+            <!-- ৬. সেটিংস, সকল তথ্য পরিবর্তনের অনুরোধ ও নির্ধারিত ফি তালিকা -->
             <section class="tab-pane" id="tab-settings">
+                <div class="bento-bottom" style="grid-template-columns: 1.25fr 1fr; margin-bottom:16px;">
+                    <div class="card">
+                        <h2 style="font-size:20px; margin-bottom:6px;">🔐 তথ্য পরিবর্তনের অনুরোধ (সিস্টেম অ্যাডমিনিস্ট্রেটর)</h2>
+                        <p style="font-size:13px; color:#6b7280; margin-bottom:14px;">
+                            পাসওয়ার্ড, ইউজারনেম, প্রোফাইল তথ্য, লোগো বা কর্মীর পদবি সরাসরি পরিবর্তন করা যাবে না। যেকোনো পরিবর্তনের জন্য নিচের ফর্ম থেকে চিফ অ্যাডমিনিস্ট্রেটরের কাছে অনুরোধ পাঠান।
+                        </p>
+                        <form id="changeRequestForm">
+                            <div class="form-group" style="margin-bottom:12px;">
+                                <label>কী পরিবর্তন করতে চান? *</label>
+                                <select id="reqCategory" class="form-control" required>
+                                    <option value="password">পাসওয়ার্ড পরিবর্তন</option>
+                                    <option value="username">ইউজারনেম / ইমেইল পরিবর্তন</option>
+                                    <option value="new_staff">নতুন স্টাফ অ্যাকাউন্ট তৈরি</option>
+                                    <option value="role_change">কর্মীর পজিশন / পদবি পরিবর্তন</option>
+                                    <option value="office_profile">প্রতিষ্ঠানের নাম, ঠিকানা বা ফোন পরিবর্তন</option>
+                                    <option value="logo_sign">লোগো, সিল বা স্বাক্ষর পরিবর্তন</option>
+                                    <option value="other">অন্যান্য তথ্য পরিবর্তন</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom:12px;">
+                                <label>বর্তমান তথ্য / সংশ্লিষ্ট ব্যক্তির নাম</label>
+                                <input type="text" id="reqCurrentVal" class="form-control" placeholder="যেমন: বর্তমান ইমেইল বা কর্মীর নাম">
+                            </div>
+                            <div class="form-group" style="margin-bottom:12px;">
+                                <label>নতুন প্রস্তাবিত তথ্য (যা বসাতে চান) *</label>
+                                <textarea id="reqNewVal" class="form-control" rows="2" placeholder="নতুন পাসওয়ার্ড/তথ্য/পদবি বা বিস্তারিত লিখুন..." required></textarea>
+                            </div>
+                            <div class="form-group" style="margin-bottom:14px;">
+                                <label>পরিবর্তনের কারণ (ঐচ্ছিক)</label>
+                                <input type="text" id="reqReason" class="form-control" placeholder="সংক্ষেপে কারণ লিখুন">
+                            </div>
+                            <button type="submit" class="btn-pill-dark">অনুরোধ পাঠান →</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h2 style="font-size:19px; margin-bottom:6px;">নির্ধারিত অফিস ফি তালিকা</h2>
+                        <p style="font-size:12.5px; color:#6b7280; margin-bottom:12px;">
+                            এই ফি-গুলো চিফ অ্যাডমিনিস্ট্রেটর কর্তৃক নির্ধারিত।
+                        </p>
+                        <div class="table-wrap">
+                            <table style="min-width:260px;">
+                                <thead>
+                                    <tr>
+                                        <th>সনদের ধরন</th>
+                                        <th>অফিস ফি</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="feeListBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="card">
-                    <h2 style="font-size:20px; margin-bottom:8px;">অফিস প্রোফাইল ও নির্ধারিত ফি তালিকা</h2>
-                    <p style="font-size:13.5px; color:#6b7280; margin-bottom:14px;">
-                        এই ফি-গুলো চিফ অ্যাডমিনিস্ট্রেটর কর্তৃক নির্ধারিত। পরিবর্তনের প্রয়োজন হলে চিফ অ্যাডমিনিস্ট্রেটরের সাথে যোগাযোগ করুন।
-                    </p>
+                    <div class="card-title-row">
+                        <h2 style="font-size:18px;">আমার পাঠানো পরিবর্তনের অনুরোধসমূহ</h2>
+                    </div>
                     <div class="table-wrap">
-                        <table style="min-width:420px;">
+                        <table>
                             <thead>
                                 <tr>
-                                    <th>সনদের ধরন</th>
-                                    <th>নির্ধারিত অফিস ফি</th>
+                                    <th>তারিখ</th>
+                                    <th>বিষয়</th>
+                                    <th>নতুন প্রস্তাবিত তথ্য</th>
+                                    <th>অবস্থা</th>
                                 </tr>
                             </thead>
-                            <tbody id="feeListBody"></tbody>
+                            <tbody id="reqHistoryBody"></tbody>
                         </table>
                     </div>
                 </div>
@@ -985,6 +1019,12 @@
         const isOperator = currentUser.role === "operator";
         const isChief = currentUser.role === "super_admin" || currentUser.role === "chief_admin";
 
+        const urlParams = new URLSearchParams(window.location.search);
+        if (isChief && urlParams.get("office")) {
+            activeOfficeId = urlParams.get("office").toLowerCase();
+            localStorage.setItem("ds_viewing_office_id", activeOfficeId);
+        }
+
         const SONOD_LABELS = {
             "trade-license": "ট্রেড লাইসেন্স",
             "citizenship": "নাগরিকত্ব সনদ",
@@ -994,6 +1034,15 @@
             "family": "পারিবারিক সনদ",
             "death": "মৃত্যু সনদ",
             "income": "আয়ের সনদ"
+        };
+        const REQ_LABELS = {
+            "password": "পাসওয়ার্ড পরিবর্তন",
+            "username": "ইউজারনেম / ইমেইল পরিবর্তন",
+            "new_staff": "নতুন স্টাফ অ্যাকাউন্ট তৈরি",
+            "role_change": "কর্মীর পজিশন / পদবি পরিবর্তন",
+            "office_profile": "প্রতিষ্ঠানের তথ্য পরিবর্তন",
+            "logo_sign": "লোগো / সিল / স্বাক্ষর পরিবর্তন",
+            "other": "অন্যান্য পরিবর্তন"
         };
         const SERVER_FEES = { "trade-license": 25.00, "default": 13.50 };
 
@@ -1009,6 +1058,22 @@
             el.textContent = msg;
             el.style.display = "block";
             setTimeout(() => { el.style.display = "none"; }, 2800);
+        }
+
+        async function syncToGoogleSheet(action, payload) {
+            const apiUrl = window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL;
+            if (!apiUrl) return null;
+            try {
+                const res = await fetch(apiUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action, officeId: activeOfficeId, ...payload })
+                });
+                return await res.json();
+            } catch (e) {
+                console.warn("Google Sheet sync skipped:", e);
+                return null;
+            }
         }
 
         function switchTab(tabId, railBtn, pillBtn) {
@@ -1051,7 +1116,7 @@
                 sw.style.display = "inline-block";
                 const list = (typeof window.getAccounts === "function") ? window.getAccounts().offices : [];
                 sw.innerHTML = list.map(o => `<option value="${o.officeId}" ${o.officeId === activeOfficeId ? "selected" : ""}>${o.officeNameBn}</option>`).join("");
-                sw.onchange = () => { activeOfficeId = sw.value; initHeader(); refreshAll(); };
+                sw.onchange = () => { activeOfficeId = sw.value; localStorage.setItem("ds_viewing_office_id", activeOfficeId); initHeader(); refreshAll(); };
             } else if (isOperator) {
                 document.getElementById("topRoleText").textContent = "অপারেটর";
                 document.getElementById("pillAccounts").style.display = "none";
@@ -1089,11 +1154,9 @@
 
             const tbody = document.getElementById("ovRecentBody");
             const recent = apps.slice(0, 5);
-            if (!recent.length) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:18px; color:#6b7280;">এখনো কোনো আবেদন নেই।</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = recent.map(a => buildRow(a, true)).join("");
+            tbody.innerHTML = recent.length
+                ? recent.map(a => buildRow(a, true)).join("")
+                : `<tr><td colspan="5" style="text-align:center; padding:18px; color:#6b7280;">এখনো কোনো আবেদন নেই।</td></tr>`;
         }
 
         function buildRow(a, compact) {
@@ -1130,18 +1193,16 @@
             tbody.innerHTML = list.length ? list.map(a => buildRow(a, false)).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">কোনো আবেদন পাওয়া যায়নি।</td></tr>`;
         }
 
-        function handleGlobalSearch() {
-            renderApplications();
-        }
-
         function markOfficeFee(trackingNo, status) {
             const all = getAllApps();
             const idx = all.findIndex(a => a.trackingNo === trackingNo);
             if (idx === -1) return;
+            const fee = getOfficeFee(all[idx].sonodType);
             all[idx].officeFeeStatus = status;
-            all[idx].officeFee = getOfficeFee(all[idx].sonodType);
+            all[idx].officeFee = fee;
             if (status === "Paid") all[idx].officePaidAt = new Date().toISOString();
             saveAllApps(all);
+            syncToGoogleSheet("updateOfficeFee", { trackingNo, status, officeFee: fee });
             showToast(status === "Paid" ? "✅ অফিস ফি গ্রহণ সম্পন্ন!" : "✅ বিনামূল্যে (Free) মার্ক করা হয়েছে!");
             refreshAll();
             if (status === "Paid") openReceipt(trackingNo);
@@ -1162,9 +1223,12 @@
             const certNo = (typeof window.generateCertificateNo === "function")
                 ? window.generateCertificateNo(app.sonodType, activeOfficeId)
                 : ("2026" + String(Date.now()).slice(-10));
+            const certRecord = { id: "c_" + Date.now(), officeId: activeOfficeId, type: app.sonodType, certNo, issueDate: new Date().toLocaleDateString("en-GB"), nameBn: app.nameBn, nid: app.nid || "-", addressBn: app.addressBn || "-" };
             const certs = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]");
-            certs.unshift({ id: "c_" + Date.now(), officeId: activeOfficeId, type: app.sonodType, certNo, issueDate: new Date().toLocaleDateString("en-GB"), nameBn: app.nameBn, nid: app.nid || "-", addressBn: app.addressBn || "-" });
+            certs.unshift(certRecord);
             localStorage.setItem("ds_certificates_db", JSON.stringify(certs));
+            syncToGoogleSheet("approveApplication", { trackingNo, certificate: certRecord });
+
             showToast("✅ আবেদন অনুমোদিত ও চূড়ান্ত সনদ ইস্যু হয়েছে!");
             refreshAll();
         }
@@ -1178,10 +1242,11 @@
         document.getElementById("directEntryForm").addEventListener("submit", function (e) {
             e.preventDefault();
             const t = document.getElementById("deType").value;
-            const trackNo = "DS-2026-" + Math.floor(100000 + Math.random() * 900000);
+            const trackNo = (typeof window.generateTrackingNo === "function")
+                ? window.generateTrackingNo()
+                : ("DS-2026-" + Math.floor(100000 + Math.random() * 900000));
             const oSt = document.getElementById("deOfficePayStatus").value;
-            const all = getAllApps();
-            all.unshift({
+            const newApp = {
                 trackingNo: trackNo,
                 officeId: activeOfficeId,
                 sonodType: t,
@@ -1196,8 +1261,12 @@
                 officePaidAt: oSt === "Paid" ? new Date().toISOString() : "",
                 status: "Pending",
                 submittedAt: new Date().toISOString()
-            });
+            };
+            const all = getAllApps();
+            all.unshift(newApp);
             saveAllApps(all);
+            syncToGoogleSheet("createApplication", { record: newApp });
+
             this.reset();
             updateDirectFeePreview();
             showToast("✅ নতুন আবেদন সফলভাবে সংরক্ষিত হয়েছে!");
@@ -1244,7 +1313,53 @@
             document.getElementById("feeListBody").innerHTML = Object.keys(SONOD_LABELS).map(k => `
                 <tr><td><strong>${SONOD_LABELS[k]}</strong></td><td>৳ ${getOfficeFee(k).toFixed(2)}</td></tr>
             `).join("");
+
+            const reqs = JSON.parse(localStorage.getItem("ds_change_requests") || "[]")
+                .filter(r => r.officeId === activeOfficeId);
+            const tbody = document.getElementById("reqHistoryBody");
+            if (!reqs.length) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:16px; color:#6b7280;">এখনো কোনো পরিবর্তনের অনুরোধ পাঠানো হয়নি।</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = reqs.map(r => {
+                const stBadge = r.status === "Approved"
+                    ? `<span class="badge b-paid">অনুমোদিত ✓</span>`
+                    : r.status === "Rejected"
+                    ? `<span class="badge b-unpaid">বাতিল</span>`
+                    : `<span class="badge b-pending">অপেক্ষমাণ</span>`;
+                return `
+                    <tr>
+                        <td>${(r.createdAt || "").slice(0, 10)}</td>
+                        <td><strong>${REQ_LABELS[r.category] || r.category}</strong><br><small>${r.currentVal || "-"}</small></td>
+                        <td>${r.newVal}${r.reason ? `<br><small style="color:#6b7280;">কারণ: ${r.reason}</small>` : ""}</td>
+                        <td>${stBadge}</td>
+                    </tr>
+                `;
+            }).join("");
         }
+
+        document.getElementById("changeRequestForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const newReq = {
+                id: "REQ-" + Date.now(),
+                officeId: activeOfficeId,
+                requestedBy: currentUser.email,
+                category: document.getElementById("reqCategory").value,
+                currentVal: document.getElementById("reqCurrentVal").value.trim(),
+                newVal: document.getElementById("reqNewVal").value.trim(),
+                reason: document.getElementById("reqReason").value.trim(),
+                status: "Pending",
+                createdAt: new Date().toISOString()
+            };
+            const allReqs = JSON.parse(localStorage.getItem("ds_change_requests") || "[]");
+            allReqs.unshift(newReq);
+            localStorage.setItem("ds_change_requests", JSON.stringify(allReqs));
+            syncToGoogleSheet("createChangeRequest", { record: newReq });
+
+            this.reset();
+            showToast("✅ আপনার অনুরোধ চিফ অ্যাডমিনিস্ট্রেটরের কাছে পাঠানো হয়েছে!");
+            renderSettings();
+        });
 
         function openReceipt(trackingNo) {
             const a = getAllApps().find(i => i.trackingNo === trackingNo);
@@ -1264,6 +1379,7 @@
             renderApplications();
             renderCertificates();
             renderAccounts();
+            renderSettings();
         }
 
         initHeader();
