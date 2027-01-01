@@ -13,6 +13,7 @@ window.APP_CONFIG = {
     SITE_NAME: "ডিজিটাল সনদ",
     SITE_TAGLINE: "ম্যানেজমেন্ট সিস্টেম",
     BASE_URL: "https://digitalsonod.site",
+    DEFAULT_OFFICE_ID: "ghorashal",
     PHONE: "+880 9638-457046",
     EMAIL: "sonoddigital@gmail.com",
 
@@ -54,11 +55,48 @@ window.APP_CONFIG = {
         SYSTEM_LOGS: "System_Logs"
     },
 
-    // ৬. হেল্পার
+    // ৬. প্রতিষ্ঠানভিত্তিক আলাদা লগ ট্যাব
+    LOG_TABS: {
+        ghorashal: "Logs_Ghorashal",
+        charsindur: "Logs_Charsindur",
+        union3: "Logs_Union3",
+        union4: "Logs_Union4",
+        union5: "Logs_Union5"
+    },
+
+    // ৭. হেল্পার
     getApiUrl: function () {
         return String(this.GOOGLE_SHEET_API_URL || "").trim();
     },
     hasApi: function () {
         return this.getApiUrl().length > 0;
+    },
+    buildVerifyUrl: function (certNo, qrMode = true, officeSlug = "", sonodType = "") {
+        const cleanCert = encodeURIComponent(String(certNo || "").trim());
+        const params = new URLSearchParams({ certificate_no: cleanCert });
+        if (officeSlug) params.set("office", String(officeSlug).trim());
+        if (sonodType) params.set("type", String(sonodType).trim());
+        if (qrMode) params.set("qr", "1");
+        return `${this.BASE_URL}/verify?${params.toString()}`;
+    },
+    buildTrackingUrl: function (trackingNo) {
+        const clean = encodeURIComponent(String(trackingNo || "").trim());
+        return `${this.BASE_URL}/tracking?no=${clean}`;
+    },
+    syncBootstrapFromApi: async function () {
+        const apiUrl = this.getApiUrl();
+        if (!apiUrl) return null;
+        try {
+            const sep = apiUrl.includes("?") ? "&" : "?";
+            const res = await fetch(`${apiUrl}${sep}action=get_bootstrap`, { cache: "no-store" });
+            const data = await res.json();
+            if (data && data.ok) {
+                localStorage.setItem("ds_bootstrap_cache", JSON.stringify(data));
+                return data;
+            }
+        } catch (err) {
+            console.warn("Bootstrap sync skipped:", err);
+        }
+        return null;
     }
 };
