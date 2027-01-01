@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সাইটম্যাপ — ডিজিটাল সনদ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gov-green: #006a4e;
+            --gov-navy: #0b2e59;
+            --bg-body: #f4f7f6;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        body {
+            background-color: var(--bg-body);
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        .sitemap-wrap {
+            max-width: 900px;
+            margin: 34px auto 54px;
+            padding: 0 16px;
+        }
+        .sitemap-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--gov-green);
+            border-radius: 12px;
+            padding: 30px 26px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+        .sitemap-head {
+            text-align: center;
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .sitemap-head h1 {
+            font-size: 26px;
+            color: var(--gov-green);
+            margin-bottom: 4px;
+        }
+        .sitemap-head p {
+            font-size: 14.5px;
+            color: #64748b;
+        }
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .sitemap-col {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .sitemap-col h2 {
+            font-size: 17px;
+            color: var(--gov-navy);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        .sitemap-list {
+            list-style: none;
+        }
+        .sitemap-list li {
+            margin-bottom: 9px;
+        }
+        .sitemap-list a {
+            color: #1f2937;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s, transform 0.2s;
+        }
+        .sitemap-list a:hover {
+            color: var(--gov-green);
+            transform: translateX(3px);
+        }
+        .sitemap-list a::before {
+            content: "→";
+            color: var(--gov-green);
+            font-weight: 700;
+        }
+        @media (max-width: 768px) {
+            .sitemap-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="sitemap-wrap">
+        <div class="sitemap-card">
+            <div class="sitemap-head">
+                <h1>সাইটম্যাপ (Sitemap)</h1>
+                <p>ডিজিটাল সনদ পোর্টালের সকল পেজের সরাসরি লিংক এক নজরে</p>
+            </div>
+
+            <div class="sitemap-grid">
+                <!-- ১. নাগরিক সেবা -->
+                <div class="sitemap-col">
+                    <h2>মূল পোর্টাল ও নাগরিক সেবা</h2>
+                    <ul class="sitemap-list">
+                        <li><a href="/">হোমপেজ</a></li>
+                        <li><a href="/services">সকল সনদ ও সেবাসমূহ</a></li>
+                        <li><a href="/apply">অনলাইন আবেদন ফর্ম</a></li>
+                        <li><a href="/payment">নির্ধারিত ফি পরিশোধ</a></li>
+                        <li><a href="/tracking">আবেদন ট্র্যাকিং</a></li>
+                        <li><a href="/verify">অনলাইন সনদ যাচাই</a></li>
+                    </ul>
+                </div>
+
+                <!-- ২. তথ্য ও নীতিমালা -->
+                <div class="sitemap-col">
+                    <h2>তথ্য ও নীতিমালা</h2>
+                    <ul class="sitemap-list">
+                        <li><a href="/faq">সচরাচর জিজ্ঞাসা (FAQ)</a></li>
+                        <li><a href="/privacy-policy">গোপনীয়তার নীতিমালা</a></li>
+                        <li><a href="/terms">ব্যবহারের শর্তাবলী</a></li>
+                        <li><a href="/contact">যোগাযোগ</a></li>
+                    </ul>
+                </div>
+
+                <!-- ৩. প্রশাসনিক -->
+                <div class="sitemap-col">
+                    <h2>প্রশাসনিক ও প্রতিষ্ঠান পোর্টাল</h2>
+                    <ul class="sitemap-list">
+                        <li><a href="/login">প্রতিষ্ঠান ও কর্মকর্তা লগইন</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="/config.js"></script>
+    <script src="/layout.js"></script>
+
+</body>
+</html>
