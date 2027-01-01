@@ -1,13 +1,20 @@
 document.addEventListener("DOMContentLoaded", function () {
-    // ১. সনদ যাচাই পেজ (/verify) হলে হেডার ও ফুটার স্বয়ংক্রিয়ভাবে বন্ধ রাখা
+    // ১. সনদ যাচাই পেজে QR বা সরাসরি যাচাই লিংকে গেলে হেডার ও ফুটার লুকানো
     const currentPath = window.location.pathname.toLowerCase();
-    if (currentPath.includes("/verify") || currentPath.includes("verify.html")) {
-        return; // সনদ যাচাইয়ের সময় কোনো হেডার বা ফুটার দেখাবে না
+    const params = new URLSearchParams(window.location.search);
+    const isVerifyPage = currentPath.includes("/verify") || currentPath.includes("verify.html");
+    const isDirectVerify =
+        params.get("qr") === "1" ||
+        Boolean(params.get("certificate_no")) ||
+        Boolean(params.get("q"));
+
+    if (isVerifyPage && isDirectVerify) {
+        return;
     }
 
-    // ২. প্রয়োজনীয় CSS স্টাইল স্বয়ংক্রিয়ভাবে যুক্ত করা
+    // ২. প্রয়োজনীয় CSS স্টাইল স্বয়ংক্রিয়ভাবে যুক্ত করা
     const style = document.createElement("style");
-    style.innerHTML = `
+    style.textContent = `
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
 
         :root {
@@ -33,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         }
 
         .ds-header-container {
@@ -77,7 +84,6 @@ document.addEventListener("DOMContentLoaded", function () {
             line-height: 1.2;
         }
 
-        /* ডেস্কটপ মেনু */
         .ds-nav-desktop {
             display: flex;
             align-items: center;
@@ -109,7 +115,6 @@ document.addEventListener("DOMContentLoaded", function () {
             background-color: #e6f4ee;
         }
 
-        /* হ্যামবার্গার আইকন (শুধু মোবাইলে দেখাবে) */
         .ds-hamburger {
             display: none;
             background: none;
@@ -121,13 +126,12 @@ document.addEventListener("DOMContentLoaded", function () {
             border-radius: 4px;
         }
 
-        /* মোবাইল ড্রয়ার মেনু */
         .ds-mobile-drawer {
             display: none;
             background-color: var(--gov-green-dark);
             flex-direction: column;
             padding: 10px 18px 16px;
-            border-top: 1px solid rgba(255,255,255,0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
         }
 
         .ds-mobile-drawer.open {
@@ -139,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
             text-decoration: none;
             padding: 10px 8px;
             font-size: 16px;
-            border-bottom: 1px solid rgba(255,255,255,0.12);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .ds-mobile-drawer a:last-child {
@@ -208,7 +212,7 @@ document.addEventListener("DOMContentLoaded", function () {
             align-items: center;
             justify-content: center;
             font-size: 17px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
             text-decoration: none;
         }
 
@@ -268,19 +272,17 @@ document.addEventListener("DOMContentLoaded", function () {
             color: var(--gov-green);
         }
 
-        /* ডান পাশের কোণা: ৯টি ছোট ক্লিকেবল লোগো ও ডিজিটাল সনদ ব্যানার */
         .ds-footer-right {
             flex: 0 1 510px;
             background: #ffffff;
             border: 1px solid #dcdcdc;
             border-radius: 6px;
             padding: 10px 12px 12px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
             position: relative;
             overflow: hidden;
         }
 
-        /* সব ৯টি লোগো এক লাইনে (মোবাইলে প্রয়োজনে স্ক্রল হবে) */
         .ds-partner-logos {
             display: flex;
             align-items: center;
@@ -313,7 +315,6 @@ document.addEventListener("DOMContentLoaded", function () {
             opacity: 0.9;
         }
 
-        /* সব লোগোর আসল শেপ ঠিক রেখে সমান ছোট উচ্চতা */
         .ds-partner-logos img {
             height: 22px;
             width: auto;
@@ -446,10 +447,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const menuBtn = document.getElementById("dsMenuBtn");
         const mobileDrawer = document.getElementById("dsMobileDrawer");
-        menuBtn.addEventListener("click", function () {
-            mobileDrawer.classList.toggle("open");
-            menuBtn.textContent = mobileDrawer.classList.contains("open") ? "✕" : "☰";
-        });
+        if (menuBtn && mobileDrawer) {
+            menuBtn.addEventListener("click", function () {
+                mobileDrawer.classList.toggle("open");
+                menuBtn.textContent = mobileDrawer.classList.contains("open") ? "✕" : "☰";
+            });
+        }
     }
 
     // ৪. ফুটার HTML ইনজেক্ট করা
@@ -477,7 +480,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="ds-disclaimer-inner">
                         ওয়েবসাইটটি সম্পূর্ণ বেসরকারি উদ্যোগে পরিচালিত। তবে সেবার মান ও কার্যক্রমে সংশ্লিষ্ট সরকারি নীতিমালা, নির্দেশনা ও বিধিবিধান অনুসরণ করা হয়।
                     </div>
-                    <a href="#" class="ds-access-btn" title="অ্যাক্সেসিবিলিটি">♿</a>
+                    <a href="/faq" class="ds-access-btn" title="অ্যাক্সেসিবিলিটি ও সহায়তা">♿</a>
                 </div>
 
                 <div class="ds-footer-main">
@@ -494,39 +497,33 @@ document.addEventListener("DOMContentLoaded", function () {
                             <div class="ds-contact-info">
                                 <div><strong>ঠিকানা:</strong> ডিজিটাল সনদ, ঢাকা, বাংলাদেশ</div>
                                 <div><strong>টেলিফোন:</strong> <a href="tel:+8809638457046">+880 9638-457046</a></div>
-                                <div><strong>ইমেইল:</strong> <a href="mailto:Sonoddigital@gmail.com">Sonoddigital@gmail.com</a></div>
+                                <div><strong>ইমেইল:</strong> <a href="mailto:sonoddigital@gmail.com">Sonoddigital@gmail.com</a></div>
                                 <div><strong>Digital Business License:</strong> 000000</div>
                             </div>
                         </div>
 
                         <div class="ds-footer-right">
                             <div class="ds-partner-logos">
-                                <a href="https://lgd.gov.bd/" target="_blank" rel="noopener" title="স্থানীয় সরকার বিভাগ">
-                                    <img src="/images/lgd.png" alt="LGD">
-                                </a>
-                                <a href="https://www.mygov.bd/" target="_blank" rel="noopener" title="myGov">
-                                    <img src="/images/mygov.png" alt="myGov">
-                                </a>
                                 <a href="https://a2i.gov.bd/" target="_blank" rel="noopener" title="a2i">
                                     <img src="/images/a2i.png" alt="a2i">
+                                </a>
+                                <a href="https://ecs.gov.bd/" target="_blank" rel="noopener" title="বাংলাদেশ নির্বাচন কমিশন">
+                                    <img src="/images/ec.png" alt="নির্বাচন কমিশন">
+                                </a>
+                                <a href="https://bangladesh.gov.bd/" target="_blank" rel="noopener" title="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার">
+                                    <img src="/images/gov.png" alt="বাংলাদেশ সরকার">
                                 </a>
                                 <a href="https://ictd.gov.bd/" target="_blank" rel="noopener" title="ICT Division">
                                     <img src="/images/ictd.png" alt="ICT Division">
                                 </a>
-                                <a href="https://bcc.gov.bd/" target="_blank" rel="noopener" title="বাংলাদেশ কম্পিউটার কাউন্সিল">
+                                <a href="https://www.mygov.bd/" target="_blank" rel="noopener" title="myGov">
+                                    <img src="/images/mygov.png" alt="myGov">
+                                </a>
+                                <a href="https://bcc.gov.bd/" target="_blank" rel="noopener" title="BCC">
                                     <img src="/images/bcc.png" alt="BCC">
                                 </a>
-                                <a href="https://dbid.gov.bd/" target="_blank" rel="noopener" title="DBID">
-                                    <img src="/images/dbid.png" alt="DBID">
-                                </a>
-                                <a href="https://cabinet.gov.bd/" target="_blank" rel="noopener" title="মন্ত্রিপরিষদ বিভাগ">
-                                    <img src="/images/cabinet.png" alt="Cabinet Division">
-                                </a>
-                                <a href="https://www.nagoriksheba.gov.bd/" target="_blank" rel="noopener" title="নাগরিক সেবা">
-                                    <img src="/images/nagoriksheba.png" alt="নাগরিক সেবা">
-                                </a>
-                                <a href="https://prottoyon.gov.bd/" target="_blank" rel="noopener" title="প্রত্যয়ন (Prottoyon)">
-                                    <img src="/images/prottoyon.png" alt="Prottoyon">
+                                <a href="https://lgd.gov.bd/" target="_blank" rel="noopener" title="স্থানীয় সরকার বিভাগ">
+                                    <img src="/images/lgd.png" alt="LGD">
                                 </a>
                             </div>
 
@@ -551,15 +548,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 <div class="ds-footer-bottom">
                     <div class="ds-footer-bottom-inner">
-                        <div>সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="dsLastUpdated">বৃহস্পতিবার, ৩১ ডিসেম্বর, ২০২৬</span></div>
+                        <div>সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="dsLastUpdated">শুক্রবার, ১ জানুয়ারি, ২০২৭</span></div>
                         <button class="ds-back-top" id="dsBackTop" title="ওপরে যান">▲</button>
                     </div>
                 </div>
             </footer>
         `;
 
-        document.getElementById("dsBackTop").addEventListener("click", function () {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        });
+        const backTopBtn = document.getElementById("dsBackTop");
+        if (backTopBtn) {
+            backTopBtn.addEventListener("click", function () {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        }
     }
 });
