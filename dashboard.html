@@ -7,14 +7,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --gov-green: #006a4e;
-            --gov-green-dark: #004d38;
-            --gov-navy: #0b2e59;
-            --bg-body: #f1f5f9;
-            --sidebar-w: 250px;
-            --border: #e2e8f0;
-            --danger: #dc2626;
-            --warning: #d97706;
+            --bg-canvas: #eef0f3;
+            --bg-shell: #f8f9fb;
+            --bg-card: #ffffff;
+            --text-dark: #111318;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --accent-orange: #ff5722;
+            --accent-orange-2: #ff7a18;
+            --accent-grad: linear-gradient(135deg, #ff6b00 0%, #ff3d00 100%);
+            --pill-dark: #0f1115;
+            --green: #16a34a;
+            --red: #dc2626;
         }
         * {
             box-sizing: border-box;
@@ -23,155 +27,128 @@
             font-family: 'Hind Siliguri', sans-serif;
         }
         body {
-            background: var(--bg-body);
-            color: #1f2937;
-            line-height: 1.5;
-            display: flex;
+            background: var(--bg-canvas);
+            color: var(--text-dark);
             min-height: 100vh;
+            padding: 14px;
         }
 
-        /* ================= বাম পাশের সাইডবার ================= */
-        .sidebar {
-            width: var(--sidebar-w);
-            background: linear-gradient(180deg, #0b2e59 0%, #072244 100%);
-            color: #fff;
+        /* ================= মূল শেল (ছবির মতো রাউন্ডেড লেআউট) ================= */
+        .app-shell {
+            max-width: 1380px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 74px 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        /* বাম পাশের স্লিম ফ্লোটিং আইকন সাইডবার */
+        .icon-rail {
             display: flex;
             flex-direction: column;
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            z-index: 100;
-            transition: transform 0.25s ease;
-        }
-        .sidebar-brand {
-            padding: 20px 18px;
-            border-bottom: 1px solid rgba(255,255,255,0.12);
-            display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
+            position: sticky;
+            top: 14px;
         }
-        .brand-logo {
-            width: 40px;
-            height: 40px;
+        .brand-orb {
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
-            background: #fff;
-            color: var(--gov-green);
+            background: var(--accent-grad);
+            color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 22px;
             font-weight: 700;
-            font-size: 18px;
-            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(255, 87, 34, 0.32);
             overflow: hidden;
+            border: 2px solid #fff;
         }
-        .brand-logo img {
+        .brand-orb img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-        .brand-text h2 {
-            font-size: 15.5px;
-            line-height: 1.25;
-            font-weight: 700;
-        }
-        .brand-text span {
-            font-size: 12px;
-            color: #93c5fd;
-        }
-        .nav-menu {
-            flex: 1;
-            padding: 14px 10px;
+        .rail-group {
+            background: #fff;
+            border-radius: 999px;
+            padding: 8px;
             display: flex;
             flex-direction: column;
-            gap: 4px;
-            overflow-y: auto;
+            gap: 8px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+            border: 1px solid #e9ecef;
         }
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 11px 14px;
-            color: #e2e8f0;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
+        .rail-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
             border: none;
             background: transparent;
-            width: 100%;
-            text-align: left;
-            transition: all 0.2s;
-        }
-        .nav-item:hover {
-            background: rgba(255,255,255,0.1);
-            color: #fff;
-        }
-        .nav-item.active {
-            background: var(--gov-green);
-            color: #fff;
-            font-weight: 600;
-        }
-        .sidebar-footer {
-            padding: 14px;
-            border-top: 1px solid rgba(255,255,255,0.12);
-        }
-        .btn-logout {
-            width: 100%;
-            padding: 10px;
-            background: var(--danger);
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 14.5px;
-            font-weight: 600;
+            color: #555;
+            font-size: 19px;
             cursor: pointer;
-        }
-        .btn-logout:hover { background: #b91c1c; }
-
-        /* ================= মূল অংশ ================= */
-        .main-wrapper {
-            flex: 1;
-            margin-left: var(--sidebar-w);
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .rail-btn:hover {
+            background: #f3f4f6;
+            color: var(--text-dark);
+        }
+        .rail-btn.active {
+            background: var(--pill-dark);
+            color: #fff;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+        }
+
+        /* ডান পাশের মূল ক্যানভাস */
+        .main-canvas {
+            background: var(--bg-shell);
+            border-radius: 28px;
+            padding: 20px 24px 28px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.04);
             min-width: 0;
         }
+
+        /* ================= টপ পিল নেভিগেশন বার ================= */
         .topbar {
-            background: #fff;
-            padding: 14px 24px;
-            border-bottom: 1px solid var(--border);
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            position: sticky;
-            top: 0;
-            z-index: 90;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
         }
-        .topbar-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .nav-pills {
+            background: #fff;
+            padding: 5px;
+            border-radius: 999px;
+            display: inline-flex;
+            gap: 4px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
         }
-        .menu-toggle {
-            display: none;
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            padding: 6px 10px;
-            border-radius: 6px;
-            font-size: 18px;
+        .pill-btn {
+            border: none;
+            background: transparent;
+            color: #4b5563;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
+            transition: all 0.2s;
         }
-        .topbar-title h1 {
-            font-size: 19px;
-            color: var(--gov-navy);
-            font-weight: 700;
-        }
-        .topbar-title p {
-            font-size: 13px;
-            color: #64748b;
+        .pill-btn.active {
+            background: var(--pill-dark);
+            color: #fff;
         }
         .topbar-right {
             display: flex;
@@ -179,83 +156,338 @@
             gap: 10px;
             flex-wrap: wrap;
         }
-        .role-badge {
-            background: #e6f4ee;
-            color: var(--gov-green);
-            padding: 4px 12px;
+        .search-pill {
+            background: #fff;
+            border: 1px solid var(--border);
             border-radius: 999px;
-            font-size: 13px;
-            font-weight: 700;
+            padding: 7px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        .office-switcher {
-            padding: 6px 10px;
-            border: 1.5px solid var(--gov-green);
-            border-radius: 6px;
+        .search-pill input {
+            border: none;
+            outline: none;
             font-size: 13.5px;
+            width: 170px;
+            background: transparent;
+        }
+        .icon-pill-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 4px;
+            display: inline-flex;
+            gap: 2px;
+        }
+        .mini-circle-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mini-circle-btn:hover { background: #f3f4f6; }
+        .profile-pill {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 4px 12px 4px 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .profile-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--pill-dark);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .profile-meta strong {
+            display: block;
+            font-size: 13px;
+            line-height: 1.15;
+        }
+        .profile-meta span {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: block;
+        }
+        .office-select {
+            border: 1px solid var(--accent-orange);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12.5px;
             font-weight: 600;
-            color: var(--gov-navy);
             background: #fff;
         }
 
-        /* কন্টেন্ট এরিয়া */
-        .content {
-            padding: 22px 24px 40px;
+        /* ================= গ্রিটিং ও ফিল্টার হেডার ================= */
+        .hero-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
         }
+        .hero-row .sub-label {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+        .hero-row h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .filter-pills {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .chip {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #374151;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-pill-dark {
+            background: var(--pill-dark);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 9px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-pill-dark:hover { opacity: 0.92; }
+
+        /* ================= ট্যাব প্যানেল ================= */
         .tab-pane { display: none; }
         .tab-pane.active { display: block; }
 
-        /* পরিসংখ্যান কার্ড */
-        .stats-grid {
+        /* ================= ৩-কলামের মূল গ্রিড (ছবির মতো) ================= */
+        .bento-top {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: 1fr 1.6fr 1fr;
             gap: 16px;
-            margin-bottom: 22px;
+            margin-bottom: 16px;
         }
-        .stat-card {
-            background: #fff;
-            border-radius: 10px;
-            padding: 18px;
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--gov-green);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        .bento-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1.9fr;
+            gap: 16px;
         }
-        .stat-card.blue { border-left-color: #2563eb; }
-        .stat-card.amber { border-left-color: #d97706; }
-        .stat-card.red { border-left-color: #dc2626; }
-        .stat-card span {
-            font-size: 13.5px;
-            color: #64748b;
-            display: block;
-            margin-bottom: 4px;
-        }
-        .stat-card strong {
-            font-size: 24px;
-            color: var(--gov-navy);
-        }
-
-        /* কার্ড ও ফর্ম */
         .card {
-            background: #fff;
-            border-radius: 12px;
+            background: var(--bg-card);
+            border-radius: 22px;
             padding: 20px;
-            border: 1px solid var(--border);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            margin-bottom: 20px;
+            border: 1px solid #eceef2;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.025);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
-        .card-header {
+        .card-title-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .card-title-row span {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .big-stat {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin: 6px 0 4px;
+        }
+        .trend-text {
+            font-size: 12.5px;
+            text-align: center;
+            color: var(--green);
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        .cta-black-bar {
+            width: 100%;
+            background: var(--pill-dark);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        /* ছবির মতো অরেঞ্জ বার চার্ট (CSS দিয়ে) */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 155px;
+            padding: 10px 6px 4px;
             gap: 10px;
-            margin-bottom: 16px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
         }
-        .card-header h2 {
-            font-size: 18px;
-            color: var(--gov-navy);
+        .bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            height: 100%;
+            justify-content: flex-end;
         }
+        .bar-fill {
+            width: 100%;
+            max-width: 34px;
+            border-radius: 10px 10px 4px 4px;
+            background: #e5e7eb;
+            transition: height 0.4s ease;
+        }
+        .bar-fill.hot {
+            background: var(--accent-grad);
+            box-shadow: 0 6px 14px rgba(255, 87, 34, 0.28);
+        }
+        .bar-col span {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* ৩টি তুলনামূলক বার (ডান পাশের কার্ডে) */
+        .compare-bars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            align-items: end;
+            height: 110px;
+            margin-top: 6px;
+        }
+        .cmp-box {
+            border-radius: 12px 12px 6px 6px;
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .cmp-hot {
+            background: var(--accent-grad);
+            color: #fff;
+            height: 98px;
+        }
+        .cmp-mid {
+            background: #e5e7eb;
+            color: #111;
+            height: 76px;
+        }
+        .cmp-low {
+            background: #f3f4f6;
+            color: #374151;
+            height: 54px;
+        }
+
+        /* প্রোগ্রেস বার (Monthly Collection Limit) */
+        .progress-track {
+            width: 100%;
+            height: 16px;
+            border-radius: 999px;
+            background: #eceef2;
+            overflow: hidden;
+            margin: 12px 0 8px;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--accent-grad);
+            width: 38%;
+            transition: width 0.4s ease;
+        }
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* টেবিল */
+        .table-wrap { width: 100%; overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+            font-size: 13.5px;
+        }
+        th, td {
+            padding: 11px 10px;
+            border-bottom: 1px solid #f0f2f5;
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 12.5px;
+            background: #fafafa;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .b-paid { background: #dcfce7; color: #166534; }
+        .b-unpaid { background: #fee2e2; color: #991b1b; }
+        .b-free { background: #e0f2fe; color: #075985; }
+        .b-pending { background: #ffedd5; color: #c2410c; }
+        .b-approved { background: #dcfce7; color: #166534; }
+
+        .btn-sm {
+            border: none;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-orange { background: var(--accent-grad); color: #fff; }
+        .btn-black { background: var(--pill-dark); color: #fff; }
+        .btn-soft { background: #f3f4f6; color: #111; }
+
+        /* ফর্ম */
         .form-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -263,99 +495,44 @@
         }
         .form-group label {
             display: block;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
-            margin-bottom: 4px;
-            color: #334155;
+            margin-bottom: 5px;
+            color: #374151;
         }
         .form-control {
             width: 100%;
-            padding: 9px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            font-size: 14.5px;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 14px;
             outline: none;
+            background: #f9fafb;
         }
         .form-control:focus {
-            border-color: var(--gov-green);
-            box-shadow: 0 0 0 3px rgba(0,106,78,0.1);
+            border-color: var(--accent-orange);
+            background: #fff;
         }
-        .fee-preview-box {
+        .fee-banner {
             grid-column: 1 / -1;
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-radius: 8px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 14px;
             padding: 12px 16px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            font-size: 14.5px;
-            color: #166534;
-        }
-
-        /* বাটন */
-        .btn {
-            border: none;
-            padding: 9px 16px;
-            border-radius: 7px;
             font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
+            color: #9a3412;
         }
-        .btn-primary { background: var(--gov-green); color: #fff; }
-        .btn-primary:hover { background: var(--gov-green-dark); }
-        .btn-navy { background: var(--gov-navy); color: #fff; }
-        .btn-amber { background: #d97706; color: #fff; }
-        .btn-danger { background: #dc2626; color: #fff; }
-        .btn-gray { background: #e2e8f0; color: #1f2937; }
-        .btn-sm { padding: 5px 10px; font-size: 12.5px; border-radius: 5px; }
 
-        /* টেবিল */
-        .table-wrap { width: 100%; overflow-x: auto; }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 860px;
-            font-size: 13.5px;
-        }
-        th, td {
-            padding: 10px 11px;
-            border-bottom: 1px solid var(--border);
-            text-align: left;
-            vertical-align: middle;
-        }
-        th {
-            background: #f8fafc;
-            color: var(--gov-navy);
-            font-weight: 700;
-        }
-        .badge {
-            display: inline-block;
-            padding: 2px 9px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-        .badge-paid { background: #dcfce7; color: #166534; }
-        .badge-unpaid { background: #fee2e2; color: #991b1b; }
-        .badge-free { background: #e0f2fe; color: #075985; }
-        .badge-pending { background: #fef3c7; color: #92400e; }
-        .badge-approved { background: #dcfce7; color: #166534; }
-        .badge-rejected { background: #fee2e2; color: #991b1b; }
-
-        /* রিসিট প্রিন্ট মোডাল */
+        /* রিসিট মোডাল */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.55);
+            background: rgba(0,0,0,0.5);
             z-index: 200;
             align-items: center;
             justify-content: center;
@@ -365,168 +542,240 @@
         .receipt-box {
             background: #fff;
             width: 100%;
-            max-width: 560px;
-            border-radius: 10px;
+            max-width: 520px;
+            border-radius: 20px;
             padding: 24px;
-            border: 2px solid var(--gov-navy);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.22);
         }
         .receipt-head {
             text-align: center;
-            border-bottom: 2px dashed #cbd5e1;
+            border-bottom: 2px dashed #e5e7eb;
             padding-bottom: 12px;
             margin-bottom: 14px;
         }
-        .receipt-head h3 { font-size: 20px; color: var(--gov-green); }
-        .receipt-head p { font-size: 13px; color: #475569; }
+        .receipt-head h3 { font-size: 20px; color: var(--accent-orange); }
         .receipt-row {
             display: flex;
             justify-content: space-between;
-            padding: 6px 0;
-            border-bottom: 1px dotted #cbd5e1;
-            font-size: 14.5px;
-        }
-        .receipt-footer {
-            margin-top: 18px;
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
+            padding: 7px 0;
+            border-bottom: 1px dotted #e5e7eb;
+            font-size: 14px;
         }
         .toast {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #064e3b;
+            bottom: 22px;
+            right: 22px;
+            background: var(--pill-dark);
             color: #fff;
             padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 14.5px;
+            border-radius: 999px;
+            font-size: 14px;
             font-weight: 600;
             display: none;
             z-index: 300;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.2);
         }
 
-        @media (max-width: 960px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        /* রেসপনসিভ */
+        @media (max-width: 1060px) {
+            .bento-top { grid-template-columns: 1fr; }
+            .bento-bottom { grid-template-columns: 1fr; }
             .form-grid { grid-template-columns: 1fr; }
         }
-        @media (max-width: 768px) {
-            .sidebar { transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); }
-            .main-wrapper { margin-left: 0; }
-            .menu-toggle { display: inline-block; }
-            .stats-grid { grid-template-columns: 1fr; }
+        @media (max-width: 720px) {
+            body { padding: 8px; }
+            .app-shell { grid-template-columns: 1fr; }
+            .icon-rail {
+                flex-direction: row;
+                justify-content: space-between;
+                position: static;
+            }
+            .rail-group {
+                flex-direction: row;
+                padding: 4px;
+            }
+            .main-canvas { padding: 16px; border-radius: 20px; }
+            .hero-row h1 { font-size: 22px; }
         }
         @media print {
             body * { visibility: hidden; }
             #receiptModal, #receiptModal * { visibility: visible; }
             #receiptModal { position: static; background: none; }
-            .receipt-box { border: 1px solid #000; box-shadow: none; max-width: 100%; }
             .no-print { display: none !important; }
         }
     </style>
 </head>
 <body>
 
-    <!-- বাম পাশের সাইডবার -->
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-brand">
-            <div class="brand-logo" id="sideLogo">ড</div>
-            <div class="brand-text">
-                <h2 id="sideOfficeName">ডিজিটাল সনদ</h2>
-                <span>অফিস ড্যাশবোর্ড</span>
-            </div>
-        </div>
-        <nav class="nav-menu">
-            <button class="nav-item active" onclick="switchTab('overview', this)">📊 ওভারভিউ (হোম)</button>
-            <button class="nav-item" onclick="switchTab('applications', this)">📥 আবেদনসমূহ</button>
-            <button class="nav-item" onclick="switchTab('direct-entry', this)">➕ নতুন সনদ / আবেদন এন্ট্রি</button>
-            <button class="nav-item" onclick="switchTab('certificates', this)">📜 ইস্যুকৃত সনদের তালিকা</button>
-            <button class="nav-item" id="navAccounts" onclick="switchTab('accounts', this)">💰 নিজস্ব হিসাব ও রিপোর্ট</button>
-            <button class="nav-item" onclick="switchTab('settings', this)">⚙️ অফিস প্রোফাইল</button>
-            <a href="/super-admin" id="navChiefLink" class="nav-item" style="display:none; background:rgba(255,255,255,0.08); margin-top:8px;">🛡️ চিফ অ্যাডমিনিস্ট্রেটর</a>
-        </nav>
-        <div class="sidebar-footer">
-            <button class="btn-logout" onclick="window.logoutUser()">লগআউট করুন</button>
-        </div>
-    </aside>
+    <div class="app-shell">
+        <!-- বাম পাশের স্লিম ফ্লোটিং আইকন সাইডবার (ছবির মতো) -->
+        <aside class="icon-rail">
+            <div class="brand-orb" id="sideLogo" title="ডিজিটাল সনদ">ড</div>
 
-    <!-- মূল কন্টেন্ট -->
-    <div class="main-wrapper">
-        <header class="topbar">
-            <div class="topbar-left">
-                <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
-                <div class="topbar-title">
-                    <h1 id="topOfficeName">অফিস ড্যাশবোর্ড</h1>
-                    <p id="topUserEmail">লোড হচ্ছে...</p>
+            <div class="rail-group">
+                <button class="rail-btn active" title="ওভারভিউ" onclick="switchTab('overview', this)">⊞</button>
+                <button class="rail-btn" title="আবেদনসমূহ" onclick="switchTab('applications', this)">📥</button>
+                <button class="rail-btn" title="নতুন সনদ এন্ট্রি" onclick="switchTab('direct-entry', this)">➕</button>
+                <button class="rail-btn" title="ইস্যুকৃত সনদ" onclick="switchTab('certificates', this)">📜</button>
+                <button class="rail-btn" title="নিজস্ব হিসাব" onclick="switchTab('accounts', this)">💰</button>
+            </div>
+
+            <div class="rail-group">
+                <button class="rail-btn" title="প্রোফাইল ও ফি তালিকা" onclick="switchTab('settings', this)">⚙️</button>
+                <a href="/super-admin" class="rail-btn" id="navChiefIcon" title="চিফ অ্যাডমিনিস্ট্রেটর" style="display:none;">🛡️</a>
+                <button class="rail-btn" title="লগআউট" onclick="window.logoutUser()">↪</button>
+            </div>
+        </aside>
+
+        <!-- ডান পাশের মূল ক্যানভাস -->
+        <main class="main-canvas">
+            <!-- টপ পিল নেভিগেশন বার -->
+            <header class="topbar">
+                <nav class="nav-pills">
+                    <button class="pill-btn active" onclick="switchTab('overview', null, this)">ওভারভিউ</button>
+                    <button class="pill-btn" onclick="switchTab('applications', null, this)">আবেদনসমূহ</button>
+                    <button class="pill-btn" onclick="switchTab('certificates', null, this)">সনদ তালিকা</button>
+                    <button class="pill-btn" id="pillAccounts" onclick="switchTab('accounts', null, this)">নিজস্ব হিসাব</button>
+                </nav>
+
+                <div class="topbar-right">
+                    <div class="search-pill">
+                        <span>🔍</span>
+                        <input type="text" id="globalSearch" placeholder="ট্র্যাকিং বা নাম খুঁজুন..." oninput="handleGlobalSearch()">
+                    </div>
+                    <select id="officeSwitcher" class="office-select" style="display:none;"></select>
+                    <div class="icon-pill-box">
+                        <button class="mini-circle-btn" title="রিফ্রেশ" onclick="refreshAll()">🔄</button>
+                        <button class="mini-circle-btn" title="সেটিংস" onclick="switchTab('settings')">⚙️</button>
+                    </div>
+                    <div class="profile-pill">
+                        <div class="profile-avatar" id="topAvatar">অ</div>
+                        <div class="profile-meta">
+                            <strong id="topOfficeName">ঘোড়াশাল পৌরসভা</strong>
+                            <span id="topRoleText">অফিস অ্যাডমিন</span>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="topbar-right">
-                <select id="officeSwitcher" class="office-switcher" style="display:none;"></select>
-                <span class="role-badge" id="topRoleBadge">অ্যাডমিন</span>
-            </div>
-        </header>
+            </header>
 
-        <main class="content">
-            <!-- ১. ওভারভিউ -->
+            <!-- ১. ওভারভিউ ট্যাব (ছবির হুবহু বেন্টো লেআউট) -->
             <section class="tab-pane active" id="tab-overview">
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <span>মোট ইস্যুকৃত সনদ</span>
-                        <strong id="ovTotalCert">০</strong>
+                <div class="hero-row">
+                    <div>
+                        <div class="sub-label">ডিজিটাল সনদ ম্যানেজমেন্ট ওভারভিউ</div>
+                        <h1 id="heroGreeting">স্বাগতম, ঘোড়াশাল পৌরসভা!</h1>
                     </div>
-                    <div class="stat-card amber">
-                        <span>অপেক্ষমাণ আবেদন</span>
-                        <strong id="ovPending">০</strong>
-                    </div>
-                    <div class="stat-card blue">
-                        <span>আজকের নিজস্ব ফি আদায়</span>
-                        <strong id="ovTodayIncome">৳ ০.০০</strong>
-                    </div>
-                    <div class="stat-card red">
-                        <span>অফিস ফি বাকি (Unpaid)</span>
-                        <strong id="ovUnpaid">০টি</strong>
+                    <div class="filter-pills">
+                        <div class="chip">🕒 আজ</div>
+                        <div class="chip" id="todayDateChip">📅 ১ জানুয়ারি, ২০২৭</div>
+                        <button class="btn-pill-dark" onclick="switchTab('direct-entry')">নতুন সনদ <span>→</span></button>
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-header">
-                        <h2>সাম্প্রতিক আবেদনসমূহ</h2>
-                        <button class="btn btn-primary btn-sm" onclick="switchTab('applications')">সব আবেদন দেখুন →</button>
+                <!-- উপরের ৩-কলাম কার্ড -->
+                <div class="bento-top">
+                    <div class="card">
+                        <div class="card-title-row">
+                            <span>মোট ইস্যুকৃত সনদ</span>
+                            <span>ⓘ</span>
+                        </div>
+                        <div class="big-stat" id="ovTotalCert">০</div>
+                        <div class="trend-text" id="ovPendingHint">অপেক্ষমাণ আবেদন: ০টি</div>
+                        <button class="cta-black-bar" onclick="switchTab('direct-entry')">+ নতুন আবেদন এন্ট্রি</button>
                     </div>
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>ট্র্যাকিং নং</th>
-                                    <th>আবেদনকারী ও সনদ</th>
-                                    <th>সার্ভার ফি</th>
-                                    <th>অফিস ফি</th>
-                                    <th>অবস্থা</th>
-                                    <th>দ্রুত অ্যাকশন</th>
-                                </tr>
-                            </thead>
-                            <tbody id="ovRecentBody"></tbody>
-                        </table>
+
+                    <div class="card">
+                        <div class="card-title-row">
+                            <span>সাপ্তাহিক আবেদন ও সনদ প্রবাহ</span>
+                            <span>📊</span>
+                        </div>
+                        <div class="bar-chart">
+                            <div class="bar-col"><div class="bar-fill" style="height:40%;"></div><span>শনি</span></div>
+                            <div class="bar-col"><div class="bar-fill hot" style="height:78%;"></div><span>রবি</span></div>
+                            <div class="bar-col"><div class="bar-fill hot" style="height:92%;"></div><span>সোম</span></div>
+                            <div class="bar-col"><div class="bar-fill" style="height:55%;"></div><span>মঙ্গল</span></div>
+                            <div class="bar-col"><div class="bar-fill hot" style="height:85%;"></div><span>বুধ</span></div>
+                            <div class="bar-col"><div class="bar-fill" style="height:64%;"></div><span>বৃহঃ</span></div>
+                            <div class="bar-col"><div class="bar-fill" style="height:30%;"></div><span>শুক্র</span></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title-row">
+                            <span>মোট নিজস্ব ফি আদায়</span>
+                            <span>ⓘ</span>
+                        </div>
+                        <div class="big-stat" id="ovTotalIncome">৳ ০.০০</div>
+                        <div class="compare-bars">
+                            <div class="cmp-box cmp-hot" id="cmpToday">আজ<br>৳০</div>
+                            <div class="cmp-box cmp-mid" id="cmpMonth">মাস<br>৳০</div>
+                            <div class="cmp-box cmp-low" id="cmpUnpaid">বাকি<br>০টি</div>
+                        </div>
+                        <button class="cta-black-bar" onclick="switchTab('accounts')">হিসাব খাতা দেখুন</button>
+                    </div>
+                </div>
+
+                <!-- নিচের ২-কলাম কার্ড -->
+                <div class="bento-bottom">
+                    <div style="display:flex; flex-direction:column; gap:16px;">
+                        <div class="card">
+                            <div class="card-title-row">
+                                <span>মাসিক নিজস্ব ফি আদায়ের অগ্রগতি</span>
+                                <span>ⓘ</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="incomeProgress"></div>
+                            </div>
+                            <div class="progress-meta">
+                                <span id="progCurrent">৳ ০.০০ আদায় হয়েছে</span>
+                                <span>লক্ষ্যমাত্রা: ৳ ৫০,০০০</span>
+                            </div>
+                        </div>
+
+                        <div class="card" style="background:linear-gradient(135deg,#ffffff 0%,#fff7ed 100%);">
+                            <div style="font-size:17px; font-weight:700; margin-bottom:6px;">
+                                দ্রুত মানি রিসিট ও সার্ভার ফি যাচাই
+                            </div>
+                            <p style="font-size:13px; color:#6b7280; margin-bottom:12px;">
+                                সিস্টেম সার্ভার ফি (Paid) নিশ্চিত থাকলে অফিস ফি গ্রহণ করে রিসিট দিন অথবা বিনামূল্যে (Free) মার্ক করে সনদ অনুমোদন করুন।
+                            </p>
+                            <button class="btn-pill-dark" style="align-self:flex-start;" onclick="switchTab('applications')">আবেদন যাচাই করুন →</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title-row">
+                            <span>সাম্প্রতিক আবেদনসমূহ</span>
+                            <button class="btn-sm btn-soft" onclick="switchTab('applications')">সব দেখুন →</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ট্র্যাকিং নং</th>
+                                        <th>নাম ও সনদ</th>
+                                        <th>সার্ভার ফি</th>
+                                        <th>অফিস ফি</th>
+                                        <th>অ্যাকশন</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ovRecentBody"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- ২. আবেদনসমূহ -->
+            <!-- ২. আবেদনসমূহ ট্যাব -->
             <section class="tab-pane" id="tab-applications">
                 <div class="card">
-                    <div class="card-header">
-                        <h2>সকল আবেদন তালিকা (সার্ভার ফি ও অফিস ফি যাচাই)</h2>
-                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                            <input type="text" id="appSearch" class="form-control" style="width:220px;" placeholder="ট্র্যাকিং নং বা নাম খুঁজুন..." oninput="renderApplications()">
-                            <select id="appFilter" class="form-control" style="width:150px;" onchange="renderApplications()">
-                                <option value="all">সব অবস্থা</option>
-                                <option value="Pending">অপেক্ষমাণ</option>
-                                <option value="Approved">অনুমোদিত</option>
-                                <option value="Rejected">বাতিল</option>
-                            </select>
-                        </div>
+                    <div class="card-title-row">
+                        <h2 style="font-size:20px;">সকল আবেদন তালিকা (সার্ভার ফি ও অফিস ফি)</h2>
+                        <select id="appFilter" class="form-control" style="width:160px;" onchange="renderApplications()">
+                            <option value="all">সব অবস্থা</option>
+                            <option value="Pending">অপেক্ষমাণ</option>
+                            <option value="Approved">অনুমোদিত</option>
+                        </select>
                     </div>
                     <div class="table-wrap">
                         <table>
@@ -535,7 +784,7 @@
                                     <th>ট্র্যাকিং নং ও তারিখ</th>
                                     <th>আবেদনকারী ও সনদ</th>
                                     <th>সার্ভার ফি (সিস্টেম)</th>
-                                    <th>অফিস ফি (নিজস্ব কমিশন)</th>
+                                    <th>অফিস ফি (নিজস্ব)</th>
                                     <th>অবস্থা</th>
                                     <th>অ্যাকশন</th>
                                 </tr>
@@ -546,17 +795,15 @@
                 </div>
             </section>
 
-            <!-- ৩. সরাসরি অফিসে নতুন সনদ / আবেদন এন্ট্রি -->
+            <!-- ৩. সরাসরি নতুন সনদ এন্ট্রি -->
             <section class="tab-pane" id="tab-direct-entry">
                 <div class="card">
-                    <div class="card-header">
-                        <h2>সরাসরি নতুন সনদ / আবেদন এন্ট্রি (আবেদন কপি + রিসিট)</h2>
-                    </div>
+                    <h2 style="font-size:20px; margin-bottom:14px;">সরাসরি নতুন সনদ / আবেদন এন্ট্রি (রিসিটসহ)</h2>
                     <form id="directEntryForm">
                         <div class="form-grid">
                             <div class="form-group">
                                 <label>সনদের ধরন *</label>
-                                <select id="deType" class="form-control" required onchange="updateDirectFeePreview()">
+                                <select id="deType" class="form-control" onchange="updateDirectFeePreview()">
                                     <option value="citizenship">নাগরিকত্ব সনদ</option>
                                     <option value="trade-license">ট্রেড লাইসেন্স</option>
                                     <option value="warish">ওয়ারিশ সনদ</option>
@@ -576,10 +823,6 @@
                                 <input type="text" id="deNid" class="form-control" placeholder="1990123456789" required>
                             </div>
                             <div class="form-group">
-                                <label>পিতা / স্বামীর নাম</label>
-                                <input type="text" id="deFather" class="form-control" placeholder="মোঃ রহিম মিয়া">
-                            </div>
-                            <div class="form-group">
                                 <label>মোবাইল নম্বর *</label>
                                 <input type="text" id="dePhone" class="form-control" placeholder="017XXXXXXXX" required>
                             </div>
@@ -588,7 +831,7 @@
                                 <input type="text" id="deAddress" class="form-control" placeholder="গ্রাম/মহল্লা, ওয়ার্ড নং" required>
                             </div>
                             <div class="form-group">
-                                <label>অফিস ফি সংগ্রহের অবস্থা *</label>
+                                <label>অফিস ফি অবস্থা *</label>
                                 <select id="deOfficePayStatus" class="form-control">
                                     <option value="Paid">নগদ গ্রহণ করা হয়েছে (Paid)</option>
                                     <option value="Unpaid">পরে নেওয়া হবে (Unpaid)</option>
@@ -596,21 +839,21 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label>সার্ভার ফি (সিস্টেম) পরিশোধ *</label>
+                                <label>সার্ভার ফি (সিস্টেম) *</label>
                                 <select id="deServerPayStatus" class="form-control">
                                     <option value="Paid">পরিশোধিত (Paid)</option>
                                     <option value="Unpaid">বাকি (Unpaid)</option>
                                 </select>
                             </div>
 
-                            <div class="fee-preview-box">
-                                <div><strong>নির্ধারিত অফিস ফি (চিফ অ্যাডমিন সেটকৃত):</strong> <span id="prevOfficeFee">৳ ৫০.০০</span></div>
+                            <div class="fee-banner">
+                                <div><strong>নির্ধারিত অফিস ফি:</strong> <span id="prevOfficeFee">৳ ৫০.০০</span></div>
                                 <div><strong>সিস্টেম সার্ভার ফি:</strong> <span id="prevServerFee">৳ ১৩.৫০</span></div>
                             </div>
                         </div>
                         <div style="margin-top:16px; display:flex; gap:10px;">
-                            <button type="submit" class="btn btn-primary">সংরক্ষণ ও মানি রিসিট তৈরি করুন</button>
-                            <button type="reset" class="btn btn-gray">রিসেট</button>
+                            <button type="submit" class="btn-pill-dark">সংরক্ষণ ও রিসিট তৈরি করুন</button>
+                            <button type="reset" class="btn-sm btn-soft" style="padding:9px 18px;">রিসেট</button>
                         </div>
                     </form>
                 </div>
@@ -619,9 +862,8 @@
             <!-- ৪. ইস্যুকৃত সনদের তালিকা -->
             <section class="tab-pane" id="tab-certificates">
                 <div class="card">
-                    <div class="card-header">
-                        <h2>ইস্যুকৃত সনদের তালিকা</h2>
-                        <input type="text" id="certSearch" class="form-control" style="width:240px;" placeholder="সনদ নং, নাম বা এনআইডি..." oninput="renderCertificates()">
+                    <div class="card-title-row">
+                        <h2 style="font-size:20px;">ইস্যুকৃত সনদের তালিকা</h2>
                     </div>
                     <div class="table-wrap">
                         <table>
@@ -643,24 +885,24 @@
 
             <!-- ৫. নিজস্ব হিসাব ও রিপোর্ট -->
             <section class="tab-pane" id="tab-accounts">
-                <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
-                    <div class="stat-card">
-                        <span>আজকের নিজস্ব ফি আদায়</span>
-                        <strong id="accToday">৳ ০.০০</strong>
+                <div class="bento-top" style="margin-bottom:16px;">
+                    <div class="card">
+                        <div class="card-title-row"><span>আজকের আদায়</span></div>
+                        <div class="big-stat" id="accToday">৳ ০.০০</div>
                     </div>
-                    <div class="stat-card blue">
-                        <span>এই মাসের নিজস্ব ফি আদায়</span>
-                        <strong id="accMonth">৳ ০.০০</strong>
+                    <div class="card">
+                        <div class="card-title-row"><span>এই মাসের আদায়</span></div>
+                        <div class="big-stat" id="accMonth">৳ ০.০০</div>
                     </div>
-                    <div class="stat-card amber">
-                        <span>সর্বমোট নিজস্ব ফি আদায়</span>
-                        <strong id="accTotal">৳ ০.০০</strong>
+                    <div class="card">
+                        <div class="card-title-row"><span>সর্বমোট আদায়</span></div>
+                        <div class="big-stat" id="accTotal">৳ ০.০০</div>
                     </div>
                 </div>
                 <div class="card">
-                    <div class="card-header">
-                        <h2>নিজস্ব হিসাব খাতা (আদায়কৃত অফিস ফির তালিকা)</h2>
-                        <button class="btn btn-navy btn-sm" onclick="window.print()">🖨️ রিপোর্ট প্রিন্ট</button>
+                    <div class="card-title-row">
+                        <h2 style="font-size:19px;">নিজস্ব হিসাব খাতা (রিসিটসহ)</h2>
+                        <button class="btn-pill-dark" onclick="window.print()">🖨️ রিপোর্ট প্রিন্ট</button>
                     </div>
                     <div class="table-wrap">
                         <table>
@@ -668,10 +910,9 @@
                                 <tr>
                                     <th>তারিখ</th>
                                     <th>ট্র্যাকিং নং</th>
-                                    <th>আবেদনকারীর নাম</th>
-                                    <th>সনদের ধরন</th>
-                                    <th>অবস্থা</th>
-                                    <th>আদায়কৃত টাকা</th>
+                                    <th>আবেদনকারী</th>
+                                    <th>সনদ</th>
+                                    <th>টাকা</th>
                                     <th>রিসিট</th>
                                 </tr>
                             </thead>
@@ -681,21 +922,19 @@
                 </div>
             </section>
 
-            <!-- ৬. অফিস প্রোফাইল -->
+            <!-- ৬. অফিস প্রোফাইল ও নির্ধারিত ফি তালিকা -->
             <section class="tab-pane" id="tab-settings">
                 <div class="card">
-                    <div class="card-header">
-                        <h2>অফিস প্রোফাইল ও নির্ধারিত ফি তালিকা</h2>
-                    </div>
-                    <p style="color:#64748b; margin-bottom:14px; font-size:14px;">
-                        নিচের নির্ধারিত অফিস ফি-গুলো চিফ অ্যাডমিনিস্ট্রেটর কর্তৃক নির্ধারিত। কোনো ফি পরিবর্তনের প্রয়োজন হলে চিফ অ্যাডমিনিস্ট্রেটরের সাথে যোগাযোগ করুন।
+                    <h2 style="font-size:20px; margin-bottom:8px;">অফিস প্রোফাইল ও নির্ধারিত ফি তালিকা</h2>
+                    <p style="font-size:13.5px; color:#6b7280; margin-bottom:14px;">
+                        এই ফি-গুলো চিফ অ্যাডমিনিস্ট্রেটর কর্তৃক নির্ধারিত। পরিবর্তনের প্রয়োজন হলে চিফ অ্যাডমিনিস্ট্রেটরের সাথে যোগাযোগ করুন।
                     </p>
                     <div class="table-wrap">
-                        <table style="min-width:480px;">
+                        <table style="min-width:420px;">
                             <thead>
                                 <tr>
                                     <th>সনদের ধরন</th>
-                                    <th>নির্ধারিত অফিস ফি (নিজস্ব)</th>
+                                    <th>নির্ধারিত অফিস ফি</th>
                                 </tr>
                             </thead>
                             <tbody id="feeListBody"></tbody>
@@ -717,21 +956,20 @@
             <div class="receipt-row"><span>তারিখ:</span><strong id="recDate">-</strong></div>
             <div class="receipt-row"><span>আবেদনকারীর নাম:</span><strong id="recName">-</strong></div>
             <div class="receipt-row"><span>সনদের ধরন:</span><strong id="recType">-</strong></div>
-            <div class="receipt-row"><span>অফিস ফি অবস্থা:</span><strong id="recStatus">-</strong></div>
-            <div class="receipt-row" style="font-size:16px; color:#006a4e; border-bottom:none; padding-top:10px;">
+            <div class="receipt-row" style="font-size:16px; color:#ff5722; border-bottom:none;">
                 <span><strong>আদায়কৃত অফিস ফি:</strong></span>
                 <strong id="recAmount">৳ ০.০০</strong>
             </div>
-            <div class="receipt-footer no-print">
-                <button class="btn btn-primary" onclick="window.print()">🖨️ প্রিন্ট করুন</button>
-                <button class="btn btn-gray" onclick="closeReceipt()">বন্ধ করুন</button>
+            <div class="no-print" style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+                <button class="btn-sm btn-orange" style="padding:8px 16px;" onclick="window.print()">🖨️ প্রিন্ট</button>
+                <button class="btn-sm btn-soft" style="padding:8px 16px;" onclick="closeReceipt()">বন্ধ করুন</button>
             </div>
         </div>
     </div>
 
     <div class="toast" id="toastMsg"></div>
 
-    <!-- আগের সকল মূল ফাইলের সাথে সংযোগ (config.js সবার আগে) -->
+    <!-- আগের সকল মূল ফাইলের সাথে সংযোগ -->
     <script src="/config.js"></script>
     <script src="/offices.js"></script>
     <script src="/auth.js"></script>
@@ -739,7 +977,6 @@
     <script src="/qr-sonod.js"></script>
 
     <script>
-        // ১. লগইন ও রোল যাচাই (auth.js)
         let currentUser = (typeof window.requireAuth === "function") ? window.requireAuth() : null;
         if (!currentUser) {
             currentUser = { role: "office_admin", email: "ghorashal@digitalsonod.site", activeOfficeId: "ghorashal" };
@@ -748,14 +985,6 @@
         const isOperator = currentUser.role === "operator";
         const isChief = currentUser.role === "super_admin" || currentUser.role === "chief_admin";
 
-        // URL থেকে ?office= (সুপার অ্যাডমিন / চিফ অ্যাডমিনের জন্য)
-        const urlParams = new URLSearchParams(window.location.search);
-        if (isChief && urlParams.get("office")) {
-            activeOfficeId = urlParams.get("office").toLowerCase();
-            localStorage.setItem("ds_viewing_office_id", activeOfficeId);
-        }
-
-        // সনদের বাংলা নাম
         const SONOD_LABELS = {
             "trade-license": "ট্রেড লাইসেন্স",
             "citizenship": "নাগরিকত্ব সনদ",
@@ -766,58 +995,33 @@
             "death": "মৃত্যু সনদ",
             "income": "আয়ের সনদ"
         };
+        const SERVER_FEES = { "trade-license": 25.00, "default": 13.50 };
 
-        // সিস্টেম সার্ভার ফি
-        const SERVER_FEES = {
-            "trade-license": 25.00,
-            "default": 13.50
-        };
-
-        // চিফ অ্যাডমিন সেট করা অফিস ফি লোড করা
         function getOfficeFee(type) {
-            const savedFees = JSON.parse(localStorage.getItem("ds_office_fees_" + activeOfficeId) || "{}");
-            if (savedFees[type] !== undefined) return Number(savedFees[type]);
-            const defaults = { "trade-license": 500, "warish": 100, "citizenship": 50, "character": 50 };
-            return defaults[type] !== undefined ? defaults[type] : 50;
+            const saved = JSON.parse(localStorage.getItem("ds_office_fees_" + activeOfficeId) || "{}");
+            if (saved[type] !== undefined) return Number(saved[type]);
+            const defs = { "trade-license": 500, "warish": 100, "citizenship": 50, "character": 50 };
+            return defs[type] !== undefined ? defs[type] : 50;
         }
-
-        function toBn(n) {
-            return String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-        }
-
+        function toBn(n) { return String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]); }
         function showToast(msg) {
             const el = document.getElementById("toastMsg");
             el.textContent = msg;
             el.style.display = "block";
-            setTimeout(() => { el.style.display = "none"; }, 3000);
+            setTimeout(() => { el.style.display = "none"; }, 2800);
         }
 
-        // config.js থেকে Google Sheet API লিংক থাকলে ডাটা পাঠানো / সিঙ্ক করা
-        async function syncToGoogleSheet(action, payload) {
-            const apiUrl = window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL;
-            if (!apiUrl) return null;
-            try {
-                const res = await fetch(apiUrl, {
-                    method: "POST",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify({ action, officeId: activeOfficeId, ...payload })
-                });
-                return await res.json();
-            } catch (e) {
-                console.warn("Google Sheet sync skipped:", e);
-                return null;
-            }
-        }
-
-        // ট্যাব পরিবর্তন
-        function switchTab(tabId, btn) {
+        function switchTab(tabId, railBtn, pillBtn) {
             document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
             document.getElementById("tab-" + tabId).classList.add("active");
-            if (btn) {
-                document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
+            if (railBtn) {
+                document.querySelectorAll(".rail-btn").forEach(b => b.classList.remove("active"));
+                railBtn.classList.add("active");
             }
-            document.getElementById("sidebar").classList.remove("open");
+            if (pillBtn) {
+                document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+                pillBtn.classList.add("active");
+            }
             if (tabId === "overview") renderOverview();
             if (tabId === "applications") renderApplications();
             if (tabId === "certificates") renderCertificates();
@@ -825,54 +1029,41 @@
             if (tabId === "settings") renderSettings();
         }
 
-        // হেডার ও রোল সেটআপ (offices.js + auth.js)
         function initHeader() {
             const office = (typeof window.getOfficeById === "function") ? window.getOfficeById(activeOfficeId) : { nameBn: "ঘোড়াশাল পৌরসভা" };
             const name = office.nameBn || activeOfficeId;
-            document.getElementById("sideOfficeName").textContent = name;
             document.getElementById("topOfficeName").textContent = name;
-            document.getElementById("topUserEmail").textContent = currentUser.email;
+            document.getElementById("heroGreeting").textContent = `স্বাগতম, ${name}!`;
+            document.getElementById("topAvatar").textContent = name.charAt(0);
+            document.getElementById("todayDateChip").textContent = "📅 " + new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" });
 
-            const sideLogo = document.getElementById("sideLogo");
+            const logo = document.getElementById("sideLogo");
             if (office.logo) {
-                sideLogo.innerHTML = `<img src="${office.logo}" alt="${name}" onerror="this.parentElement.textContent='${name.charAt(0)}'">`;
+                logo.innerHTML = `<img src="${office.logo}" alt="${name}" onerror="this.parentElement.textContent='${name.charAt(0)}'">`;
             } else {
-                sideLogo.textContent = name.charAt(0);
+                logo.textContent = name.charAt(0);
             }
 
             if (isChief) {
-                document.getElementById("topRoleBadge").textContent = "চিফ অ্যাডমিনিস্ট্রেটর";
-                document.getElementById("navChiefLink").style.display = "flex";
+                document.getElementById("topRoleText").textContent = "চিফ অ্যাডমিনিস্ট্রেটর";
+                document.getElementById("navChiefIcon").style.display = "flex";
                 const sw = document.getElementById("officeSwitcher");
                 sw.style.display = "inline-block";
-                const offices = (typeof window.getAccounts === "function") ? window.getAccounts().offices : [];
-                sw.innerHTML = offices.map(o => `<option value="${o.officeId}" ${o.officeId === activeOfficeId ? "selected" : ""}>${o.officeNameBn}</option>`).join("");
-                sw.onchange = () => {
-                    activeOfficeId = sw.value;
-                    localStorage.setItem("ds_viewing_office_id", activeOfficeId);
-                    initHeader();
-                    renderOverview();
-                };
+                const list = (typeof window.getAccounts === "function") ? window.getAccounts().offices : [];
+                sw.innerHTML = list.map(o => `<option value="${o.officeId}" ${o.officeId === activeOfficeId ? "selected" : ""}>${o.officeNameBn}</option>`).join("");
+                sw.onchange = () => { activeOfficeId = sw.value; initHeader(); refreshAll(); };
             } else if (isOperator) {
-                document.getElementById("topRoleBadge").textContent = "অপারেটর";
-                document.getElementById("navAccounts").style.display = "none";
+                document.getElementById("topRoleText").textContent = "অপারেটর";
+                document.getElementById("pillAccounts").style.display = "none";
             } else {
-                document.getElementById("topRoleBadge").textContent = "অফিস অ্যাডমিন";
+                document.getElementById("topRoleText").textContent = "অফিস অ্যাডমিন";
             }
         }
 
-        // ডাটা হেল্পার (শুধু বর্তমান অফিসের ডাটা আলাদা রাখা)
-        function getAllApps() {
-            return JSON.parse(localStorage.getItem("ds_applications") || "[]");
-        }
-        function getApps() {
-            return getAllApps().filter(a => (a.officeId || "ghorashal") === activeOfficeId);
-        }
-        function saveAllApps(arr) {
-            localStorage.setItem("ds_applications", JSON.stringify(arr));
-        }
+        function getAllApps() { return JSON.parse(localStorage.getItem("ds_applications") || "[]"); }
+        function getApps() { return getAllApps().filter(a => (a.officeId || "ghorashal") === activeOfficeId); }
+        function saveAllApps(arr) { localStorage.setItem("ds_applications", JSON.stringify(arr)); }
 
-        // ওভারভিউ রেন্ডার
         function renderOverview() {
             const apps = getApps();
             const certs = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]").filter(c => c.officeId === activeOfficeId);
@@ -880,265 +1071,204 @@
             const unpaid = apps.filter(a => (a.officeFeeStatus || "Unpaid") === "Unpaid").length;
 
             const todayStr = new Date().toISOString().slice(0, 10);
-            const todayIncome = apps
-                .filter(a => a.officeFeeStatus === "Paid" && (a.officePaidAt || "").slice(0, 10) === todayStr)
-                .reduce((sum, a) => sum + Number(a.officeFee || getOfficeFee(a.sonodType)), 0);
+            const monthStr = todayStr.slice(0, 7);
+            const paidApps = apps.filter(a => a.officeFeeStatus === "Paid");
+
+            const todaySum = paidApps.filter(a => (a.officePaidAt || "").slice(0,10) === todayStr).reduce((s,a)=>s+Number(a.officeFee||getOfficeFee(a.sonodType)),0);
+            const monthSum = paidApps.filter(a => (a.officePaidAt || "").slice(0,7) === monthStr).reduce((s,a)=>s+Number(a.officeFee||getOfficeFee(a.sonodType)),0);
+            const totalSum = paidApps.reduce((s,a)=>s+Number(a.officeFee||getOfficeFee(a.sonodType)),0);
 
             document.getElementById("ovTotalCert").textContent = toBn(certs.length);
-            document.getElementById("ovPending").textContent = toBn(pending);
-            document.getElementById("ovTodayIncome").textContent = `৳ ${todayIncome.toFixed(2)}`;
-            document.getElementById("ovUnpaid").textContent = `${toBn(unpaid)}টি`;
+            document.getElementById("ovPendingHint").textContent = `অপেক্ষমাণ আবেদন: ${toBn(pending)}টি`;
+            document.getElementById("ovTotalIncome").textContent = `৳ ${totalSum.toFixed(0)}`;
+            document.getElementById("cmpToday").innerHTML = `আজ<br>৳${todaySum.toFixed(0)}`;
+            document.getElementById("cmpMonth").innerHTML = `মাস<br>৳${monthSum.toFixed(0)}`;
+            document.getElementById("cmpUnpaid").innerHTML = `বাকি<br>${toBn(unpaid)}টি`;
+            document.getElementById("progCurrent").textContent = `৳ ${monthSum.toFixed(0)} আদায় হয়েছে`;
+            document.getElementById("incomeProgress").style.width = Math.min(100, Math.max(8, (monthSum / 50000) * 100)) + "%";
 
             const tbody = document.getElementById("ovRecentBody");
             const recent = apps.slice(0, 5);
             if (!recent.length) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:18px; color:#64748b;">এখনো কোনো আবেদন নেই।</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:18px; color:#6b7280;">এখনো কোনো আবেদন নেই।</td></tr>`;
                 return;
             }
-            tbody.innerHTML = recent.map(a => buildAppRowHtml(a)).join("");
+            tbody.innerHTML = recent.map(a => buildRow(a, true)).join("");
         }
 
-        function buildAppRowHtml(a) {
-            const sStatus = a.serverFeeStatus || "Paid";
-            const oStatus = a.officeFeeStatus || "Unpaid";
-            const oFee = Number(a.officeFee !== undefined ? a.officeFee : getOfficeFee(a.sonodType));
-
-            const sBadge = sStatus === "Paid"
-                ? `<span class="badge badge-paid">Paid ✓</span>`
-                : `<span class="badge badge-unpaid">Unpaid</span>`;
-
-            let oBadge = `<span class="badge badge-unpaid">Unpaid (৳${oFee})</span>`;
-            if (oStatus === "Paid") oBadge = `<span class="badge badge-paid">Paid (৳${oFee})</span>`;
-            if (oStatus === "Free") oBadge = `<span class="badge badge-free">মওকুফ / Free</span>`;
-
-            let stBadge = `<span class="badge badge-pending">অপেক্ষমাণ</span>`;
-            if (a.status === "Approved") stBadge = `<span class="badge badge-approved">অনুমোদিত</span>`;
-            if (a.status === "Rejected") stBadge = `<span class="badge badge-rejected">বাতিল</span>`;
-
+        function buildRow(a, compact) {
+            const sOk = (a.serverFeeStatus || "Paid") === "Paid";
+            const oSt = a.officeFeeStatus || "Unpaid";
+            const fee = Number(a.officeFee !== undefined ? a.officeFee : getOfficeFee(a.sonodType));
+            const sBadge = sOk ? `<span class="badge b-paid">Paid ✓</span>` : `<span class="badge b-unpaid">Unpaid</span>`;
+            const oBadge = oSt === "Paid" ? `<span class="badge b-paid">Paid (৳${fee})</span>` : oSt === "Free" ? `<span class="badge b-free">Free</span>` : `<span class="badge b-unpaid">Unpaid (৳${fee})</span>`;
+            const stBadge = a.status === "Approved" ? `<span class="badge b-approved">অনুমোদিত</span>` : `<span class="badge b-pending">অপেক্ষমাণ</span>`;
             const canApprove = !isOperator && a.status === "Pending";
+
             return `
                 <tr>
-                    <td><strong>${a.trackingNo}</strong><br><small>${(a.submittedAt || "").slice(0,10)}</small></td>
-                    <td><strong>${a.nameBn}</strong><br><small>${SONOD_LABELS[a.sonodType] || a.sonodLabel || a.sonodType}</small></td>
-                    <td>${sBadge}<br><small>${a.trxId ? "TrxID: " + a.trxId : ""}</small></td>
+                    <td><strong>${a.trackingNo}</strong>${compact ? "" : `<br><small>${(a.submittedAt||"").slice(0,10)}</small>`}</td>
+                    <td><strong>${a.nameBn}</strong><br><small>${SONOD_LABELS[a.sonodType]||a.sonodType}</small></td>
+                    <td>${sBadge}</td>
                     <td>${oBadge}</td>
-                    <td>${stBadge}</td>
+                    ${compact ? "" : `<td>${stBadge}</td>`}
                     <td style="display:flex; gap:4px; flex-wrap:wrap;">
-                        ${oStatus === "Unpaid" ? `<button class="btn btn-primary btn-sm" onclick="markOfficeFee('${a.trackingNo}','Paid')">টাকা নিন</button>` : ""}
-                        ${oStatus === "Unpaid" ? `<button class="btn btn-gray btn-sm" onclick="markOfficeFee('${a.trackingNo}','Free')">ফ্রি</button>` : ""}
-                        ${oStatus === "Paid" ? `<button class="btn btn-navy btn-sm" onclick="openReceipt('${a.trackingNo}')">রিসিট</button>` : ""}
-                        ${canApprove ? `<button class="btn btn-amber btn-sm" onclick="approveApp('${a.trackingNo}')">অনুমোদন</button>` : ""}
+                        ${oSt === "Unpaid" ? `<button class="btn-sm btn-orange" onclick="markOfficeFee('${a.trackingNo}','Paid')">টাকা নিন</button>` : ""}
+                        ${oSt === "Unpaid" ? `<button class="btn-sm btn-soft" onclick="markOfficeFee('${a.trackingNo}','Free')">ফ্রি</button>` : ""}
+                        ${oSt === "Paid" ? `<button class="btn-sm btn-black" onclick="openReceipt('${a.trackingNo}')">রিসিট</button>` : ""}
+                        ${canApprove ? `<button class="btn-sm btn-soft" onclick="approveApp('${a.trackingNo}')">অনুমোদন</button>` : ""}
                     </td>
                 </tr>
             `;
         }
 
         function renderApplications() {
-            const q = document.getElementById("appSearch").value.trim().toLowerCase();
+            const q = document.getElementById("globalSearch").value.trim().toLowerCase();
             const f = document.getElementById("appFilter").value;
-            const list = getApps().filter(a => {
-                const matchF = f === "all" || a.status === f;
-                const matchQ = !q || (a.trackingNo || "").toLowerCase().includes(q) || (a.nameBn || "").toLowerCase().includes(q);
-                return matchF && matchQ;
-            });
+            const list = getApps().filter(a => (f === "all" || a.status === f) && (!q || (a.trackingNo||"").toLowerCase().includes(q) || (a.nameBn||"").toLowerCase().includes(q)));
             const tbody = document.getElementById("appTableBody");
-            if (!list.length) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px; color:#64748b;">কোনো আবেদন পাওয়া যায়নি।</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = list.map(a => buildAppRowHtml(a)).join("");
+            tbody.innerHTML = list.length ? list.map(a => buildRow(a, false)).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">কোনো আবেদন পাওয়া যায়নি।</td></tr>`;
         }
 
-        // অফিস ফি Paid বা Free করা
+        function handleGlobalSearch() {
+            renderApplications();
+        }
+
         function markOfficeFee(trackingNo, status) {
             const all = getAllApps();
             const idx = all.findIndex(a => a.trackingNo === trackingNo);
             if (idx === -1) return;
-            const fee = getOfficeFee(all[idx].sonodType);
             all[idx].officeFeeStatus = status;
-            all[idx].officeFee = fee;
+            all[idx].officeFee = getOfficeFee(all[idx].sonodType);
             if (status === "Paid") all[idx].officePaidAt = new Date().toISOString();
             saveAllApps(all);
-            syncToGoogleSheet("updateOfficeFee", { trackingNo, status, officeFee: fee });
-            showToast(status === "Paid" ? "✅ অফিস ফি গ্রহণ (Paid) সম্পন্ন হয়েছে!" : "✅ বিনামূল্যে (Free) হিসেবে চিহ্নিত হয়েছে!");
-            renderOverview();
-            renderApplications();
+            showToast(status === "Paid" ? "✅ অফিস ফি গ্রহণ সম্পন্ন!" : "✅ বিনামূল্যে (Free) মার্ক করা হয়েছে!");
+            refreshAll();
             if (status === "Paid") openReceipt(trackingNo);
         }
 
-        // আবেদন অনুমোদন (সার্ভার ফি Paid না হলে অনুমোদন হবে না)
         function approveApp(trackingNo) {
             const all = getAllApps();
             const idx = all.findIndex(a => a.trackingNo === trackingNo);
             if (idx === -1) return;
             const app = all[idx];
             if ((app.serverFeeStatus || "Paid") !== "Paid") {
-                alert("⚠️ সিস্টেমের নির্ধারিত সার্ভার ফি পরিশোধ করা হয়নি! সার্ভার ফি Paid না হওয়া পর্যন্ত আবেদনটি অনুমোদন করা যাবে না।");
+                alert("⚠️ সিস্টেম সার্ভার ফি পরিশোধিত নয়! সার্ভার ফি Paid না হওয়া পর্যন্ত অনুমোদন করা যাবে না।");
                 return;
             }
             app.status = "Approved";
             saveAllApps(all);
 
-            // sonod-number.js থাকলে সেখান থেকে সনদ নম্বর নেওয়া
             const certNo = (typeof window.generateCertificateNo === "function")
                 ? window.generateCertificateNo(app.sonodType, activeOfficeId)
                 : ("2026" + String(Date.now()).slice(-10));
-
-            const certRecord = {
-                id: "c_" + Date.now(),
-                officeId: activeOfficeId,
-                type: app.sonodType,
-                certNo: certNo,
-                issueDate: new Date().toLocaleDateString("en-GB"),
-                nameBn: app.nameBn,
-                nid: app.nid || "-",
-                addressBn: app.addressBn || "-"
-            };
-
             const certs = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]");
-            certs.unshift(certRecord);
+            certs.unshift({ id: "c_" + Date.now(), officeId: activeOfficeId, type: app.sonodType, certNo, issueDate: new Date().toLocaleDateString("en-GB"), nameBn: app.nameBn, nid: app.nid || "-", addressBn: app.addressBn || "-" });
             localStorage.setItem("ds_certificates_db", JSON.stringify(certs));
-            syncToGoogleSheet("approveApplication", { trackingNo, certificate: certRecord });
-
             showToast("✅ আবেদন অনুমোদিত ও চূড়ান্ত সনদ ইস্যু হয়েছে!");
-            renderOverview();
-            renderApplications();
+            refreshAll();
         }
 
-        // সরাসরি নতুন আবেদন / সনদ এন্ট্রি
         function updateDirectFeePreview() {
-            const type = document.getElementById("deType").value;
-            const oFee = getOfficeFee(type);
-            const sFee = SERVER_FEES[type] || SERVER_FEES.default;
-            document.getElementById("prevOfficeFee").textContent = `৳ ${oFee.toFixed(2)}`;
-            document.getElementById("prevServerFee").textContent = `৳ ${sFee.toFixed(2)}`;
+            const t = document.getElementById("deType").value;
+            document.getElementById("prevOfficeFee").textContent = `৳ ${getOfficeFee(t).toFixed(2)}`;
+            document.getElementById("prevServerFee").textContent = `৳ ${(SERVER_FEES[t] || SERVER_FEES.default).toFixed(2)}`;
         }
 
         document.getElementById("directEntryForm").addEventListener("submit", function (e) {
             e.preventDefault();
-            const type = document.getElementById("deType").value;
-            const trackNo = (typeof window.generateTrackingNo === "function")
-                ? window.generateTrackingNo()
-                : ("DS-2026-" + Math.floor(100000 + Math.random() * 900000));
-            const oStatus = document.getElementById("deOfficePayStatus").value;
-            const newApp = {
+            const t = document.getElementById("deType").value;
+            const trackNo = "DS-2026-" + Math.floor(100000 + Math.random() * 900000);
+            const oSt = document.getElementById("deOfficePayStatus").value;
+            const all = getAllApps();
+            all.unshift({
                 trackingNo: trackNo,
                 officeId: activeOfficeId,
-                sonodType: type,
-                sonodLabel: SONOD_LABELS[type],
+                sonodType: t,
+                sonodLabel: SONOD_LABELS[t],
                 nameBn: document.getElementById("deNameBn").value.trim(),
                 nid: document.getElementById("deNid").value.trim(),
-                fatherName: document.getElementById("deFather").value.trim(),
                 phone: document.getElementById("dePhone").value.trim(),
                 addressBn: document.getElementById("deAddress").value.trim(),
                 serverFeeStatus: document.getElementById("deServerPayStatus").value,
-                officeFeeStatus: oStatus,
-                officeFee: getOfficeFee(type),
-                officePaidAt: oStatus === "Paid" ? new Date().toISOString() : "",
+                officeFeeStatus: oSt,
+                officeFee: getOfficeFee(t),
+                officePaidAt: oSt === "Paid" ? new Date().toISOString() : "",
                 status: "Pending",
                 submittedAt: new Date().toISOString()
-            };
-            const all = getAllApps();
-            all.unshift(newApp);
+            });
             saveAllApps(all);
-            syncToGoogleSheet("createApplication", { record: newApp });
-
             this.reset();
             updateDirectFeePreview();
-            showToast("✅ আবেদন এন্ট্রি সফল হয়েছে!");
-            if (oStatus === "Paid") openReceipt(trackNo);
+            showToast("✅ নতুন আবেদন সফলভাবে সংরক্ষিত হয়েছে!");
+            refreshAll();
+            if (oSt === "Paid") openReceipt(trackNo);
         });
 
-        // ইস্যুকৃত সনদের তালিকা (ক্লিন URL /verify দিয়ে লিংক করা)
         function renderCertificates() {
-            const q = document.getElementById("certSearch").value.trim().toLowerCase();
-            const list = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]")
-                .filter(c => c.officeId === activeOfficeId)
-                .filter(c => !q || (c.certNo || "").toLowerCase().includes(q) || (c.nameBn || "").toLowerCase().includes(q) || (c.nid || "").toLowerCase().includes(q));
-
+            const list = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]").filter(c => c.officeId === activeOfficeId);
             const tbody = document.getElementById("certTableBody");
-            if (!list.length) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px; color:#64748b;">কোনো ইস্যুকৃত সনদ পাওয়া যায়নি।</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = list.map(c => `
+            tbody.innerHTML = list.length ? list.map(c => `
                 <tr>
                     <td><strong>${c.certNo}</strong></td>
-                    <td>${SONOD_LABELS[c.type] || c.type}</td>
+                    <td>${SONOD_LABELS[c.type]||c.type}</td>
                     <td>${c.nameBn}</td>
                     <td>${c.nid}</td>
                     <td>${c.issueDate}</td>
-                    <td>
-                        <a class="btn btn-navy btn-sm" target="_blank" href="/verify?certificate_no=${encodeURIComponent(c.certNo)}&office=${encodeURIComponent(c.officeId)}&type=${encodeURIComponent(c.type)}&qr=1">প্রিন্ট / যাচাই</a>
-                    </td>
+                    <td><a class="btn-sm btn-black" target="_blank" href="/verify?certificate_no=${encodeURIComponent(c.certNo)}&office=${encodeURIComponent(c.officeId)}&type=${encodeURIComponent(c.type)}&qr=1">যাচাই/প্রিন্ট</a></td>
                 </tr>
-            `).join("");
+            `).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">কোনো ইস্যুকৃত সনদ নেই।</td></tr>`;
         }
 
-        // নিজস্ব হিসাব খাতা
         function renderAccounts() {
-            const paidApps = getApps().filter(a => a.officeFeeStatus === "Paid");
-            const todayStr = new Date().toISOString().slice(0, 10);
-            const monthStr = todayStr.slice(0, 7);
-
-            const todaySum = paidApps.filter(a => (a.officePaidAt || "").slice(0,10) === todayStr).reduce((s,a)=>s+Number(a.officeFee||0),0);
-            const monthSum = paidApps.filter(a => (a.officePaidAt || "").slice(0,7) === monthStr).reduce((s,a)=>s+Number(a.officeFee||0),0);
-            const totalSum = paidApps.reduce((s,a)=>s+Number(a.officeFee||0),0);
-
-            document.getElementById("accToday").textContent = `৳ ${todaySum.toFixed(2)}`;
-            document.getElementById("accMonth").textContent = `৳ ${monthSum.toFixed(2)}`;
-            document.getElementById("accTotal").textContent = `৳ ${totalSum.toFixed(2)}`;
-
+            const paid = getApps().filter(a => a.officeFeeStatus === "Paid");
+            const todayStr = new Date().toISOString().slice(0,10);
+            const monthStr = todayStr.slice(0,7);
+            document.getElementById("accToday").textContent = `৳ ${paid.filter(a=>(a.officePaidAt||"").slice(0,10)===todayStr).reduce((s,a)=>s+Number(a.officeFee||0),0).toFixed(2)}`;
+            document.getElementById("accMonth").textContent = `৳ ${paid.filter(a=>(a.officePaidAt||"").slice(0,7)===monthStr).reduce((s,a)=>s+Number(a.officeFee||0),0).toFixed(2)}`;
+            document.getElementById("accTotal").textContent = `৳ ${paid.reduce((s,a)=>s+Number(a.officeFee||0),0).toFixed(2)}`;
             const tbody = document.getElementById("accountsTableBody");
-            if (!paidApps.length) {
-                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px; color:#64748b;">এখনো কোনো অফিস ফি আদায় হয়নি।</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = paidApps.map(a => `
+            tbody.innerHTML = paid.length ? paid.map(a => `
                 <tr>
-                    <td>${(a.officePaidAt || "").slice(0,10)}</td>
+                    <td>${(a.officePaidAt||"").slice(0,10)}</td>
                     <td><strong>${a.trackingNo}</strong></td>
                     <td>${a.nameBn}</td>
-                    <td>${SONOD_LABELS[a.sonodType] || a.sonodType}</td>
-                    <td><span class="badge badge-paid">Paid</span></td>
+                    <td>${SONOD_LABELS[a.sonodType]||a.sonodType}</td>
                     <td><strong>৳ ${Number(a.officeFee||0).toFixed(2)}</strong></td>
-                    <td><button class="btn btn-navy btn-sm" onclick="openReceipt('${a.trackingNo}')">রিসিট</button></td>
+                    <td><button class="btn-sm btn-black" onclick="openReceipt('${a.trackingNo}')">রিসিট</button></td>
                 </tr>
-            `).join("");
+            `).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">কোনো আদায়কৃত হিসাব নেই।</td></tr>`;
         }
 
-        // সেটিংস / নির্ধারিত ফি তালিকা
         function renderSettings() {
-            const tbody = document.getElementById("feeListBody");
-            tbody.innerHTML = Object.keys(SONOD_LABELS).map(k => `
-                <tr>
-                    <td><strong>${SONOD_LABELS[k]}</strong></td>
-                    <td>৳ ${getOfficeFee(k).toFixed(2)}</td>
-                </tr>
+            document.getElementById("feeListBody").innerHTML = Object.keys(SONOD_LABELS).map(k => `
+                <tr><td><strong>${SONOD_LABELS[k]}</strong></td><td>৳ ${getOfficeFee(k).toFixed(2)}</td></tr>
             `).join("");
         }
 
-        // মানি রিসিট দেখানো
         function openReceipt(trackingNo) {
-            const a = getAllApps().find(item => item.trackingNo === trackingNo);
+            const a = getAllApps().find(i => i.trackingNo === trackingNo);
             if (!a) return;
             document.getElementById("recOfficeTitle").textContent = document.getElementById("topOfficeName").textContent;
             document.getElementById("recTrackNo").textContent = a.trackingNo;
             document.getElementById("recDate").textContent = (a.officePaidAt || a.submittedAt || "").slice(0,10);
             document.getElementById("recName").textContent = a.nameBn;
-            document.getElementById("recType").textContent = SONOD_LABELS[a.sonodType] || a.sonodLabel || a.sonodType;
-            document.getElementById("recStatus").textContent = a.officeFeeStatus === "Paid" ? "পরিশোধিত (Paid)" : a.officeFeeStatus;
+            document.getElementById("recType").textContent = SONOD_LABELS[a.sonodType] || a.sonodType;
             document.getElementById("recAmount").textContent = `৳ ${Number(a.officeFee || getOfficeFee(a.sonodType)).toFixed(2)}`;
             document.getElementById("receiptModal").classList.add("open");
         }
-        function closeReceipt() {
-            document.getElementById("receiptModal").classList.remove("open");
+        function closeReceipt() { document.getElementById("receiptModal").classList.remove("open"); }
+
+        function refreshAll() {
+            renderOverview();
+            renderApplications();
+            renderCertificates();
+            renderAccounts();
         }
 
-        // শুরু করুন
         initHeader();
         updateDirectFeePreview();
-        renderOverview();
+        refreshAll();
     </script>
 </body>
 </html>
