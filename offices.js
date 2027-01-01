@@ -4,10 +4,10 @@
  */
 
 window.DEFAULT_OFFICES = {
-    // ১. ঘোড়াশাল পৌরসভা কার্যালয় (সম্পূর্ণ আপডেটকৃত)
+    // ১. ঘোড়াশাল পৌরসভা কার্যালয়
     ghorashal: {
         id: "ghorashal",
-        type: "pourashava", // পৌরসভা
+        type: "pourashava",
         active: true,
         nameBn: "ঘোড়াশাল পৌরসভা কার্যালয়",
         shortNameBn: "ঘোড়াশাল পৌরসভা",
@@ -20,19 +20,19 @@ window.DEFAULT_OFFICES = {
         email: "",
         phone: "",
         phoneEn: "",
-        logo: "/images/ghorashal-logo.png",      // images/ ফোল্ডারে লোগো রাখবেন
-        seal: "/images/ghorashal-seal.png",      // সিল (সুপার অ্যাডমিন থেকে বদলানো যাবে)
-        signature: "/images/ghorashal-sign.png", // স্বাক্ষর (সুপার অ্যাডমিন থেকে বদলানো যাবে)
+        logo: "/images/ghorashal-logo.png",
+        seal: "/images/ghorashal-seal.png",
+        signature: "/images/ghorashal-sign.png",
         signatoryTitleBn: "প্রশাসক / মেয়র",
         signatoryTitleEn: "Administrator / Mayor",
-        themeColor: "#006a4e",                   // গাঢ় সবুজ
-        accentColor: "#0b2e59"                   // গাঢ় নীল
+        themeColor: "#006a4e",
+        accentColor: "#0b2e59"
     },
 
-    // ২. চরসিন্দুর ইউনিয়ন পরিষদ (সম্পূর্ণ আপডেটকৃত)
+    // ২. চরসিন্দুর ইউনিয়ন পরিষদ
     charsindur: {
         id: "charsindur",
-        type: "union", // ইউনিয়ন পরিষদ
+        type: "union",
         active: true,
         nameBn: "চরসিন্দুর ইউনিয়ন পরিষদ",
         shortNameBn: "চরসিন্দুর ইউনিয়ন পরিষদ",
@@ -45,20 +45,20 @@ window.DEFAULT_OFFICES = {
         email: "charsindurup@gmail.com",
         phone: "০১৭৬২৬৮৭১৬২",
         phoneEn: "01762687162",
-        logo: "/images/charsindur-logo.png",      // images/ ফোল্ডারে লোগো রাখবেন
+        logo: "/images/charsindur-logo.png",
         seal: "/images/charsindur-seal.png",
         signature: "/images/charsindur-sign.png",
         signatoryTitleBn: "চেয়ারম্যান",
         signatoryTitleEn: "Chairman",
-        themeColor: "#0b2e59",                    // গাঢ় নীল
-        accentColor: "#006a4e"                    // গাঢ় সবুজ
+        themeColor: "#0b2e59",
+        accentColor: "#006a4e"
     },
 
-    // ৩. ৩য় ইউনিয়ন পরিষদ (সুপার অ্যাডমিন প্যানেল থেকে পূরণ করা হবে)
+    // ৩. ৩য় ইউনিয়ন পরিষদ (চিফ অ্যাডমিন / শিট থেকে নিয়ন্ত্রিত)
     union3: {
         id: "union3",
         type: "union",
-        active: false, // তথ্য দেওয়ার পর সুপার অ্যাডমিন true করবে
+        active: false,
         nameBn: "",
         shortNameBn: "",
         nameEn: "",
@@ -79,7 +79,7 @@ window.DEFAULT_OFFICES = {
         accentColor: "#0b2e59"
     },
 
-    // ৪. ৪র্থ ইউনিয়ন পরিষদ (সুপার অ্যাডমিন প্যানেল থেকে পূরণ করা হবে)
+    // ৪. ৪র্থ ইউনিয়ন পরিষদ (চিফ অ্যাডমিন / শিট থেকে নিয়ন্ত্রিত)
     union4: {
         id: "union4",
         type: "union",
@@ -104,7 +104,7 @@ window.DEFAULT_OFFICES = {
         accentColor: "#006a4e"
     },
 
-    // ৫. ৫ম ইউনিয়ন পরিষদ (সুপার অ্যাডমিন প্যানেল থেকে পূরণ করা হবে)
+    // ৫. ৫ম ইউনিয়ন পরিষদ (চিফ অ্যাডমিন / শিট থেকে নিয়ন্ত্রিত)
     union5: {
         id: "union5",
         type: "union",
@@ -136,7 +136,6 @@ function notifyOfficesUpdated_() {
     } catch (e) {}
 }
 
-// সুপার অ্যাডমিন প্যানেল থেকে আপডেট করা ডাটা লোড করে (থাকলে সেটিকে প্রাধান্য দেবে)
 window.loadDynamicOffices = function () {
     const merged = Object.assign({}, window.DEFAULT_OFFICES);
     try {
@@ -158,10 +157,8 @@ window.loadDynamicOffices = function () {
     return merged;
 };
 
-// বর্তমান সক্রিয় অফিস তালিকা
 window.OFFICES = window.loadDynamicOffices();
 
-// স্লাগ (যেমন: 'ghorashal', 'charsindur') দিয়ে নির্দিষ্ট অফিসের তথ্য বের করার ফাংশন
 window.getOfficeById = function (officeId) {
     window.OFFICES = window.loadDynamicOffices();
     if (!officeId) return window.OFFICES.ghorashal;
@@ -169,13 +166,11 @@ window.getOfficeById = function (officeId) {
     return window.OFFICES[key] || window.OFFICES.ghorashal;
 };
 
-// শুধুমাত্র চালু (active: true) অফিসগুলোর তালিকা (হোমপেজ ড্রপডাউনের জন্য)
 window.getActiveOffices = function () {
     window.OFFICES = window.loadDynamicOffices();
     return Object.values(window.OFFICES).filter(o => o.active && o.nameBn);
 };
 
-// সুপার অ্যাডমিন প্যানেল থেকে নতুন অফিস যোগ বা আপডেট করার ফাংশন
 window.saveOfficeByAdmin = function (officeData) {
     if (!officeData || !officeData.id) return false;
     const id = String(officeData.id).toLowerCase().trim();
@@ -192,7 +187,36 @@ window.saveOfficeByAdmin = function (officeData) {
     return true;
 };
 
-// Google Apps Script থেকে অফিস তালিকা সিঙ্ক (ঐচ্ছিক)
+window.applyOfficeRows_ = function (rows) {
+    if (!Array.isArray(rows)) return;
+    const current = window.loadDynamicOffices();
+    rows.forEach(row => {
+        const id = String(row.Office_ID || "").toLowerCase().trim();
+        if (!id) return;
+        const activeVal = String(row.Active ?? "").trim().toLowerCase();
+        const isActive = activeVal === "" ? true : (activeVal !== "false" && activeVal !== "inactive" && activeVal !== "0");
+        current[id] = Object.assign({}, current[id] || {}, {
+            id: id,
+            nameBn: row.Office_Name_BN || (current[id] && current[id].nameBn) || "",
+            shortNameBn: row.Office_Name_BN || (current[id] && current[id].shortNameBn) || "",
+            nameEn: row.Office_Name_EN || (current[id] && current[id].nameEn) || "",
+            type: row.Office_Type || (current[id] && current[id].type) || "union",
+            email: row.Sender_Gmail || (current[id] && current[id].email) || "",
+            phone: row.Contact_Phone || (current[id] && current[id].phone) || "",
+            logo: row.Logo_URL || (current[id] && current[id].logo) || `/images/${id}-logo.png`,
+            seal: row.Seal_URL || (current[id] && current[id].seal) || `/images/${id}-seal.png`,
+            signature: row.Signature_URL || (current[id] && current[id].signature) || `/images/${id}-sign.png`,
+            themeColor: row.Theme_Color || (current[id] && current[id].themeColor) || "#006a4e",
+            active: isActive
+        });
+    });
+    window.OFFICES = current;
+    try {
+        localStorage.setItem("ds_super_admin_offices", JSON.stringify(current));
+    } catch (e) {}
+    notifyOfficesUpdated_();
+};
+
 window.syncOfficesFromApi = async function () {
     const apiUrl = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function")
         ? window.APP_CONFIG.getApiUrl()
@@ -202,32 +226,16 @@ window.syncOfficesFromApi = async function () {
 
     try {
         const sep = apiUrl.includes("?") ? "&" : "?";
-        const res = await fetch(`${apiUrl}${sep}action=get_offices`);
-        const data = await res.json();
+        let res = await fetch(`${apiUrl}${sep}action=get_offices`, { cache: "no-store" });
+        let data = await res.json();
         if (data && data.ok && Array.isArray(data.offices)) {
-            const current = window.loadDynamicOffices();
-            data.offices.forEach(row => {
-                const id = String(row.Office_ID || "").toLowerCase().trim();
-                if (!id) return;
-                const isActive = row.Active === false || String(row.Active).toLowerCase() === "false" ? false : true;
-                current[id] = Object.assign({}, current[id] || {}, {
-                    id: id,
-                    nameBn: row.Office_Name_BN || (current[id] && current[id].nameBn) || "",
-                    shortNameBn: row.Office_Name_BN || (current[id] && current[id].shortNameBn) || "",
-                    nameEn: row.Office_Name_EN || (current[id] && current[id].nameEn) || "",
-                    type: row.Office_Type || (current[id] && current[id].type) || "union",
-                    email: row.Sender_Gmail || (current[id] && current[id].email) || "",
-                    phone: row.Contact_Phone || (current[id] && current[id].phone) || "",
-                    logo: row.Logo_URL || (current[id] && current[id].logo) || `/images/${id}-logo.png`,
-                    seal: row.Seal_URL || (current[id] && current[id].seal) || `/images/${id}-seal.png`,
-                    signature: row.Signature_URL || (current[id] && current[id].signature) || `/images/${id}-sign.png`,
-                    themeColor: row.Theme_Color || (current[id] && current[id].themeColor) || "#006a4e",
-                    active: isActive
-                });
-            });
-            window.OFFICES = current;
-            localStorage.setItem("ds_super_admin_offices", JSON.stringify(current));
-            notifyOfficesUpdated_();
+            window.applyOfficeRows_(data.offices);
+            return window.OFFICES;
+        }
+        res = await fetch(`${apiUrl}${sep}action=get_bootstrap`, { cache: "no-store" });
+        data = await res.json();
+        if (data && data.ok && Array.isArray(data.offices)) {
+            window.applyOfficeRows_(data.offices);
         }
     } catch (err) {
         console.warn("Office sync skipped:", err);
