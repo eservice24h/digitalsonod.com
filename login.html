@@ -194,7 +194,7 @@
 
         /* ================= ডান পাশ: লগইন ফর্ম প্যানেল ================= */
         .form-panel {
-            padding: 38px 34px;
+            padding: 32px 32px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -202,7 +202,7 @@
         }
 
         .form-head {
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
 
         .form-head .mini-tag {
@@ -213,40 +213,84 @@
             font-weight: 700;
             padding: 4px 12px;
             border-radius: 6px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .form-head h1 {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 700;
             color: var(--gov-navy);
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .form-head p {
-            font-size: 14.5px;
+            font-size: 13.5px;
             color: #55606e;
         }
 
-        .form-group {
+        /* ================= ২টি লগইন ট্যাব ================= */
+        .login-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 10px;
             margin-bottom: 18px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 9px 10px;
+            border-radius: 7px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--gov-green);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 106, 78, 0.25);
+        }
+
+        .login-pane {
+            display: none;
+        }
+
+        .login-pane.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
         }
 
         .label-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .form-group label {
-            font-size: 14.5px;
+            font-size: 13.5px;
             font-weight: 600;
             color: #1f2937;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .label-row label {
+            margin-bottom: 0;
         }
 
         .forgot-link {
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--gov-green);
             text-decoration: none;
             font-weight: 600;
@@ -262,22 +306,29 @@
 
         .input-icon {
             position: absolute;
-            left: 13px;
+            left: 12px;
             top: 50%;
             transform: translateY(-50%);
-            font-size: 16px;
+            font-size: 15px;
             opacity: 0.7;
+            pointer-events: none;
         }
 
         .form-input {
             width: 100%;
-            padding: 12px 42px 12px 40px;
+            padding: 10px 40px 10px 38px;
             border: 1.5px solid #cbd5e1;
             border-radius: 9px;
-            font-size: 15px;
+            font-size: 14.5px;
             outline: none;
             transition: all 0.2s;
             background: #f8fafc;
+            color: #1f2937;
+        }
+
+        select.form-input {
+            padding-right: 12px;
+            cursor: pointer;
         }
 
         .form-input:focus {
@@ -288,14 +339,37 @@
 
         .toggle-pass {
             position: absolute;
-            right: 12px;
+            right: 11px;
             top: 50%;
             transform: translateY(-50%);
             background: none;
             border: none;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 15px;
             color: #64748b;
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0 14px;
+            font-size: 13.5px;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .remember-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--gov-green);
+            cursor: pointer;
+        }
+
+        .remember-row label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
         }
 
         .btn-login-submit {
@@ -303,14 +377,13 @@
             background: linear-gradient(135deg, #006a4e 0%, #0b2e59 100%);
             color: #ffffff;
             border: none;
-            padding: 13px;
+            padding: 12px;
             border-radius: 9px;
-            font-size: 16.5px;
+            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
             transition: transform 0.15s, box-shadow 0.2s;
             box-shadow: 0 6px 16px rgba(0, 106, 78, 0.25);
-            margin-top: 6px;
         }
 
         .btn-login-submit:hover {
@@ -319,10 +392,10 @@
         }
 
         .login-msg {
-            margin-top: 14px;
+            margin-top: 12px;
             padding: 10px 12px;
             border-radius: 7px;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 600;
             text-align: center;
             display: none;
@@ -340,10 +413,10 @@
             border: 1px solid #bbf7d0;
         }
 
-        /* ================= শুধুমাত্র জিমেইল সহায়তা বক্স ================= */
+        /* ================= শুধুমাত্র ছোট হাতের জিমেইল সহায়তা বক্স ================= */
         .support-box {
-            margin-top: 22px;
-            padding: 15px 16px;
+            margin-top: 18px;
+            padding: 12px 14px;
             border-radius: 10px;
             background: #f1f5f9;
             border: 1px solid #e2e8f0;
@@ -351,9 +424,9 @@
         }
 
         .support-box p {
-            font-size: 13px;
+            font-size: 12.5px;
             color: #475569;
-            margin-bottom: 9px;
+            margin-bottom: 7px;
         }
 
         .btn-gmail {
@@ -365,9 +438,9 @@
             color: #b91c1c;
             border: 1.5px solid #fecaca;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
-            padding: 8px 18px;
+            padding: 7px 16px;
             border-radius: 8px;
             transition: all 0.2s;
         }
@@ -386,7 +459,7 @@
                 padding: 24px 20px;
             }
             .form-panel {
-                padding: 26px 20px;
+                padding: 24px 20px;
             }
             .cyber-text h2 {
                 font-size: 21px;
@@ -444,7 +517,7 @@
                 </div>
 
                 <div class="cyber-text">
-                    <h2>সুরক্ষিত অ্যাডমিন ও কর্মকর্তা পোর্টাল</h2>
+                    <h2>প্রশাসনিক ও সিস্টেম পোর্টাল</h2>
                     <p>অননুমোদিত প্রবেশ ও সাইবার আক্রমণ প্রতিরোধে এই পোর্টালটি স্বয়ংক্রিয়ভাবে মনিটরিং ও এনক্রিপ্ট করা। শুধুমাত্র অনুমোদিত কর্মকর্তারাই প্রবেশ করতে পারবেন।</p>
                     <div class="security-stats">
                         <div class="stat-box">
@@ -463,28 +536,67 @@
                 </div>
             </div>
 
-            <!-- ডান পাশ: ক্লিন লগইন ফর্ম -->
+            <!-- ডান পাশ: ২ ট্যাবের লগইন ফর্ম (সব ইংরেজিতে) -->
             <div class="form-panel">
                 <div class="form-head">
-                    <span class="mini-tag">🔐 সীমাবদ্ধ প্রবেশ</span>
-                    <h1>অফিস লগইন</h1>
-                    <p>আপনার অফিসিয়াল ইউজারনেম/ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
+                    <span class="mini-tag">🔐 Restricted Access</span>
+                    <h1 id="portalTitle">Administrative Login</h1>
+                    <p id="portalSubtitle">Sign in with your designation, institution code, user & password</p>
                 </div>
 
-                <form id="loginForm">
+                <!-- ২টি ট্যাব: Administrative Login সবসময় অটো সিলেক্ট -->
+                <div class="login-tabs" role="tablist">
+                    <button type="button" class="tab-btn active" id="tabAdminBtn" onclick="switchLoginTab('admin')">
+                        Administrative Login
+                    </button>
+                    <button type="button" class="tab-btn" id="tabSystemBtn" onclick="switchLoginTab('system')">
+                        System Login
+                    </button>
+                </div>
+
+                <!-- ১. প্রশাসনিক লগইন (অটো সিলেক্ট) -->
+                <form id="adminLoginForm" class="login-pane active">
                     <div class="form-group">
-                        <label for="emailInput">ইউজারনেম / ইমেইল</label>
+                        <label for="adminDesignation">Designation</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">🛡️</span>
+                            <select id="adminDesignation" class="form-input" required>
+                                <option value="administrator_mayor_chairman">Administrator / Mayor / Chairman</option>
+                                <option value="secretary">Secretary</option>
+                                <option value="operator">Operator</option>
+                                <option value="accountant">Accountant</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="institutionCode">Institution Code</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">🏛️</span>
+                            <input
+                                type="text"
+                                id="institutionCode"
+                                class="form-input"
+                                placeholder="Enter institution code"
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminUser">User</label>
                         <div class="input-wrap">
                             <span class="input-icon">👤</span>
-                            <input 
-                                type="text" 
-                                id="emailInput" 
-                                class="form-input" 
-                                placeholder="ইউজারনেম বা ইমেইল লিখুন" 
-                                autocapitalize="none" 
-                                autocorrect="off" 
-                                spellcheck="false" 
-                                style="text-transform: lowercase;" 
+                            <input
+                                type="text"
+                                id="adminUser"
+                                class="form-input"
+                                placeholder="Enter username"
+                                autocapitalize="none"
+                                autocorrect="off"
+                                spellcheck="false"
+                                style="text-transform: lowercase;"
                                 required
                             >
                         </div>
@@ -492,17 +604,74 @@
 
                     <div class="form-group">
                         <div class="label-row">
-                            <label for="passInput">পাসওয়ার্ড</label>
-                            <a href="mailto:sonoddigital@gmail.com?subject=Password%20Reset%20Request" class="forgot-link">পাসওয়ার্ড ভুলে গেছেন?</a>
+                            <label for="adminPass">Password</label>
+                            <a href="mailto:sonoddigital@gmail.com?subject=Password%20Reset%20Request" class="forgot-link">Forgot Password?</a>
                         </div>
                         <div class="input-wrap">
                             <span class="input-icon">🔑</span>
-                            <input type="password" id="passInput" class="form-input" placeholder="পাসওয়ার্ড লিখুন" required>
-                            <button type="button" class="toggle-pass" id="togglePass" title="পাসওয়ার্ড দেখুন">👁️</button>
+                            <input type="password" id="adminPass" class="form-input" placeholder="Enter password" required>
+                            <button type="button" class="toggle-pass" data-target="adminPass" title="Show/Hide Password">👁️</button>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-login-submit">সুরক্ষিত লগইন →</button>
+                    <div class="remember-row">
+                        <input type="checkbox" id="adminSave">
+                        <label for="adminSave">Save Login Info</label>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit">Login →</button>
+                </form>
+
+                <!-- ২. সিস্টেম লগইন -->
+                <form id="systemLoginForm" class="login-pane">
+                    <div class="form-group">
+                        <label for="systemDesignation">Designation</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">⚙️</span>
+                            <select id="systemDesignation" class="form-input" required>
+                                <option value="chief_admin">Chief Administrator</option>
+                                <option value="admin">Admin</option>
+                                <option value="operator">Operator</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="systemUser">User</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">👤</span>
+                            <input
+                                type="text"
+                                id="systemUser"
+                                class="form-input"
+                                placeholder="Enter username or email"
+                                autocapitalize="none"
+                                autocorrect="off"
+                                spellcheck="false"
+                                style="text-transform: lowercase;"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="systemPass">Pass</label>
+                            <a href="mailto:sonoddigital@gmail.com?subject=System%20Password%20Reset" class="forgot-link">Forgot Password?</a>
+                        </div>
+                        <div class="input-wrap">
+                            <span class="input-icon">🔑</span>
+                            <input type="password" id="systemPass" class="form-input" placeholder="Enter password" required>
+                            <button type="button" class="toggle-pass" data-target="systemPass" title="Show/Hide Password">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="remember-row">
+                        <input type="checkbox" id="systemSave">
+                        <label for="systemSave">Save Login Info</label>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit">Login →</button>
                 </form>
 
                 <div class="login-msg" id="loginMsg"></div>
@@ -520,45 +689,142 @@
 
     <!-- আপনার একই ফুটার -->
     <div id="site-footer"></div>
+    <script src="/config.js"></script>
     <script src="/layout.js"></script>
+    <script src="/auth.js"></script>
 
     <script>
-        // পাসওয়ার্ড দেখা / লুকানো
-        const passInput = document.getElementById("passInput");
-        const togglePass = document.getElementById("togglePass");
+        function switchLoginTab(tab) {
+            const adminBtn = document.getElementById("tabAdminBtn");
+            const systemBtn = document.getElementById("tabSystemBtn");
+            const adminForm = document.getElementById("adminLoginForm");
+            const systemForm = document.getElementById("systemLoginForm");
+            const title = document.getElementById("portalTitle");
+            const subtitle = document.getElementById("portalSubtitle");
+            const msg = document.getElementById("loginMsg");
 
-        togglePass.addEventListener("click", function () {
-            if (passInput.type === "password") {
-                passInput.type = "text";
-                togglePass.textContent = "🙈";
+            msg.style.display = "none";
+
+            if (tab === "system") {
+                adminBtn.classList.remove("active");
+                systemBtn.classList.add("active");
+                adminForm.classList.remove("active");
+                systemForm.classList.add("active");
+                title.textContent = "System Login";
+                subtitle.textContent = "Sign in with your system designation, user & pass";
             } else {
-                passInput.type = "password";
-                togglePass.textContent = "👁️";
+                systemBtn.classList.remove("active");
+                adminBtn.classList.add("active");
+                systemForm.classList.remove("active");
+                adminForm.classList.add("active");
+                title.textContent = "Administrative Login";
+                subtitle.textContent = "Sign in with your designation, institution code, user & password";
             }
+        }
+
+        // পাসওয়ার্ড দেখা / লুকানো
+        document.querySelectorAll(".toggle-pass").forEach(btn => {
+            btn.addEventListener("click", function () {
+                const input = document.getElementById(this.dataset.target);
+                if (input.type === "password") {
+                    input.type = "text";
+                    this.textContent = "🙈";
+                } else {
+                    input.type = "password";
+                    this.textContent = "👁️";
+                }
+            });
         });
 
-        // লগইন সাবমিট
-        document.getElementById("loginForm").addEventListener("submit", function (e) {
+        // সেভ করা তথ্য থাকলে অটো লোড করা
+        (function loadSavedCreds() {
+            try {
+                const savedAdmin = JSON.parse(localStorage.getItem("ds_saved_admin_login") || "null");
+                if (savedAdmin) {
+                    document.getElementById("adminDesignation").value = savedAdmin.designation || "administrator_mayor_chairman";
+                    document.getElementById("institutionCode").value = savedAdmin.code || "";
+                    document.getElementById("adminUser").value = savedAdmin.user || "";
+                    document.getElementById("adminSave").checked = true;
+                }
+                const savedSys = JSON.parse(localStorage.getItem("ds_saved_system_login") || "null");
+                if (savedSys) {
+                    document.getElementById("systemDesignation").value = savedSys.designation || "chief_admin";
+                    document.getElementById("systemUser").value = savedSys.user || "";
+                    document.getElementById("systemSave").checked = true;
+                }
+            } catch (e) {}
+        })();
+
+        // ১. Administrative Login সাবমিট
+        document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
             e.preventDefault();
-            const email = document.getElementById("emailInput").value.trim().toLowerCase();
-            const pass = document.getElementById("passInput").value;
+            const designation = document.getElementById("adminDesignation").value;
+            const code = document.getElementById("institutionCode").value.trim();
+            const user = document.getElementById("adminUser").value.trim().toLowerCase();
+            const pass = document.getElementById("adminPass").value;
+            const shouldSave = document.getElementById("adminSave").checked;
             const msg = document.getElementById("loginMsg");
+
+            if (shouldSave) {
+                localStorage.setItem("ds_saved_admin_login", JSON.stringify({ designation, code, user }));
+            } else {
+                localStorage.removeItem("ds_saved_admin_login");
+            }
 
             msg.style.display = "block";
             msg.className = "login-msg";
 
-            if (email === "graphicstudio2026@gmail.com" && pass === "admin111") {
-                msg.classList.add("success");
-                msg.textContent = "পরিচয় যাচাই সফল! সুপার অ্যাডমিন প্যানেলে নেওয়া হচ্ছে...";
-                localStorage.setItem("ds_user_role", "super_admin");
-                localStorage.setItem("ds_logged_in_user", "graphicstudio2026@gmail.com");
-                setTimeout(() => {
-                    window.location.href = "/super-admin";
-                }, 900);
-            } else {
-                msg.classList.add("error");
-                msg.textContent = "সতর্কতা: ইউজারনেম/ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!";
+            if (typeof window.authenticateUser === "function") {
+                const res = window.authenticateUser(user, pass);
+                if (res.ok && res.role !== "super_admin") {
+                    localStorage.setItem("ds_user_role", designation);
+                    localStorage.setItem("ds_institution_code", code);
+                    msg.classList.add("success");
+                    msg.textContent = "Login successful! Redirecting to dashboard...";
+                    setTimeout(() => {
+                        window.location.href = (designation === "operator") ? "/operator-dashboard" : (res.redirect || "/dashboard");
+                    }, 800);
+                    return;
+                }
             }
+
+            msg.classList.add("error");
+            msg.textContent = "Invalid institution code, user, or password!";
+        });
+
+        // ২. System Login সাবমিট
+        document.getElementById("systemLoginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const designation = document.getElementById("systemDesignation").value;
+            const user = document.getElementById("systemUser").value.trim().toLowerCase();
+            const pass = document.getElementById("systemPass").value;
+            const shouldSave = document.getElementById("systemSave").checked;
+            const msg = document.getElementById("loginMsg");
+
+            if (shouldSave) {
+                localStorage.setItem("ds_saved_system_login", JSON.stringify({ designation, user }));
+            } else {
+                localStorage.removeItem("ds_saved_system_login");
+            }
+
+            msg.style.display = "block";
+            msg.className = "login-msg";
+
+            if (typeof window.authenticateUser === "function") {
+                const res = window.authenticateUser(user, pass);
+                if (res.ok && res.role === "super_admin") {
+                    localStorage.setItem("ds_user_role", designation);
+                    msg.classList.add("success");
+                    msg.textContent = "Login successful! Redirecting to system panel...";
+                    setTimeout(() => {
+                        window.location.href = res.redirect || "/super-admin";
+                    }, 800);
+                    return;
+                }
+            }
+
+            msg.classList.add("error");
+            msg.textContent = "Invalid system credentials!";
         });
     </script>
 </body>
