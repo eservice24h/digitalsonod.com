@@ -593,15 +593,15 @@
             <div class="brand-orb" id="sideLogo" title="ডিজিটাল সনদ">ড</div>
 
             <div class="rail-group">
-                <button class="rail-btn active" title="ওভারভিউ" onclick="switchTab('overview', this)">⊞</button>
-                <button class="rail-btn" title="আবেদনসমূহ" onclick="switchTab('applications', this)">📥</button>
-                <button class="rail-btn" title="নতুন সনদ এন্ট্রি" onclick="switchTab('direct-entry', this)">➕</button>
-                <button class="rail-btn" title="ইস্যুকৃত সনদ" onclick="switchTab('certificates', this)">📜</button>
-                <button class="rail-btn" title="নিজস্ব হিসাব" onclick="switchTab('accounts', this)">💰</button>
+                <button class="rail-btn active" data-tab="overview" title="ওভারভিউ" onclick="switchTab('overview')">⊞</button>
+                <button class="rail-btn" data-tab="applications" title="আবেদনসমূহ" onclick="switchTab('applications')">📥</button>
+                <button class="rail-btn" data-tab="direct-entry" title="নতুন সনদ এন্ট্রি" onclick="switchTab('direct-entry')">➕</button>
+                <button class="rail-btn" data-tab="certificates" title="ইস্যুকৃত সনদ" onclick="switchTab('certificates')">📜</button>
+                <button class="rail-btn" data-tab="accounts" title="নিজস্ব হিসাব" onclick="switchTab('accounts')">💰</button>
             </div>
 
             <div class="rail-group">
-                <button class="rail-btn" title="সেটিংস ও পরিবর্তনের অনুরোধ" onclick="switchTab('settings', this)">⚙️</button>
+                <button class="rail-btn" data-tab="settings" title="সেটিংস ও পরিবর্তনের অনুরোধ" onclick="switchTab('settings')">⚙️</button>
                 <a href="/chief-admin" class="rail-btn" id="navChiefIcon" title="চিফ অ্যাডমিনিস্ট্রেটর" style="display:none;">🛡️</a>
                 <button class="rail-btn" title="লগআউট" onclick="window.logoutUser()">↪</button>
             </div>
@@ -612,11 +612,11 @@
             <!-- টপ পিল নেভিগেশন বার -->
             <header class="topbar">
                 <nav class="nav-pills">
-                    <button class="pill-btn active" onclick="switchTab('overview', null, this)">ওভারভিউ</button>
-                    <button class="pill-btn" onclick="switchTab('applications', null, this)">আবেদনসমূহ</button>
-                    <button class="pill-btn" onclick="switchTab('certificates', null, this)">সনদ তালিকা</button>
-                    <button class="pill-btn" id="pillAccounts" onclick="switchTab('accounts', null, this)">নিজস্ব হিসাব</button>
-                    <button class="pill-btn" onclick="switchTab('settings', null, this)">সেটিংস</button>
+                    <button class="pill-btn active" data-tab="overview" onclick="switchTab('overview')">ওভারভিউ</button>
+                    <button class="pill-btn" data-tab="applications" onclick="switchTab('applications')">আবেদনসমূহ</button>
+                    <button class="pill-btn" data-tab="certificates" onclick="switchTab('certificates')">সনদ তালিকা</button>
+                    <button class="pill-btn" data-tab="accounts" id="pillAccounts" onclick="switchTab('accounts')">নিজস্ব হিসাব</button>
+                    <button class="pill-btn" data-tab="settings" onclick="switchTab('settings')">সেটিংস</button>
                 </nav>
 
                 <div class="topbar-right">
@@ -632,7 +632,7 @@
                     <div class="profile-pill">
                         <div class="profile-avatar" id="topAvatar">অ</div>
                         <div class="profile-meta">
-                            <strong id="topOfficeName">ঘোড়াশাল পৌরসভা</strong>
+                            <strong id="topOfficeName">ঘোড়াশাল পৌরসভা</strong>
                             <span id="topRoleText">অফিস অ্যাডমিন</span>
                         </div>
                     </div>
@@ -644,11 +644,11 @@
                 <div class="hero-row">
                     <div>
                         <div class="sub-label">ডিজিটাল সনদ ম্যানেজমেন্ট ওভারভিউ</div>
-                        <h1 id="heroGreeting">স্বাগতম, ঘোড়াশাল পৌরসভা!</h1>
+                        <h1 id="heroGreeting">স্বাগতম, ঘোড়াশাল পৌরসভা!</h1>
                     </div>
                     <div class="filter-pills">
                         <div class="chip">🕒 আজ</div>
-                        <div class="chip" id="todayDateChip">📅 ১ জানুয়ারি, ২০২৭</div>
+                        <div class="chip" id="todayDateChip">📅 ১ জানুয়ারি, ২০২৭</div>
                         <button class="btn-pill-dark" onclick="switchTab('direct-entry')">নতুন সনদ <span>→</span></button>
                     </div>
                 </div>
@@ -669,7 +669,7 @@
                             <span>সাপ্তাহিক আবেদন ও সনদ প্রবাহ</span>
                             <span>📊</span>
                         </div>
-                        <div class="bar-chart">
+                        <div class="bar-chart" id="weeklyBarChart">
                             <div class="bar-col"><div class="bar-fill" style="height:40%;"></div><span>শনি</span></div>
                             <div class="bar-col"><div class="bar-fill hot" style="height:78%;"></div><span>রবি</span></div>
                             <div class="bar-col"><div class="bar-fill hot" style="height:92%;"></div><span>সোম</span></div>
@@ -682,7 +682,7 @@
 
                     <div class="card">
                         <div class="card-title-row">
-                            <span>মোট নিজস্ব ফি আদায়</span>
+                            <span>মোট নিজস্ব ফি আদায়</span>
                             <span>ⓘ</span>
                         </div>
                         <div class="big-stat" id="ovTotalIncome">৳ ০.০০</div>
@@ -699,14 +699,14 @@
                     <div style="display:flex; flex-direction:column; gap:16px;">
                         <div class="card">
                             <div class="card-title-row">
-                                <span>মাসিক নিজস্ব ফি আদায়ের অগ্রগতি</span>
+                                <span>মাসিক নিজস্ব ফি আদায়ের অগ্রগতি</span>
                                 <span>ⓘ</span>
                             </div>
                             <div class="progress-track">
                                 <div class="progress-fill" id="incomeProgress"></div>
                             </div>
                             <div class="progress-meta">
-                                <span id="progCurrent">৳ ০ আদায় হয়েছে</span>
+                                <span id="progCurrent">৳ ০ আদায় হয়েছে</span>
                                 <span>লক্ষ্যমাত্রা: ৳ ৫০,০০০</span>
                             </div>
                         </div>
@@ -785,17 +785,17 @@
                                 <select id="deType" class="form-control" onchange="updateDirectFeePreview()">
                                     <option value="citizenship">নাগরিকত্ব সনদ</option>
                                     <option value="trade-license">ট্রেড লাইসেন্স</option>
-                                    <option value="warish">ওয়ারিশ সনদ</option>
+                                    <option value="warish">ওয়ারিশ সনদ</option>
                                     <option value="character">চারিত্রিক সনদ</option>
-                                    <option value="nationality">জাতীয়তা সনদ</option>
+                                    <option value="nationality">জাতীয়তা সনদ</option>
                                     <option value="family">পারিবারিক সনদ</option>
                                     <option value="death">মৃত্যু সনদ</option>
-                                    <option value="income">আয়ের সনদ</option>
+                                    <option value="income">আয়ের সনদ</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label>আবেদনকারীর নাম (বাংলা) *</label>
-                                <input type="text" id="deNameBn" class="form-control" placeholder="মোঃ করিম মিয়া" required>
+                                <input type="text" id="deNameBn" class="form-control" placeholder="মোঃ করিম মিয়া" required>
                             </div>
                             <div class="form-group">
                                 <label>এনআইডি / জন্মনিবন্ধন নম্বর *</label>
@@ -807,13 +807,13 @@
                             </div>
                             <div class="form-group">
                                 <label>ঠিকানা *</label>
-                                <input type="text" id="deAddress" class="form-control" placeholder="গ্রাম/মহল্লা, ওয়ার্ড নং" required>
+                                <input type="text" id="deAddress" class="form-control" placeholder="গ্রাম/মহল্লা, ওয়ার্ড নং" required>
                             </div>
                             <div class="form-group">
                                 <label>অফিস ফি অবস্থা *</label>
                                 <select id="deOfficePayStatus" class="form-control">
-                                    <option value="Paid">নগদ গ্রহণ করা হয়েছে (Paid)</option>
-                                    <option value="Unpaid">পরে নেওয়া হবে (Unpaid)</option>
+                                    <option value="Paid">নগদ গ্রহণ করা হয়েছে (Paid)</option>
+                                    <option value="Unpaid">পরে নেওয়া হবে (Unpaid)</option>
                                     <option value="Free">বিনামূল্যে / মওকুফ (Free)</option>
                                 </select>
                             </div>
@@ -866,15 +866,15 @@
             <section class="tab-pane" id="tab-accounts">
                 <div class="bento-top" style="margin-bottom:16px;">
                     <div class="card">
-                        <div class="card-title-row"><span>আজকের আদায়</span></div>
+                        <div class="card-title-row"><span>আজকের আদায়</span></div>
                         <div class="big-stat" id="accToday">৳ ০.০০</div>
                     </div>
                     <div class="card">
-                        <div class="card-title-row"><span>এই মাসের আদায়</span></div>
+                        <div class="card-title-row"><span>এই মাসের আদায়</span></div>
                         <div class="big-stat" id="accMonth">৳ ০.০০</div>
                     </div>
                     <div class="card">
-                        <div class="card-title-row"><span>সর্বমোট আদায়</span></div>
+                        <div class="card-title-row"><span>সর্বমোট আদায়</span></div>
                         <div class="big-stat" id="accTotal">৳ ০.০০</div>
                     </div>
                 </div>
@@ -907,13 +907,13 @@
                     <div class="card">
                         <h2 style="font-size:20px; margin-bottom:6px;">🔐 তথ্য পরিবর্তনের অনুরোধ (সিস্টেম অ্যাডমিনিস্ট্রেটর)</h2>
                         <p style="font-size:13px; color:#6b7280; margin-bottom:14px;">
-                            পাসওয়ার্ড, ইউজারনেম, প্রোফাইল তথ্য, লোগো বা কর্মীর পদবি সরাসরি পরিবর্তন করা যাবে না। যেকোনো পরিবর্তনের জন্য নিচের ফর্ম থেকে চিফ অ্যাডমিনিস্ট্রেটরের কাছে অনুরোধ পাঠান।
+                            পাসওয়ার্ড, ইউজারনেম, প্রোফাইল তথ্য, লোগো বা কর্মীর পদবি সরাসরি পরিবর্তন করা যাবে না। যেকোনো পরিবর্তনের জন্য নিচের ফর্ম থেকে চিফ অ্যাডমিনিস্ট্রেটরের কাছে অনুরোধ পাঠান।
                         </p>
                         <form id="changeRequestForm">
                             <div class="form-group" style="margin-bottom:12px;">
                                 <label>কী পরিবর্তন করতে চান? *</label>
                                 <select id="reqCategory" class="form-control" required>
-                                    <option value="password">পাসওয়ার্ড পরিবর্তন</option>
+                                    <option value="password">পাসওয়ার্ড পরিবর্তন</option>
                                     <option value="username">ইউজারনেম / ইমেইল পরিবর্তন</option>
                                     <option value="new_staff">নতুন স্টাফ অ্যাকাউন্ট তৈরি</option>
                                     <option value="role_change">কর্মীর পজিশন / পদবি পরিবর্তন</option>
@@ -928,7 +928,7 @@
                             </div>
                             <div class="form-group" style="margin-bottom:12px;">
                                 <label>নতুন প্রস্তাবিত তথ্য (যা বসাতে চান) *</label>
-                                <textarea id="reqNewVal" class="form-control" rows="2" placeholder="নতুন পাসওয়ার্ড/তথ্য/পদবি বা বিস্তারিত লিখুন..." required></textarea>
+                                <textarea id="reqNewVal" class="form-control" rows="2" placeholder="নতুন পাসওয়ার্ড/তথ্য/পদবি বা বিস্তারিত লিখুন..." required></textarea>
                             </div>
                             <div class="form-group" style="margin-bottom:14px;">
                                 <label>পরিবর্তনের কারণ (ঐচ্ছিক)</label>
@@ -966,7 +966,7 @@
                             <thead>
                                 <tr>
                                     <th>তারিখ</th>
-                                    <th>বিষয়</th>
+                                    <th>বিষয়</th>
                                     <th>নতুন প্রস্তাবিত তথ্য</th>
                                     <th>অবস্থা</th>
                                 </tr>
@@ -983,7 +983,7 @@
     <div class="modal-overlay" id="receiptModal">
         <div class="receipt-box">
             <div class="receipt-head">
-                <h3 id="recOfficeTitle">ঘোড়াশাল পৌরসভা</h3>
+                <h3 id="recOfficeTitle">ঘোড়াশাল পৌরসভা</h3>
                 <p>মানি রিসিট (অফিস ফি / কমিশন প্রাপ্তি স্বীকারপত্র)</p>
             </div>
             <div class="receipt-row"><span>ট্র্যাকিং নম্বর:</span><strong id="recTrackNo">-</strong></div>
@@ -991,7 +991,7 @@
             <div class="receipt-row"><span>আবেদনকারীর নাম:</span><strong id="recName">-</strong></div>
             <div class="receipt-row"><span>সনদের ধরন:</span><strong id="recType">-</strong></div>
             <div class="receipt-row" style="font-size:16px; color:#ff5722; border-bottom:none;">
-                <span><strong>আদায়কৃত অফিস ফি:</strong></span>
+                <span><strong>আদায়কৃত অফিস ফি:</strong></span>
                 <strong id="recAmount">৳ ০.০০</strong>
             </div>
             <div class="no-print" style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
@@ -1013,6 +1013,9 @@
     <script>
         let currentUser = (typeof window.requireAuth === "function") ? window.requireAuth() : null;
         if (!currentUser) {
+            if (typeof window.logoutUser === "function") {
+                window.location.replace("/login");
+            }
             currentUser = { role: "office_admin", email: "ghorashal@digitalsonod.site", activeOfficeId: "ghorashal" };
         }
         let activeOfficeId = String(currentUser.activeOfficeId || "ghorashal").toLowerCase();
@@ -1028,19 +1031,19 @@
         const SONOD_LABELS = {
             "trade-license": "ট্রেড লাইসেন্স",
             "citizenship": "নাগরিকত্ব সনদ",
-            "warish": "ওয়ারিশ সনদ",
+            "warish": "ওয়ারিশ সনদ",
             "character": "চারিত্রিক সনদ",
-            "nationality": "জাতীয়তা সনদ",
+            "nationality": "জাতীয়তা সনদ",
             "family": "পারিবারিক সনদ",
             "death": "মৃত্যু সনদ",
-            "income": "আয়ের সনদ"
+            "income": "আয়ের সনদ"
         };
         const PROTTYOYON_TYPES = [
             "new-voter", "agriculture", "voter-transfer",
             "same-person", "widow", "alive", "dual-name", "character", "income"
         ];
         const REQ_LABELS = {
-            "password": "পাসওয়ার্ড পরিবর্তন",
+            "password": "পাসওয়ার্ড পরিবর্তন",
             "username": "ইউজারনেম / ইমেইল পরিবর্তন",
             "new_staff": "নতুন স্টাফ অ্যাকাউন্ট তৈরি",
             "role_change": "কর্মীর পজিশন / পদবি পরিবর্তন",
@@ -1096,24 +1099,30 @@
                     headers: { "Content-Type": "text/plain;charset=utf-8" },
                     body: JSON.stringify({ action, officeId: activeOfficeId, ...payload })
                 });
-                return await res.json();
+                const json = await res.json();
+                if (!json || json.ok === false) {
+                    console.warn("Sheet response warning:", json);
+                }
+                return json;
             } catch (e) {
                 console.warn("Google Sheet sync skipped:", e);
                 return null;
             }
         }
 
-        function switchTab(tabId, railBtn, pillBtn) {
+        function switchTab(tabId) {
+            const pane = document.getElementById("tab-" + tabId);
+            if (!pane) return;
             document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-            document.getElementById("tab-" + tabId).classList.add("active");
-            if (railBtn) {
-                document.querySelectorAll(".rail-btn").forEach(b => b.classList.remove("active"));
-                railBtn.classList.add("active");
-            }
-            if (pillBtn) {
-                document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
-                pillBtn.classList.add("active");
-            }
+            pane.classList.add("active");
+
+            document.querySelectorAll(".rail-btn[data-tab]").forEach(b => {
+                b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+            });
+            document.querySelectorAll(".pill-btn[data-tab]").forEach(b => {
+                b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+            });
+
             if (tabId === "overview") renderOverview();
             if (tabId === "applications") renderApplications();
             if (tabId === "certificates") renderCertificates();
@@ -1121,8 +1130,13 @@
             if (tabId === "settings") renderSettings();
         }
 
+        function getActiveOfficeMeta() {
+            const office = (typeof window.getOfficeById === "function") ? window.getOfficeById(activeOfficeId) : null;
+            return office || { id: activeOfficeId, nameBn: "ঘোড়াশাল পৌরসভা" };
+        }
+
         function initHeader() {
-            const office = (typeof window.getOfficeById === "function") ? window.getOfficeById(activeOfficeId) : { nameBn: "ঘোড়াশাল পৌরসভা" };
+            const office = getActiveOfficeMeta();
             const name = office.nameBn || activeOfficeId;
             document.getElementById("topOfficeName").textContent = name;
             document.getElementById("heroGreeting").textContent = `স্বাগতম, ${name}!`;
@@ -1144,7 +1158,12 @@
                 const officesMap = window.OFFICES || window.DEFAULT_OFFICES || {};
                 const list = Object.values(officesMap).filter(o => o && o.id);
                 sw.innerHTML = list.map(o => `<option value="${escapeHtml(o.id)}" ${o.id === activeOfficeId ? "selected" : ""}>${escapeHtml(o.nameBn || o.id)}</option>`).join("");
-                sw.onchange = () => { activeOfficeId = sw.value; localStorage.setItem("ds_viewing_office_id", activeOfficeId); initHeader(); refreshAll(); };
+                sw.onchange = () => {
+                    activeOfficeId = sw.value.toLowerCase();
+                    localStorage.setItem("ds_viewing_office_id", activeOfficeId);
+                    initHeader();
+                    refreshAll();
+                };
             } else if (isOperator) {
                 document.getElementById("topRoleText").textContent = "অপারেটর";
                 document.getElementById("pillAccounts").style.display = "none";
@@ -1157,6 +1176,34 @@
         function getApps() { return getAllApps().filter(a => String(a.officeId || "ghorashal").toLowerCase() === activeOfficeId); }
         function saveAllApps(arr) { localStorage.setItem("ds_applications", JSON.stringify(arr)); }
 
+        function renderWeeklyChart(apps) {
+            const days = [
+                { key: 6, label: "শনি" },
+                { key: 0, label: "রবি" },
+                { key: 1, label: "সোম" },
+                { key: 2, label: "মঙ্গল" },
+                { key: 3, label: "বুধ" },
+                { key: 4, label: "বৃহঃ" },
+                { key: 5, label: "শুক্র" }
+            ];
+            const counts = days.map(d => ({ ...d, count: 0 }));
+            apps.forEach(a => {
+                const dt = new Date(a.submittedAt || Date.now());
+                if (!isNaN(dt.getTime())) {
+                    const found = counts.find(c => c.key === dt.getDay());
+                    if (found) found.count += 1;
+                }
+            });
+            const max = Math.max(1, ...counts.map(c => c.count));
+            const chartEl = document.getElementById("weeklyBarChart");
+            if (!chartEl) return;
+            chartEl.innerHTML = counts.map(c => {
+                const pct = apps.length ? Math.max(16, Math.round((c.count / max) * 92)) : 20;
+                const hot = pct >= 70 ? "hot" : "";
+                return `<div class="bar-col" title="${c.label}: ${toBn(c.count)}টি"><div class="bar-fill ${hot}" style="height:${pct}%;"></div><span>${c.label}</span></div>`;
+            }).join("");
+        }
+
         function renderOverview() {
             const apps = getApps();
             const certs = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]").filter(c => String(c.officeId || "").toLowerCase() === activeOfficeId);
@@ -1167,8 +1214,8 @@
             const monthStr = todayStr.slice(0, 7);
             const paidApps = apps.filter(a => a.officeFeeStatus === "Paid");
 
-            const todaySum = paidApps.filter(a => (a.officePaidAt || "").slice(0,10) === todayStr).reduce((s,a)=>s+Number(a.officeFee||getOfficeFee(a.sonodType)),0);
-            const monthSum = paidApps.filter(a => (a.officePaidAt || "").slice(0,7) === monthStr).reduce((s,a)=>s+Number(a.officeFee||getOfficeFee(a.sonodType)),0);
+            const todaySum = paidApps.filter(a => (a.officePaidAt || a.submittedAt || "").slice(0,10) === todayStr).reduce((s,a)=>s+Number(a.officeFee||getOfficeFee(a.sonodType)),0);
+            const monthSum = paidApps.filter(a => (a.officePaidAt || a.submittedAt || "").slice(0,7) === monthStr).reduce((s,a)=>s+Number(a.officeFee||getOfficeFee(a.sonodType)),0);
             const totalSum = paidApps.reduce((s,a)=>s+Number(a.officeFee||getOfficeFee(a.sonodType)),0);
 
             document.getElementById("ovTotalCert").textContent = toBn(certs.length);
@@ -1177,8 +1224,10 @@
             document.getElementById("cmpToday").innerHTML = `আজ<br>৳${todaySum.toFixed(0)}`;
             document.getElementById("cmpMonth").innerHTML = `মাস<br>৳${monthSum.toFixed(0)}`;
             document.getElementById("cmpUnpaid").innerHTML = `বাকি<br>${toBn(unpaid)}টি`;
-            document.getElementById("progCurrent").textContent = `৳ ${monthSum.toFixed(0)} আদায় হয়েছে`;
+            document.getElementById("progCurrent").textContent = `৳ ${monthSum.toFixed(0)} আদায় হয়েছে`;
             document.getElementById("incomeProgress").style.width = Math.min(100, Math.max(8, (monthSum / 50000) * 100)) + "%";
+
+            renderWeeklyChart(apps);
 
             const tbody = document.getElementById("ovRecentBody");
             const recent = apps.slice(0, 5);
@@ -1219,7 +1268,7 @@
             const f = document.getElementById("appFilter").value;
             const list = getApps().filter(a => (f === "all" || a.status === f) && (!q || (a.trackingNo||"").toLowerCase().includes(q) || (a.nameBn||"").toLowerCase().includes(q)));
             const tbody = document.getElementById("appTableBody");
-            tbody.innerHTML = list.length ? list.map(a => buildRow(a, false)).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">কোনো আবেদন পাওয়া যায়নি।</td></tr>`;
+            tbody.innerHTML = list.length ? list.map(a => buildRow(a, false)).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">কোনো আবেদন পাওয়া যায়নি।</td></tr>`;
         }
 
         function markOfficeFee(trackingNo, status) {
@@ -1232,7 +1281,7 @@
             if (status === "Paid") all[idx].officePaidAt = new Date().toISOString();
             saveAllApps(all);
             syncToGoogleSheet("updateOfficeFee", { trackingNo, status, officeFee: fee });
-            showToast(status === "Paid" ? "✅ অফিস ফি গ্রহণ সম্পন্ন!" : "✅ বিনামূল্যে (Free) মার্ক করা হয়েছে!");
+            showToast(status === "Paid" ? "✅ অফিস ফি গ্রহণ সম্পন্ন!" : "✅ বিনামূল্যে (Free) মার্ক করা হয়েছে!");
             refreshAll();
             if (status === "Paid") openReceipt(trackingNo);
         }
@@ -1243,7 +1292,7 @@
             if (idx === -1) return;
             const app = all[idx];
             if ((app.serverFeeStatus || "Paid") !== "Paid") {
-                alert("⚠️ সিস্টেম সার্ভার ফি পরিশোধিত নয়! সার্ভার ফি Paid না হওয়া পর্যন্ত অনুমোদন করা যাবে না।");
+                alert("⚠️ সিস্টেম সার্ভার ফি পরিশোধিত নয়! সার্ভার ফি Paid না হওয়া পর্যন্ত অনুমোদন করা যাবে না।");
                 return;
             }
             app.status = "Approved";
@@ -1258,7 +1307,7 @@
             localStorage.setItem("ds_certificates_db", JSON.stringify(certs));
             syncToGoogleSheet("approveApplication", { trackingNo, certificate: certRecord });
 
-            showToast("✅ আবেদন অনুমোদিত ও চূড়ান্ত সনদ ইস্যু হয়েছে!");
+            showToast("✅ আবেদন অনুমোদিত ও চূড়ান্ত সনদ ইস্যু হয়েছে!");
             refreshAll();
         }
 
@@ -1298,7 +1347,7 @@
 
             this.reset();
             updateDirectFeePreview();
-            showToast("✅ নতুন আবেদন সফলভাবে সংরক্ষিত হয়েছে!");
+            showToast("✅ নতুন আবেদন সফলভাবে সংরক্ষিত হয়েছে!");
             refreshAll();
             if (oSt === "Paid") openReceipt(trackNo);
         });
@@ -1322,20 +1371,20 @@
             const paid = getApps().filter(a => a.officeFeeStatus === "Paid");
             const todayStr = new Date().toISOString().slice(0,10);
             const monthStr = todayStr.slice(0,7);
-            document.getElementById("accToday").textContent = `৳ ${paid.filter(a=>(a.officePaidAt||"").slice(0,10)===todayStr).reduce((s,a)=>s+Number(a.officeFee||0),0).toFixed(2)}`;
-            document.getElementById("accMonth").textContent = `৳ ${paid.filter(a=>(a.officePaidAt||"").slice(0,7)===monthStr).reduce((s,a)=>s+Number(a.officeFee||0),0).toFixed(2)}`;
+            document.getElementById("accToday").textContent = `৳ ${paid.filter(a=>(a.officePaidAt||a.submittedAt||"").slice(0,10)===todayStr).reduce((s,a)=>s+Number(a.officeFee||0),0).toFixed(2)}`;
+            document.getElementById("accMonth").textContent = `৳ ${paid.filter(a=>(a.officePaidAt||a.submittedAt||"").slice(0,7)===monthStr).reduce((s,a)=>s+Number(a.officeFee||0),0).toFixed(2)}`;
             document.getElementById("accTotal").textContent = `৳ ${paid.reduce((s,a)=>s+Number(a.officeFee||0),0).toFixed(2)}`;
             const tbody = document.getElementById("accountsTableBody");
             tbody.innerHTML = paid.length ? paid.map(a => `
                 <tr>
-                    <td>${escapeHtml((a.officePaidAt||"").slice(0,10))}</td>
+                    <td>${escapeHtml((a.officePaidAt||a.submittedAt||"").slice(0,10))}</td>
                     <td><strong>${escapeHtml(a.trackingNo)}</strong></td>
                     <td>${escapeHtml(a.nameBn)}</td>
                     <td>${escapeHtml(SONOD_LABELS[a.sonodType]||a.sonodType)}</td>
                     <td><strong>৳ ${Number(a.officeFee||0).toFixed(2)}</strong></td>
                     <td><button class="btn-sm btn-black" onclick="openReceipt('${escapeHtml(a.trackingNo)}')">রিসিট</button></td>
                 </tr>
-            `).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">কোনো আদায়কৃত হিসাব নেই।</td></tr>`;
+            `).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">কোনো আদায়কৃত হিসাব নেই।</td></tr>`;
         }
 
         function renderSettings() {
@@ -1347,7 +1396,7 @@
                 .filter(r => String(r.officeId || "").toLowerCase() === activeOfficeId);
             const tbody = document.getElementById("reqHistoryBody");
             if (!reqs.length) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:16px; color:#6b7280;">এখনো কোনো পরিবর্তনের অনুরোধ পাঠানো হয়নি।</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:16px; color:#6b7280;">এখনো কোনো পরিবর্তনের অনুরোধ পাঠানো হয়নি।</td></tr>`;
                 return;
             }
             tbody.innerHTML = reqs.map(r => {
@@ -1383,17 +1432,24 @@
             const allReqs = JSON.parse(localStorage.getItem("ds_change_requests") || "[]");
             allReqs.unshift(newReq);
             localStorage.setItem("ds_change_requests", JSON.stringify(allReqs));
-            syncToGoogleSheet("createChangeRequest", { record: newReq });
+            syncToGoogleSheet("change_request", {
+                requestedBy: currentUser.email,
+                changeType: newReq.category,
+                currentValue: newReq.currentVal,
+                proposedValue: newReq.newVal,
+                reason: newReq.reason
+            });
 
             this.reset();
-            showToast("✅ আপনার অনুরোধ চিফ অ্যাডমিনিস্ট্রেটরের কাছে পাঠানো হয়েছে!");
+            showToast("✅ আপনার অনুরোধ চিফ অ্যাডমিনিস্ট্রেটরের কাছে পাঠানো হয়েছে!");
             renderSettings();
         });
 
         function openReceipt(trackingNo) {
             const a = getAllApps().find(i => i.trackingNo === trackingNo);
             if (!a) return;
-            document.getElementById("recOfficeTitle").textContent = document.getElementById("topOfficeName").textContent;
+            const office = getActiveOfficeMeta();
+            document.getElementById("recOfficeTitle").textContent = office.nameBn || activeOfficeId;
             document.getElementById("recTrackNo").textContent = a.trackingNo;
             document.getElementById("recDate").textContent = (a.officePaidAt || a.submittedAt || "").slice(0,10);
             document.getElementById("recName").textContent = a.nameBn;
@@ -1421,40 +1477,44 @@
 
                 if (appRes && appRes.ok && Array.isArray(appRes.applications)) {
                     const existing = getAllApps().filter(a => String(a.officeId || "").toLowerCase() !== activeOfficeId);
-                    const fetched = appRes.applications.map(a => ({
-                        trackingNo: a.Tracking_No,
-                        officeId: String(a.Office_ID || activeOfficeId).toLowerCase(),
-                        sonodType: a.Sonod_Type,
-                        nameBn: a.Applicant_Name,
-                        nid: a.NID_or_BirthReg,
-                        serverFeeStatus: a.Server_Fee_Status || "Unpaid",
-                        officeFeeStatus: a.Office_Fee_Status || "Unpaid",
-                        officeFee: Number(a.Office_Fee || getOfficeFee(a.Sonod_Type)),
-                        status: a.Status || "Pending",
-                        submittedAt: a.Submitted_At || ""
-                    }));
+                    const fetched = appRes.applications
+                        .filter(a => String(a.Office_ID || activeOfficeId).toLowerCase() === activeOfficeId)
+                        .map(a => ({
+                            trackingNo: a.Tracking_No,
+                            officeId: activeOfficeId,
+                            sonodType: a.Sonod_Type,
+                            nameBn: a.Applicant_Name,
+                            nid: a.NID_or_BirthReg,
+                            serverFeeStatus: a.Server_Fee_Status || "Unpaid",
+                            officeFeeStatus: a.Office_Fee_Status || "Unpaid",
+                            officeFee: Number(a.Office_Fee || getOfficeFee(a.Sonod_Type)),
+                            status: a.Status || "Pending",
+                            submittedAt: a.Submitted_At || a.Applied_At || ""
+                        }));
                     saveAllApps(fetched.concat(existing));
                 }
 
                 if (certRes && certRes.ok && Array.isArray(certRes.certificates)) {
                     const existingCerts = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]")
                         .filter(c => String(c.officeId || "").toLowerCase() !== activeOfficeId);
-                    const fetchedCerts = certRes.certificates.map(c => ({
-                        certNo: c.Certificate_No,
-                        officeId: String(c.Office_ID || activeOfficeId).toLowerCase(),
-                        type: c.Sonod_Type,
-                        nameBn: c.Applicant_Name_BN,
-                        nid: c.NID_or_BirthReg,
-                        issueDate: c.Issue_Date
-                    }));
+                    const fetchedCerts = certRes.certificates
+                        .filter(c => String(c.Office_ID || activeOfficeId).toLowerCase() === activeOfficeId)
+                        .map(c => ({
+                            certNo: c.Certificate_No,
+                            officeId: activeOfficeId,
+                            type: c.Sonod_Type,
+                            nameBn: c.Applicant_Name_BN,
+                            nid: c.NID_or_BirthReg,
+                            issueDate: c.Issue_Date
+                        }));
                     localStorage.setItem("ds_certificates_db", JSON.stringify(fetchedCerts.concat(existingCerts)));
                 }
 
                 initHeader();
                 refreshAll();
-                if (notify) showToast("✅ সর্বশেষ তথ্য সিঙ্ক হয়েছে!");
+                if (notify) showToast("✅ সর্বশেষ তথ্য সিঙ্ক হয়েছে!");
             } catch (e) {
-                if (notify) showToast("⚠️ সিঙ্ক করা যায়নি, লোকাল ডেটা দেখানো হচ্ছে।");
+                if (notify) showToast("⚠️ সিঙ্ক করা যায়নি, লোকাল ডেটা দেখানো হচ্ছে।");
             }
         }
 
