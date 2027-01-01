@@ -79,10 +79,55 @@ window.saveAccounts = function (accountsObj) {
     localStorage.setItem("ds_accounts_data", JSON.stringify(accountsObj));
 };
 
+window.syncOfficesFromApi = async function () {
+    const apiUrl = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function")
+        ? window.APP_CONFIG.getApiUrl()
+        : String((window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL) || "").trim();
+
+    if (!apiUrl) return window.OFFICES || window.DEFAULT_OFFICES || {};
+
+    try {
+        const sep = apiUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${apiUrl}${sep}action=get_offices`);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.offices)) {
+            const mapped = {};
+            data.offices.forEach(row => {
+                const id = String(row.Office_ID || "").toLowerCase().trim();
+                if (!id) return;
+                mapped[id] = {
+                    id: id,
+                    nameBn: row.Office_Name_BN || "",
+                    nameEn: row.Office_Name_EN || "",
+                    type: row.Office_Type || "union",
+                    email: row.Sender_Gmail || "",
+                    phone: row.Contact_Phone || "",
+                    logo: row.Logo_URL || `/images/${id}-logo.png`,
+                    seal: row.Seal_URL || `/images/${id}-seal.png`,
+                    signature: row.Signature_URL || `/images/${id}-sign.png`,
+                    themeColor: row.Theme_Color || "#006a4e",
+                    active: String(row.Active).toLowerCase() !== "false"
+                };
+            });
+            localStorage.setItem("ds_super_admin_offices", JSON.stringify(mapped));
+            if (typeof window.loadDynamicOffices === "function") {
+                window.OFFICES = window.loadDynamicOffices();
+            } else {
+                window.OFFICES = Object.assign({}, window.DEFAULT_OFFICES || {}, mapped);
+            }
+        }
+    } catch (err) {
+        console.warn("Office sync skipped:", err);
+    }
+
+    return window.OFFICES || window.DEFAULT_OFFICES || {};
+};
+
 function saveSession_(payload) {
     const role = payload.role || "office_admin";
     const identifier = String(payload.email || payload.username || "").trim().toLowerCase();
-    const officeId = payload.officeId || (role === "chief_admin" || role === "super_admin" ? "all" : "");
+    const isChief = role === "chief_admin" || role === "super_admin";
+    const officeId = payload.officeId || (isChief ? "all" : "");
 
     localStorage.setItem("ds_user_role", role);
     localStorage.setItem("ds_logged_in_user", identifier);
@@ -90,6 +135,17 @@ function saveSession_(payload) {
     if (payload.name) localStorage.setItem("ds_logged_in_name", payload.name);
     localStorage.setItem("ds_office_id", officeId);
     localStorage.removeItem("ds_viewing_office_id");
+}
+
+function getRedirectByRole_(role, serverRedirect) {
+    const routes = (window.APP_CONFIG && window.APP_CONFIG.AUTH && window.APP_CONFIG.AUTH.ROUTES) || {};
+    if (role === "chief_admin" || role === "super_admin") {
+        return routes.CHIEF_DASHBOARD || serverRedirect || "/chief-admin";
+    }
+    if (role === "operator") {
+        return routes.OPERATOR_DASHBOARD || serverRedirect || "/operator-dashboard";
+    }
+    return routes.ADMIN_DASHBOARD || serverRedirect || "/dashboard";
 }
 
 // API-ভিত্তিক লগইন (Username OR Email) + localStorage fallback
@@ -121,26 +177,26 @@ window.authenticateUserApi = async function (rawIdentifier, rawPass, options = {
 
             if (data && data.ok) {
                 const normalizedRole = data.role || (mode === "system" ? "chief_admin" : "office_admin");
+                const isChief = normalizedRole === "chief_admin" || normalizedRole === "super_admin";
+
                 saveSession_({
                     role: normalizedRole,
                     username: data.username || identifier,
                     email: data.email || identifier,
                     name: data.name || "",
-                    officeId: data.officeId || (normalizedRole === "chief_admin" ? "all" : "")
+                    officeId: data.officeId || (isChief ? "all" : "")
                 });
 
-                const defaultRedirect = normalizedRole === "chief_admin"
-                    ? "/chief-admin"
-                    : (normalizedRole === "operator" ? "/operator-dashboard" : "/dashboard");
+                await window.syncOfficesFromApi();
 
                 return {
                     ok: true,
                     role: normalizedRole,
-                    officeId: data.officeId || "all",
+                    officeId: data.officeId || (isChief ? "all" : ""),
                     username: data.username || "",
                     email: data.email || "",
                     name: data.name || "",
-                    redirect: data.redirect || defaultRedirect
+                    redirect: getRedirectByRole_(normalizedRole, data.redirect)
                 };
             }
 
@@ -183,7 +239,7 @@ window.authenticateUser = function (rawIdentifier, rawPass, options = {}) {
             name: chief.nameBn || "চিফ অ্যাডমিনিস্ট্রেটর",
             officeId: "all"
         });
-        return { ok: true, role: "chief_admin", officeId: "all", redirect: "/chief-admin" };
+        return { ok: true, role: "chief_admin", officeId: "all", redirect: getRedirectByRole_("chief_admin") };
     }
 
     if (mode !== "system") {
@@ -208,7 +264,7 @@ window.authenticateUser = function (rawIdentifier, rawPass, options = {}) {
                 ok: true,
                 role: role,
                 officeId: matched.officeId,
-                redirect: role === "operator" ? "/operator-dashboard" : "/dashboard"
+                redirect: getRedirectByRole_(role)
             };
         }
     }
