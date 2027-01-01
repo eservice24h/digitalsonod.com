@@ -130,18 +130,32 @@ window.DEFAULT_OFFICES = {
     }
 };
 
+function notifyOfficesUpdated_() {
+    try {
+        window.dispatchEvent(new CustomEvent("ds:offices-updated", { detail: window.OFFICES }));
+    } catch (e) {}
+}
+
 // সুপার অ্যাডমিন প্যানেল থেকে আপডেট করা ডাটা লোড করে (থাকলে সেটিকে প্রাধান্য দেবে)
 window.loadDynamicOffices = function () {
+    const merged = Object.assign({}, window.DEFAULT_OFFICES);
     try {
         const saved = localStorage.getItem("ds_super_admin_offices");
         if (saved) {
             const parsed = JSON.parse(saved);
-            return Object.assign({}, window.DEFAULT_OFFICES, parsed);
+            if (parsed && typeof parsed === "object") {
+                Object.keys(parsed).forEach(rawKey => {
+                    const key = String(rawKey || "").toLowerCase().trim();
+                    if (!key) return;
+                    const base = merged[key] || { id: key, type: "union", active: false };
+                    merged[key] = Object.assign({}, base, parsed[rawKey], { id: key });
+                });
+            }
         }
     } catch (e) {
         console.warn("Saved offices could not be loaded:", e);
     }
-    return window.DEFAULT_OFFICES;
+    return merged;
 };
 
 // বর্তমান সক্রিয় অফিস তালিকা
@@ -149,6 +163,7 @@ window.OFFICES = window.loadDynamicOffices();
 
 // স্লাগ (যেমন: 'ghorashal', 'charsindur') দিয়ে নির্দিষ্ট অফিসের তথ্য বের করার ফাংশন
 window.getOfficeById = function (officeId) {
+    window.OFFICES = window.loadDynamicOffices();
     if (!officeId) return window.OFFICES.ghorashal;
     const key = String(officeId).toLowerCase().trim();
     return window.OFFICES[key] || window.OFFICES.ghorashal;
@@ -156,6 +171,7 @@ window.getOfficeById = function (officeId) {
 
 // শুধুমাত্র চালু (active: true) অফিসগুলোর তালিকা (হোমপেজ ড্রপডাউনের জন্য)
 window.getActiveOffices = function () {
+    window.OFFICES = window.loadDynamicOffices();
     return Object.values(window.OFFICES).filter(o => o.active && o.nameBn);
 };
 
@@ -163,7 +179,59 @@ window.getActiveOffices = function () {
 window.saveOfficeByAdmin = function (officeData) {
     if (!officeData || !officeData.id) return false;
     const id = String(officeData.id).toLowerCase().trim();
-    window.OFFICES[id] = Object.assign({}, window.OFFICES[id] || {}, officeData, { id });
-    localStorage.setItem("ds_super_admin_offices", JSON.stringify(window.OFFICES));
+    const current = window.loadDynamicOffices();
+    current[id] = Object.assign({}, current[id] || {}, officeData, { id });
+    window.OFFICES = current;
+    try {
+        localStorage.setItem("ds_super_admin_offices", JSON.stringify(current));
+    } catch (e) {
+        console.warn("Saved offices error:", e);
+        return false;
+    }
+    notifyOfficesUpdated_();
     return true;
+};
+
+// Google Apps Script থেকে অফিস তালিকা সিঙ্ক (ঐচ্ছিক)
+window.syncOfficesFromApi = async function () {
+    const apiUrl = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function")
+        ? window.APP_CONFIG.getApiUrl()
+        : String((window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL) || "").trim();
+
+    if (!apiUrl) return window.OFFICES;
+
+    try {
+        const sep = apiUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${apiUrl}${sep}action=get_offices`);
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.offices)) {
+            const current = window.loadDynamicOffices();
+            data.offices.forEach(row => {
+                const id = String(row.Office_ID || "").toLowerCase().trim();
+                if (!id) return;
+                const isActive = row.Active === false || String(row.Active).toLowerCase() === "false" ? false : true;
+                current[id] = Object.assign({}, current[id] || {}, {
+                    id: id,
+                    nameBn: row.Office_Name_BN || (current[id] && current[id].nameBn) || "",
+                    shortNameBn: row.Office_Name_BN || (current[id] && current[id].shortNameBn) || "",
+                    nameEn: row.Office_Name_EN || (current[id] && current[id].nameEn) || "",
+                    type: row.Office_Type || (current[id] && current[id].type) || "union",
+                    email: row.Sender_Gmail || (current[id] && current[id].email) || "",
+                    phone: row.Contact_Phone || (current[id] && current[id].phone) || "",
+                    logo: row.Logo_URL || (current[id] && current[id].logo) || `/images/${id}-logo.png`,
+                    seal: row.Seal_URL || (current[id] && current[id].seal) || `/images/${id}-seal.png`,
+                    signature: row.Signature_URL || (current[id] && current[id].signature) || `/images/${id}-sign.png`,
+                    themeColor: row.Theme_Color || (current[id] && current[id].themeColor) || "#006a4e",
+                    active: isActive
+                });
+            });
+            window.OFFICES = current;
+            localStorage.setItem("ds_super_admin_offices", JSON.stringify(current));
+            notifyOfficesUpdated_();
+        }
+    } catch (err) {
+        console.warn("Office sync skipped:", err);
+    }
+
+    return window.OFFICES;
 };
