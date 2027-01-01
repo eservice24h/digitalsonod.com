@@ -386,9 +386,14 @@
             box-shadow: 0 6px 16px rgba(0, 106, 78, 0.25);
         }
 
-        .btn-login-submit:hover {
+        .btn-login-submit:hover:not(:disabled) {
             transform: translateY(-1px);
             box-shadow: 0 8px 20px rgba(0, 106, 78, 0.35);
+        }
+
+        .btn-login-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
         }
 
         .login-msg {
@@ -413,7 +418,7 @@
             border: 1px solid #bbf7d0;
         }
 
-        /* ================= শুধুমাত্র ছোট হাতের জিমেইল সহায়তা বক্স ================= */
+        /* ================= শুধুমাত্র ছোট হাতের জিমেইল সহায়তা বক্স ================= */
         .support-box {
             margin-top: 18px;
             padding: 12px 14px;
@@ -479,7 +484,7 @@
                 <div class="cyber-top">
                     <div class="shield-badge">
                         <span class="pulse-dot"></span>
-                        সিস্টেম ফায়ারওয়াল সক্রিয়
+                        সিস্টেম ফায়ারওয়াল সক্রিয়
                     </div>
                     <span style="font-size: 12.5px; color: #94a3b8;">256-Bit SSL Encrypted</span>
                 </div>
@@ -518,7 +523,7 @@
 
                 <div class="cyber-text">
                     <h2>প্রশাসনিক ও সিস্টেম পোর্টাল</h2>
-                    <p>অননুমোদিত প্রবেশ ও সাইবার আক্রমণ প্রতিরোধে এই পোর্টালটি স্বয়ংক্রিয়ভাবে মনিটরিং ও এনক্রিপ্ট করা। শুধুমাত্র অনুমোদিত কর্মকর্তারাই প্রবেশ করতে পারবেন।</p>
+                    <p>অননুমোদিত প্রবেশ ও সাইবার আক্রমণ প্রতিরোধে এই পোর্টালটি স্বয়ংক্রিয়ভাবে মনিটরিং ও এনক্রিপ্ট করা। শুধুমাত্র অনুমোদিত কর্মকর্তারাই প্রবেশ করতে পারবেন।</p>
                     <div class="security-stats">
                         <div class="stat-box">
                             <strong>SSL</strong>
@@ -526,7 +531,7 @@
                         </div>
                         <div class="stat-box">
                             <strong>24/7</strong>
-                            <span>ফায়ারওয়াল</span>
+                            <span>ফায়ারওয়াল</span>
                         </div>
                         <div class="stat-box">
                             <strong>১০০%</strong>
@@ -544,12 +549,12 @@
                     <p id="portalSubtitle">Sign in with your designation, institution code, user & password</p>
                 </div>
 
-                <!-- ২টি ট্যাব: Administrative Login সবসময় অটো সিলেক্ট -->
+                <!-- ২টি ট্যাব: Administrative Login সবসময় অটো সিলেক্ট -->
                 <div class="login-tabs" role="tablist">
-                    <button type="button" class="tab-btn active" id="tabAdminBtn" onclick="switchLoginTab('admin')">
+                    <button type="button" class="tab-btn active" id="tabAdminBtn" role="tab" aria-selected="true" onclick="switchLoginTab('admin')">
                         Administrative Login
                     </button>
-                    <button type="button" class="tab-btn" id="tabSystemBtn" onclick="switchLoginTab('system')">
+                    <button type="button" class="tab-btn" id="tabSystemBtn" role="tab" aria-selected="false" onclick="switchLoginTab('system')">
                         System Login
                     </button>
                 </div>
@@ -593,6 +598,7 @@
                                 id="adminUser"
                                 class="form-input"
                                 placeholder="Enter username or email"
+                                autocomplete="username"
                                 autocapitalize="none"
                                 autocorrect="off"
                                 spellcheck="false"
@@ -609,7 +615,7 @@
                         </div>
                         <div class="input-wrap">
                             <span class="input-icon">🔑</span>
-                            <input type="password" id="adminPass" class="form-input" placeholder="Enter password" required>
+                            <input type="password" id="adminPass" class="form-input" placeholder="Enter password" autocomplete="current-password" required>
                             <button type="button" class="toggle-pass" data-target="adminPass" title="Show/Hide Password">👁️</button>
                         </div>
                     </div>
@@ -645,6 +651,7 @@
                                 id="systemUser"
                                 class="form-input"
                                 placeholder="Enter username or email"
+                                autocomplete="username"
                                 autocapitalize="none"
                                 autocorrect="off"
                                 spellcheck="false"
@@ -656,12 +663,12 @@
 
                     <div class="form-group">
                         <div class="label-row">
-                            <label for="systemPass">Pass</label>
+                            <label for="systemPass">Password</label>
                             <a href="mailto:sonoddigital@gmail.com?subject=System%20Password%20Reset" class="forgot-link">Forgot Password?</a>
                         </div>
                         <div class="input-wrap">
                             <span class="input-icon">🔑</span>
-                            <input type="password" id="systemPass" class="form-input" placeholder="Enter password" required>
+                            <input type="password" id="systemPass" class="form-input" placeholder="Enter password" autocomplete="current-password" required>
                             <button type="button" class="toggle-pass" data-target="systemPass" title="Show/Hide Password">👁️</button>
                         </div>
                     </div>
@@ -674,11 +681,11 @@
                     <button type="submit" class="btn-login-submit">Login →</button>
                 </form>
 
-                <div class="login-msg" id="loginMsg"></div>
+                <div class="login-msg" id="loginMsg" role="alert"></div>
 
-                <!-- শুধুমাত্র ছোট হাতের জিমেইল সহায়তা বক্স -->
+                <!-- শুধুমাত্র ছোট হাতের জিমেইল সহায়তা বক্স -->
                 <div class="support-box">
-                    <p>লগইন সংক্রান্ত যেকোনো সহায়তার জন্য সরাসরি জিমেইলে যোগাযোগ করুন</p>
+                    <p>লগইন সংক্রান্ত যেকোনো সহায়তার জন্য সরাসরি জিমেইলে যোগাযোগ করুন</p>
                     <a href="mailto:sonoddigital@gmail.com" class="btn-gmail">
                         📧 sonoddigital@gmail.com
                     </a>
@@ -690,6 +697,7 @@
     <!-- আপনার একই ফুটার -->
     <div id="site-footer"></div>
     <script src="/config.js"></script>
+    <script src="/offices.js"></script>
     <script src="/layout.js"></script>
     <script src="/auth.js"></script>
 
@@ -707,14 +715,18 @@
 
             if (tab === "system") {
                 adminBtn.classList.remove("active");
+                adminBtn.setAttribute("aria-selected", "false");
                 systemBtn.classList.add("active");
+                systemBtn.setAttribute("aria-selected", "true");
                 adminForm.classList.remove("active");
                 systemForm.classList.add("active");
                 title.textContent = "System Login";
-                subtitle.textContent = "Sign in with your system designation, user & pass";
+                subtitle.textContent = "Sign in with your system designation, user & password";
             } else {
                 systemBtn.classList.remove("active");
+                systemBtn.setAttribute("aria-selected", "false");
                 adminBtn.classList.add("active");
+                adminBtn.setAttribute("aria-selected", "true");
                 systemForm.classList.remove("active");
                 adminForm.classList.add("active");
                 title.textContent = "Administrative Login";
@@ -722,10 +734,11 @@
             }
         }
 
-        // পাসওয়ার্ড দেখা / লুকানো
+        // পাসওয়ার্ড দেখা / লুকানো
         document.querySelectorAll(".toggle-pass").forEach(btn => {
             btn.addEventListener("click", function () {
                 const input = document.getElementById(this.dataset.target);
+                if (!input) return;
                 if (input.type === "password") {
                     input.type = "text";
                     this.textContent = "🙈";
@@ -762,7 +775,14 @@
             if (typeof window.authenticateUser === "function") {
                 return window.authenticateUser(identifier, pass, { mode: mode, role: roleHint });
             }
-            return { ok: false, message: "auth.js লোড হয়নি!" };
+            return { ok: false, message: "auth.js লোড হয়নি!" };
+        }
+
+        function showLoginMsg(type, text) {
+            const msg = document.getElementById("loginMsg");
+            msg.style.display = "block";
+            msg.className = "login-msg " + type;
+            msg.textContent = text;
         }
 
         // ১. Administrative Login সাবমিট
@@ -773,7 +793,6 @@
             const user = document.getElementById("adminUser").value.trim().toLowerCase();
             const pass = document.getElementById("adminPass").value;
             const shouldSave = document.getElementById("adminSave").checked;
-            const msg = document.getElementById("loginMsg");
             const btn = this.querySelector(".btn-login-submit");
 
             if (shouldSave) {
@@ -782,18 +801,17 @@
                 localStorage.removeItem("ds_saved_admin_login");
             }
 
-            msg.style.display = "block";
-            msg.className = "login-msg";
             btn.disabled = true;
+            const originalText = btn.textContent;
+            btn.textContent = "Verifying...";
 
             try {
                 const res = await runLogin(user, pass, "office", designation);
-                const isChief = res.role === "chief_admin" || res.role === "super_admin";
+                const isChief = res && (res.role === "chief_admin" || res.role === "super_admin");
 
-                if (res.ok && !isChief) {
+                if (res && res.ok && !isChief) {
                     if (res.officeId && code && String(res.officeId).toLowerCase() !== code) {
-                        msg.classList.add("error");
-                        msg.textContent = "Institution Code does not match this account!";
+                        showLoginMsg("error", "Institution Code does not match this account!");
                         return;
                     }
                     localStorage.setItem("ds_designation", designation);
@@ -801,18 +819,19 @@
                     if (designation === "operator" || res.role === "operator") {
                         localStorage.setItem("ds_user_role", "operator");
                     }
-                    msg.classList.add("success");
-                    msg.textContent = "Login successful! Redirecting to dashboard...";
+                    showLoginMsg("success", "Login successful! Redirecting to dashboard...");
                     setTimeout(() => {
                         window.location.href = (designation === "operator") ? "/operator-dashboard" : (res.redirect || "/dashboard");
                     }, 800);
                     return;
                 }
 
-                msg.classList.add("error");
-                msg.textContent = (res && res.message) || "Invalid institution code, user, or password!";
+                showLoginMsg("error", (res && res.message) || "Invalid institution code, user, or password!");
+            } catch (err) {
+                showLoginMsg("error", "Login request failed. Please try again.");
             } finally {
                 btn.disabled = false;
+                btn.textContent = originalText;
             }
         });
 
@@ -823,7 +842,6 @@
             const user = document.getElementById("systemUser").value.trim().toLowerCase();
             const pass = document.getElementById("systemPass").value;
             const shouldSave = document.getElementById("systemSave").checked;
-            const msg = document.getElementById("loginMsg");
             const btn = this.querySelector(".btn-login-submit");
 
             if (shouldSave) {
@@ -832,28 +850,29 @@
                 localStorage.removeItem("ds_saved_system_login");
             }
 
-            msg.style.display = "block";
-            msg.className = "login-msg";
             btn.disabled = true;
+            const originalText = btn.textContent;
+            btn.textContent = "Verifying...";
 
             try {
                 const res = await runLogin(user, pass, "system", designation);
-                const isChief = res.role === "chief_admin" || res.role === "super_admin";
+                const isChief = res && (res.role === "chief_admin" || res.role === "super_admin");
 
-                if (res.ok && isChief) {
+                if (res && res.ok && isChief) {
                     localStorage.setItem("ds_designation", designation);
-                    msg.classList.add("success");
-                    msg.textContent = "Login successful! Redirecting to system panel...";
+                    showLoginMsg("success", "Login successful! Redirecting to system panel...");
                     setTimeout(() => {
                         window.location.href = res.redirect || "/chief-admin";
                     }, 800);
                     return;
                 }
 
-                msg.classList.add("error");
-                msg.textContent = (res && res.message) || "Invalid system credentials!";
+                showLoginMsg("error", (res && res.message) || "Invalid system credentials!");
+            } catch (err) {
+                showLoginMsg("error", "System login failed. Please try again.");
             } finally {
                 btn.disabled = false;
+                btn.textContent = originalText;
             }
         });
     </script>
