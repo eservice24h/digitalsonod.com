@@ -204,8 +204,8 @@
             <p>ইউনিয়ন পরিষদ ও পৌরসভা থেকে প্রদত্ত সকল ডিজিটাল সনদ ও প্রত্যয়নপত্র। আপনার প্রয়োজনীয় সেবাটি নির্বাচন করে অনলাইনে আবেদন বা যাচাই করুন।</p>
 
             <div class="service-search-wrap">
-                <span>🔍</span>
-                <input type="text" id="serviceSearch" placeholder="সেবার নাম লিখে খুঁজুন (যেমন: ট্রেড লাইসেন্স, ওয়ারিশ)...">
+                <span aria-hidden="true">🔍</span>
+                <input type="text" id="serviceSearch" aria-label="সেবার নাম খুঁজুন" placeholder="সেবার নাম লিখে খুঁজুন (যেমন: ট্রেড লাইসেন্স, ওয়ারিশ)...">
             </div>
         </div>
 
@@ -215,37 +215,76 @@
 
     <!-- আপনার একই ফুটার -->
     <div id="site-footer"></div>
+    <script src="/config.js"></script>
     <script src="/layout.js"></script>
 
     <script>
         // ২৫টি সনদ ও সেবার পূর্ণাঙ্গ তালিকা
         const servicesList = [
-            { icon: "🏪", name: "ট্রেড লাইসেন্স", slug: "trade-license", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-green" },
-            { icon: "👨‍👩‍👧‍👦", name: "পারিবারিক সনদ", slug: "family", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-blue" },
-            { icon: "📜", name: "ওয়ারিশ সনদ", slug: "warish", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-amber" },
-            { icon: "🕯️", name: "মৃত্যু সনদ", slug: "death", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-purple" },
-            { icon: "🇧🇩", name: "জাতীয়তা সনদ", slug: "nationality", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-teal" },
-            { icon: "🪪", name: "নাগরিকত্ব সনদ", slug: "citizenship", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-rose" },
-            { icon: "🗳️", name: "নতুন ভোটার প্রত্যয়ন", slug: "new-voter", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-green" },
-            { icon: "💍", name: "পুনঃবিবাহ সনদ", slug: "remarriage", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-blue" },
-            { icon: "🌾", name: "কৃষি প্রত্যয়ন", slug: "agriculture", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-amber" },
-            { icon: "💰", name: "বার্ষিক আয়ের সনদ", slug: "annual-income", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-purple" },
-            { icon: "💵", name: "মাসিক আয়ের সনদ", slug: "monthly-income", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-teal" },
-            { icon: "⭐", name: "চারিত্রিক সনদ", slug: "character", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-rose" },
-            { icon: "🔄", name: "ভোটার এলাকা স্থানান্তর প্রত্যয়ন", slug: "voter-transfer", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-green" },
-            { icon: "📝", name: "জাতীয় পরিচয় তথ্য সংশোধন সনদ", slug: "nid-correction", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-blue" },
-            { icon: "👤", name: "একই ব্যক্তির প্রত্যয়ন", slug: "same-person", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-amber" },
-            { icon: "📄", name: "অবিবাহিত সনদ", slug: "unmarried", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-purple" },
-            { icon: "🏠", name: "ভূমিহীন সনদ", slug: "landless", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-teal" },
-            { icon: "🤍", name: "বিধবা প্রত্যয়ন", slug: "widow", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-rose" },
-            { icon: "♿", name: "প্রতিবন্ধী সনদ", slug: "disability", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-green" },
-            { icon: "✍️", name: "অভিভাবক সম্মতিপত্র", slug: "guardian-consent", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-blue" },
-            { icon: "🛂", name: "পাসপোর্ট প্রত্যয়ন", slug: "passport", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-amber" },
-            { icon: "❤️", name: "জীবিত থাকার প্রত্যয়ন", slug: "alive", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-purple" },
-            { icon: "📍", name: "স্থায়ী বাসিন্দা সনদ", slug: "permanent-resident", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-teal" },
-            { icon: "🆔", name: "দ্বৈত নামের প্রত্যয়ন", slug: "dual-name", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-rose" },
-            { icon: "📋", name: "অন্যান্য সনদ", slug: "other", fee: "মূল্য: BDT — প্রযোজ্য ফি", color: "c-green" }
+            { icon: "🏪", name: "ট্রেড লাইসেন্স", slug: "trade-license", color: "c-green" },
+            { icon: "👨‍👩‍👧‍👦", name: "পারিবারিক সনদ", slug: "family", color: "c-blue" },
+            { icon: "📜", name: "ওয়ারিশ সনদ", slug: "warish", color: "c-amber" },
+            { icon: "🕯️", name: "মৃত্যু সনদ", slug: "death", color: "c-purple" },
+            { icon: "🇧🇩", name: "জাতীয়তা সনদ", slug: "nationality", color: "c-teal" },
+            { icon: "🪪", name: "নাগরিকত্ব সনদ", slug: "citizenship", color: "c-rose" },
+            { icon: "🗳️", name: "নতুন ভোটার প্রত্যয়ন", slug: "new-voter", color: "c-green" },
+            { icon: "💍", name: "পুনঃবিবাহ সনদ", slug: "remarriage", color: "c-blue" },
+            { icon: "🌾", name: "কৃষি প্রত্যয়ন", slug: "agriculture", color: "c-amber" },
+            { icon: "💰", name: "বার্ষিক আয়ের সনদ", slug: "annual-income", color: "c-purple" },
+            { icon: "💵", name: "মাসিক আয়ের সনদ", slug: "monthly-income", color: "c-teal" },
+            { icon: "⭐", name: "চারিত্রিক সনদ", slug: "character", color: "c-rose" },
+            { icon: "🔄", name: "ভোটার এলাকা স্থানান্তর প্রত্যয়ন", slug: "voter-transfer", color: "c-green" },
+            { icon: "📝", name: "জাতীয় পরিচয় তথ্য সংশোধন সনদ", slug: "nid-correction", color: "c-blue" },
+            { icon: "👤", name: "একই ব্যক্তির প্রত্যয়ন", slug: "same-person", color: "c-amber" },
+            { icon: "📄", name: "অবিবাহিত সনদ", slug: "unmarried", color: "c-purple" },
+            { icon: "🏠", name: "ভূমিহীন সনদ", slug: "landless", color: "c-teal" },
+            { icon: "🤍", name: "বিধবা প্রত্যয়ন", slug: "widow", color: "c-rose" },
+            { icon: "♿", name: "প্রতিবন্ধী সনদ", slug: "disability", color: "c-green" },
+            { icon: "✍️", name: "অভিভাবক সম্মতিপত্র", slug: "guardian-consent", color: "c-blue" },
+            { icon: "🛂", name: "পাসপোর্ট প্রত্যয়ন", slug: "passport", color: "c-amber" },
+            { icon: "❤️", name: "জীবিত থাকার প্রত্যয়ন", slug: "alive", color: "c-purple" },
+            { icon: "📍", name: "স্থায়ী বাসিন্দা সনদ", slug: "permanent-resident", color: "c-teal" },
+            { icon: "🆔", name: "দ্বৈত নামের প্রত্যয়ন", slug: "dual-name", color: "c-rose" },
+            { icon: "📋", name: "অন্যান্য সনদ", slug: "other", color: "c-green" }
         ];
+
+        const PROTTYOYON_SLUGS = [
+            "new-voter",
+            "agriculture",
+            "voter-transfer",
+            "same-person",
+            "widow",
+            "alive",
+            "dual-name",
+            "passport"
+        ];
+
+        function toBnDigits(value) {
+            return String(value).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function getServiceFeeText(slug) {
+            const customFees = window.APP_CONFIG && window.APP_CONFIG.SERVICE_FEES;
+            let amount = 13.50;
+
+            if (customFees && typeof customFees[slug] === "number") {
+                amount = customFees[slug];
+            } else if (slug === "trade-license") {
+                amount = 25.00;
+            } else if (PROTTYOYON_SLUGS.includes(slug)) {
+                amount = 13.75;
+            }
+
+            return `সার্ভার ফি: ৳ ${toBnDigits(amount.toFixed(2))}`;
+        }
 
         const grid = document.getElementById("servicesGrid");
         const noResult = document.getElementById("noResult");
@@ -264,11 +303,11 @@
 
             noResult.style.display = "none";
             grid.innerHTML = filtered.map(s => `
-                <div class="service-card ${s.color}">
+                <div class="service-card ${escapeHtml(s.color)}">
                     <div>
-                        <span class="service-icon">${s.icon}</span>
-                        <h3>${s.name}</h3>
-                        <p class="service-fee">${s.fee}</p>
+                        <span class="service-icon" aria-hidden="true">${escapeHtml(s.icon)}</span>
+                        <h3>${escapeHtml(s.name)}</h3>
+                        <p class="service-fee">${escapeHtml(getServiceFeeText(s.slug))}</p>
                     </div>
                     <div class="card-actions">
                         <a href="/apply?type=${encodeURIComponent(s.slug)}" class="btn-apply">আবেদন করুন</a>
