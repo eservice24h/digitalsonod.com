@@ -592,7 +592,7 @@
                                 type="text"
                                 id="adminUser"
                                 class="form-input"
-                                placeholder="Enter username"
+                                placeholder="Enter username or email"
                                 autocapitalize="none"
                                 autocorrect="off"
                                 spellcheck="false"
@@ -755,15 +755,26 @@
             } catch (e) {}
         })();
 
+        async function runLogin(identifier, pass, mode, roleHint) {
+            if (typeof window.authenticateUserApi === "function") {
+                return await window.authenticateUserApi(identifier, pass, { mode: mode, role: roleHint });
+            }
+            if (typeof window.authenticateUser === "function") {
+                return window.authenticateUser(identifier, pass, { mode: mode, role: roleHint });
+            }
+            return { ok: false, message: "auth.js লোড হয়নি!" };
+        }
+
         // ১. Administrative Login সাবমিট
-        document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+        document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
             e.preventDefault();
             const designation = document.getElementById("adminDesignation").value;
-            const code = document.getElementById("institutionCode").value.trim();
+            const code = document.getElementById("institutionCode").value.trim().toLowerCase();
             const user = document.getElementById("adminUser").value.trim().toLowerCase();
             const pass = document.getElementById("adminPass").value;
             const shouldSave = document.getElementById("adminSave").checked;
             const msg = document.getElementById("loginMsg");
+            const btn = this.querySelector(".btn-login-submit");
 
             if (shouldSave) {
                 localStorage.setItem("ds_saved_admin_login", JSON.stringify({ designation, code, user }));
@@ -773,12 +784,23 @@
 
             msg.style.display = "block";
             msg.className = "login-msg";
+            btn.disabled = true;
 
-            if (typeof window.authenticateUser === "function") {
-                const res = window.authenticateUser(user, pass);
-                if (res.ok && res.role !== "super_admin") {
-                    localStorage.setItem("ds_user_role", designation);
-                    localStorage.setItem("ds_institution_code", code);
+            try {
+                const res = await runLogin(user, pass, "office", designation);
+                const isChief = res.role === "chief_admin" || res.role === "super_admin";
+
+                if (res.ok && !isChief) {
+                    if (res.officeId && code && String(res.officeId).toLowerCase() !== code) {
+                        msg.classList.add("error");
+                        msg.textContent = "Institution Code does not match this account!";
+                        return;
+                    }
+                    localStorage.setItem("ds_designation", designation);
+                    localStorage.setItem("ds_institution_code", code || res.officeId || "");
+                    if (designation === "operator" || res.role === "operator") {
+                        localStorage.setItem("ds_user_role", "operator");
+                    }
                     msg.classList.add("success");
                     msg.textContent = "Login successful! Redirecting to dashboard...";
                     setTimeout(() => {
@@ -786,20 +808,23 @@
                     }, 800);
                     return;
                 }
-            }
 
-            msg.classList.add("error");
-            msg.textContent = "Invalid institution code, user, or password!";
+                msg.classList.add("error");
+                msg.textContent = (res && res.message) || "Invalid institution code, user, or password!";
+            } finally {
+                btn.disabled = false;
+            }
         });
 
         // ২. System Login সাবমিট
-        document.getElementById("systemLoginForm").addEventListener("submit", function (e) {
+        document.getElementById("systemLoginForm").addEventListener("submit", async function (e) {
             e.preventDefault();
             const designation = document.getElementById("systemDesignation").value;
             const user = document.getElementById("systemUser").value.trim().toLowerCase();
             const pass = document.getElementById("systemPass").value;
             const shouldSave = document.getElementById("systemSave").checked;
             const msg = document.getElementById("loginMsg");
+            const btn = this.querySelector(".btn-login-submit");
 
             if (shouldSave) {
                 localStorage.setItem("ds_saved_system_login", JSON.stringify({ designation, user }));
@@ -809,22 +834,27 @@
 
             msg.style.display = "block";
             msg.className = "login-msg";
+            btn.disabled = true;
 
-            if (typeof window.authenticateUser === "function") {
-                const res = window.authenticateUser(user, pass);
-                if (res.ok && res.role === "super_admin") {
-                    localStorage.setItem("ds_user_role", designation);
+            try {
+                const res = await runLogin(user, pass, "system", designation);
+                const isChief = res.role === "chief_admin" || res.role === "super_admin";
+
+                if (res.ok && isChief) {
+                    localStorage.setItem("ds_designation", designation);
                     msg.classList.add("success");
                     msg.textContent = "Login successful! Redirecting to system panel...";
                     setTimeout(() => {
-                        window.location.href = res.redirect || "/super-admin";
+                        window.location.href = res.redirect || "/chief-admin";
                     }, 800);
                     return;
                 }
-            }
 
-            msg.classList.add("error");
-            msg.textContent = "Invalid system credentials!";
+                msg.classList.add("error");
+                msg.textContent = (res && res.message) || "Invalid system credentials!";
+            } finally {
+                btn.disabled = false;
+            }
         });
     </script>
 </body>
