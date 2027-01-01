@@ -83,25 +83,31 @@
     </div>
 
     <script src="/config.js"></script>
-    <!-- অফিসের তথ্য ও সুপার অ্যাডমিন সেটিংস -->
     <script src="/offices.js"></script>
 
     <script>
         (async function () {
             const rawPath = window.location.pathname;
-            // স্লাশ বাদ দিয়ে লিংকের অংশগুলো আলাদা করা
+            const search = window.location.search || "";
             const parts = rawPath.split('/').filter(Boolean);
 
-            // ক্লিন URL -> রিপোজিটরির আসল HTML ফাইলের ম্যাপ
             const staticRoutes = {
                 "verify": "/verify.html",
                 "apply": "/apply.html",
+                "payment": "/payment.html",
                 "tracking": "/tracking.html",
                 "track": "/tracking.html",
                 "services": "/services.html",
                 "contact": "/contact.html",
+                "faq": "/faq.html",
+                "sitemap": "/sitemap.html",
+                "privacy-policy": "/privacy-policy.html",
+                "terms": "/terms.html",
                 "login": "/login.html",
+                "chief-login": "/chief-login.html",
+                "chief-admin": "/chief-admin.html",
                 "dashboard": "/dashboard.html",
+                "operator-dashboard": "/operator-dashboard.html",
                 "super-admin": "/super-admin.html"
             };
 
@@ -110,25 +116,27 @@
                 document.getElementById("errorBox").style.display = "block";
             }
 
-            // ১. যদি সাধারণ পেজ হয় (যেমন: /verify, /apply, /login)
+            // ১. সাধারণ ক্লিন রাউট (যেমন: /verify, /apply, /payment, /faq, /sitemap)
             if (parts.length === 1 && staticRoutes[parts[0].toLowerCase()]) {
                 const targetFile = staticRoutes[parts[0].toLowerCase()];
                 try {
-                    const res = await fetch(targetFile);
-                    if (!res.ok) return showError();
+                    const res = await fetch(targetFile, { cache: "no-store" });
+                    if (!res.ok) {
+                        window.location.replace(targetFile + search);
+                        return;
+                    }
                     const html = await res.text();
-                    // অ্যাড্রেস বারে /verify রেখেই HTML কন্টেন্ট রেন্ডার করা
                     document.open();
                     document.write(html);
                     document.close();
                     return;
                 } catch (err) {
-                    return showError();
+                    window.location.replace(targetFile + search);
+                    return;
                 }
             }
 
-            // ২. ডাইনামিক সনদ লিংক (ফরম্যাট ১: /ghorashal/trade-license/20260216064033)
-            // অথবা (ফরম্যাট ২: /trade-license/20260216064033)
+            // ২. ডাইনামিক সনদ লিংক: /office/type/no অথবা /type/no
             let officeSlug = "ghorashal";
             let sonodType = "";
             let sonodNo = "";
@@ -143,13 +151,11 @@
             }
 
             if (sonodType && sonodNo) {
-                // QR বা সরাসরি সনদ লিংকে গেলে verify.html এ রিডাইরেক্ট না করে সরাসরি কন্টেন্ট দেখানো
                 const targetUrl = `/verify.html?certificate_no=${encodeURIComponent(sonodNo)}&office=${encodeURIComponent(officeSlug)}&type=${encodeURIComponent(sonodType)}&qr=1`;
                 window.location.replace(targetUrl);
                 return;
             }
 
-            // অন্য কোনো ভুল লিংক হলে ৪০৪ মেসেজ দেখাবে
             showError();
         })();
     </script>
