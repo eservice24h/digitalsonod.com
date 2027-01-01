@@ -116,7 +116,7 @@
                 document.getElementById("errorBox").style.display = "block";
             }
 
-            // ১. সাধারণ ক্লিন রাউট (যেমন: /verify, /apply, /payment, /faq, /sitemap)
+            // ১. সাধারণ ক্লিন রাউট (যেমন: /verify, /apply, /payment, /chief-admin, /operator-dashboard)
             if (parts.length === 1 && staticRoutes[parts[0].toLowerCase()]) {
                 const targetFile = staticRoutes[parts[0].toLowerCase()];
                 try {
@@ -137,7 +137,7 @@
             }
 
             // ২. ডাইনামিক সনদ লিংক: /office/type/no অথবা /type/no
-            let officeSlug = "ghorashal";
+            let officeSlug = (window.APP_CONFIG && window.APP_CONFIG.DEFAULT_OFFICE_ID) || "ghorashal";
             let sonodType = "";
             let sonodNo = "";
 
