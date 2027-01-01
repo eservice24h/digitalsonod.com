@@ -76,51 +76,11 @@ window.getAccounts = function () {
 };
 
 window.saveAccounts = function (accountsObj) {
-    localStorage.setItem("ds_accounts_data", JSON.stringify(accountsObj));
-};
-
-window.syncOfficesFromApi = async function () {
-    const apiUrl = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function")
-        ? window.APP_CONFIG.getApiUrl()
-        : String((window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL) || "").trim();
-
-    if (!apiUrl) return window.OFFICES || window.DEFAULT_OFFICES || {};
-
     try {
-        const sep = apiUrl.includes("?") ? "&" : "?";
-        const res = await fetch(`${apiUrl}${sep}action=get_offices`);
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.offices)) {
-            const mapped = {};
-            data.offices.forEach(row => {
-                const id = String(row.Office_ID || "").toLowerCase().trim();
-                if (!id) return;
-                mapped[id] = {
-                    id: id,
-                    nameBn: row.Office_Name_BN || "",
-                    nameEn: row.Office_Name_EN || "",
-                    type: row.Office_Type || "union",
-                    email: row.Sender_Gmail || "",
-                    phone: row.Contact_Phone || "",
-                    logo: row.Logo_URL || `/images/${id}-logo.png`,
-                    seal: row.Seal_URL || `/images/${id}-seal.png`,
-                    signature: row.Signature_URL || `/images/${id}-sign.png`,
-                    themeColor: row.Theme_Color || "#006a4e",
-                    active: String(row.Active).toLowerCase() !== "false"
-                };
-            });
-            localStorage.setItem("ds_super_admin_offices", JSON.stringify(mapped));
-            if (typeof window.loadDynamicOffices === "function") {
-                window.OFFICES = window.loadDynamicOffices();
-            } else {
-                window.OFFICES = Object.assign({}, window.DEFAULT_OFFICES || {}, mapped);
-            }
-        }
-    } catch (err) {
-        console.warn("Office sync skipped:", err);
+        localStorage.setItem("ds_accounts_data", JSON.stringify(accountsObj));
+    } catch (e) {
+        console.warn("Accounts save error:", e);
     }
-
-    return window.OFFICES || window.DEFAULT_OFFICES || {};
 };
 
 function saveSession_(payload) {
@@ -129,12 +89,16 @@ function saveSession_(payload) {
     const isChief = role === "chief_admin" || role === "super_admin";
     const officeId = payload.officeId || (isChief ? "all" : "");
 
-    localStorage.setItem("ds_user_role", role);
-    localStorage.setItem("ds_logged_in_user", identifier);
-    if (payload.username) localStorage.setItem("ds_logged_in_username", String(payload.username).trim().toLowerCase());
-    if (payload.name) localStorage.setItem("ds_logged_in_name", payload.name);
-    localStorage.setItem("ds_office_id", officeId);
-    localStorage.removeItem("ds_viewing_office_id");
+    try {
+        localStorage.setItem("ds_user_role", role);
+        localStorage.setItem("ds_logged_in_user", identifier);
+        if (payload.username) localStorage.setItem("ds_logged_in_username", String(payload.username).trim().toLowerCase());
+        if (payload.name) localStorage.setItem("ds_logged_in_name", payload.name);
+        localStorage.setItem("ds_office_id", officeId);
+        localStorage.removeItem("ds_viewing_office_id");
+    } catch (e) {
+        console.warn("Session save error:", e);
+    }
 }
 
 function getRedirectByRole_(role, serverRedirect) {
@@ -154,6 +118,7 @@ window.authenticateUserApi = async function (rawIdentifier, rawPass, options = {
     const pass = String(rawPass || "");
     const mode = options.mode || "office"; // "system" | "office"
     const requestedRole = options.role || "";
+    const officeIdHint = String(options.officeId || "").trim().toLowerCase();
 
     const apiUrl = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function")
         ? window.APP_CONFIG.getApiUrl()
@@ -170,7 +135,8 @@ window.authenticateUserApi = async function (rawIdentifier, rawPass, options = {
                     username: identifier,
                     email: identifier,
                     password: pass,
-                    role: requestedRole
+                    role: requestedRole,
+                    officeId: officeIdHint
                 })
             });
             const data = await res.json();
@@ -184,15 +150,17 @@ window.authenticateUserApi = async function (rawIdentifier, rawPass, options = {
                     username: data.username || identifier,
                     email: data.email || identifier,
                     name: data.name || "",
-                    officeId: data.officeId || (isChief ? "all" : "")
+                    officeId: data.officeId || officeIdHint || (isChief ? "all" : "")
                 });
 
-                await window.syncOfficesFromApi();
+                if (typeof window.syncOfficesFromApi === "function") {
+                    await window.syncOfficesFromApi();
+                }
 
                 return {
                     ok: true,
                     role: normalizedRole,
-                    officeId: data.officeId || (isChief ? "all" : ""),
+                    officeId: data.officeId || officeIdHint || (isChief ? "all" : ""),
                     username: data.username || "",
                     email: data.email || "",
                     name: data.name || "",
