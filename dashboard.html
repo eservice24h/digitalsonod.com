@@ -602,7 +602,7 @@
 
             <div class="rail-group">
                 <button class="rail-btn" title="সেটিংস ও পরিবর্তনের অনুরোধ" onclick="switchTab('settings', this)">⚙️</button>
-                <a href="/super-admin" class="rail-btn" id="navChiefIcon" title="চিফ অ্যাডমিনিস্ট্রেটর" style="display:none;">🛡️</a>
+                <a href="/chief-admin" class="rail-btn" id="navChiefIcon" title="চিফ অ্যাডমিনিস্ট্রেটর" style="display:none;">🛡️</a>
                 <button class="rail-btn" title="লগআউট" onclick="window.logoutUser()">↪</button>
             </div>
         </aside>
@@ -626,7 +626,7 @@
                     </div>
                     <select id="officeSwitcher" class="office-select" style="display:none;"></select>
                     <div class="icon-pill-box">
-                        <button class="mini-circle-btn" title="রিফ্রেশ" onclick="refreshAll()">🔄</button>
+                        <button class="mini-circle-btn" title="রিফ্রেশ ও সিঙ্ক" onclick="syncFromBackend(true)">🔄</button>
                         <button class="mini-circle-btn" title="সেটিংস" onclick="switchTab('settings')">⚙️</button>
                     </div>
                     <div class="profile-pill">
@@ -1003,7 +1003,7 @@
 
     <div class="toast" id="toastMsg"></div>
 
-    <!-- আগের সকল মূল ফাইলের সাথে সংযোগ -->
+    <!-- মূল ফাইলসমূহ (config.js সবার আগে) -->
     <script src="/config.js"></script>
     <script src="/offices.js"></script>
     <script src="/auth.js"></script>
@@ -1015,13 +1015,13 @@
         if (!currentUser) {
             currentUser = { role: "office_admin", email: "ghorashal@digitalsonod.site", activeOfficeId: "ghorashal" };
         }
-        let activeOfficeId = currentUser.activeOfficeId || "ghorashal";
+        let activeOfficeId = String(currentUser.activeOfficeId || "ghorashal").toLowerCase();
         const isOperator = currentUser.role === "operator";
         const isChief = currentUser.role === "super_admin" || currentUser.role === "chief_admin";
 
         const urlParams = new URLSearchParams(window.location.search);
         if (isChief && urlParams.get("office")) {
-            activeOfficeId = urlParams.get("office").toLowerCase();
+            activeOfficeId = urlParams.get("office").toLowerCase().trim();
             localStorage.setItem("ds_viewing_office_id", activeOfficeId);
         }
 
@@ -1035,6 +1035,10 @@
             "death": "মৃত্যু সনদ",
             "income": "আয়ের সনদ"
         };
+        const PROTTYOYON_TYPES = [
+            "new-voter", "agriculture", "voter-transfer",
+            "same-person", "widow", "alive", "dual-name", "character", "income"
+        ];
         const REQ_LABELS = {
             "password": "পাসওয়ার্ড পরিবর্তন",
             "username": "ইউজারনেম / ইমেইল পরিবর্তন",
@@ -1044,7 +1048,22 @@
             "logo_sign": "লোগো / সিল / স্বাক্ষর পরিবর্তন",
             "other": "অন্যান্য পরিবর্তন"
         };
-        const SERVER_FEES = { "trade-license": 25.00, "default": 13.50 };
+
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function getServerFee(type) {
+            const sf = JSON.parse(localStorage.getItem("ds_server_fees") || '{"trade":25,"cert":13.75,"default":13.5}');
+            if (type === "trade-license") return Number(sf.trade);
+            if (PROTTYOYON_TYPES.includes(type)) return Number(sf.cert);
+            return Number(sf.default);
+        }
 
         function getOfficeFee(type) {
             const saved = JSON.parse(localStorage.getItem("ds_office_fees_" + activeOfficeId) || "{}");
@@ -1057,11 +1076,19 @@
             const el = document.getElementById("toastMsg");
             el.textContent = msg;
             el.style.display = "block";
-            setTimeout(() => { el.style.display = "none"; }, 2800);
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+        }
+
+        function getApiUrl() {
+            if (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function") {
+                return window.APP_CONFIG.getApiUrl();
+            }
+            return String((window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL) || "").trim();
         }
 
         async function syncToGoogleSheet(action, payload) {
-            const apiUrl = window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL;
+            const apiUrl = getApiUrl();
             if (!apiUrl) return null;
             try {
                 const res = await fetch(apiUrl, {
@@ -1104,7 +1131,7 @@
 
             const logo = document.getElementById("sideLogo");
             if (office.logo) {
-                logo.innerHTML = `<img src="${office.logo}" alt="${name}" onerror="this.parentElement.textContent='${name.charAt(0)}'">`;
+                logo.innerHTML = `<img src="${escapeHtml(office.logo)}" alt="${escapeHtml(name)}" onerror="this.parentElement.textContent='${escapeHtml(name.charAt(0))}'">`;
             } else {
                 logo.textContent = name.charAt(0);
             }
@@ -1114,8 +1141,9 @@
                 document.getElementById("navChiefIcon").style.display = "flex";
                 const sw = document.getElementById("officeSwitcher");
                 sw.style.display = "inline-block";
-                const list = (typeof window.getAccounts === "function") ? window.getAccounts().offices : [];
-                sw.innerHTML = list.map(o => `<option value="${o.officeId}" ${o.officeId === activeOfficeId ? "selected" : ""}>${o.officeNameBn}</option>`).join("");
+                const officesMap = window.OFFICES || window.DEFAULT_OFFICES || {};
+                const list = Object.values(officesMap).filter(o => o && o.id);
+                sw.innerHTML = list.map(o => `<option value="${escapeHtml(o.id)}" ${o.id === activeOfficeId ? "selected" : ""}>${escapeHtml(o.nameBn || o.id)}</option>`).join("");
                 sw.onchange = () => { activeOfficeId = sw.value; localStorage.setItem("ds_viewing_office_id", activeOfficeId); initHeader(); refreshAll(); };
             } else if (isOperator) {
                 document.getElementById("topRoleText").textContent = "অপারেটর";
@@ -1126,12 +1154,12 @@
         }
 
         function getAllApps() { return JSON.parse(localStorage.getItem("ds_applications") || "[]"); }
-        function getApps() { return getAllApps().filter(a => (a.officeId || "ghorashal") === activeOfficeId); }
+        function getApps() { return getAllApps().filter(a => String(a.officeId || "ghorashal").toLowerCase() === activeOfficeId); }
         function saveAllApps(arr) { localStorage.setItem("ds_applications", JSON.stringify(arr)); }
 
         function renderOverview() {
             const apps = getApps();
-            const certs = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]").filter(c => c.officeId === activeOfficeId);
+            const certs = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]").filter(c => String(c.officeId || "").toLowerCase() === activeOfficeId);
             const pending = apps.filter(a => a.status === "Pending").length;
             const unpaid = apps.filter(a => (a.officeFeeStatus || "Unpaid") === "Unpaid").length;
 
@@ -1167,19 +1195,20 @@
             const oBadge = oSt === "Paid" ? `<span class="badge b-paid">Paid (৳${fee})</span>` : oSt === "Free" ? `<span class="badge b-free">Free</span>` : `<span class="badge b-unpaid">Unpaid (৳${fee})</span>`;
             const stBadge = a.status === "Approved" ? `<span class="badge b-approved">অনুমোদিত</span>` : `<span class="badge b-pending">অপেক্ষমাণ</span>`;
             const canApprove = !isOperator && a.status === "Pending";
+            const safeTrack = escapeHtml(a.trackingNo);
 
             return `
                 <tr>
-                    <td><strong>${a.trackingNo}</strong>${compact ? "" : `<br><small>${(a.submittedAt||"").slice(0,10)}</small>`}</td>
-                    <td><strong>${a.nameBn}</strong><br><small>${SONOD_LABELS[a.sonodType]||a.sonodType}</small></td>
+                    <td><strong>${safeTrack}</strong>${compact ? "" : `<br><small>${escapeHtml((a.submittedAt||"").slice(0,10))}</small>`}</td>
+                    <td><strong>${escapeHtml(a.nameBn)}</strong><br><small>${escapeHtml(SONOD_LABELS[a.sonodType]||a.sonodType)}</small></td>
                     <td>${sBadge}</td>
                     <td>${oBadge}</td>
                     ${compact ? "" : `<td>${stBadge}</td>`}
                     <td style="display:flex; gap:4px; flex-wrap:wrap;">
-                        ${oSt === "Unpaid" ? `<button class="btn-sm btn-orange" onclick="markOfficeFee('${a.trackingNo}','Paid')">টাকা নিন</button>` : ""}
-                        ${oSt === "Unpaid" ? `<button class="btn-sm btn-soft" onclick="markOfficeFee('${a.trackingNo}','Free')">ফ্রি</button>` : ""}
-                        ${oSt === "Paid" ? `<button class="btn-sm btn-black" onclick="openReceipt('${a.trackingNo}')">রিসিট</button>` : ""}
-                        ${canApprove ? `<button class="btn-sm btn-soft" onclick="approveApp('${a.trackingNo}')">অনুমোদন</button>` : ""}
+                        ${oSt === "Unpaid" ? `<button class="btn-sm btn-orange" onclick="markOfficeFee('${safeTrack}','Paid')">টাকা নিন</button>` : ""}
+                        ${oSt === "Unpaid" ? `<button class="btn-sm btn-soft" onclick="markOfficeFee('${safeTrack}','Free')">ফ্রি</button>` : ""}
+                        ${oSt === "Paid" ? `<button class="btn-sm btn-black" onclick="openReceipt('${safeTrack}')">রিসিট</button>` : ""}
+                        ${canApprove ? `<button class="btn-sm btn-soft" onclick="approveApp('${safeTrack}')">অনুমোদন</button>` : ""}
                     </td>
                 </tr>
             `;
@@ -1222,7 +1251,7 @@
 
             const certNo = (typeof window.generateCertificateNo === "function")
                 ? window.generateCertificateNo(app.sonodType, activeOfficeId)
-                : ("2026" + String(Date.now()).slice(-10));
+                : ("2027" + String(Date.now()).slice(-10));
             const certRecord = { id: "c_" + Date.now(), officeId: activeOfficeId, type: app.sonodType, certNo, issueDate: new Date().toLocaleDateString("en-GB"), nameBn: app.nameBn, nid: app.nid || "-", addressBn: app.addressBn || "-" };
             const certs = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]");
             certs.unshift(certRecord);
@@ -1236,7 +1265,7 @@
         function updateDirectFeePreview() {
             const t = document.getElementById("deType").value;
             document.getElementById("prevOfficeFee").textContent = `৳ ${getOfficeFee(t).toFixed(2)}`;
-            document.getElementById("prevServerFee").textContent = `৳ ${(SERVER_FEES[t] || SERVER_FEES.default).toFixed(2)}`;
+            document.getElementById("prevServerFee").textContent = `৳ ${getServerFee(t).toFixed(2)}`;
         }
 
         document.getElementById("directEntryForm").addEventListener("submit", function (e) {
@@ -1244,7 +1273,7 @@
             const t = document.getElementById("deType").value;
             const trackNo = (typeof window.generateTrackingNo === "function")
                 ? window.generateTrackingNo()
-                : ("DS-2026-" + Math.floor(100000 + Math.random() * 900000));
+                : ("DS-2027-" + Math.floor(100000 + Math.random() * 900000));
             const oSt = document.getElementById("deOfficePayStatus").value;
             const newApp = {
                 trackingNo: trackNo,
@@ -1275,15 +1304,15 @@
         });
 
         function renderCertificates() {
-            const list = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]").filter(c => c.officeId === activeOfficeId);
+            const list = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]").filter(c => String(c.officeId || "").toLowerCase() === activeOfficeId);
             const tbody = document.getElementById("certTableBody");
             tbody.innerHTML = list.length ? list.map(c => `
                 <tr>
-                    <td><strong>${c.certNo}</strong></td>
-                    <td>${SONOD_LABELS[c.type]||c.type}</td>
-                    <td>${c.nameBn}</td>
-                    <td>${c.nid}</td>
-                    <td>${c.issueDate}</td>
+                    <td><strong>${escapeHtml(c.certNo)}</strong></td>
+                    <td>${escapeHtml(SONOD_LABELS[c.type]||c.type)}</td>
+                    <td>${escapeHtml(c.nameBn)}</td>
+                    <td>${escapeHtml(c.nid)}</td>
+                    <td>${escapeHtml(c.issueDate)}</td>
                     <td><a class="btn-sm btn-black" target="_blank" href="/verify?certificate_no=${encodeURIComponent(c.certNo)}&office=${encodeURIComponent(c.officeId)}&type=${encodeURIComponent(c.type)}&qr=1">যাচাই/প্রিন্ট</a></td>
                 </tr>
             `).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">কোনো ইস্যুকৃত সনদ নেই।</td></tr>`;
@@ -1299,23 +1328,23 @@
             const tbody = document.getElementById("accountsTableBody");
             tbody.innerHTML = paid.length ? paid.map(a => `
                 <tr>
-                    <td>${(a.officePaidAt||"").slice(0,10)}</td>
-                    <td><strong>${a.trackingNo}</strong></td>
-                    <td>${a.nameBn}</td>
-                    <td>${SONOD_LABELS[a.sonodType]||a.sonodType}</td>
+                    <td>${escapeHtml((a.officePaidAt||"").slice(0,10))}</td>
+                    <td><strong>${escapeHtml(a.trackingNo)}</strong></td>
+                    <td>${escapeHtml(a.nameBn)}</td>
+                    <td>${escapeHtml(SONOD_LABELS[a.sonodType]||a.sonodType)}</td>
                     <td><strong>৳ ${Number(a.officeFee||0).toFixed(2)}</strong></td>
-                    <td><button class="btn-sm btn-black" onclick="openReceipt('${a.trackingNo}')">রিসিট</button></td>
+                    <td><button class="btn-sm btn-black" onclick="openReceipt('${escapeHtml(a.trackingNo)}')">রিসিট</button></td>
                 </tr>
             `).join("") : `<tr><td colspan="6" style="text-align:center; padding:20px; color:#6b7280;">কোনো আদায়কৃত হিসাব নেই।</td></tr>`;
         }
 
         function renderSettings() {
             document.getElementById("feeListBody").innerHTML = Object.keys(SONOD_LABELS).map(k => `
-                <tr><td><strong>${SONOD_LABELS[k]}</strong></td><td>৳ ${getOfficeFee(k).toFixed(2)}</td></tr>
+                <tr><td><strong>${escapeHtml(SONOD_LABELS[k])}</strong></td><td>৳ ${getOfficeFee(k).toFixed(2)}</td></tr>
             `).join("");
 
             const reqs = JSON.parse(localStorage.getItem("ds_change_requests") || "[]")
-                .filter(r => r.officeId === activeOfficeId);
+                .filter(r => String(r.officeId || "").toLowerCase() === activeOfficeId);
             const tbody = document.getElementById("reqHistoryBody");
             if (!reqs.length) {
                 tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:16px; color:#6b7280;">এখনো কোনো পরিবর্তনের অনুরোধ পাঠানো হয়নি।</td></tr>`;
@@ -1329,9 +1358,9 @@
                     : `<span class="badge b-pending">অপেক্ষমাণ</span>`;
                 return `
                     <tr>
-                        <td>${(r.createdAt || "").slice(0, 10)}</td>
-                        <td><strong>${REQ_LABELS[r.category] || r.category}</strong><br><small>${r.currentVal || "-"}</small></td>
-                        <td>${r.newVal}${r.reason ? `<br><small style="color:#6b7280;">কারণ: ${r.reason}</small>` : ""}</td>
+                        <td>${escapeHtml((r.createdAt || "").slice(0, 10))}</td>
+                        <td><strong>${escapeHtml(REQ_LABELS[r.category] || r.category)}</strong><br><small>${escapeHtml(r.currentVal || "-")}</small></td>
+                        <td>${escapeHtml(r.newVal)}${r.reason ? `<br><small style="color:#6b7280;">কারণ: ${escapeHtml(r.reason)}</small>` : ""}</td>
                         <td>${stBadge}</td>
                     </tr>
                 `;
@@ -1374,6 +1403,61 @@
         }
         function closeReceipt() { document.getElementById("receiptModal").classList.remove("open"); }
 
+        async function syncFromBackend(notify = false) {
+            const url = getApiUrl();
+            if (!url) {
+                if (notify) showToast("ℹ️ API URL সেট করা নেই, লোকাল ডেটা দেখানো হচ্ছে।");
+                return;
+            }
+            try {
+                if (typeof window.syncOfficesFromApi === "function") {
+                    await window.syncOfficesFromApi();
+                }
+                const sep = url.includes("?") ? "&" : "?";
+                const [appRes, certRes] = await Promise.all([
+                    fetch(`${url}${sep}action=get_applications&office_id=${encodeURIComponent(activeOfficeId)}`).then(r => r.json()).catch(() => null),
+                    fetch(`${url}${sep}action=get_certificates&office_id=${encodeURIComponent(activeOfficeId)}`).then(r => r.json()).catch(() => null)
+                ]);
+
+                if (appRes && appRes.ok && Array.isArray(appRes.applications)) {
+                    const existing = getAllApps().filter(a => String(a.officeId || "").toLowerCase() !== activeOfficeId);
+                    const fetched = appRes.applications.map(a => ({
+                        trackingNo: a.Tracking_No,
+                        officeId: String(a.Office_ID || activeOfficeId).toLowerCase(),
+                        sonodType: a.Sonod_Type,
+                        nameBn: a.Applicant_Name,
+                        nid: a.NID_or_BirthReg,
+                        serverFeeStatus: a.Server_Fee_Status || "Unpaid",
+                        officeFeeStatus: a.Office_Fee_Status || "Unpaid",
+                        officeFee: Number(a.Office_Fee || getOfficeFee(a.Sonod_Type)),
+                        status: a.Status || "Pending",
+                        submittedAt: a.Submitted_At || ""
+                    }));
+                    saveAllApps(fetched.concat(existing));
+                }
+
+                if (certRes && certRes.ok && Array.isArray(certRes.certificates)) {
+                    const existingCerts = JSON.parse(localStorage.getItem("ds_certificates_db") || "[]")
+                        .filter(c => String(c.officeId || "").toLowerCase() !== activeOfficeId);
+                    const fetchedCerts = certRes.certificates.map(c => ({
+                        certNo: c.Certificate_No,
+                        officeId: String(c.Office_ID || activeOfficeId).toLowerCase(),
+                        type: c.Sonod_Type,
+                        nameBn: c.Applicant_Name_BN,
+                        nid: c.NID_or_BirthReg,
+                        issueDate: c.Issue_Date
+                    }));
+                    localStorage.setItem("ds_certificates_db", JSON.stringify(fetchedCerts.concat(existingCerts)));
+                }
+
+                initHeader();
+                refreshAll();
+                if (notify) showToast("✅ সর্বশেষ তথ্য সিঙ্ক হয়েছে!");
+            } catch (e) {
+                if (notify) showToast("⚠️ সিঙ্ক করা যায়নি, লোকাল ডেটা দেখানো হচ্ছে।");
+            }
+        }
+
         function refreshAll() {
             renderOverview();
             renderApplications();
@@ -1382,9 +1466,15 @@
             renderSettings();
         }
 
+        window.addEventListener("ds:offices-updated", () => {
+            initHeader();
+            refreshAll();
+        });
+
         initHeader();
         updateDirectFeePreview();
         refreshAll();
+        syncFromBackend(false);
     </script>
 </body>
 </html>
