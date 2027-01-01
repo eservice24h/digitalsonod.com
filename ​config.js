@@ -1,29 +1,26 @@
 /**
  * ডিজিটাল সনদ (digitalsonod.site) — কেন্দ্রীয় কনফিগারেশন ফাইল
- * এই একটি ফাইলেই পুরো ওয়েবসাইটের API, রোল, রাউটিং ও নোটিফিকেশন সেটিংস থাকবে।
+ * শুধুমাত্র এই ফাইলের GOOGLE_SHEET_API_URL আপডেট করলেই পুরো সিস্টেম কাজ করবে।
  */
 window.APP_CONFIG = {
-    // ১. Google Apps Script Web App URL
-    GOOGLE_SHEET_API_URL: "https://script.google.com/macros/s/AKfycbythcZmv1IVQAyJAaWov9SMU58UBl_E0B1PI1nLWrqW6KGCY3jo1MryIUQHVn2Stacq3g/exec",
-
-    // ২. API পাওয়া না গেলে বা অফলাইন টেস্টের জন্য localStorage fallback
+    GOOGLE_SHEET_API_URL: "https://script.google.com/macros/s/AKfycbzp0sBMU_Yl9n9NrgYQtwewIA3BwbDE2aldOHejguI6uL49ehctmyy22Tst3OJoSARq/exec",
     USE_LOCAL_STORAGE_FALLBACK: true,
 
-    // ৩. সাইটের মূল তথ্য ও যোগাযোগ
     SITE_NAME: "ডিজিটাল সনদ",
     SITE_TAGLINE: "ম্যানেজমেন্ট সিস্টেম",
     BASE_URL: "https://digitalsonod.site",
     PHONE: "+880 9638-457046",
     EMAIL: "sonoddigital@gmail.com",
 
-    // ৪. ৩ স্তরের অ্যাকাউন্ট ও লগইন রাউটিং (System Login vs Administrative Login)
     AUTH: {
+        ALLOW_USERNAME_OR_EMAIL_LOGIN: true,
         CHIEF_ADMIN_SHEET: "System_Accounts",
         OFFICE_ACCOUNTS_SHEET: "Office_Accounts",
         DEFAULT_CHIEF_USERNAME: "mahin8004",
+        DEFAULT_CHIEF_EMAIL: "sonoddigital@gmail.com",
         ROLES: {
             CHIEF_ADMIN: "chief_admin",
-            ADMIN: "office_admin",
+            OFFICE_ADMIN: "office_admin",
             OPERATOR: "operator"
         },
         ROUTES: {
@@ -35,7 +32,20 @@ window.APP_CONFIG = {
         }
     },
 
-    // ৫. নোটিফিকেশন ও পেমেন্ট ডিফল্ট
+    SHEETS: {
+        SYSTEM_ACCOUNTS: "System_Accounts",
+        OFFICE_ACCOUNTS: "Office_Accounts",
+        OFFICES: "Offices",
+        APPLICATIONS: "Applications",
+        CERTIFICATES: "Certificates",
+        NOTICES: "Notices",
+        CONTACT_MESSAGES: "ContactMessages",
+        CHANGE_REQUESTS: "ChangeRequests",
+        NOTIF_LOGS: "SMS_Notification_Log",
+        SYSTEM_LOGS: "System_Logs",
+        PAYMENT_METHODS: "Payment_Methods"
+    },
+
     NOTIFICATIONS: {
         CENTRAL_SENDER_EMAIL: "sonoddigital@gmail.com",
         CHANNEL: "free_gmail",
@@ -48,23 +58,25 @@ window.APP_CONFIG = {
         DEFAULT_SERVER_FEE: 13.50
     },
 
-    // ৬. সনদ ও নম্বর ফরম্যাট
     CERTIFICATES: {
         TRACKING_PREFIX: "DS",
         VERIFY_PATH: "/verify",
         TRACKING_PATH: "/tracking"
     },
 
-    // ৭. হেল্পার ফাংশন (সব পেজ ও JS থেকে সহজে কল করার জন্য)
     getApiUrl: function () {
         return String(this.GOOGLE_SHEET_API_URL || "").trim();
     },
     hasApi: function () {
         return this.getApiUrl().length > 0;
     },
-    buildVerifyUrl: function (certNo, qrMode = true) {
-        const clean = encodeURIComponent(String(certNo || "").trim());
-        return `${this.BASE_URL}${this.CERTIFICATES.VERIFY_PATH}?certificate_no=${clean}${qrMode ? "&qr=1" : ""}`;
+    buildVerifyUrl: function (certNo, qrMode = true, officeSlug = "", sonodType = "") {
+        const cleanCert = encodeURIComponent(String(certNo || "").trim());
+        const params = new URLSearchParams({ certificate_no: cleanCert });
+        if (officeSlug) params.set("office", String(officeSlug).trim());
+        if (sonodType) params.set("type", String(sonodType).trim());
+        if (qrMode) params.set("qr", "1");
+        return `${this.BASE_URL}${this.CERTIFICATES.VERIFY_PATH}?${params.toString()}`;
     },
     buildTrackingUrl: function (trackingNo) {
         const clean = encodeURIComponent(String(trackingNo || "").trim());
