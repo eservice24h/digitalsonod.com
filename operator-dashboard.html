@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অপারেটর ড্যাশবোর্ড — ডিজিটাল সনদ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #eef0f3;
+            --bg-shell: #f8f9fb;
+            --bg-card: #ffffff;
+            --text-dark: #111318;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --accent-orange: #ff5722;
+            --accent-grad: linear-gradient(135deg, #ff6b00 0%, #ff3d00 100%);
+            --pill-dark: #0f1115;
+            --green: #16a34a;
+            --red: #dc2626;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        body {
+            background: var(--bg-canvas);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 14px;
+        }
+        .app-shell {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 74px 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+        .icon-rail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 14px;
+        }
+        .brand-orb {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--accent-grad);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            border: 2px solid #fff;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 87, 34, 0.28);
+        }
+        .brand-orb img { width: 100%; height: 100%; object-fit: cover; }
+        .rail-group {
+            background: #fff;
+            border-radius: 999px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border: 1px solid #e9ecef;
+        }
+        .rail-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: #555;
+            font-size: 19px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .rail-btn.active { background: var(--pill-dark); color: #fff; }
+
+        .main-canvas {
+            background: var(--bg-shell);
+            border-radius: 28px;
+            padding: 20px 24px 28px;
+            border: 1px solid #e5e7eb;
+            min-width: 0;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .nav-pills {
+            background: #fff;
+            padding: 5px;
+            border-radius: 999px;
+            display: inline-flex;
+            gap: 4px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .pill-btn {
+            border: none;
+            background: transparent;
+            color: #4b5563;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .pill-btn.active { background: var(--pill-dark); color: #fff; }
+        .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .search-pill {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-pill input { border: none; outline: none; font-size: 13.5px; width: 170px; background: transparent; }
+        .profile-pill {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 4px 12px 4px 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .profile-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--pill-dark);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .profile-meta strong { display: block; font-size: 13px; }
+        .profile-meta span { font-size: 11px; color: var(--text-muted); }
+
+        .hero-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .hero-row h1 { font-size: 26px; font-weight: 700; }
+        .chip {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+        }
+        .btn-pill-dark {
+            background: var(--pill-dark);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 9px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .card {
+            background: var(--bg-card);
+            border-radius: 22px;
+            padding: 20px;
+            border: 1px solid #eceef2;
+            margin-bottom: 16px;
+        }
+        .big-stat { font-size: 30px; font-weight: 700; margin: 6px 0; }
+        .muted { color: var(--text-muted); font-size: 13px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 14px;
+            background: #f9fafb;
+            outline: none;
+        }
+        .notice-lock {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #9a3412;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            margin-bottom: 14px;
+        }
+
+        .table-wrap { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 660px; font-size: 13.5px; }
+        th, td { padding: 11px 10px; border-bottom: 1px solid #f0f2f5; text-align: left; }
+        th { color: var(--text-muted); font-size: 12.5px; background: #fafafa; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+        .b-paid { background: #dcfce7; color: #166534; }
+        .b-unpaid { background: #fee2e2; color: #991b1b; }
+        .b-pending { background: #ffedd5; color: #c2410c; }
+        .b-approved { background: #e0f2fe; color: #075985; }
+        .btn-sm {
+            border: none;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-black { background: var(--pill-dark); color: #fff; }
+        .btn-soft { background: #f3f4f6; color: #111; }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--pill-dark);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+            z-index: 300;
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid, .form-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+            .app-shell { grid-template-columns: 1fr; }
+            .icon-rail { flex-direction: row; position: static; justify-content: space-between; }
+            .rail-group { flex-direction: row; padding: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="icon-rail">
+            <div class="brand-orb" id="sideLogo">অ</div>
+            <div class="rail-group">
+                <button class="rail-btn active" title="ওভারভিউ" onclick="switchTab('overview', this)">⊞</button>
+                <button class="rail-btn" title="খসড়া এন্ট্রি" onclick="switchTab('draft-entry', this)">➕</button>
+                <button class="rail-btn" title="আবেদন তালিকা" onclick="switchTab('queue', this)">📥</button>
+            </div>
+            <div class="rail-group">
+                <button class="rail-btn" title="লগআউট" onclick="window.logoutUser()">↪</button>
+            </div>
+        </aside>
+
+        <main class="main-canvas">
+            <header class="topbar">
+                <nav class="nav-pills">
+                    <button class="pill-btn active" onclick="switchTab('overview', null, this)">ওভারভিউ</button>
+                    <button class="pill-btn" onclick="switchTab('draft-entry', null, this)">নতুন খসড়া এন্ট্রি</button>
+                    <button class="pill-btn" onclick="switchTab('queue', null, this)">আবেদন ও প্রিন্ট প্রস্তুতি</button>
+                </nav>
+
+                <div class="topbar-right">
+                    <div class="search-pill">
+                        <span>🔍</span>
+                        <input type="text" id="opSearch" placeholder="ট্র্যাকিং বা নাম..." oninput="renderQueue()">
+                    </div>
+                    <button class="btn-sm btn-soft" onclick="syncFromBackend(true)">🔄 সিঙ্ক</button>
+                    <div class="profile-pill">
+                        <div class="profile-avatar" id="topAvatar">অ</div>
+                        <div class="profile-meta">
+                            <strong id="topOfficeName">অফিস</strong>
+                            <span>অপারেটর (সীমিত অ্যাক্সেস)</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="hero-row">
+                <div>
+                    <div class="muted">ডাটা এন্ট্রি ও প্রিন্ট প্রস্তুতি প্যানেল</div>
+                    <h1 id="heroTitle">স্বাগতম, অপারেটর!</h1>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <span class="chip" id="todayChip">📅 আজ</span>
+                    <button class="btn-pill-dark" onclick="switchTab('draft-entry')">+ নতুন খসড়া</button>
+                </div>
+            </div>
+
+            <div class="notice-lock">
+                <strong>নিরাপত্তা নীতি:</strong> অপারেটর হিসেবে আপনি নতুন আবেদন/খসড়া তৈরি ও প্রিন্ট প্রস্তুতি করতে পারবেন। চূড়ান্ত অনুমোদন (Approve), ডিলিট, অফিস ফি হিসাব বা সেটিংস পরিবর্তন শুধুমাত্র অফিস অ্যাডমিন ও চিফ অ্যাডমিনিস্ট্রেটরের এখতিয়ারে[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span)।
+            </div>
+
+            <!-- ১. ওভারভিউ -->
+            <section class="tab-pane active" id="tab-overview">
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="muted">মোট আবেদন (নিজস্ব পরিষদ)</div>
+                        <div class="big-stat" id="stTotal">০</div>
+                    </div>
+                    <div class="card">
+                        <div class="muted">অপেক্ষমাণ / চেকযোগ্য</div>
+                        <div class="big-stat" id="stPending">০</div>
+                    </div>
+                    <div class="card">
+                        <div class="muted">অনুমোদিত / প্রিন্ট প্রস্তুত</div>
+                        <div class="big-stat" id="stApproved">০</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 style="font-size:18px; margin-bottom:10px;">সাম্প্রতিক আবেদনসমূহ</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ট্র্যাকিং নং</th>
+                                    <th>আবেদনকারী</th>
+                                    <th>সনদ</th>
+                                    <th>সার্ভার ফি</th>
+                                    <th>অবস্থা</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ovBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ২. নতুন খসড়া এন্ট্রি -->
+            <section class="tab-pane" id="tab-draft-entry">
+                <div class="card">
+                    <h2 style="font-size:19px; margin-bottom:14px;">নতুন আবেদন / খসড়া (Draft) এন্ট্রি</h2>
+                    <form id="draftForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>সনদের ধরন *</label>
+                                <select id="dfType" class="form-control">
+                                    <option value="citizenship">নাগরিকত্ব সনদ</option>
+                                    <option value="trade-license">ট্রেড লাইসেন্স</option>
+                                    <option value="warish">ওয়ারিশ সনদ</option>
+                                    <option value="character">চারিত্রিক সনদ</option>
+                                    <option value="nationality">জাতীয়তা সনদ</option>
+                                    <option value="family">পারিবারিক সনদ</option>
+                                    <option value="death">মৃত্যু সনদ</option>
+                                    <option value="income">আয়ের সনদ</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>আবেদনকারীর নাম (বাংলা) *</label>
+                                <input type="text" id="dfName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>এনআইডি / জন্মনিবন্ধন নম্বর *</label>
+                                <input type="text" id="dfNid" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>মোবাইল নম্বর *</label>
+                                <input type="text" id="dfPhone" class="form-control" required>
+                            </div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label>ঠিকানা *</label>
+                                <input type="text" id="dfAddress" class="form-control" required>
+                            </div>
+                        </div>
+                        <div style="margin-top:14px; display:flex; gap:10px;">
+                            <button type="submit" class="btn-pill-dark">খসড়া সংরক্ষণ করুন</button>
+                            <button type="reset" class="btn-sm btn-soft" style="padding:9px 16px;">রিসেট</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ৩. আবেদন ও প্রিন্ট প্রস্তুতি -->
+            <section class="tab-pane" id="tab-queue">
+                <div class="card">
+                    <h2 style="font-size:19px; margin-bottom:12px;">পেন্ডিং ও অনুমোদিত আবেদন তালিকা</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ট্র্যাকিং নং</th>
+                                    <th>আবেদনকারী</th>
+                                    <th>সনদ</th>
+                                    <th>সার্ভার ফি</th>
+                                    <th>অবস্থা</th>
+                                    <th>প্রস্তুতি</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queueBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast" id="toastMsg"></div>
+
+    <script src="/config.js"></script>
+    <script src="/offices.js"></script>
+    <script src="/auth.js"></script>
+    <script src="/sonod-number.js"></script>
+
+    <script>
+        let user = (typeof window.requireAuth === "function") ? window.requireAuth() : null;
+        if (!user) user = { role: "operator", email: "", activeOfficeId: "ghorashal" };
+        const officeId = String(user.activeOfficeId || user.officeId || "ghorashal").toLowerCase();
+
+        const SONOD_LABELS = {
+            "trade-license": "ট্রেড লাইসেন্স",
+            "citizenship": "নাগরিকত্ব সনদ",
+            "warish": "ওয়ারিশ সনদ",
+            "character": "চারিত্রিক সনদ",
+            "nationality": "জাতীয়তা সনদ",
+            "family": "পারিবারিক সনদ",
+            "death": "মৃত্যু সনদ",
+            "income": "আয়ের সনদ"
+        };
+
+        function escapeHtml(s) {
+            return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        }
+        function toBn(n) { return String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]); }
+        function showToast(msg) {
+            const el = document.getElementById("toastMsg");
+            el.textContent = msg;
+            el.style.display = "block";
+            setTimeout(() => { el.style.display = "none"; }, 2600);
+        }
+
+        function initHeader() {
+            const off = (typeof window.getOfficeById === "function") ? window.getOfficeById(officeId) : { nameBn: officeId };
+            const name = off.nameBn || officeId;
+            document.getElementById("topOfficeName").textContent = name;
+            document.getElementById("heroTitle").textContent = `স্বাগতম, ${name}!`;
+            document.getElementById("topAvatar").textContent = name.charAt(0);
+            document.getElementById("todayChip").textContent = "📅 " + new Date().toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" });
+            const logo = document.getElementById("sideLogo");
+            if (off.logo) {
+                logo.innerHTML = `<img src="${escapeHtml(off.logo)}" alt="${escapeHtml(name)}" onerror="this.parentElement.textContent='${escapeHtml(name.charAt(0))}'">`;
+            }
+        }
+
+        function getApps() {
+            const all = JSON.parse(localStorage.getItem("ds_applications") || "[]");
+            return all.filter(a => String(a.officeId || "ghorashal").toLowerCase() === officeId);
+        }
+
+        function switchTab(id, railBtn, pillBtn) {
+            document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+            document.getElementById("tab-" + id).classList.add("active");
+            if (railBtn) {
+                document.querySelectorAll(".rail-btn").forEach(b => b.classList.remove("active"));
+                railBtn.classList.add("active");
+            }
+            if (pillBtn) {
+                document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+                pillBtn.classList.add("active");
+            }
+            renderAll();
+        }
+
+        function renderOverview() {
+            const list = getApps();
+            document.getElementById("stTotal").textContent = toBn(list.length);
+            document.getElementById("stPending").textContent = toBn(list.filter(a => a.status !== "Approved").length);
+            document.getElementById("stApproved").textContent = toBn(list.filter(a => a.status === "Approved").length);
+
+            const tbody = document.getElementById("ovBody");
+            const rows = list.slice(0, 6);
+            tbody.innerHTML = rows.length ? rows.map(a => `
+                <tr>
+                    <td><strong>${escapeHtml(a.trackingNo)}</strong></td>
+                    <td>${escapeHtml(a.nameBn)}</td>
+                    <td>${escapeHtml(SONOD_LABELS[a.sonodType] || a.sonodType)}</td>
+                    <td><span class="badge ${(a.serverFeeStatus || "Unpaid") === "Paid" ? "b-paid" : "b-unpaid"}">${escapeHtml(a.serverFeeStatus || "Unpaid")}</span></td>
+                    <td><span class="badge ${a.status === "Approved" ? "b-approved" : "b-pending"}">${escapeHtml(a.status || "Draft")}</span></td>
+                </tr>
+            `).join("") : `<tr><td colspan="5" style="text-align:center; padding:16px; color:#6b7280;">কোনো আবেদন নেই।</td></tr>`;
+        }
+
+        function renderQueue() {
+            const q = document.getElementById("opSearch").value.trim().toLowerCase();
+            const list = getApps().filter(a => !q || (a.trackingNo || "").toLowerCase().includes(q) || (a.nameBn || "").toLowerCase().includes(q));
+            const tbody = document.getElementById("queueBody");
+            tbody.innerHTML = list.length ? list.map(a => `
+                <tr>
+                    <td><strong>${escapeHtml(a.trackingNo)}</strong></td>
+                    <td>${escapeHtml(a.nameBn)}<br><small>${escapeHtml(a.nid || "")}</small></td>
+                    <td>${escapeHtml(SONOD_LABELS[a.sonodType] || a.sonodType)}</td>
+                    <td><span class="badge ${(a.serverFeeStatus || "Unpaid") === "Paid" ? "b-paid" : "b-unpaid"}">${escapeHtml(a.serverFeeStatus || "Unpaid")}</span></td>
+                    <td><span class="badge ${a.status === "Approved" ? "b-approved" : "b-pending"}">${escapeHtml(a.status || "Draft")}</span></td>
+                    <td>
+                        <a class="btn-sm btn-black" target="_blank" href="/tracking?q=${encodeURIComponent(a.trackingNo)}">চেক / প্রিন্ট</a>
+                    </td>
+                </tr>
+            `).join("") : `<tr><td colspan="6" style="text-align:center; padding:16px; color:#6b7280;">কোনো আবেদন পাওয়া যায়নি।</td></tr>`;
+        }
+
+        document.getElementById("draftForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const type = document.getElementById("dfType").value;
+            const trackNo = (typeof window.generateTrackingNo === "function")
+                ? window.generateTrackingNo()
+                : ("DS-2027-" + Math.floor(100000 + Math.random() * 900000));
+
+            const draft = {
+                trackingNo: trackNo,
+                officeId: officeId,
+                sonodType: type,
+                sonodLabel: SONOD_LABELS[type] || type,
+                nameBn: document.getElementById("dfName").value.trim(),
+                nid: document.getElementById("dfNid").value.trim(),
+                phone: document.getElementById("dfPhone").value.trim(),
+                addressBn: document.getElementById("dfAddress").value.trim(),
+                serverFeeStatus: "Unpaid",
+                officeFeeStatus: "Unpaid",
+                status: "Draft",
+                createdBy: user.email || "operator",
+                submittedAt: new Date().toISOString()
+            };
+
+            const all = JSON.parse(localStorage.getItem("ds_applications") || "[]");
+            all.unshift(draft);
+            localStorage.setItem("ds_applications", JSON.stringify(all));
+
+            const apiUrl = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function")
+                ? window.APP_CONFIG.getApiUrl()
+                : String((window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL) || "").trim();
+            if (apiUrl) {
+                try {
+                    await fetch(apiUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({ action: "createApplication", officeId: officeId, record: draft })
+                    });
+                } catch (err) {}
+            }
+
+            this.reset();
+            showToast("✅ খসড়া সংরক্ষিত হয়েছে! অনুমোদনের জন্য অফিস অ্যাডমিনের কাছে দৃশ্যমান।");
+            renderAll();
+        });
+
+        async function syncFromBackend(notify = false) {
+            const apiUrl = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function")
+                ? window.APP_CONFIG.getApiUrl()
+                : String((window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL) || "").trim();
+            if (!apiUrl) return;
+            try {
+                const sep = apiUrl.includes("?") ? "&" : "?";
+                const res = await fetch(`${apiUrl}${sep}action=get_applications&office_id=${encodeURIComponent(officeId)}`);
+                const data = await res.json();
+                if (data && data.ok && Array.isArray(data.applications)) {
+                    const others = JSON.parse(localStorage.getItem("ds_applications") || "[]")
+                        .filter(a => String(a.officeId || "").toLowerCase() !== officeId);
+                    const mapped = data.applications.map(a => ({
+                        trackingNo: a.Tracking_No,
+                        officeId: String(a.Office_ID || officeId).toLowerCase(),
+                        sonodType: a.Sonod_Type,
+                        nameBn: a.Applicant_Name,
+                        nid: a.NID_or_BirthReg,
+                        serverFeeStatus: a.Server_Fee_Status || "Unpaid",
+                        status: a.Status || "Pending",
+                        submittedAt: a.Submitted_At || ""
+                    }));
+                    localStorage.setItem("ds_applications", JSON.stringify(mapped.concat(others)));
+                    renderAll();
+                    if (notify) showToast("✅ আবেদন তালিকা সিঙ্ক হয়েছে!");
+                }
+            } catch (err) {
+                if (notify) showToast("⚠️ সিঙ্ক করা যায়নি।");
+            }
+        }
+
+        function renderAll() {
+            renderOverview();
+            renderQueue();
+        }
+
+        initHeader();
+        renderAll();
+        syncFromBackend(false);
+    </script>
+</body>
+</html>
