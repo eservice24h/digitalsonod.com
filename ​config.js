@@ -1,12 +1,12 @@
 /**
- * ডিজিটাল সনদ (digitalsonod.site) — কেন্দ্রীয় কনফিগারেশন ফাইল
+ * ডিজিটাল সনদ (digitalsonod.site) — কেন্দ্রীয় কনফিগারেশন ফাইল
  * শুধুমাত্র এই একটি ফাইলেই Google Apps Script Web App URL থাকবে।
  */
 window.APP_CONFIG = {
-    // ১. আপনার সর্বশেষ Google Apps Script Web App URL
+    // ১. সর্বশেষ Google Apps Script Web App URL
     GOOGLE_SHEET_API_URL: "https://script.google.com/macros/s/AKfycbyNAyKehYPm71LxRw_Oikikj1patNygQTDc5-nLF09IQCBKUCZ7SuQnCCSuaq2Mj7mT/exec",
 
-    // ২. API না পাওয়া গেলে বা অফলাইন টেস্টের জন্য localStorage fallback
+    // ২. API না পাওয়া গেলে বা অফলাইন টেস্টের জন্য localStorage fallback
     USE_LOCAL_STORAGE_FALLBACK: true,
 
     // ৩. সাইটের মূল তথ্য
@@ -38,7 +38,7 @@ window.APP_CONFIG = {
         }
     },
 
-    // ৫. ১৮-ট্যাব ওয়ার্কবুকের মূল ট্যাবসমূহ
+    // ৫. ১৮-ট্যাব ওয়ার্কবুকের মূল ট্যাবসমূহ
     SHEETS: {
         DASHBOARD: "System_Dashboard_Summary",
         SYSTEM_ACCOUNTS: "System_Accounts",
@@ -52,6 +52,7 @@ window.APP_CONFIG = {
         CHANGE_REQUESTS: "ChangeRequests",
         NOTICES: "Notices",
         CONTACT_MESSAGES: "ContactMessages",
+        SMS_NOTIFICATION_LOG: "SMS_Notification_Log",
         SYSTEM_LOGS: "System_Logs"
     },
 
@@ -72,10 +73,10 @@ window.APP_CONFIG = {
         return this.getApiUrl().length > 0;
     },
     buildVerifyUrl: function (certNo, qrMode = true, officeSlug = "", sonodType = "") {
-        const cleanCert = encodeURIComponent(String(certNo || "").trim());
+        const cleanCert = String(certNo || "").trim();
         const params = new URLSearchParams({ certificate_no: cleanCert });
-        if (officeSlug) params.set("office", String(officeSlug).trim());
-        if (sonodType) params.set("type", String(sonodType).trim());
+        if (officeSlug) params.set("office", String(officeSlug).trim().toLowerCase());
+        if (sonodType) params.set("type", String(sonodType).trim().toLowerCase());
         if (qrMode) params.set("qr", "1");
         return `${this.BASE_URL}/verify?${params.toString()}`;
     },
@@ -86,16 +87,25 @@ window.APP_CONFIG = {
     syncBootstrapFromApi: async function () {
         const apiUrl = this.getApiUrl();
         if (!apiUrl) return null;
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
         try {
             const sep = apiUrl.includes("?") ? "&" : "?";
-            const res = await fetch(`${apiUrl}${sep}action=get_bootstrap`, { cache: "no-store" });
+            const res = await fetch(`${apiUrl}${sep}action=get_bootstrap`, {
+                cache: "no-store",
+                signal: controller ? controller.signal : undefined
+            });
             const data = await res.json();
             if (data && data.ok) {
-                localStorage.setItem("ds_bootstrap_cache", JSON.stringify(data));
+                try {
+                    localStorage.setItem("ds_bootstrap_cache", JSON.stringify(data));
+                } catch (_) {}
                 return data;
             }
         } catch (err) {
             console.warn("Bootstrap sync skipped:", err);
+        } finally {
+            if (timer) clearTimeout(timer);
         }
         return null;
     }
