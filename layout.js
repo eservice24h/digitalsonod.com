@@ -2,7 +2,6 @@
     const EMAIL = "sonoddigital@gmail.com";
     const PHONE = "+880 9638-457046";
 
-    // QR স্ক্যান বা সরাসরি যাচাই লিংকে এলে হেডার-ফুটার লুকানো হবে
     function isQrVerificationMode() {
         const path = (window.location.pathname || "").toLowerCase();
         const params = new URLSearchParams(window.location.search || "");
@@ -34,304 +33,307 @@
         }
     }
 
-    function injectStyles() {
+    function injectStyles(qrOnly = false) {
         if (document.getElementById("ds-layout-styles")) return;
         const style = document.createElement("style");
         style.id = "ds-layout-styles";
-        style.textContent = `
-            html, body {
-                width: 100%;
-                max-width: 100%;
-                overflow-x: hidden;
-            }
-
-            body.ds-qr-hide #site-header,
-            body.ds-qr-hide #site-footer,
-            body.ds-qr-hide .ds-header,
-            body.ds-qr-hide .ds-footer {
-                display: none !important;
-            }
-
-            .ds-header, .ds-header *,
-            .ds-footer, .ds-footer * {
-                box-sizing: border-box;
-                font-family: 'Hind Siliguri', sans-serif;
-            }
-
-            .ds-header {
-                position: sticky;
-                top: 0;
-                z-index: 999;
-                width: 100%;
-                background: linear-gradient(90deg, #004d38 0%, #006a4e 55%, #0b2e59 100%);
-                color: #ffffff;
-                box-shadow: 0 3px 14px rgba(0, 0, 0, 0.14);
-                border-bottom: 3px solid #10b981;
-            }
-
-            .ds-header-container {
-                width: 100%;
-                max-width: min(1320px, 96vw);
-                margin: 0 auto;
-                padding: 10px 16px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 14px;
-            }
-
-            .ds-brand {
-                display: inline-flex;
-                align-items: center;
-                gap: 10px;
-                text-decoration: none;
-                color: #ffffff;
-                min-width: 0;
-            }
-
-            .ds-brand-mark {
-                width: 40px;
-                height: 40px;
-                border-radius: 10px;
-                background: rgba(255, 255, 255, 0.16);
-                border: 1px solid rgba(255, 255, 255, 0.3);
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                font-weight: 700;
-                font-size: 18px;
-                flex-shrink: 0;
-            }
-
-            .ds-brand-text strong {
-                display: block;
-                font-size: clamp(17px, 1.5vw, 21px);
-                line-height: 1.15;
-                font-weight: 700;
-            }
-
-            .ds-brand-text span {
-                display: block;
-                font-size: 12px;
-                color: #d1fae5;
-                line-height: 1.2;
-            }
-
-            .ds-nav {
-                display: flex;
-                align-items: center;
-                gap: 6px;
-                flex-wrap: wrap;
-            }
-
-            .ds-nav a {
-                color: #f8fafc;
-                text-decoration: none;
-                font-size: 14.5px;
-                font-weight: 600;
-                padding: 7px 12px;
-                border-radius: 7px;
-                transition: background 0.2s ease, color 0.2s ease;
-                white-space: nowrap;
-            }
-
-            .ds-nav a:hover,
-            .ds-nav a.active {
-                background: rgba(255, 255, 255, 0.16);
-                color: #ffffff;
-            }
-
-            .ds-nav a.ds-nav-login {
-                background: #ffffff;
-                color: #006a4e;
-                font-weight: 700;
-            }
-
-            .ds-nav a.ds-nav-login:hover {
-                background: #ecfdf5;
-            }
-
-            .ds-menu-btn {
-                display: none;
-                width: 42px;
-                height: 40px;
-                border-radius: 8px;
-                border: 1px solid rgba(255, 255, 255, 0.35);
-                background: rgba(255, 255, 255, 0.12);
-                color: #ffffff;
-                font-size: 20px;
-                cursor: pointer;
-                align-items: center;
-                justify-content: center;
-                flex-shrink: 0;
-            }
-
-            .ds-mobile-drawer {
-                display: none;
-                background: #062b22;
-                border-top: 1px solid rgba(255, 255, 255, 0.14);
-                padding: 10px 16px 14px;
-            }
-
-            .ds-mobile-drawer.open {
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-            }
-
-            .ds-mobile-drawer a {
-                color: #ffffff;
-                text-decoration: none;
-                padding: 9px 12px;
-                border-radius: 7px;
-                font-size: 15px;
-                font-weight: 600;
-                background: rgba(255, 255, 255, 0.06);
-            }
-
-            .ds-footer {
-                width: 100%;
-                background: #e9eef2;
-                color: #1f2937;
-                border-top: 4px solid #006a4e;
-                margin-top: auto;
-            }
-
-            .ds-footer-container {
-                width: 100%;
-                max-width: min(1320px, 96vw);
-                margin: 0 auto;
-                padding: 26px 16px 16px;
-            }
-
-            .ds-footer-grid {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: flex-start;
-                justify-content: space-between;
-                gap: 22px;
-            }
-
-            .ds-footer-left {
-                flex: 1 1 320px;
-                min-width: 0;
-            }
-
-            .ds-footer-links {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px 18px;
-                margin-bottom: 12px;
-            }
-
-            .ds-footer-links a {
-                color: #0b2e59;
-                text-decoration: none;
-                font-size: 14.5px;
-                font-weight: 600;
-            }
-
-            .ds-footer-links a:hover {
-                color: #006a4e;
-                text-decoration: underline;
-            }
-
-            .ds-footer-meta {
-                font-size: 13.5px;
-                color: #334155;
-                line-height: 1.65;
-            }
-
-            .ds-footer-meta a {
-                color: #006a4e;
-                font-weight: 600;
-                text-decoration: none;
-            }
-
-            .ds-footer-right {
-                flex: 1 1 360px;
-                max-width: 560px;
-                width: 100%;
-                background: #ffffff;
-                border: 1px solid #cbd5e1;
-                border-radius: 10px;
-                padding: 12px 14px;
-                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-            }
-
-            .ds-partner-title {
-                font-size: 12.5px;
-                font-weight: 700;
-                color: #0b2e59;
-                margin-bottom: 10px;
-            }
-
-            .ds-partner-logos {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 10px 12px;
-            }
-
-            .ds-partner-logos a {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                padding: 4px 6px;
-                border-radius: 6px;
-                background: #f8fafc;
-                border: 1px solid #e2e8f0;
-                text-decoration: none;
-                color: #0f172a;
-                font-size: 11px;
-                font-weight: 700;
-                min-height: 32px;
-            }
-
-            .ds-partner-logos img {
-                height: clamp(18px, 2vw, 24px);
-                width: auto;
-                max-width: 64px;
-                object-fit: contain;
-                display: block;
-            }
-
-            .ds-footer-bottom {
-                margin-top: 18px;
-                padding-top: 12px;
-                border-top: 1px solid #cbd5e1;
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-                gap: 10px;
-                font-size: 13px;
-                color: #475569;
-            }
-
-            .ds-back-top {
-                border: 1px solid #94a3b8;
-                background: #ffffff;
-                color: #0f172a;
-                border-radius: 6px;
-                padding: 5px 12px;
-                font-size: 12.5px;
-                font-weight: 700;
-                cursor: pointer;
-            }
-
-            @media (max-width: 900px) {
-                .ds-nav {
-                    display: none;
+        style.textContent = qrOnly
+            ? `
+                body.ds-qr-hide #site-header,
+                body.ds-qr-hide #site-footer,
+                body.ds-qr-hide .ds-header,
+                body.ds-qr-hide .ds-footer {
+                    display: none !important;
                 }
-                .ds-menu-btn {
-                    display: inline-flex;
-                }
-                .ds-footer-right {
+            `
+            : `
+                html, body {
+                    width: 100%;
                     max-width: 100%;
+                    overflow-x: hidden;
                 }
-            }
-        `;
+
+                body.ds-qr-hide #site-header,
+                body.ds-qr-hide #site-footer,
+                body.ds-qr-hide .ds-header,
+                body.ds-qr-hide .ds-footer {
+                    display: none !important;
+                }
+
+                .ds-header, .ds-header *,
+                .ds-footer, .ds-footer * {
+                    box-sizing: border-box;
+                    font-family: 'Hind Siliguri', sans-serif;
+                }
+
+                .ds-header {
+                    position: sticky;
+                    top: 0;
+                    z-index: 999;
+                    width: 100%;
+                    background: linear-gradient(90deg, #004d38 0%, #006a4e 55%, #0b2e59 100%);
+                    color: #ffffff;
+                    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.14);
+                    border-bottom: 3px solid #10b981;
+                }
+
+                .ds-header-container {
+                    width: 100%;
+                    max-width: min(1320px, 96vw);
+                    margin: 0 auto;
+                    padding: 10px 16px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 14px;
+                }
+
+                .ds-brand {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    text-decoration: none;
+                    color: #ffffff;
+                    min-width: 0;
+                }
+
+                .ds-brand-mark {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 10px;
+                    background: rgba(255, 255, 255, 0.16);
+                    border: 1px solid rgba(255, 255, 255, 0.3);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 700;
+                    font-size: 18px;
+                    flex-shrink: 0;
+                }
+
+                .ds-brand-text strong {
+                    display: block;
+                    font-size: clamp(17px, 1.5vw, 21px);
+                    line-height: 1.15;
+                    font-weight: 700;
+                }
+
+                .ds-brand-text span {
+                    display: block;
+                    font-size: 12px;
+                    color: #d1fae5;
+                    line-height: 1.2;
+                }
+
+                .ds-nav {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    flex-wrap: wrap;
+                }
+
+                .ds-nav a {
+                    color: #f8fafc;
+                    text-decoration: none;
+                    font-size: 14.5px;
+                    font-weight: 600;
+                    padding: 7px 12px;
+                    border-radius: 7px;
+                    transition: background 0.2s ease, color 0.2s ease;
+                    white-space: nowrap;
+                }
+
+                .ds-nav a:hover,
+                .ds-nav a.active {
+                    background: rgba(255, 255, 255, 0.16);
+                    color: #ffffff;
+                }
+
+                .ds-nav a.ds-nav-login {
+                    background: #ffffff;
+                    color: #006a4e;
+                    font-weight: 700;
+                }
+
+                .ds-nav a.ds-nav-login:hover {
+                    background: #ecfdf5;
+                }
+
+                .ds-menu-btn {
+                    display: none;
+                    width: 42px;
+                    height: 40px;
+                    border-radius: 8px;
+                    border: 1px solid rgba(255, 255, 255, 0.35);
+                    background: rgba(255, 255, 255, 0.12);
+                    color: #ffffff;
+                    font-size: 20px;
+                    cursor: pointer;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                }
+
+                .ds-mobile-drawer {
+                    display: none;
+                    background: #062b22;
+                    border-top: 1px solid rgba(255, 255, 255, 0.14);
+                    padding: 10px 16px 14px;
+                }
+
+                .ds-mobile-drawer.open {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 6px;
+                }
+
+                .ds-mobile-drawer a {
+                    color: #ffffff;
+                    text-decoration: none;
+                    padding: 9px 12px;
+                    border-radius: 7px;
+                    font-size: 15px;
+                    font-weight: 600;
+                    background: rgba(255, 255, 255, 0.06);
+                }
+
+                .ds-footer {
+                    width: 100%;
+                    background: #e9eef2;
+                    color: #1f2937;
+                    border-top: 4px solid #006a4e;
+                    margin-top: auto;
+                }
+
+                .ds-footer-container {
+                    width: 100%;
+                    max-width: min(1320px, 96vw);
+                    margin: 0 auto;
+                    padding: 26px 16px 16px;
+                }
+
+                .ds-footer-grid {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: flex-start;
+                    justify-content: space-between;
+                    gap: 22px;
+                }
+
+                .ds-footer-left {
+                    flex: 1 1 320px;
+                    min-width: 0;
+                }
+
+                .ds-footer-links {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px 18px;
+                    margin-bottom: 12px;
+                }
+
+                .ds-footer-links a {
+                    color: #0b2e59;
+                    text-decoration: none;
+                    font-size: 14.5px;
+                    font-weight: 600;
+                }
+
+                .ds-footer-links a:hover {
+                    color: #006a4e;
+                    text-decoration: underline;
+                }
+
+                .ds-footer-meta {
+                    font-size: 13.5px;
+                    color: #334155;
+                    line-height: 1.65;
+                }
+
+                .ds-footer-meta a {
+                    color: #006a4e;
+                    font-weight: 600;
+                    text-decoration: none;
+                }
+
+                .ds-footer-right {
+                    flex: 1 1 360px;
+                    max-width: 560px;
+                    width: 100%;
+                    background: #ffffff;
+                    border: 1px solid #cbd5e1;
+                    border-radius: 10px;
+                    padding: 12px 14px;
+                    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+                }
+
+                .ds-partner-title {
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    color: #0b2e59;
+                    margin-bottom: 10px;
+                }
+
+                .ds-partner-logos {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 10px 12px;
+                }
+
+                .ds-partner-logos a {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 4px 6px;
+                    border-radius: 6px;
+                    background: #f8fafc;
+                    border: 1px solid #e2e8f0;
+                    text-decoration: none;
+                    color: #0f172a;
+                    font-size: 11px;
+                    font-weight: 700;
+                    min-height: 32px;
+                }
+
+                .ds-partner-logos img {
+                    height: 22px;
+                    width: auto;
+                    max-width: 64px;
+                    object-fit: contain;
+                    display: block;
+                }
+
+                .ds-footer-bottom {
+                    margin-top: 18px;
+                    padding-top: 12px;
+                    border-top: 1px solid #cbd5e1;
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 10px;
+                    font-size: 13px;
+                    color: #475569;
+                }
+
+                .ds-back-top {
+                    border: 1px solid #94a3b8;
+                    background: #ffffff;
+                    color: #0f172a;
+                    border-radius: 6px;
+                    padding: 5px 12px;
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    cursor: pointer;
+                }
+
+                @media (max-width: 900px) {
+                    .ds-nav { display: none; }
+                    .ds-menu-btn { display: inline-flex; }
+                    .ds-footer-right { max-width: 100%; }
+                }
+            `;
         document.head.appendChild(style);
     }
 
@@ -431,7 +433,7 @@
                                 <a href="/contact">যোগাযোগ</a>
                             </div>
                             <div class="ds-footer-meta">
-                                হেল্পলাইন: <a href="tel:${phone.replace(/[^+\d]/g, "")}">${phone}</a> |
+                                হেল্পলাইন: <a href="tel:${phone.replace(/[^+\d]/g, "")}">${phone}</a><br>
                                 ইমেইল: <a href="mailto:${email}">${email}</a><br>
                                 সর্বশেষ হালনাগাদ: <span id="dsLastUpdated">${bnDate}</span>
                             </div>
@@ -485,9 +487,10 @@
     document.addEventListener("DOMContentLoaded", function () {
         if (isQrVerificationMode()) {
             document.body.classList.add("ds-qr-hide");
+            injectStyles(true);
             return;
         }
-        injectStyles();
+        injectStyles(false);
         renderHeader();
         renderFooter();
         bindEvents();
