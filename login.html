@@ -3,164 +3,834 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>লোড হচ্ছে... — ডিজিটাল সনদ</title>
+    <title>Administrative & System Login — ডিজিটাল সনদ</title>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --gov-green: #006a4e;
+            --gov-green-light: #10b981;
+            --gov-navy: #0b2e59;
+            --cyber-dark: #07191f;
+            --bg-body: #eef3f2;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Hind Siliguri', sans-serif;
         }
+
         body {
-            background: #f4f7f6;
+            background: var(--bg-body);
             color: #222;
+            line-height: 1.5;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .secure-login-section {
+            max-width: 1100px;
+            width: 100%;
+            margin: 34px auto;
+            padding: 0 16px;
+            flex: 1;
+        }
+
+        .login-grid {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(7, 25, 31, 0.14);
+            border: 1px solid #d1e2dd;
+        }
+
+        .cyber-panel {
+            position: relative;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.22), transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(14, 165, 233, 0.18), transparent 48%),
+                linear-gradient(145deg, #06181f 0%, #09262e 55%, #071d33 100%);
+            color: #ecfdf5;
+            padding: 34px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .cyber-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+            pointer-events: none;
+        }
+
+        .cyber-top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .shield-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: #6ee7b7;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+
+        .cyber-visual {
+            position: relative;
+            z-index: 2;
+            margin: 20px auto;
+            width: 100%;
+            max-width: 370px;
+            aspect-ratio: 4 / 3;
+            border-radius: 14px;
+            background: rgba(6, 20, 26, 0.65);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            box-shadow: 0 0 32px rgba(16, 185, 129, 0.15) inset;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            overflow: hidden;
         }
-        .loader-box, .error-box {
-            background: #ffffff;
-            padding: 36px 28px;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-            text-align: center;
-            max-width: 520px;
+
+        .scan-line {
+            position: absolute;
+            left: 0;
             width: 100%;
-            border-top: 4px solid #006a4e;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #34d399, transparent);
+            box-shadow: 0 0 12px #10b981;
+            animation: scan 2.8s linear infinite;
+            opacity: 0.8;
         }
-        .spinner {
-            width: 44px;
-            height: 44px;
-            border: 4px solid #e2e8f0;
-            border-top-color: #006a4e;
-            border-radius: 50%;
-            margin: 0 auto 16px;
-            animation: spin 0.8s linear infinite;
+
+        @keyframes scan {
+            0% { top: 6%; }
+            50% { top: 92%; }
+            100% { top: 6%; }
         }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+
+        .cyber-text {
+            position: relative;
+            z-index: 2;
         }
-        h2 {
-            font-size: 22px;
-            color: #0b2e59;
+
+        .cyber-text h2 {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .cyber-text p {
+            font-size: 14px;
+            color: #b7d7ce;
+            margin-bottom: 16px;
+        }
+
+        .security-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 15px;
+            color: #6ee7b7;
+        }
+
+        .stat-box span {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .form-panel {
+            padding: 32px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .form-head {
+            margin-bottom: 16px;
+        }
+
+        .form-head .mini-tag {
+            display: inline-block;
+            background: #e6f4ee;
+            color: var(--gov-green);
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 6px;
             margin-bottom: 8px;
         }
-        p {
-            font-size: 15px;
-            color: #555;
-            margin-bottom: 20px;
+
+        .form-head h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gov-navy);
+            margin-bottom: 4px;
         }
-        .btn-home {
-            display: inline-block;
-            background: #006a4e;
-            color: #fff;
-            text-decoration: none;
-            padding: 10px 26px;
+
+        .form-head p {
+            font-size: 13.5px;
+            color: #55606e;
+        }
+
+        .login-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: #334155;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 9px 10px;
             border-radius: 7px;
-            font-weight: 600;
-            font-size: 15.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
-        .btn-home:hover {
-            background: #004d38;
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #006a4e 0%, #0b2e59 100%);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(0, 106, 78, 0.22);
+        }
+
+        .login-pane {
+            display: none;
+        }
+
+        .login-pane.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .label-row label {
+            margin-bottom: 0;
+        }
+
+        .forgot-link {
+            font-size: 12.5px;
+            color: var(--gov-green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 40px 11px 38px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 14.5px;
+            outline: none;
+            transition: all 0.2s;
+            background: #f8fafc;
+            color: #1f2937;
+        }
+
+        select.form-input {
+            padding-right: 12px;
+            cursor: pointer;
+        }
+
+        .form-input:focus {
+            background: #ffffff;
+            border-color: var(--gov-green);
+            box-shadow: 0 0 0 3px rgba(0, 106, 78, 0.14);
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 13.5px;
+            color: #334155;
+        }
+
+        .btn-login-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #006a4e 0%, #0b2e59 100%);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 6px 16px rgba(0, 106, 78, 0.25);
+        }
+
+        .btn-login-submit:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(0, 106, 78, 0.35);
+        }
+
+        .btn-login-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .login-msg {
+            margin-top: 13px;
+            padding: 10px 12px;
+            border-radius: 7px;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .login-msg.error {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .login-msg.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .support-box {
+            margin-top: 18px;
+            padding: 13px 14px;
+            border-radius: 10px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .support-box p {
+            font-size: 12.5px;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .btn-gmail {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #b91c1c;
+            border: 1.5px solid #fecaca;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 7px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-gmail:hover {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        @media (max-width: 860px) {
+            .login-grid {
+                grid-template-columns: 1fr;
+            }
+            .cyber-panel, .form-panel {
+                padding: 24px 18px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="loader-box" id="loaderBox">
-        <div class="spinner"></div>
-        <h2>পেজ লোড হচ্ছে...</h2>
-        <p>অনুগ্রহ করে একটু অপেক্ষা করুন</p>
-    </div>
+    <div id="site-header"></div>
 
-    <div class="error-box" id="errorBox" style="display: none;">
-        <h2>৪০৪ — পেজটি পাওয়া যায়নি</h2>
-        <p>আপনি যে লিংকে প্রবেশ করেছেন সেটি সঠিক নয় অথবা মুছে ফেলা হয়েছে।</p>
-        <a href="/" class="btn-home">মূল পাতায় ফিরে যান</a>
-    </div>
+    <main class="secure-login-section">
+        <div class="login-grid">
+            <div class="cyber-panel">
+                <div class="cyber-top">
+                    <div class="shield-badge">
+                        <span class="pulse-dot"></span>
+                        সিস্টেম ফায়ারওয়াল সক্রিয়
+                    </div>
+                    <span style="font-size: 12.5px; color: #94a3b8;">256-Bit SSL Encrypted</span>
+                </div>
+
+                <div class="cyber-visual">
+                    <div class="scan-line"></div>
+                    <svg viewBox="0 0 360 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <g stroke="#ef4444" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.85">
+                            <line x1="25" y1="55" x2="128" y2="115"/>
+                            <line x1="20" y1="190" x2="122" y2="145"/>
+                            <line x1="335" y1="65" x2="232" y2="115"/>
+                            <line x1="340" y1="195" x2="238" y2="148"/>
+                        </g>
+                        <circle cx="25" cy="55" r="5" fill="#ef4444"/>
+                        <circle cx="20" cy="190" r="5" fill="#ef4444"/>
+                        <circle cx="335" cy="65" r="5" fill="#ef4444"/>
+                        <circle cx="340" cy="195" r="5" fill="#ef4444"/>
+
+                        <circle cx="180" cy="130" r="88" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.6"/>
+                        <circle cx="180" cy="130" r="72" fill="rgba(16,185,129,0.08)" stroke="#34d399" stroke-width="2"/>
+
+                        <path d="M180 62 L232 84 V128 C232 162 208 188 180 198 C152 188 128 162 128 128 V84 Z"
+                              fill="#062c2b" stroke="#34d399" stroke-width="3.5"/>
+
+                        <rect x="158" y="122" width="44" height="36" rx="6" fill="#10b981"/>
+                        <path d="M166 122 V110 C166 101 172 96 180 96 C188 96 194 101 194 110 V122"
+                              fill="none" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="180" cy="138" r="4.5" fill="#062c2b"/>
+                        <rect x="178" y="140" width="4" height="9" rx="2" fill="#062c2b"/>
+
+                        <rect x="108" y="214" width="144" height="24" rx="12" fill="rgba(239,68,68,0.18)" stroke="#ef4444" stroke-width="1.2"/>
+                        <text x="180" y="230" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="bold">অননুমোদিত প্রবেশ ব্লকড</text>
+                    </svg>
+                </div>
+
+                <div class="cyber-text">
+                    <h2>প্রশাসনিক ও সিস্টেম পোর্টাল</h2>
+                    <p>অননুমোদিত প্রবেশ ও সাইবার আক্রমণ প্রতিরোধে এই পোর্টালটি স্বয়ংক্রিয়ভাবে মনিটরিং ও এনক্রিপ্ট করা। শুধুমাত্র অনুমোদিত কর্মকর্তারাই প্রবেশ করতে পারবেন।</p>
+                    <div class="security-stats">
+                        <div class="stat-box">
+                            <strong>SSL</strong>
+                            <span>এনক্রিপ্টেড</span>
+                        </div>
+                        <div class="stat-box">
+                            <strong>24/7</strong>
+                            <span>ফায়ারওয়াল</span>
+                        </div>
+                        <div class="stat-box">
+                            <strong>১০০%</strong>
+                            <span>ডাটা সুরক্ষা</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-panel">
+                <div class="form-head">
+                    <span class="mini-tag">🔐 Restricted Access</span>
+                    <h1 id="portalTitle">Administrative Login</h1>
+                    <p id="portalSubtitle">Sign in with your designation, institution code, user & password</p>
+                </div>
+
+                <div class="login-tabs" role="tablist">
+                    <button type="button" class="tab-btn active" id="tabAdminBtn" onclick="switchLoginTab('admin')">
+                        Administrative Login
+                    </button>
+                    <button type="button" class="tab-btn" id="tabSystemBtn" onclick="switchLoginTab('system')">
+                        System Login
+                    </button>
+                </div>
+
+                <form id="adminLoginForm" class="login-pane active">
+                    <div class="form-group">
+                        <label for="adminDesignation">Designation</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">🛡️</span>
+                            <select id="adminDesignation" class="form-input" required>
+                                <option value="administrator_mayor_chairman">Administrator / Mayor / Chairman</option>
+                                <option value="secretary">Secretary</option>
+                                <option value="operator">Operator</option>
+                                <option value="accountant">Accountant</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="institutionCode">Institution Code</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">🏛️</span>
+                            <input
+                                type="text"
+                                id="institutionCode"
+                                class="form-input"
+                                placeholder="e.g. ghorashal or charsindur"
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminUser">User</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">👤</span>
+                            <input
+                                type="text"
+                                id="adminUser"
+                                class="form-input"
+                                placeholder="Enter username or email"
+                                autocapitalize="none"
+                                autocorrect="off"
+                                spellcheck="false"
+                                style="text-transform: lowercase;"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="adminPass">Password</label>
+                            <a href="mailto:sonoddigital@gmail.com?subject=Password%20Reset%20Request" class="forgot-link">Forgot Password?</a>
+                        </div>
+                        <div class="input-wrap">
+                            <span class="input-icon">🔑</span>
+                            <input type="password" id="adminPass" class="form-input" placeholder="Enter password" required>
+                            <button type="button" class="toggle-pass" data-target="adminPass" title="Show/Hide Password">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="remember-row">
+                        <input type="checkbox" id="adminSave">
+                        <label for="adminSave">Save Login Info</label>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit">Login →</button>
+                </form>
+
+                <form id="systemLoginForm" class="login-pane">
+                    <div class="form-group">
+                        <label for="systemDesignation">Designation</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">⚙️</span>
+                            <select id="systemDesignation" class="form-input" required>
+                                <option value="chief_admin">Chief Administrator</option>
+                                <option value="admin">Admin</option>
+                                <option value="operator">Operator</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="systemUser">User</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">👤</span>
+                            <input
+                                type="text"
+                                id="systemUser"
+                                class="form-input"
+                                placeholder="Enter username or email"
+                                autocapitalize="none"
+                                autocorrect="off"
+                                spellcheck="false"
+                                style="text-transform: lowercase;"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="systemPass">Password</label>
+                            <a href="mailto:sonoddigital@gmail.com?subject=System%20Password%20Reset" class="forgot-link">Forgot Password?</a>
+                        </div>
+                        <div class="input-wrap">
+                            <span class="input-icon">🔑</span>
+                            <input type="password" id="systemPass" class="form-input" placeholder="Enter password" required>
+                            <button type="button" class="toggle-pass" data-target="systemPass" title="Show/Hide Password">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="remember-row">
+                        <input type="checkbox" id="systemSave">
+                        <label for="systemSave">Save Login Info</label>
+                    </div>
+
+                    <button type="submit" class="btn-login-submit">Login →</button>
+                </form>
+
+                <div class="login-msg" id="loginMsg"></div>
+
+                <div class="support-box">
+                    <p>লগইন সংক্রান্ত যেকোনো সহায়তার জন্য সরাসরি জিমেইলে যোগাযোগ করুন</p>
+                    <a href="mailto:sonoddigital@gmail.com" class="btn-gmail">
+                        📧 sonoddigital@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
 
     <script src="/config.js"></script>
     <script src="/offices.js"></script>
+    <script src="/layout.js"></script>
+    <script src="/auth.js"></script>
 
     <script>
-        (async function () {
-            const rawPath = window.location.pathname || "/";
-            const search = window.location.search || "";
-            const parts = rawPath.split("/").filter(Boolean);
+        function switchLoginTab(tab) {
+            const adminBtn = document.getElementById("tabAdminBtn");
+            const systemBtn = document.getElementById("tabSystemBtn");
+            const adminForm = document.getElementById("adminLoginForm");
+            const systemForm = document.getElementById("systemLoginForm");
+            const title = document.getElementById("portalTitle");
+            const subtitle = document.getElementById("portalSubtitle");
+            const msg = document.getElementById("loginMsg");
 
-            const staticRoutes = {
-                "verify": "/verify.html",
-                "apply": "/apply.html",
-                "payment": "/payment.html",
-                "tracking": "/tracking.html",
-                "track": "/tracking.html",
-                "services": "/services.html",
-                "contact": "/contact.html",
-                "faq": "/faq.html",
-                "sitemap": "/sitemap.html",
-                "privacy-policy": "/privacy-policy.html",
-                "terms": "/terms.html",
-                "login": "/login.html",
-                "chief-login": "/chief-login.html",
-                "chief-admin": "/chief-admin.html",
-                "dashboard": "/dashboard.html",
-                "operator-dashboard": "/operator-dashboard.html",
-                "super-admin": "/super-admin.html"
-            };
+            msg.style.display = "none";
 
-            function showError() {
-                const loader = document.getElementById("loaderBox");
-                const errBox = document.getElementById("errorBox");
-                if (loader) loader.style.display = "none";
-                if (errBox) errBox.style.display = "block";
+            if (tab === "system") {
+                adminBtn.classList.remove("active");
+                systemBtn.classList.add("active");
+                adminForm.classList.remove("active");
+                systemForm.classList.add("active");
+                title.textContent = "System Login";
+                subtitle.textContent = "Sign in with your system designation, user & password";
+            } else {
+                systemBtn.classList.remove("active");
+                adminBtn.classList.add("active");
+                systemForm.classList.remove("active");
+                adminForm.classList.add("active");
+                title.textContent = "Administrative Login";
+                subtitle.textContent = "Sign in with your designation, institution code, user & password";
+            }
+        }
+
+        document.querySelectorAll(".toggle-pass").forEach(btn => {
+            btn.addEventListener("click", function () {
+                const input = document.getElementById(this.dataset.target);
+                if (!input) return;
+                if (input.type === "password") {
+                    input.type = "text";
+                    this.textContent = "🙈";
+                } else {
+                    input.type = "password";
+                    this.textContent = "👁️";
+                }
+            });
+        });
+
+        (function loadSavedCreds() {
+            try {
+                const savedAdmin = JSON.parse(localStorage.getItem("ds_saved_admin_login") || "null");
+                if (savedAdmin) {
+                    document.getElementById("adminDesignation").value = savedAdmin.designation || "administrator_mayor_chairman";
+                    document.getElementById("institutionCode").value = savedAdmin.code || "";
+                    document.getElementById("adminUser").value = savedAdmin.user || "";
+                    document.getElementById("adminSave").checked = true;
+                }
+                const savedSys = JSON.parse(localStorage.getItem("ds_saved_system_login") || "null");
+                if (savedSys) {
+                    document.getElementById("systemDesignation").value = savedSys.designation || "chief_admin";
+                    document.getElementById("systemUser").value = savedSys.user || "";
+                    document.getElementById("systemSave").checked = true;
+                }
+            } catch (_) {}
+        })();
+
+        async function runLogin(identifier, pass, mode, roleHint, officeIdHint) {
+            if (typeof window.authenticateUserApi === "function") {
+                return await window.authenticateUserApi(identifier, pass, {
+                    mode: mode,
+                    role: roleHint,
+                    officeId: officeIdHint || ""
+                });
+            }
+            if (typeof window.authenticateUser === "function") {
+                return window.authenticateUser(identifier, pass, {
+                    mode: mode,
+                    role: roleHint,
+                    officeId: officeIdHint || ""
+                });
+            }
+            return { ok: false, message: "auth.js লোড হয়নি!" };
+        }
+
+        document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const designation = document.getElementById("adminDesignation").value;
+            const code = document.getElementById("institutionCode").value.trim().toLowerCase();
+            const user = document.getElementById("adminUser").value.trim().toLowerCase();
+            const pass = document.getElementById("adminPass").value;
+            const shouldSave = document.getElementById("adminSave").checked;
+            const msg = document.getElementById("loginMsg");
+            const btn = this.querySelector(".btn-login-submit");
+
+            if (shouldSave) {
+                localStorage.setItem("ds_saved_admin_login", JSON.stringify({ designation, code, user }));
+            } else {
+                localStorage.removeItem("ds_saved_admin_login");
             }
 
-            // ১. সাধারণ ক্লিন রাউট
-            if (parts.length === 1) {
-                const key = parts[0].toLowerCase();
-                if (staticRoutes[key]) {
-                    window.location.replace(staticRoutes[key] + search);
+            msg.style.display = "block";
+            msg.className = "login-msg";
+            btn.disabled = true;
+
+            try {
+                const res = await runLogin(user, pass, "office", designation, code);
+                const isChief = res.role === "chief_admin" || res.role === "super_admin";
+
+                if (res.ok && !isChief) {
+                    if (res.officeId && code && String(res.officeId).toLowerCase() !== code) {
+                        msg.classList.add("error");
+                        msg.textContent = "Institution Code does not match this account!";
+                        return;
+                    }
+                    localStorage.setItem("ds_designation", designation);
+                    localStorage.setItem("ds_institution_code", code || res.officeId || "");
+                    if (designation === "operator" || res.role === "operator") {
+                        localStorage.setItem("ds_user_role", "operator");
+                    }
+                    msg.classList.add("success");
+                    msg.textContent = "Login successful! Redirecting to dashboard...";
+                    setTimeout(() => {
+                        window.location.href = (designation === "operator") ? "/operator-dashboard" : (res.redirect || "/dashboard");
+                    }, 700);
                     return;
                 }
+
+                msg.classList.add("error");
+                msg.textContent = (res && res.message) || "Invalid institution code, user, or password!";
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById("systemLoginForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const designation = document.getElementById("systemDesignation").value;
+            const user = document.getElementById("systemUser").value.trim().toLowerCase();
+            const pass = document.getElementById("systemPass").value;
+            const shouldSave = document.getElementById("systemSave").checked;
+            const msg = document.getElementById("loginMsg");
+            const btn = this.querySelector(".btn-login-submit");
+
+            if (shouldSave) {
+                localStorage.setItem("ds_saved_system_login", JSON.stringify({ designation, user }));
+            } else {
+                localStorage.removeItem("ds_saved_system_login");
             }
 
-            // ২. ডাইনামিক সনদ লিংক: /office/type/no অথবা /type/no
-            const cfg = window.APP_CONFIG || {};
-            let officeSlug = String(cfg.DEFAULT_OFFICE_ID || "ghorashal").toLowerCase();
-            let sonodType = "";
-            let sonodNo = "";
+            msg.style.display = "block";
+            msg.className = "login-msg";
+            btn.disabled = true;
 
-            if (parts.length >= 3) {
-                officeSlug = parts[0].toLowerCase();
-                sonodType = parts[1].toLowerCase();
-                sonodNo = parts[2];
-            } else if (parts.length === 2) {
-                sonodType = parts[0].toLowerCase();
-                sonodNo = parts[1];
-            }
+            try {
+                const res = await runLogin(user, pass, "system", designation, "");
+                const isChief = res.role === "chief_admin" || res.role === "super_admin";
 
-            if (sonodType && sonodNo) {
-                const params = new URLSearchParams({
-                    certificate_no: sonodNo,
-                    office: officeSlug,
-                    type: sonodType,
-                    qr: "1"
-                });
-                if (search) {
-                    const extra = new URLSearchParams(search.replace(/^\?/, ""));
-                    extra.forEach((v, k) => {
-                        if (!params.has(k)) params.set(k, v);
-                    });
+                if (res.ok && isChief) {
+                    localStorage.setItem("ds_designation", designation);
+                    msg.classList.add("success");
+                    msg.textContent = "Login successful! Redirecting to system panel...";
+                    setTimeout(() => {
+                        window.location.href = res.redirect || "/chief-admin";
+                    }, 700);
+                    return;
                 }
-                window.location.replace("/verify.html?" + params.toString());
-                return;
-            }
 
-            showError();
-        })();
+                msg.classList.add("error");
+                msg.textContent = (res && res.message) || "Invalid system credentials!";
+            } finally {
+                btn.disabled = false;
+            }
+        });
     </script>
 </body>
 </html>
