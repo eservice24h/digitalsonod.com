@@ -1,5 +1,5 @@
 /**
- * auth.js — চিফ অ্যাডমিনিস্ট্রেটর ও ৫টি পরিষদের অ্যাকাউন্ট, API সিঙ্ক ও নিরাপত্তা নিয়ন্ত্রণ
+ * auth.js — চিফ অ্যাডমিনিস্ট্রেটর ও ৫টি পরিষদের অ্যাকাউন্ট, API সিঙ্ক ও নিরাপত্তা নিয়ন্ত্রণ
  * digitalsonod.site
  */
 
@@ -9,7 +9,7 @@ window.DEFAULT_ACCOUNTS = {
         role: "chief_admin",
         username: "mahin8004",
         email: "sonoddigital@gmail.com",
-        password: "", // প্রোডাকশনে কোডে পাসওয়ার্ড না রেখে Google Sheet (System_Accounts) থেকে যাচাই করুন
+        password: "", // প্রোডাকশনে কোডে পাসওয়ার্ড না রেখে Google Sheet (System_Accounts) থেকে যাচাই করুন
         nameBn: "চিফ অ্যাডমিনিস্ট্রেটর",
         officeId: "all",
         active: true
@@ -19,7 +19,7 @@ window.DEFAULT_ACCOUNTS = {
     offices: [
         {
             officeId: "ghorashal",
-            officeNameBn: "ঘোড়াশাল পৌরসভা কার্যালয়",
+            officeNameBn: "ঘোড়াশাল পৌরসভা কার্যালয়",
             username: "ghorashal_admin",
             email: "ghorashal@digitalsonod.site",
             password: "",
@@ -28,7 +28,7 @@ window.DEFAULT_ACCOUNTS = {
         },
         {
             officeId: "charsindur",
-            officeNameBn: "চরসিন্দুর ইউনিয়ন পরিষদ",
+            officeNameBn: "চরসিন্দুর ইউনিয়ন পরিষদ",
             username: "charsindur_admin",
             email: "charsindur@digitalsonod.site",
             password: "",
@@ -37,7 +37,7 @@ window.DEFAULT_ACCOUNTS = {
         },
         {
             officeId: "union3",
-            officeNameBn: "৩য় ইউনিয়ন পরিষদ",
+            officeNameBn: "৩য় ইউনিয়ন পরিষদ",
             username: "",
             email: "",
             password: "",
@@ -46,7 +46,7 @@ window.DEFAULT_ACCOUNTS = {
         },
         {
             officeId: "union4",
-            officeNameBn: "৪র্থ ইউনিয়ন পরিষদ",
+            officeNameBn: "৪র্থ ইউনিয়ন পরিষদ",
             username: "",
             email: "",
             password: "",
@@ -55,7 +55,7 @@ window.DEFAULT_ACCOUNTS = {
         },
         {
             officeId: "union5",
-            officeNameBn: "৫ম ইউনিয়ন পরিষদ",
+            officeNameBn: "৫ম ইউনিয়ন পরিষদ",
             username: "",
             email: "",
             password: "",
@@ -68,7 +68,10 @@ window.DEFAULT_ACCOUNTS = {
 window.getAccounts = function () {
     try {
         const saved = localStorage.getItem("ds_accounts_data");
-        if (saved) return JSON.parse(saved);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === "object") return parsed;
+        }
     } catch (e) {
         console.warn("Accounts load error:", e);
     }
@@ -83,6 +86,29 @@ window.saveAccounts = function (accountsObj) {
     }
 };
 
+function getApiUrl_() {
+    if (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function") {
+        return String(window.APP_CONFIG.getApiUrl() || "").trim();
+    }
+    return String((window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL) || "").trim();
+}
+
+async function fetchJsonWithTimeout_(url, options = {}, timeoutMs = 15000) {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+        const res = await fetch(url, Object.assign({}, options, controller ? { signal: controller.signal } : {}));
+        const text = await res.text();
+        try {
+            return JSON.parse(text);
+        } catch (_) {
+            throw new Error(res.ok ? "Invalid JSON response from API" : `HTTP ${res.status}`);
+        }
+    } finally {
+        if (timer) clearTimeout(timer);
+    }
+}
+
 function saveSession_(payload) {
     const role = payload.role || "office_admin";
     const identifier = String(payload.email || payload.username || "").trim().toLowerCase();
@@ -92,9 +118,16 @@ function saveSession_(payload) {
     try {
         localStorage.setItem("ds_user_role", role);
         localStorage.setItem("ds_logged_in_user", identifier);
-        if (payload.username) localStorage.setItem("ds_logged_in_username", String(payload.username).trim().toLowerCase());
-        if (payload.name) localStorage.setItem("ds_logged_in_name", payload.name);
+        if (payload.username) {
+            localStorage.setItem("ds_logged_in_username", String(payload.username).trim().toLowerCase());
+        }
+        if (payload.name) {
+            localStorage.setItem("ds_logged_in_name", payload.name);
+        }
         localStorage.setItem("ds_office_id", officeId);
+        if (payload.token) {
+            localStorage.setItem("ds_auth_token", String(payload.token));
+        }
         localStorage.removeItem("ds_viewing_office_id");
     } catch (e) {
         console.warn("Session save error:", e);
@@ -112,6 +145,51 @@ function getRedirectByRole_(role, serverRedirect) {
     return routes.ADMIN_DASHBOARD || serverRedirect || "/dashboard";
 }
 
+window.syncOfficesFromApi = async function () {
+    const apiUrl = getApiUrl_();
+    if (!apiUrl) return window.OFFICES || window.DEFAULT_OFFICES || {};
+
+    try {
+        const sep = apiUrl.includes("?") ? "&" : "?";
+        const data = await fetchJsonWithTimeout_(`${apiUrl}${sep}action=get_offices`, { method: "GET" }, 12000);
+        if (data && data.ok && Array.isArray(data.offices)) {
+            const mapped = {};
+            data.offices.forEach(row => {
+                const id = String(row.Office_ID || row.officeId || "").toLowerCase().trim();
+                if (!id) return;
+                mapped[id] = {
+                    id: id,
+                    nameBn: row.Office_Name_BN || row.nameBn || "",
+                    nameEn: row.Office_Name_EN || row.nameEn || "",
+                    type: row.Office_Type || row.type || "union",
+                    email: row.Sender_Gmail || row.email || "",
+                    phone: row.Contact_Phone || row.phone || "",
+                    logo: row.Logo_URL || `/images/${id}-logo.png`,
+                    seal: row.Seal_URL || `/images/${id}-seal.png`,
+                    signature: row.Signature_URL || `/images/${id}-sign.png`,
+                    themeColor: row.Theme_Color || "#006a4e",
+                    active: String(row.Active !== undefined ? row.Active : row.Status).toLowerCase() !== "false"
+                };
+            });
+
+            try {
+                localStorage.setItem("ds_super_admin_offices", JSON.stringify(mapped));
+            } catch (_) {}
+
+            if (typeof window.loadDynamicOffices === "function") {
+                window.OFFICES = window.loadDynamicOffices();
+            } else {
+                window.OFFICES = Object.assign({}, window.DEFAULT_OFFICES || {}, mapped);
+            }
+            window.dispatchEvent(new CustomEvent("ds:offices-updated", { detail: window.OFFICES }));
+        }
+    } catch (err) {
+        console.warn("Office sync skipped:", err);
+    }
+
+    return window.OFFICES || window.DEFAULT_OFFICES || {};
+};
+
 // API-ভিত্তিক লগইন (Username OR Email) + localStorage fallback
 window.authenticateUserApi = async function (rawIdentifier, rawPass, options = {}) {
     const identifier = String(rawIdentifier || "").trim().toLowerCase();
@@ -120,47 +198,49 @@ window.authenticateUserApi = async function (rawIdentifier, rawPass, options = {
     const requestedRole = options.role || "";
     const officeIdHint = String(options.officeId || "").trim().toLowerCase();
 
-    const apiUrl = (window.APP_CONFIG && typeof window.APP_CONFIG.getApiUrl === "function")
-        ? window.APP_CONFIG.getApiUrl()
-        : String((window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL) || "").trim();
+    const apiUrl = getApiUrl_();
 
     if (apiUrl) {
         try {
             const action = mode === "system" ? "system_login" : "office_login";
-            const res = await fetch(apiUrl, {
-                method: "POST",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({
-                    action: action,
-                    username: identifier,
-                    email: identifier,
-                    password: pass,
-                    role: requestedRole,
-                    officeId: officeIdHint
-                })
-            });
-            const data = await res.json();
+            const data = await fetchJsonWithTimeout_(
+                apiUrl,
+                {
+                    method: "POST",
+                    redirect: "follow",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: action,
+                        username: identifier,
+                        email: identifier,
+                        password: pass,
+                        role: requestedRole,
+                        officeId: officeIdHint
+                    })
+                },
+                15000
+            );
 
             if (data && data.ok) {
                 const normalizedRole = data.role || (mode === "system" ? "chief_admin" : "office_admin");
                 const isChief = normalizedRole === "chief_admin" || normalizedRole === "super_admin";
+                const resolvedOfficeId = data.officeId || officeIdHint || (isChief ? "all" : "");
 
                 saveSession_({
                     role: normalizedRole,
                     username: data.username || identifier,
                     email: data.email || identifier,
                     name: data.name || "",
-                    officeId: data.officeId || officeIdHint || (isChief ? "all" : "")
+                    officeId: resolvedOfficeId,
+                    token: data.token || ""
                 });
 
-                if (typeof window.syncOfficesFromApi === "function") {
-                    await window.syncOfficesFromApi();
-                }
+                await window.syncOfficesFromApi();
 
                 return {
                     ok: true,
                     role: normalizedRole,
-                    officeId: data.officeId || officeIdHint || (isChief ? "all" : ""),
+                    officeId: resolvedOfficeId,
                     username: data.username || "",
                     email: data.email || "",
                     name: data.name || "",
@@ -170,7 +250,7 @@ window.authenticateUserApi = async function (rawIdentifier, rawPass, options = {
 
             return {
                 ok: false,
-                message: (data && data.message) || "ইউজারনেম/ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!"
+                message: (data && data.message) || "ইউজারনেম/ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!"
             };
         } catch (err) {
             const allowFallback = !window.APP_CONFIG || window.APP_CONFIG.USE_LOCAL_STORAGE_FALLBACK !== false;
@@ -237,7 +317,7 @@ window.authenticateUser = function (rawIdentifier, rawPass, options = {}) {
         }
     }
 
-    return { ok: false, message: "সতর্কতা: ইউজারনেম/ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!" };
+    return { ok: false, message: "সতর্কতা: ইউজারনেম/ইমেইল অথবা পাসওয়ার্ড সঠিক নয়!" };
 };
 
 window.getCurrentUser = function () {
@@ -280,11 +360,16 @@ window.requireSuperAdmin = function () {
 };
 
 window.logoutUser = function () {
-    localStorage.removeItem("ds_user_role");
-    localStorage.removeItem("ds_logged_in_user");
-    localStorage.removeItem("ds_logged_in_username");
-    localStorage.removeItem("ds_logged_in_name");
-    localStorage.removeItem("ds_office_id");
-    localStorage.removeItem("ds_viewing_office_id");
+    [
+        "ds_user_role",
+        "ds_logged_in_user",
+        "ds_logged_in_username",
+        "ds_logged_in_name",
+        "ds_office_id",
+        "ds_viewing_office_id",
+        "ds_auth_token",
+        "ds_designation",
+        "ds_institution_code"
+    ].forEach(k => localStorage.removeItem(k));
     window.location.href = "/login";
 };
