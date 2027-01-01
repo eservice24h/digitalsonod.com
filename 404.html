@@ -87,9 +87,9 @@
 
     <script>
         (async function () {
-            const rawPath = window.location.pathname;
+            const rawPath = window.location.pathname || "/";
             const search = window.location.search || "";
-            const parts = rawPath.split('/').filter(Boolean);
+            const parts = rawPath.split("/").filter(Boolean);
 
             const staticRoutes = {
                 "verify": "/verify.html",
@@ -112,32 +112,24 @@
             };
 
             function showError() {
-                document.getElementById("loaderBox").style.display = "none";
-                document.getElementById("errorBox").style.display = "block";
+                const loader = document.getElementById("loaderBox");
+                const errBox = document.getElementById("errorBox");
+                if (loader) loader.style.display = "none";
+                if (errBox) errBox.style.display = "block";
             }
 
             // ১. সাধারণ ক্লিন রাউট (যেমন: /verify, /apply, /payment, /chief-admin, /operator-dashboard)
-            if (parts.length === 1 && staticRoutes[parts[0].toLowerCase()]) {
-                const targetFile = staticRoutes[parts[0].toLowerCase()];
-                try {
-                    const res = await fetch(targetFile, { cache: "no-store" });
-                    if (!res.ok) {
-                        window.location.replace(targetFile + search);
-                        return;
-                    }
-                    const html = await res.text();
-                    document.open();
-                    document.write(html);
-                    document.close();
-                    return;
-                } catch (err) {
-                    window.location.replace(targetFile + search);
+            if (parts.length === 1) {
+                const key = parts[0].toLowerCase();
+                if (staticRoutes[key]) {
+                    window.location.replace(staticRoutes[key] + search);
                     return;
                 }
             }
 
             // ২. ডাইনামিক সনদ লিংক: /office/type/no অথবা /type/no
-            let officeSlug = (window.APP_CONFIG && window.APP_CONFIG.DEFAULT_OFFICE_ID) || "ghorashal";
+            const cfg = window.APP_CONFIG || {};
+            let officeSlug = String(cfg.DEFAULT_OFFICE_ID || "ghorashal").toLowerCase();
             let sonodType = "";
             let sonodNo = "";
 
@@ -151,8 +143,13 @@
             }
 
             if (sonodType && sonodNo) {
-                const targetUrl = `/verify.html?certificate_no=${encodeURIComponent(sonodNo)}&office=${encodeURIComponent(officeSlug)}&type=${encodeURIComponent(sonodType)}&qr=1`;
-                window.location.replace(targetUrl);
+                const params = new URLSearchParams({
+                    certificate_no: sonodNo,
+                    office: officeSlug,
+                    type: sonodType,
+                    qr: "1"
+                });
+                window.location.replace("/verify.html?" + params.toString());
                 return;
             }
 
