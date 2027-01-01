@@ -118,7 +118,7 @@
                 if (errBox) errBox.style.display = "block";
             }
 
-            // ১. সাধারণ ক্লিন রাউট (যেমন: /verify, /apply, /payment, /chief-admin, /operator-dashboard)
+            // ১. সাধারণ ক্লিন রাউট
             if (parts.length === 1) {
                 const key = parts[0].toLowerCase();
                 if (staticRoutes[key]) {
@@ -149,6 +149,12 @@
                     type: sonodType,
                     qr: "1"
                 });
+                if (search) {
+                    const extra = new URLSearchParams(search.replace(/^\?/, ""));
+                    extra.forEach((v, k) => {
+                        if (!params.has(k)) params.set(k, v);
+                    });
+                }
                 window.location.replace("/verify.html?" + params.toString());
                 return;
             }
