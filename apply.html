@@ -218,6 +218,12 @@
             transform: translateY(-1px);
         }
 
+        .btn-submit:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         /* সফল সাবমিশন বক্স (পেমেন্টের আগে অফ থাকবে) */
         .success-modal {
             display: none;
@@ -483,11 +489,11 @@
             </label>
 
             <div class="submit-area">
-                <button type="submit" class="btn-submit">আবেদন জমা দিন →</button>
+                <button type="submit" id="applySubmitBtn" class="btn-submit">আবেদন জমা দিন →</button>
             </div>
         </form>
 
-        <!-- সফল সাবমিশন বার্তা (এখন অফ রাখা হয়েছে; পেমেন্ট কনফার্মের পর শো করবে) -->
+        <!-- সফল সাবমিশন বার্তা (পেমেন্টের আগে অফ থাকবে) -->
         <div class="success-modal" id="successBox" style="display: none;">
             <h2>✅ আপনার আবেদন সফলভাবে জমা হয়েছে!</h2>
             <p>আপনার আবেদনের সর্বশেষ অবস্থা জানতে নিচের ট্র্যাকিং নম্বরটি সংরক্ষণ করুন:</p>
@@ -504,6 +510,35 @@
     <script src="/layout.js"></script>
 
     <script>
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function setSelectOptions(selectEl, placeholder, items) {
+            selectEl.innerHTML = "";
+            const first = document.createElement("option");
+            first.value = "";
+            first.textContent = placeholder;
+            selectEl.appendChild(first);
+
+            items.forEach(item => {
+                const opt = document.createElement("option");
+                opt.value = item;
+                opt.textContent = item;
+                selectEl.appendChild(opt);
+            });
+        }
+
+        // জন্ম তারিখে ভবিষ্যতের তারিখ বন্ধ
+        const dobEl = document.getElementById("dob");
+        const todayIso = new Date().toISOString().slice(0, 10);
+        dobEl.max = todayIso;
+
         // ১. URL থেকে ?type= থাকলে অটোমেটিক সনদ সিলেক্ট করা
         const params = new URLSearchParams(window.location.search);
         const typeParam = params.get("type");
@@ -567,7 +602,6 @@
             "ময়মনসিংহ": ["ময়মনসিংহ", "জামালপুর", "নেত্রকোনা", "শেরপুর"]
         };
 
-        // নমুনা উপজেলা ও ইউনিয়ন/পৌরসভা (নরসিংদী সম্পূর্ণসহ)
         const bdUpazilas = {
             "নরসিংদী": ["পলাশ", "নরসিংদী সদর", "বেলাবো", "মনোহরদী", "রায়পুরা", "শিবপুর"],
             "ঢাকা": ["সাভার", "ধামরাই", "কেরানীগঞ্জ", "নবাবগঞ্জ", "দোহার"],
@@ -588,25 +622,23 @@
         const unionEl = document.getElementById("unionOrPoura");
 
         // বিভাগ লোড
-        Object.keys(bdDivisions).forEach(div => {
-            divEl.innerHTML += `<option value="${div}">${div}</option>`;
-        });
+        setSelectOptions(divEl, "-- বিভাগ নির্বাচন করুন --", Object.keys(bdDivisions));
 
         divEl.addEventListener("change", function () {
             const list = bdDivisions[this.value] || [];
-            distEl.innerHTML = `<option value="">-- জেলা নির্বাচন করুন --</option>` + list.map(d => `<option value="${d}">${d}</option>`).join("");
+            setSelectOptions(distEl, "-- জেলা নির্বাচন করুন --", list);
             distEl.disabled = list.length === 0;
-            upaEl.innerHTML = `<option value="">-- আগে জেলা নির্বাচন করুন --</option>`;
+            setSelectOptions(upaEl, "-- আগে জেলা নির্বাচন করুন --", []);
             upaEl.disabled = true;
-            unionEl.innerHTML = `<option value="">-- আগে উপজেলা নির্বাচন করুন --</option>`;
+            setSelectOptions(unionEl, "-- আগে উপজেলা নির্বাচন করুন --", []);
             unionEl.disabled = true;
         });
 
         distEl.addEventListener("change", function () {
-            const list = bdUpazilas[this.value] || [this.value + " সদর"];
-            upaEl.innerHTML = `<option value="">-- উপজেলা নির্বাচন করুন --</option>` + list.map(u => `<option value="${u}">${u}</option>`).join("");
-            upaEl.disabled = false;
-            unionEl.innerHTML = `<option value="">-- আগে উপজেলা নির্বাচন করুন --</option>`;
+            const list = bdUpazilas[this.value] || (this.value ? [this.value + " সদর"] : []);
+            setSelectOptions(upaEl, "-- উপজেলা নির্বাচন করুন --", list);
+            upaEl.disabled = list.length === 0;
+            setSelectOptions(unionEl, "-- আগে উপজেলা নির্বাচন করুন --", []);
             unionEl.disabled = true;
         });
 
@@ -616,13 +648,10 @@
             if (!upa) return;
 
             const data = bdLocalBodies[upa];
-            let list = [];
-            if (data && data[lType]) {
-                list = data[lType];
-            } else {
-                list = lType === "pourashava" ? [upa + " পৌরসভা"] : [upa + " ইউনিয়ন পরিষদ"];
-            }
-            unionEl.innerHTML = `<option value="">-- নির্বাচন করুন --</option>` + list.map(x => `<option value="${x}">${x}</option>`).join("");
+            const list = (data && data[lType])
+                ? data[lType]
+                : (lType === "pourashava" ? [upa + " পৌরসভা"] : [upa + " ইউনিয়ন পরিষদ"]);
+            setSelectOptions(unionEl, "-- নির্বাচন করুন --", list);
             unionEl.disabled = false;
         }
 
@@ -646,15 +675,21 @@
                 return;
             }
 
+            const submitBtn = document.getElementById("applySubmitBtn");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "পেমেন্ট পেজে নেওয়া হচ্ছে...";
+
             // নির্ধারিত সার্ভার ফি হিসাব (নাগরিক সনদ ১৩.৫০, প্রত্যয়নপত্র ১৩.৭৫, ট্রেড লাইসেন্স ২৫.০০)
             const sonodType = sonodSelect.value;
             const sonodLabel = sonodSelect.options[sonodSelect.selectedIndex].text;
-            const prottyoyonList = ["new-voter", "agriculture", "voter-transfer", "same-person", "widow", "alive", "dual-name"];
+            const prottyoyonList = [
+                "new-voter", "agriculture", "voter-transfer",
+                "same-person", "widow", "alive", "dual-name"
+            ];
             let fee = 13.50;
             if (sonodType === "trade-license") fee = 25.00;
             else if (prottyoyonList.includes(sonodType)) fee = 13.75;
 
-            // ফর্মের তথ্যগুলো পেমেন্ট পেজে নিয়ে যাওয়ার জন্য সাময়িকভাবে সেভ
             const pendingApp = {
                 sonodType: sonodType,
                 sonodLabel: sonodLabel,
@@ -667,17 +702,17 @@
                 fatherEn: document.getElementById("fatherEn").value.trim(),
                 motherBn: document.getElementById("motherBn").value.trim(),
                 motherEn: document.getElementById("motherEn").value.trim(),
-                dob: document.getElementById("dob").value,
+                dob: dobEl.value,
                 gender: document.getElementById("gender").value,
                 phone: document.getElementById("phone").value.trim(),
                 email: document.getElementById("email").value.trim(),
                 businessNameBn: document.getElementById("businessNameBn")?.value.trim() || "",
                 businessType: document.getElementById("businessType")?.value.trim() || "",
-                division: document.getElementById("division").value,
-                district: document.getElementById("district").value,
-                upazila: document.getElementById("upazila").value,
-                localType: document.getElementById("localType").value,
-                unionOrPoura: document.getElementById("unionOrPoura").value,
+                division: divEl.value,
+                district: distEl.value,
+                upazila: upaEl.value,
+                localType: localTypeEl.value,
+                unionOrPoura: unionEl.value,
                 wardNo: document.getElementById("wardNo").value,
                 village: document.getElementById("village").value.trim(),
                 postOffice: document.getElementById("postOffice").value.trim(),
@@ -685,7 +720,6 @@
             };
 
             sessionStorage.setItem("ds_pending_application", JSON.stringify(pendingApp));
-            // কোনো ট্র্যাকিং নম্বর তৈরি না করে সরাসরি আলাদা পেমেন্ট সেকশনে (/payment) রিডাইরেক্ট
             window.location.href = "/payment";
         });
     </script>
