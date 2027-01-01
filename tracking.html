@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আবেদন ট্র্যাকিং — ডিজিটাল সনদ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- লাইভ QR কোড স্ক্যানার লাইব্রেরি -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        :root {
+            --gov-green: #006a4e;
+            --gov-green-dark: #004d38;
+            --gov-navy: #0b2e59;
+            --bg-body: #f4f7f6;
+            --border: #cbd5e1;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        body {
+            background-color: var(--bg-body);
+            color: #1f2937;
+            line-height: 1.5;
+        }
+        .track-wrap {
+            max-width: 760px;
+            margin: 30px auto 54px;
+            padding: 0 16px;
+        }
+        .search-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 5px solid var(--gov-green);
+            border-radius: 12px;
+            padding: 26px 24px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+        .search-card h1 {
+            font-size: 24px;
+            color: var(--gov-green);
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .search-card p {
+            font-size: 14.5px;
+            color: #4b5563;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .track-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .track-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+        .track-input:focus {
+            border-color: var(--gov-green);
+        }
+        .btn-track {
+            background: var(--gov-green);
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-track:hover {
+            background: var(--gov-green-dark);
+        }
+
+        /* ================= QR কোড স্ক্যান ও ফ্ল্যাশ অপশন ================= */
+        .qr-divider {
+            text-align: center;
+            margin: 18px 0 14px;
+            position: relative;
+            font-size: 13.5px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .qr-divider::before,
+        .qr-divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 38%;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        .qr-divider::before { left: 0; }
+        .qr-divider::after { right: 0; }
+
+        .qr-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-qr {
+            background: #f0f9f5;
+            color: var(--gov-green);
+            border: 1.5px dashed var(--gov-green);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s;
+        }
+        .btn-qr:hover {
+            background: var(--gov-green);
+            color: #ffffff;
+        }
+        .btn-qr-file {
+            background: #f1f5f9;
+            color: var(--gov-navy);
+            border: 1.5px solid #cbd5e1;
+        }
+        .btn-qr-file:hover {
+            background: var(--gov-navy);
+            color: #ffffff;
+            border-color: var(--gov-navy);
+        }
+        .qr-scanner-wrap {
+            display: none;
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+        }
+        .qr-reader-box {
+            position: relative;
+            max-width: 340px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #000;
+        }
+        #qrReader {
+            width: 100%;
+        }
+        /* ফ্ল্যাশ অন/অফ ফ্লোটিং আইকন বাটন */
+        .btn-flash-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            background: rgba(15, 23, 42, 0.65);
+            color: #ffffff;
+            font-size: 19px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        .btn-flash-icon.on {
+            background: #facc15;
+            color: #111827;
+            border-color: #fde047;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
+        }
+        .scanner-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .btn-flash-toggle {
+            background: #334155;
+            color: #fff;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-flash-toggle.on {
+            background: #eab308;
+            color: #111827;
+        }
+        .btn-close-qr {
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            padding: 7px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .qr-status {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gov-green);
+        }
+
+        /* ফলাফল কার্ড */
+        .result-card {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 26px 24px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        }
+        .status-banner {
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .status-pending {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+        .status-approved {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+        .status-rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+        .reject-reason-box {
+            display: none;
+            background: #fff5f5;
+            border-left: 4px solid #dc2626;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            color: #991b1b;
+            font-size: 14.5px;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+        .info-table th, .info-table td {
+            padding: 10px 12px;
+            border-bottom: 1px dashed #cbd5e1;
+            text-align: left;
+        }
+        .info-table th {
+            width: 38%;
+            color: #475569;
+            font-weight: 600;
+        }
+        .not-found {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 28px 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            .track-form { flex-direction: column; align-items: stretch; }
+            .btn-track, .btn-qr { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="track-wrap">
+        <section class="search-card">
+            <h1>আবেদনের সর্বশেষ অবস্থা জানুন</h1>
+            <p>আপনার আবেদন কপির ট্র্যাকিং নম্বরটি (যেমন: DS-2026-458912) নিচে লিখে অনুসন্ধান করুন অথবা QR কোড স্ক্যান করুন।</p>
+            <form class="track-form" id="trackingForm">
+                <input type="text" id="trackingInput" class="track-input" placeholder="ট্র্যাকিং নম্বর লিখুন (যেমন: DS-2026-XXXXXX)" required>
+                <button type="submit" class="btn-track">অবস্থা দেখুন</button>
+            </form>
+
+            <!-- সার্চ বক্সের নিচে QR কোড স্ক্যান অপশন -->
+            <div class="qr-divider">অথবা</div>
+            <div class="qr-actions">
+                <button type="button" class="btn-qr" id="startQrBtn">
+                    📷 QR কোড স্ক্যান করুন
+                </button>
+                <label class="btn-qr btn-qr-file" for="qrFileInput">
+                    🖼️ QR ছবি আপলোড করুন
+                </label>
+                <input type="file" id="qrFileInput" accept="image/*" style="display:none;">
+            </div>
+
+            <!-- লাইভ ক্যামেরা স্ক্যানার ও ফ্ল্যাশ অন/অফ বক্স -->
+            <div class="qr-scanner-wrap" id="qrScannerWrap">
+                <div class="qr-reader-box">
+                    <button type="button" class="btn-flash-icon" id="flashIconBtn" title="ফ্ল্যাশ অন/অফ">🔦</button>
+                    <div id="qrReader"></div>
+                </div>
+                <div class="qr-status" id="qrStatus">ক্যামেরার সামনে আবেদন কপির QR কোডটি ধরুন...</div>
+                <div class="scanner-controls">
+                    <button type="button" class="btn-flash-toggle" id="flashToggleBtn" style="display:none;">
+                        🔦 ফ্ল্যাশ চালু করুন
+                    </button>
+                    <button type="button" class="btn-close-qr" id="stopQrBtn">স্ক্যানার বন্ধ করুন</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="result-card" id="resultCard">
+            <div class="status-banner" id="statusBanner">অবস্থা: পেন্ডিং</div>
+
+            <div class="reject-reason-box" id="rejectReasonBox">
+                <strong>বাতিলের কারণ:</strong> <span id="rejectReasonText"></span>
+            </div>
+
+            <table class="info-table">
+                <tbody>
+                    <tr><th>ট্র্যাকিং নম্বর:</th><td id="resTrackingNo" style="font-weight:700; color:#0b2e59;">-</td></tr>
+                    <tr><th>আবেদনকারীর নাম:</th><td id="resName">-</td></tr>
+                    <tr><th>সনদের ধরন:</th><td id="resSonod">-</td></tr>
+                    <tr><th>পেমেন্ট মাধ্যম ও TrxID:</th><td id="resPayment">-</td></tr>
+                    <tr><th>নির্ধারিত ফি:</th><td id="resFee">-</td></tr>
+                    <tr><th>আবেদনের তারিখ:</th><td id="resDate">-</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="not-found" id="notFoundBox">
+            দুঃখিত! এই ট্র্যাকিং নম্বরটি পাওয়া যায়নি। অনুগ্রহ করে সঠিক ট্র্যাকিং নম্বর দিয়ে পুনরায় চেষ্টা করুন।
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="/config.js"></script>
+    <script src="/layout.js"></script>
+
+    <script>
+        // QR কোড থেকে ট্র্যাকিং নম্বর আলাদা করা (পুরো URL হলে ?no= অংশ বের করে)
+        function extractTrackingNoFromQr(decodedText) {
+            const text = String(decodedText || "").trim();
+            try {
+                if (text.startsWith("http://") || text.startsWith("https://")) {
+                    const url = new URL(text);
+                    const qNo = url.searchParams.get("no") || url.searchParams.get("trackingNo");
+                    if (qNo) return qNo;
+                    const parts = url.pathname.split("/").filter(Boolean);
+                    if (parts.length > 0) return parts[parts.length - 1];
+                }
+            } catch (e) {}
+            return text;
+        }
+
+        async function searchApplication(rawNo) {
+            const trackNo = String(rawNo || "").trim().toUpperCase();
+            const resultCard = document.getElementById("resultCard");
+            const notFoundBox = document.getElementById("notFoundBox");
+
+            let record = null;
+
+            // ১. config.js-এ Google Sheet API লিংক থাকলে সরাসরি সেখান থেকে খুঁজবে
+            const apiUrl = window.APP_CONFIG && window.APP_CONFIG.GOOGLE_SHEET_API_URL;
+            if (apiUrl) {
+                try {
+                    const res = await fetch(`${apiUrl}?action=track&trackingNo=${encodeURIComponent(trackNo)}`);
+                    const data = await res.json();
+                    if (data && data.found) record = data.record;
+                } catch (e) {
+                    console.warn("Sheet API error, checking localStorage fallback.");
+                }
+            }
+
+            // ২. API লিংক না থাকলে বা ডেমো মোডে localStorage থেকে খুঁজবে
+            if (!record) {
+                const allApps = JSON.parse(localStorage.getItem("ds_applications") || "[]");
+                record = allApps.find(item => String(item.trackingNo).toUpperCase() === trackNo);
+            }
+
+            if (!record) {
+                resultCard.style.display = "none";
+                notFoundBox.style.display = "block";
+                return;
+            }
+
+            notFoundBox.style.display = "none";
+            resultCard.style.display = "block";
+
+            const banner = document.getElementById("statusBanner");
+            const reasonBox = document.getElementById("rejectReasonBox");
+            const st = String(record.status || "Pending").toLowerCase();
+
+            if (st === "approved") {
+                banner.className = "status-banner status-approved";
+                banner.textContent = "✅ অভিনন্দন! আপনার আবেদনটি মঞ্জুর (Approved) হয়েছে।";
+                reasonBox.style.display = "none";
+            } else if (st === "rejected") {
+                banner.className = "status-banner status-rejected";
+                banner.textContent = "❌ দুঃখিত! আপনার আবেদনটি বাতিল (Rejected) করা হয়েছে।";
+                reasonBox.style.display = "block";
+                document.getElementById("rejectReasonText").textContent = record.rejectReason || "তথ্য বা পেমেন্ট যাচাইয়ে অমিল পাওয়া গেছে।";
+            } else {
+                banner.className = "status-banner status-pending";
+                banner.textContent = "⏳ পেন্ডিং — আপনার আবেদন ও পেমেন্ট যাচাইয়ের অপেক্ষায় রয়েছে।";
+                reasonBox.style.display = "none";
+            }
+
+            document.getElementById("resTrackingNo").textContent = record.trackingNo || trackNo;
+            document.getElementById("resName").textContent = record.nameBn || "-";
+            document.getElementById("resSonod").textContent = record.sonodLabel || record.sonodType || "-";
+            document.getElementById("resPayment").textContent = `${record.paymentMethod || "-"} (${record.trxId || "-"})`;
+            document.getElementById("resFee").textContent = record.fee ? `৳ ${record.fee} টাকা` : "-";
+            document.getElementById("resDate").textContent = record.submittedAt ? new Date(record.submittedAt).toLocaleDateString("bn-BD") : "-";
+        }
+
+        document.getElementById("trackingForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            searchApplication(document.getElementById("trackingInput").value);
+        });
+
+        // ================= QR কোড স্ক্যানার ও ফ্ল্যাশ অন/অফ লজিক =================
+        let html5QrCode = null;
+        let isFlashOn = false;
+        const qrWrap = document.getElementById("qrScannerWrap");
+        const qrStatus = document.getElementById("qrStatus");
+        const flashIconBtn = document.getElementById("flashIconBtn");
+        const flashToggleBtn = document.getElementById("flashToggleBtn");
+
+        function updateFlashUI(state) {
+            isFlashOn = state;
+            if (isFlashOn) {
+                flashIconBtn.classList.add("on");
+                flashToggleBtn.classList.add("on");
+                flashToggleBtn.innerHTML = "⚡ ফ্ল্যাশ বন্ধ করুন";
+                flashIconBtn.title = "ফ্ল্যাশ বন্ধ করুন";
+            } else {
+                flashIconBtn.classList.remove("on");
+                flashToggleBtn.classList.remove("on");
+                flashToggleBtn.innerHTML = "🔦 ফ্ল্যাশ চালু করুন";
+                flashIconBtn.title = "ফ্ল্যাশ চালু করুন";
+            }
+        }
+
+        async function toggleFlash() {
+            if (!html5QrCode) return;
+            try {
+                const videoEl = document.querySelector("#qrReader video");
+                if (videoEl && videoEl.srcObject) {
+                    const track = videoEl.srcObject.getVideoTracks()[0];
+                    if (track && typeof track.applyConstraints === "function") {
+                        await track.applyConstraints({
+                            advanced: [{ torch: !isFlashOn }]
+                        });
+                        updateFlashUI(!isFlashOn);
+                    }
+                }
+            } catch (err) {
+                qrStatus.textContent = "এই ডিভাইস বা ব্রাউজারে ফ্ল্যাশ সাপোর্ট করে না।";
+            }
+        }
+
+        flashIconBtn.addEventListener("click", toggleFlash);
+        flashToggleBtn.addEventListener("click", toggleFlash);
+
+        function stopScanner() {
+            if (isFlashOn) updateFlashUI(false);
+            flashIconBtn.style.display = "none";
+            flashToggleBtn.style.display = "none";
+
+            if (html5QrCode) {
+                html5QrCode.stop().then(() => {
+                    html5QrCode.clear();
+                    html5QrCode = null;
+                }).catch(() => {
+                    html5QrCode = null;
+                });
+            }
+            qrWrap.style.display = "none";
+        }
+
+        function onQrSuccess(decodedText) {
+            const trackNo = extractTrackingNoFromQr(decodedText);
+            document.getElementById("trackingInput").value = trackNo;
+            qrStatus.textContent = "✅ QR কোড সফলভাবে পড়া হয়েছে! আবেদনের অবস্থা দেখা হচ্ছে...";
+            stopScanner();
+            searchApplication(trackNo);
+        }
+
+        document.getElementById("startQrBtn").addEventListener("click", function () {
+            qrWrap.style.display = "block";
+            qrStatus.textContent = "ক্যামেরা চালু হচ্ছে...";
+            updateFlashUI(false);
+
+            html5QrCode = new Html5Qrcode("qrReader");
+            html5QrCode.start(
+                { facingMode: "environment" },
+                { fps: 10, qrbox: { width: 220, height: 220 } },
+                onQrSuccess,
+                () => {}
+            ).then(() => {
+                qrStatus.textContent = "ক্যামেরার সামনে আবেদন কপির QR কোডটি ধরুন...";
+                flashIconBtn.style.display = "flex";
+                flashToggleBtn.style.display = "inline-flex";
+            }).catch(() => {
+                qrStatus.textContent = "ক্যামেরা চালু করা যায়নি! অনুগ্রহ করে ক্যামেরা পারমিশন দিন অথবা নিচে থেকে QR ছবি আপলোড করুন।";
+            });
+        });
+
+        document.getElementById("stopQrBtn").addEventListener("click", stopScanner);
+
+        // ছবি আপলোড করে QR স্ক্যান
+        document.getElementById("qrFileInput").addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const tempScanner = new Html5Qrcode("qrReader");
+            tempScanner.scanFile(file, true)
+                .then(decodedText => {
+                    onQrSuccess(decodedText);
+                })
+                .catch(() => {
+                    alert("ছবিতে কোনো স্পষ্ট QR কোড পাওয়া যায়নি। অনুগ্রহ করে পরিষ্কার ছবি দিন।");
+                });
+        });
+
+        // আবেদন কপির QR কোড স্ক্যান করে (?no=DS-2026-XXXXXX) এলে অটোমেটিক সার্চ হবে
+        const params = new URLSearchParams(window.location.search);
+        const autoNo = params.get("no");
+        if (autoNo) {
+            document.getElementById("trackingInput").value = autoNo;
+            searchApplication(autoNo);
+        }
+    </script>
+</body>
+</html>
