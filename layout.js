@@ -397,13 +397,15 @@
         const bnDate = escapeHtml(formatBanglaDate(new Date()));
 
         const partners = [
-            { href: "https://a2i.gov.bd", title: "a2i", alt: "a2i", src: "https://www.google.com/s2/favicons?domain=a2i.gov.bd&sz=64" },
-            { href: "https://ecs.gov.bd", title: "বাংলাদেশ নির্বাচন কমিশন", alt: "ECS", src: "https://www.google.com/s2/favicons?domain=ecs.gov.bd&sz=64" },
-            { href: "https://bangladesh.gov.bd", title: "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার", alt: "Bangladesh Gov", src: "https://www.google.com/s2/favicons?domain=bangladesh.gov.bd&sz=64" },
-            { href: "https://ictd.gov.bd", title: "ICT Division", alt: "ICT Division", src: "https://www.google.com/s2/favicons?domain=ictd.gov.bd&sz=64" },
-            { href: "https://mygov.bd", title: "myGov", alt: "myGov", src: "https://www.google.com/s2/favicons?domain=mygov.bd&sz=64" },
-            { href: "https://bcc.gov.bd", title: "BCC", alt: "BCC", src: "https://www.google.com/s2/favicons?domain=bcc.gov.bd&sz=64" },
-            { href: "https://lgd.gov.bd", title: "স্থানীয় সরকার মন্ত্রণালয়", alt: "LGD", src: "https://www.google.com/s2/favicons?domain=lgd.gov.bd&sz=64" }
+            { href: "https://lgd.gov.bd/", title: "স্থানীয় সরকার বিভাগ", alt: "LGD", src: "/images/lgd.png" },
+            { href: "https://www.mygov.bd/", title: "myGov", alt: "myGov", src: "/images/mygov.png" },
+            { href: "https://a2i.gov.bd/", title: "a2i", alt: "a2i", src: "/images/a2i.png" },
+            { href: "https://ictd.gov.bd/", title: "ICT Division", alt: "ICT Division", src: "/images/ictd.png" },
+            { href: "https://bcc.gov.bd/", title: "BCC", alt: "BCC", src: "/images/bcc.png" },
+            { href: "https://dbid.gov.bd/", title: "DBID", alt: "DBID", src: "/images/dbid.png" },
+            { href: "https://cabinet.gov.bd/", title: "মন্ত্রিপরিষদ বিভাগ", alt: "Cabinet", src: "/images/cabinet.png" },
+            { href: "https://www.nagoriksheba.gov.bd/", title: "নাগরিক সেবা", alt: "নাগরিক সেবা", src: "/images/nagoriksheba.png" },
+            { href: "https://prottoyon.gov.bd/", title: "প্রত্যয়ন", alt: "Prottoyon", src: "/images/prottoyon.png" }
         ];
 
         const logosHtml = partners
@@ -423,7 +425,7 @@
                                 <a href="/">হোমপেজ</a>
                                 <a href="/services">সেবাসমূহ</a>
                                 <a href="/faq">FAQ</a>
-                                <a href="/privacy-policy">গোপনীয়তার নীতিমালা</a>
+                                <a href="/privacy-policy">গোপনীয়তার নীতিমালা</a>
                                 <a href="/terms">শর্তাবলী</a>
                                 <a href="/sitemap">সাইটম্যাপ</a>
                                 <a href="/contact">যোগাযোগ</a>
