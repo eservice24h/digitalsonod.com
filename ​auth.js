@@ -146,22 +146,6 @@ function getRedirectByRole_(role, serverRedirect) {
 }
 
 window.syncOfficesFromApi = async function () {
-    if (typeof window.applyOfficeRows_ === "function") {
-        const apiUrl = getApiUrl_();
-        if (!apiUrl) return window.OFFICES || window.DEFAULT_OFFICES || {};
-        try {
-            const sep = apiUrl.includes("?") ? "&" : "?";
-            const data = await fetchJsonWithTimeout_(`${apiUrl}${sep}action=get_offices`, { method: "GET" }, 12000);
-            if (data && data.ok && Array.isArray(data.offices)) {
-                window.applyOfficeRows_(data.offices);
-                return window.OFFICES;
-            }
-        } catch (err) {
-            console.warn("Office sync skipped:", err);
-        }
-        return window.OFFICES || window.DEFAULT_OFFICES || {};
-    }
-
     const apiUrl = getApiUrl_();
     if (!apiUrl) return window.OFFICES || window.DEFAULT_OFFICES || {};
 
@@ -169,6 +153,11 @@ window.syncOfficesFromApi = async function () {
         const sep = apiUrl.includes("?") ? "&" : "?";
         const data = await fetchJsonWithTimeout_(`${apiUrl}${sep}action=get_offices`, { method: "GET" }, 12000);
         if (data && data.ok && Array.isArray(data.offices)) {
+            if (typeof window.applyOfficeRows_ === "function") {
+                window.applyOfficeRows_(data.offices);
+                return window.OFFICES;
+            }
+
             const baseMap = Object.assign({}, window.DEFAULT_OFFICES || {});
             const mapped = {};
             data.offices.forEach(row => {
