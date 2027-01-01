@@ -1,17 +1,22 @@
 /**
  * ডিজিটাল সনদ (digitalsonod.site) — কেন্দ্রীয় কনফিগারেশন ফাইল
- * শুধুমাত্র এই ফাইলের GOOGLE_SHEET_API_URL আপডেট করলেই পুরো সিস্টেম কাজ করবে।
+ * শুধুমাত্র এই একটি ফাইলেই Google Apps Script Web App URL থাকবে।
  */
 window.APP_CONFIG = {
-    GOOGLE_SHEET_API_URL: "https://script.google.com/macros/s/AKfycbzp0sBMU_Yl9n9NrgYQtwewIA3BwbDE2aldOHejguI6uL49ehctmyy22Tst3OJoSARq/exec",
+    // ১. আপনার সর্বশেষ Google Apps Script Web App URL
+    GOOGLE_SHEET_API_URL: "https://script.google.com/macros/s/AKfycbyNAyKehYPm71LxRw_Oikikj1patNygQTDc5-nLF09IQCBKUCZ7SuQnCCSuaq2Mj7mT/exec",
+
+    // ২. API না পাওয়া গেলে বা অফলাইন টেস্টের জন্য localStorage fallback
     USE_LOCAL_STORAGE_FALLBACK: true,
 
+    // ৩. সাইটের মূল তথ্য
     SITE_NAME: "ডিজিটাল সনদ",
     SITE_TAGLINE: "ম্যানেজমেন্ট সিস্টেম",
     BASE_URL: "https://digitalsonod.site",
     PHONE: "+880 9638-457046",
     EMAIL: "sonoddigital@gmail.com",
 
+    // ৪. অ্যাকাউন্ট ও রাউটিং
     AUTH: {
         ALLOW_USERNAME_OR_EMAIL_LOGIN: true,
         CHIEF_ADMIN_SHEET: "System_Accounts",
@@ -32,54 +37,28 @@ window.APP_CONFIG = {
         }
     },
 
+    // ৫. ১৮-ট্যাব ওয়ার্কবুকের মূল ট্যাবসমূহ
     SHEETS: {
+        DASHBOARD: "System_Dashboard_Summary",
         SYSTEM_ACCOUNTS: "System_Accounts",
         OFFICE_ACCOUNTS: "Office_Accounts",
         OFFICES: "Offices",
         APPLICATIONS: "Applications",
         CERTIFICATES: "Certificates",
+        PRICE_LIST: "Price_List",
+        SITE_CONTENT: "Site_Content",
+        PAYMENT_METHODS: "Payment_Methods",
+        CHANGE_REQUESTS: "ChangeRequests",
         NOTICES: "Notices",
         CONTACT_MESSAGES: "ContactMessages",
-        CHANGE_REQUESTS: "ChangeRequests",
-        NOTIF_LOGS: "SMS_Notification_Log",
-        SYSTEM_LOGS: "System_Logs",
-        PAYMENT_METHODS: "Payment_Methods"
+        SYSTEM_LOGS: "System_Logs"
     },
 
-    NOTIFICATIONS: {
-        CENTRAL_SENDER_EMAIL: "sonoddigital@gmail.com",
-        CHANNEL: "free_gmail",
-        USE_OFFICE_SENDER_EMAIL: true
-    },
-
-    PAYMENT: {
-        DEFAULT_CURRENCY: "BDT",
-        DEFAULT_MERCHANT_BKASH: "01970324370",
-        DEFAULT_SERVER_FEE: 13.50
-    },
-
-    CERTIFICATES: {
-        TRACKING_PREFIX: "DS",
-        VERIFY_PATH: "/verify",
-        TRACKING_PATH: "/tracking"
-    },
-
+    // ৬. হেল্পার
     getApiUrl: function () {
         return String(this.GOOGLE_SHEET_API_URL || "").trim();
     },
     hasApi: function () {
         return this.getApiUrl().length > 0;
-    },
-    buildVerifyUrl: function (certNo, qrMode = true, officeSlug = "", sonodType = "") {
-        const cleanCert = encodeURIComponent(String(certNo || "").trim());
-        const params = new URLSearchParams({ certificate_no: cleanCert });
-        if (officeSlug) params.set("office", String(officeSlug).trim());
-        if (sonodType) params.set("type", String(sonodType).trim());
-        if (qrMode) params.set("qr", "1");
-        return `${this.BASE_URL}${this.CERTIFICATES.VERIFY_PATH}?${params.toString()}`;
-    },
-    buildTrackingUrl: function (trackingNo) {
-        const clean = encodeURIComponent(String(trackingNo || "").trim());
-        return `${this.BASE_URL}${this.CERTIFICATES.TRACKING_PATH}?no=${clean}`;
     }
 };
