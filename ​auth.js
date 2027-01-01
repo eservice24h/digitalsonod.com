@@ -146,6 +146,22 @@ function getRedirectByRole_(role, serverRedirect) {
 }
 
 window.syncOfficesFromApi = async function () {
+    if (typeof window.applyOfficeRows_ === "function") {
+        const apiUrl = getApiUrl_();
+        if (!apiUrl) return window.OFFICES || window.DEFAULT_OFFICES || {};
+        try {
+            const sep = apiUrl.includes("?") ? "&" : "?";
+            const data = await fetchJsonWithTimeout_(`${apiUrl}${sep}action=get_offices`, { method: "GET" }, 12000);
+            if (data && data.ok && Array.isArray(data.offices)) {
+                window.applyOfficeRows_(data.offices);
+                return window.OFFICES;
+            }
+        } catch (err) {
+            console.warn("Office sync skipped:", err);
+        }
+        return window.OFFICES || window.DEFAULT_OFFICES || {};
+    }
+
     const apiUrl = getApiUrl_();
     if (!apiUrl) return window.OFFICES || window.DEFAULT_OFFICES || {};
 
@@ -153,34 +169,35 @@ window.syncOfficesFromApi = async function () {
         const sep = apiUrl.includes("?") ? "&" : "?";
         const data = await fetchJsonWithTimeout_(`${apiUrl}${sep}action=get_offices`, { method: "GET" }, 12000);
         if (data && data.ok && Array.isArray(data.offices)) {
+            const baseMap = Object.assign({}, window.DEFAULT_OFFICES || {});
             const mapped = {};
             data.offices.forEach(row => {
                 const id = String(row.Office_ID || row.officeId || "").toLowerCase().trim();
                 if (!id) return;
-                mapped[id] = {
-                    id: id,
-                    nameBn: row.Office_Name_BN || row.nameBn || "",
-                    nameEn: row.Office_Name_EN || row.nameEn || "",
-                    type: row.Office_Type || row.type || "union",
-                    email: row.Sender_Gmail || row.email || "",
-                    phone: row.Contact_Phone || row.phone || "",
-                    logo: row.Logo_URL || `/images/${id}-logo.png`,
-                    seal: row.Seal_URL || `/images/${id}-seal.png`,
-                    signature: row.Signature_URL || `/images/${id}-sign.png`,
-                    themeColor: row.Theme_Color || "#006a4e",
-                    active: String(row.Active !== undefined ? row.Active : row.Status).toLowerCase() !== "false"
-                };
+                const fallback = baseMap[id] || {};
+                const activeVal = row.Active !== undefined ? row.Active : row.Status;
+                mapped[id] = Object.assign({}, fallback, {
+                    id,
+                    nameBn: row.Office_Name_BN || row.nameBn || fallback.nameBn || "",
+                    nameEn: row.Office_Name_EN || row.nameEn || fallback.nameEn || "",
+                    type: row.Office_Type || row.type || fallback.type || "union",
+                    email: row.Sender_Gmail || row.email || fallback.email || "",
+                    phone: row.Contact_Phone || row.phone || fallback.phone || "",
+                    logo: row.Logo_URL || fallback.logo || `/images/${id}-logo.png`,
+                    seal: row.Seal_URL || fallback.seal || `/images/${id}-seal.png`,
+                    signature: row.Signature_URL || fallback.signature || `/images/${id}-sign.png`,
+                    themeColor: row.Theme_Color || fallback.themeColor || "#006a4e",
+                    active: String(activeVal).toLowerCase() !== "false" && String(activeVal).toLowerCase() !== "inactive"
+                });
             });
 
             try {
                 localStorage.setItem("ds_super_admin_offices", JSON.stringify(mapped));
             } catch (_) {}
 
-            if (typeof window.loadDynamicOffices === "function") {
-                window.OFFICES = window.loadDynamicOffices();
-            } else {
-                window.OFFICES = Object.assign({}, window.DEFAULT_OFFICES || {}, mapped);
-            }
+            window.OFFICES = typeof window.loadDynamicOffices === "function"
+                ? window.loadDynamicOffices()
+                : Object.assign({}, baseMap, mapped);
             window.dispatchEvent(new CustomEvent("ds:offices-updated", { detail: window.OFFICES }));
         }
     } catch (err) {
@@ -197,7 +214,6 @@ window.authenticateUserApi = async function (rawIdentifier, rawPass, options = {
     const mode = options.mode || "office"; // "system" | "office"
     const requestedRole = options.role || "";
     const officeIdHint = String(options.officeId || "").trim().toLowerCase();
-
     const apiUrl = getApiUrl_();
 
     if (apiUrl) {
@@ -210,7 +226,7 @@ window.authenticateUserApi = async function (rawIdentifier, rawPass, options = {
                     redirect: "follow",
                     headers: { "Content-Type": "text/plain;charset=utf-8" },
                     body: JSON.stringify({
-                        action: action,
+                        action,
                         username: identifier,
                         email: identifier,
                         password: pass,
@@ -302,18 +318,13 @@ window.authenticateUser = function (rawIdentifier, rawPass, options = {}) {
         if (matched) {
             const role = matched.role || "office_admin";
             saveSession_({
-                role: role,
+                role,
                 username: matched.username || "",
                 email: matched.email || identifier,
                 name: matched.officeNameBn || "",
                 officeId: matched.officeId
             });
-            return {
-                ok: true,
-                role: role,
-                officeId: matched.officeId,
-                redirect: getRedirectByRole_(role)
-            };
+            return { ok: true, role, officeId: matched.officeId, redirect: getRedirectByRole_(role) };
         }
     }
 
@@ -331,13 +342,14 @@ window.getCurrentUser = function () {
     if (!role || !email) return null;
 
     const isChief = role === "chief_admin" || role === "super_admin";
+    const defaultOffice = (window.APP_CONFIG && window.APP_CONFIG.DEFAULT_OFFICE_ID) || "ghorashal";
     return {
-        role: role,
-        email: email,
-        username: username,
-        name: name,
-        officeId: officeId,
-        activeOfficeId: isChief ? (viewingOfficeId || "ghorashal") : officeId
+        role,
+        email,
+        username,
+        name,
+        officeId,
+        activeOfficeId: isChief ? (viewingOfficeId || defaultOffice) : officeId
     };
 };
 
