@@ -25,10 +25,11 @@ document.addEventListener("DOMContentLoaded", function () {
             --footer-bg: #ededed;
         }
 
-        * {
+        .ds-header,
+        .ds-header *,
+        .ds-footer,
+        .ds-footer * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
             font-family: 'Hind Siliguri', sans-serif;
         }
 
@@ -72,6 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         .ds-brand-text h1 {
+            margin: 0;
             font-size: 20px;
             font-weight: 700;
             line-height: 1.1;
@@ -458,6 +460,25 @@ document.addEventListener("DOMContentLoaded", function () {
     // ৪. ফুটার HTML ইনজেক্ট করা
     const footerContainer = document.getElementById("site-footer");
     if (footerContainer) {
+        const partnerLogos = [
+            { href: "https://a2i.gov.bd/", title: "a2i", alt: "a2i", domain: "a2i.gov.bd", files: ["/images/a2i.png", "/images/a2i.jpg"] },
+            { href: "https://ecs.gov.bd/", title: "বাংলাদেশ নির্বাচন কমিশন", alt: "নির্বাচন কমিশন", domain: "ecs.gov.bd", files: ["/images/ec.png", "/images/ec.jpg"] },
+            { href: "https://bangladesh.gov.bd/", title: "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার", alt: "বাংলাদেশ সরকার", domain: "bangladesh.gov.bd", files: ["/images/gov.png", "/images/gov.jpg"] },
+            { href: "https://ictd.gov.bd/", title: "ICT Division", alt: "ICT Division", domain: "ictd.gov.bd", files: ["/images/ictd.png", "/images/ict.png"] },
+            { href: "https://www.mygov.bd/", title: "myGov", alt: "myGov", domain: "mygov.bd", files: ["/images/mygov.png", "/images/mygov.jpg"] },
+            { href: "https://bcc.gov.bd/", title: "BCC", alt: "BCC", domain: "bcc.gov.bd", files: ["/images/bcc.png", "/images/bcc.jpg"] },
+            { href: "https://lgd.gov.bd/", title: "স্থানীয় সরকার বিভাগ", alt: "LGD", domain: "lgd.gov.bd", files: ["/images/lgd.png", "/images/lgd.webp"] }
+        ];
+
+        const logosHtml = partnerLogos.map(item => {
+            const fallbackList = JSON.stringify([...item.files, `https://www.google.com/s2/favicons?domain=${item.domain}&sz=64`]).replace(/"/g, "&quot;");
+            return `
+                <a href="${item.href}" target="_blank" rel="noopener" title="${item.title}">
+                    <img src="${item.files[0]}" alt="${item.alt}" data-fallbacks="${fallbackList}" onerror="window.__dsLogoFallback(this)">
+                </a>
+            `;
+        }).join("");
+
         footerContainer.innerHTML = `
             <footer class="ds-footer">
                 <div class="ds-footer-art">
@@ -480,14 +501,14 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="ds-disclaimer-inner">
                         ওয়েবসাইটটি সম্পূর্ণ বেসরকারি উদ্যোগে পরিচালিত। তবে সেবার মান ও কার্যক্রমে সংশ্লিষ্ট সরকারি নীতিমালা, নির্দেশনা ও বিধিবিধান অনুসরণ করা হয়।
                     </div>
-                    <a href="/faq" class="ds-access-btn" title="অ্যাক্সেসিবিলিটি ও সহায়তা">♿</a>
+                    <a href="/faq" class="ds-access-btn" title="অ্যাক্সেসিবিলিটি ও সহায়তা">♿</a>
                 </div>
 
                 <div class="ds-footer-main">
                     <div class="ds-footer-grid">
                         <div class="ds-footer-left">
                             <div class="ds-footer-links">
-                                <a href="/privacy-policy">গোপনীয়তার নীতিমালা</a>
+                                <a href="/privacy-policy">গোপনীয়তার নীতিমালা</a>
                                 <a href="/sitemap">সাইটম্যাপ</a>
                                 <a href="/contact">যোগাযোগ</a>
                                 <a href="/terms">ব্যবহারের শর্তাবলী</a>
@@ -497,35 +518,13 @@ document.addEventListener("DOMContentLoaded", function () {
                             <div class="ds-contact-info">
                                 <div><strong>ঠিকানা:</strong> ডিজিটাল সনদ, ঢাকা, বাংলাদেশ</div>
                                 <div><strong>টেলিফোন:</strong> <a href="tel:+8809638457046">+880 9638-457046</a></div>
-                                <div><strong>ইমেইল:</strong> <a href="mailto:sonoddigital@gmail.com">Sonoddigital@gmail.com</a></div>
+                                <div><strong>ইমেইল:</strong> <a href="mailto:sonoddigital@gmail.com">sonoddigital@gmail.com</a></div>
                                 <div><strong>Digital Business License:</strong> 000000</div>
                             </div>
                         </div>
 
                         <div class="ds-footer-right">
-                            <div class="ds-partner-logos">
-                                <a href="https://a2i.gov.bd/" target="_blank" rel="noopener" title="a2i">
-                                    <img src="/images/a2i.png" alt="a2i">
-                                </a>
-                                <a href="https://ecs.gov.bd/" target="_blank" rel="noopener" title="বাংলাদেশ নির্বাচন কমিশন">
-                                    <img src="/images/ec.png" alt="নির্বাচন কমিশন">
-                                </a>
-                                <a href="https://bangladesh.gov.bd/" target="_blank" rel="noopener" title="গণপ্রজাতন্ত্রী বাংলাদেশ সরকার">
-                                    <img src="/images/gov.png" alt="বাংলাদেশ সরকার">
-                                </a>
-                                <a href="https://ictd.gov.bd/" target="_blank" rel="noopener" title="ICT Division">
-                                    <img src="/images/ictd.png" alt="ICT Division">
-                                </a>
-                                <a href="https://www.mygov.bd/" target="_blank" rel="noopener" title="myGov">
-                                    <img src="/images/mygov.png" alt="myGov">
-                                </a>
-                                <a href="https://bcc.gov.bd/" target="_blank" rel="noopener" title="BCC">
-                                    <img src="/images/bcc.png" alt="BCC">
-                                </a>
-                                <a href="https://lgd.gov.bd/" target="_blank" rel="noopener" title="স্থানীয় সরকার বিভাগ">
-                                    <img src="/images/lgd.png" alt="LGD">
-                                </a>
-                            </div>
+                            <div class="ds-partner-logos">${logosHtml}</div>
 
                             <div class="ds-mini-banner">
                                 <svg width="42" height="36" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -548,7 +547,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 <div class="ds-footer-bottom">
                     <div class="ds-footer-bottom-inner">
-                        <div>সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="dsLastUpdated">শুক্রবার, ১ জানুয়ারি, ২০২৭</span></div>
+                        <div>সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="dsLastUpdated">শুক্রবার, ১ জানুয়ারি, ২০২৭</span></div>
                         <button class="ds-back-top" id="dsBackTop" title="ওপরে যান">▲</button>
                     </div>
                 </div>
@@ -563,3 +562,18 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 });
+
+window.__dsLogoFallback = function (img) {
+    try {
+        const list = JSON.parse(img.getAttribute("data-fallbacks") || "[]");
+        const step = Number(img.getAttribute("data-step") || "0") + 1;
+        if (step < list.length) {
+            img.setAttribute("data-step", String(step));
+            img.src = list[step];
+        } else {
+            img.style.display = "none";
+        }
+    } catch (e) {
+        img.style.display = "none";
+    }
+};
